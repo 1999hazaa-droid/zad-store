@@ -1,0 +1,31 @@
+/* عن زاد التعليمية — يعتمد على zad-tokens.css و zad-ui.css */
+.about [hidden]{display:none!important}
+.about .zph img.lpose{height:150px}
+.ab-cta{margin:12px 0 0}.ab-cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;background:#fff;color:var(--z-pri);font-weight:800;text-decoration:none;box-shadow:0 4px 14px rgba(40,10,100,.2)}
+.ab-sec{margin:26px 0 0}.ab-sec h2{margin:0 0 8px;font-size:22px;color:var(--z-pri)}
+.ab-sec>p{margin:0;font-size:16px;line-height:1.9;color:var(--z-ink);max-width:68ch}
+.ab-sub,.ab-note{color:var(--z-ink2)!important;font-size:14px!important;margin-top:8px!important}
+.ab-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.ab-box{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;padding:16px;border-radius:18px;background:var(--bg)}
+.ab-box img{grid-row:1/3;width:56px;height:56px}.ab-box b{font-size:17px;color:var(--z-ink)}.ab-box small{font-size:14px;line-height:1.6;color:var(--z-ink2)}
+.ab-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ab-list li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:#faf8ff;border:2px solid var(--z-tint2)}
+.ab-list span{font-size:16px;line-height:1.8}
+.ab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:8px}
+.ab-card{display:grid;gap:4px;align-content:start;padding:16px;border-radius:18px;background:var(--bg);color:var(--z-ink);text-decoration:none;border:2px solid transparent;min-height:44px}
+.ab-card:hover{border-color:var(--z-pri)}.ab-card:focus-visible{outline:3px solid var(--z-pri);outline-offset:3px}
+.ab-card b{font-size:17px}.ab-card small{font-size:14px;line-height:1.7;color:var(--z-ink2)}
+.ab-card span{margin-top:6px;font-weight:800;font-size:14px;color:var(--z-pri);display:inline-flex;align-items:center;min-height:32px}
+.ab-steps{list-style:none;counter-reset:s;margin:8px 0 0;padding:0;display:grid;gap:10px}
+.ab-steps li{counter-increment:s;position:relative;padding:14px 60px 14px 14px;border-radius:16px;background:#faf8ff;border:2px solid var(--z-tint2);display:grid;gap:2px}
+.ab-steps li::before{content:counter(s);position:absolute;inset-inline-start:auto;right:14px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--z-pri);color:#fff;font-weight:800;display:grid;place-items:center}
+.ab-steps b{font-size:17px}.ab-steps span{font-size:15px;line-height:1.8;color:var(--z-ink2)}
+.ab-end{margin:28px 0 24px;padding:20px 16px;border-radius:20px;background:linear-gradient(135deg,var(--z-pri),var(--z-pri-l));color:#fff;text-align:center}
+.ab-end p{margin:0 0 12px;font-size:18px;font-weight:800}
+.ab-cta2{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.ab-cta2 a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;background:#fff;color:var(--z-pri);font-weight:800;text-decoration:none}
+.ab-cta2 a.alt{background:transparent;color:#fff;border:2px solid #fff}
+@media(max-width:560px){.ab-two{grid-template-columns:1fr}.ab-sec h2{font-size:20px}.about .zph img.lpose{height:110px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.about .zbc a{display:inline-flex;align-items:center;min-height:40px;padding:0 4px}
+.about .ztop nav a img{width:20px;height:20px;vertical-align:-4px;margin-inline-end:4px}

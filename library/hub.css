@@ -18,3 +18,4 @@
 .lh-tools{margin:22px 0 0;font-size:14px}.lh-tools a{display:inline-flex;align-items:center;min-height:40px;padding:0 6px;font-weight:800;color:var(--z-pri)}
 @media(max-width:420px){.lh-files{grid-template-columns:auto minmax(0,1fr)}.lh-files span{grid-column:1/-1}.lh-grid{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.lh-card{transition:none}}
+.lhub .ztop nav a img{width:20px;height:20px;vertical-align:-4px;margin-inline-end:4px}
