@@ -343,11 +343,13 @@ function doDownload2(p, bw) {
   else { a.target = "_blank"; a.rel = "noopener"; }
   a.href = u; D.body.appendChild(a); a.click(); a.remove();
   used(p, true);
+  try { if (W.zstat) W.zstat.hit("file_download", p.slug || p.id); } catch (e) { /* */ }
   toast("بدأ تحميل الملف" + (bw ? " (أبيض وأسود)" : ""));
 }
 function doPrint(p, bw) {
   const u = fileUrl(p, bw);
   used(p, true);
+  try { if (W.zstat) W.zstat.hit("file_download", p.slug || p.id); } catch (e) { /* */ }
   if (MOBILE || SAFARI || !sameOrigin(u)) {
     const w = W.open(u, "_blank");
     if (w) { try { w.opener = null; } catch (e) { /* */ } } else location.href = u;
@@ -406,6 +408,7 @@ function openPreview(p, push) {
   $("#lpvx").focus();
   if (push !== false) { writeHash(true); PV.pushed = true; } else PV.pushed = false;
   used(p, false);
+  try { if (W.zstat) W.zstat.hit("file_open", p.slug || p.id); } catch (e) { /* */ }
   loadMedia(p).then((m) => {
     if (seq !== PV.seq) return;
     PV.mode = m.mode; PV.list = m.list.map(abs); footer();
