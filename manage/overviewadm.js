@@ -25,9 +25,10 @@ async function load() {
   }));
   try {
     const [c, g] = await Promise.all([fetch("../games/catalog.json").then((r) => r.json()), fetch("../games/registry.json").then((r) => r.json())]);
+    const go_ = await sb.from("game_overrides").select("game_id,hidden").limit(2000), HID = new Set(((go_ && go_.data) || []).filter((x) => x.hidden).map((x) => x.game_id));
     const seen = new Set();
-    (c || []).forEach((x) => { seen.add(x.id); ctx.games.push({ k: "game", t: x.t, st: "published", lv: [], age: x.age }); });
-    Object.values((g && g.games) || {}).forEach((x) => { if (!seen.has(x.id)) ctx.games.push({ k: "game", t: x.title, st: x.status === "approved" ? "published" : "legacy", lv: [...(x.ages || []), ...(x.grades || [])] }); });
+    (c || []).forEach((x) => { seen.add(x.id); ctx.games.push({ k: "game", t: x.t, st: HID.has(x.id) ? "hidden" : "published", lv: [], mod: "gamesadm" }); });
+    Object.values((g && g.games) || {}).forEach((x) => { if (!seen.has(x.id)) ctx.games.push({ k: "game", t: x.title, st: x.status !== "approved" ? "legacy" : HID.has(x.id) ? "hidden" : "published", lv: [...(x.ages || []), ...(x.grades || [])], mod: "gamesadm" }); });
   } catch (e) { ctx.err.push("games"); }
 }
 const norm = (s) => String(s || "").replace(/[ً-ٰٟـ]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/\s+/g, " ").trim().toLowerCase();
@@ -45,7 +46,7 @@ ${ctx.err.length ? `<p class="mut">تعذّرت قراءة: ${ctx.err.map(esc).j
   const run = () => {
     const q = norm($("#ovq", m).value), k = $("#ovk", m).value, s = $("#ovs", m).value, l = $("#ovl", m).value;
     const out = all.filter((x) => (!q || norm(x.t).includes(q)) && (!k || x.k === k) && (!s || x.st === s) && (!l || (x.lv || []).includes(l)));
-    $("#ovr", m).innerHTML = `<p class="mut">${out.length} نتيجة${out.length > 100 ? " (يعرض أول 100)" : ""}</p>` + out.slice(0, 100).map((x, i) => `<div class="rs"><span><span class="tg">${KL[x.k]}</span>${esc(x.t)} <small class="mut">· ${esc(stl(x.st))}${x.sub ? " · " + esc(x.sub) : ""}</small></span>${x.mod ? `<button class="chip" data-m="${x.mod}">فتح في الإدارة</button>` : `<small class="mut">للقراءة فقط</small>`}</div>`).join("");
+    $("#ovr", m).innerHTML = `<p class="mut">${out.length} نتيجة${out.length > 100 ? " (يعرض أول 100)" : ""}</p>` + out.slice(0, 100).map((x, i) => `<div class="rs"><span><span class="tg">${KL[x.k]}</span>${esc(x.t)} <small class="mut">· ${esc(stl(x.st))}${x.sub ? " · " + esc(x.sub) : ""}</small></span>${x.mod ? `<button class="chip" data-m="${x.mod}">فتح في الإدارة</button>` : ``}</div>`).join("");
     $$("[data-m]", m).forEach((b) => (b.onclick = () => go(b.dataset.m)));
   };
   ["ovq", "ovk", "ovs", "ovl"].forEach((id) => $("#" + id, m).addEventListener("input", run));
