@@ -7,7 +7,7 @@ const $ = (s, r) => (r || D).querySelector(s), $$ = (s, r) => [...(r || D).query
 const PAGE = 24, LK = "zad-learn-v3";
 const AVL = { free: "مجاني", paid: "مدفوع", preview: "متاح للمعاينة", print: "قابل للطباعة", inter: "تفاعلي" };
 const SORTS = { rel: "الأكثر صلة بالبحث", new: "الأحدث إضافة", pop: "الأكثر استخدامًا", lv: "حسب العمر أو الصف", ct: "حسب نوع المحتوى" };
-const ST = { q: "", lv: new Set(), ct: new Set(), dom: new Set(), av: new Set(), need: "", sort: "rel", saved: false, shown: PAGE, open: false };
+const ST = { q: "", lv: new Set(), ct: new Set(), dom: new Set(), kd: new Set(), av: new Set(), need: "", sort: "rel", saved: false, shown: PAGE, open: false };
 const AD = (n) => String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
 let READY = false, LOGGED = "";
 
@@ -16,13 +16,13 @@ function fromUrl() {
   const p = new URLSearchParams(location.search);
   ST.q = (p.get("q") || "").slice(0, 60);
   const set = (k, ok) => new Set((p.get(k) || "").split(",").filter((x) => ok(x)));
-  ST.lv = set("lv", (x) => Z.LVN[x]); ST.ct = set("ct", (x) => Z.CT[x]); ST.dom = set("d", (x) => /^[a-z]+$/.test(x)); ST.av = set("av", (x) => AVL[x]);
+  ST.lv = set("lv", (x) => Z.LVN[x]); ST.ct = set("ct", (x) => Z.CT[x]); ST.dom = set("d", (x) => /^[a-z]+$/.test(x)); ST.av = set("av", (x) => AVL[x]); ST.kd = set("k", (x) => Z.KD[x]);
   ST.need = Z.NEEDS[p.get("need")] ? p.get("need") : ""; ST.sort = SORTS[p.get("s")] ? p.get("s") : "rel"; ST.saved = p.get("sv") === "1";
 }
 function toUrl(push) {
   const p = new URLSearchParams();
   if (ST.q) p.set("q", ST.q); if (ST.lv.size) p.set("lv", [...ST.lv].join(",")); if (ST.ct.size) p.set("ct", [...ST.ct].join(",")); if (ST.dom.size) p.set("d", [...ST.dom].join(","));
-  if (ST.av.size) p.set("av", [...ST.av].join(",")); if (ST.need) p.set("need", ST.need); if (ST.sort !== "rel") p.set("s", ST.sort); if (ST.saved) p.set("sv", "1");
+  if (ST.av.size) p.set("av", [...ST.av].join(",")); if (ST.kd.size) p.set("k", [...ST.kd].join(",")); if (ST.need) p.set("need", ST.need); if (ST.sort !== "rel") p.set("s", ST.sort); if (ST.saved) p.set("sv", "1");
   const u = location.pathname + (p.toString() ? "?" + p : "");
   try { history[push ? "pushState" : "replaceState"]({}, "", u); } catch (e) { /* */ }
 }
@@ -75,9 +75,9 @@ function card(it, saved) {
   return `<article class="fzcard" data-k="${esc(it.key)}"><a class="th${ico ? " ic" : ""}" href="${esc(ROOT + it.url)}" tabindex="-1" aria-hidden="true"><img src="${esc(Z.imgOf(it))}" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${ROOT}images/zad/i_puzzle.webp'"></a>
 <button type="button" class="fv zsb" data-a="fav" aria-pressed="${fav}" aria-label="${fav ? "إزالة من المفضلة" : "حفظ في المفضلة"}: ${esc(it.title)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="zst">${fav ? "تم الحفظ" : "حفظ"}</span></button>
 <div class="bd"><h3>${esc(it.title)}</h3>${it.desc ? `<p class="ds">${esc(it.desc)}</p>` : ""}
-<div class="mt"><span>${esc(Z.CT[it.ct])}</span>${lvTxt(it) ? `<span>${esc(lvTxt(it))}</span>` : ""}<span>${esc(Z.domName(it.dom))}</span>${st}</div>
+<div class="mt"><span class="kd kd-${Z.kdOf(it)}">${esc(Z.KDTAG[Z.kdOf(it)])}</span><span>${esc(Z.CT[it.ct])}</span>${lvTxt(it) ? `<span>${esc(lvTxt(it))}</span>` : ""}<span>${esc(Z.domName(it.dom))}</span>${st}</div>
 ${it.paid ? '<p class="pn">المعاينة متاحة قبل الطلب.</p>' : ""}</div>
-<div class="ac"><a href="${esc(ROOT + it.url)}" aria-label="عرض المحتوى: ${esc(it.title)}">عرض المحتوى</a>${planOk ? `<button type="button" data-a="plan" aria-label="إضافة إلى خطتي: ${esc(it.title)}">إضافة إلى خطتي</button>` : ""}</div></article>`;
+<div class="ac"><a href="${esc(ROOT + it.url)}" aria-label="${esc(Z.KDBTN[Z.kdOf(it)])}: ${esc(it.title)}">${esc(Z.KDBTN[Z.kdOf(it)])}</a>${planOk ? `<button type="button" data-a="plan" aria-label="إضافة إلى خطتي: ${esc(it.title)}">إضافة إلى خطتي</button>` : ""}</div></article>`;
 }
 function planBox(it) {
   const lv = kidLv(), t = iso(new Date()), ws = weekStart(t);
@@ -87,12 +87,12 @@ function planBox(it) {
 }
 function active() {
   const a = [];
-  ST.lv.forEach((l) => a.push(["lv", l, Z.LVN[l]])); ST.ct.forEach((c) => a.push(["ct", c, Z.CT[c]])); ST.dom.forEach((d) => a.push(["dom", d, Z.domName(d)])); ST.av.forEach((v) => a.push(["av", v, AVL[v]]));
+  ST.lv.forEach((l) => a.push(["lv", l, Z.LVN[l]])); ST.ct.forEach((c) => a.push(["ct", c, Z.CT[c]])); ST.dom.forEach((d) => a.push(["dom", d, Z.domName(d)])); ST.av.forEach((v) => a.push(["av", v, AVL[v]])); ST.kd.forEach((k) => a.push(["kd", k, Z.KD[k]]));
   if (ST.need) a.push(["need", ST.need, Z.NEEDS[ST.need].label]); if (ST.saved) a.push(["saved", "1", "المحتوى المحفوظ"]);
   return a;
 }
-const F = () => ({ lv: ST.lv, ct: ST.ct, dom: ST.dom, av: ST.av, need: ST.need, saved: ST.saved ? savedSet() : null });
-function without(kind, val) { const c = { lv: new Set(ST.lv), ct: new Set(ST.ct), dom: new Set(ST.dom), av: new Set(ST.av), need: ST.need, saved: ST.saved ? savedSet() : null }; if (kind === "need") c.need = ""; else if (kind === "saved") c.saved = null; else c[kind].delete(val); return c; }
+const F = () => ({ lv: ST.lv, ct: ST.ct, dom: ST.dom, kd: ST.kd, av: ST.av, need: ST.need, saved: ST.saved ? savedSet() : null });
+function without(kind, val) { const c = { lv: new Set(ST.lv), ct: new Set(ST.ct), dom: new Set(ST.dom), kd: new Set(ST.kd), av: new Set(ST.av), need: ST.need, saved: ST.saved ? savedSet() : null }; if (kind === "need") c.need = ""; else if (kind === "saved") c.saved = null; else c[kind].delete(val); return c; }
 
 function filterPanel() {
   const has = (fn) => X.items.some(fn);
@@ -100,10 +100,11 @@ function filterPanel() {
   const grp = (title, arr) => (arr.length ? `<fieldset><legend>${esc(title)}</legend><div class="fzchips">${arr.join("")}</div></fieldset>` : "");
   const ages = Z.LV.filter((l) => l[0][0] === "a" && has((i) => i.lv.includes(l[0]))).map((l) => pill("lv", l[0], l[1]));
   const grades = Z.LV.filter((l) => l[0][0] === "g" && has((i) => i.lv.includes(l[0]))).map((l) => pill("lv", l[0], l[1]));
+  const kds = Object.keys(Z.KD).filter((k) => has((i) => Z.kdOf(i) === k)).map((k) => pill("kd", k, Z.KD[k]));
   const cts = Z.CTK.filter((c) => has((i) => i.ct === c)).map((c) => pill("ct", c, Z.CT[c]));
   const doms = X.doms.filter((d) => has((i) => i.dom === d.slug)).map((d) => pill("dom", d.slug, d.title)); if (has((i) => i.dom === "other")) doms.push(pill("dom", "other", "متنوع"));
   const avs = [["free", (i) => i.free], ["paid", (i) => i.paid], ["preview", (i) => i.preview], ["print", (i) => i.printable], ["inter", (i) => i.interactive]].filter(([, fn]) => has(fn)).map(([k]) => pill("av", k, AVL[k]));
-  return grp("حسب العمر", ages) + grp("حسب الصف الدراسي", grades) + grp("حسب نوع المحتوى", cts) + grp("حسب المجال", doms) + grp("حسب توفر المحتوى", avs) +
+  return grp("حسب القسم", kds) + grp("حسب العمر", ages) + grp("حسب الصف الدراسي", grades) + grp("حسب نوع المحتوى", cts) + grp("حسب المادة أو المجال", doms) + grp("حسب توفر المحتوى", avs) +
     (savedSet().size ? `<fieldset><legend>المحتوى المحفوظ</legend><div class="fzchips"><button type="button" class="fzchip${ST.saved ? " on" : ""}" data-f="saved" aria-pressed="${ST.saved}">المحتوى المحفوظ فقط</button></div></fieldset>` : "") +
     `<button type="button" class="fzt" data-f="clear">مسح الفلاتر</button>`;
 }
@@ -160,7 +161,7 @@ D.addEventListener("click", (e) => {
   const t = e.target.closest("button,a"); if (!t) return;
   if (t.id === "fzftog") { ST.open = !ST.open; render(); return; }
   if (t.id === "fzclearqa") { e.preventDefault(); ST.q = ""; ST.shown = PAGE; toUrl(true); render(); $("#fzq").focus(); return; }
-  if (t.dataset.f === "clear") return change(() => { ST.lv.clear(); ST.ct.clear(); ST.dom.clear(); ST.av.clear(); ST.need = ""; ST.saved = false; });
+  if (t.dataset.f === "clear") return change(() => { ST.lv.clear(); ST.ct.clear(); ST.dom.clear(); ST.kd.clear(); ST.av.clear(); ST.need = ""; ST.saved = false; });
   if (t.dataset.f === "saved") return change(() => { ST.saved = !ST.saved; });
   if (t.dataset.f) { const g = t.dataset.f, v = t.dataset.v; return change(() => { ST[g].has(v) ? ST[g].delete(v) : ST[g].add(v); }); }
   if (t.dataset.need) return change(() => { ST.need = ST.need === t.dataset.need ? "" : t.dataset.need; });
@@ -181,6 +182,6 @@ window.addEventListener("popstate", () => { fromUrl(); render(); });
 
 fromUrl(); $("#fzq").value = ST.q; $("#fzclearq").hidden = !ST.q;
 Z.typeahead($("#fzq"), (s) => { $("#fzq").value = s.text; commit(s.text); });
-Promise.all([Z.load(), SV ? SV.ready() : 0]).then(() => { if (SV) SV.migrate(X.items); READY = true; ST.open = ST.lv.size + ST.ct.size + ST.dom.size + ST.av.size > 0 && matchMedia("(min-width:700px)").matches; render(); }).catch(() => { READY = true; render(); });
+Promise.all([Z.load(), SV ? SV.ready() : 0]).then(() => { if (SV) SV.migrate(X.items); READY = true; ST.open = ST.lv.size + ST.ct.size + ST.dom.size + ST.kd.size + ST.av.size > 0 && matchMedia("(min-width:700px)").matches; render(); }).catch(() => { READY = true; render(); });
 window.__findState = ST;
 })();

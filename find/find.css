@@ -77,3 +77,7 @@
 .fz .ztab a b img{width:26px;height:26px;object-fit:contain;vertical-align:middle}
 .fz .ztop nav a img{width:20px;height:20px;vertical-align:-4px;margin-inline-end:4px}
 @media(max-width:560px){.fzcard .th{aspect-ratio:16/10}}
+
+/* v2: وسم قسم النتيجة */
+.fzcard .mt .kd{background:var(--z-pri,#5B2FC9);color:#fff;font-weight:800}
+.fzcard .mt .kd-game{background:#15693f}.fzcard .mt .kd-quiz{background:#b0306a}.fzcard .mt .kd-res{background:#6b4fc0}.fzcard .mt .kd-file{background:#8a5a00}

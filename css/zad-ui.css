@@ -84,3 +84,5 @@ i>.zem,.zim>.zem,.zi>.zem{width:1.35em;height:1.35em;vertical-align:middle}
 main.zw{background:#fff}
 .zsec h2{color:#241A45}
 .zb1{background:linear-gradient(180deg,#FFE27A,#FFC83A);color:#241154;box-shadow:0 4px 0 #D9A91C}
+
+.ztop .zn-search{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;color:#fff;background:#ffffff1f}.ztop .zn-search:hover{background:#ffffff38}.ztop .zn-search:focus-visible{outline:3px solid #fff;outline-offset:2px}

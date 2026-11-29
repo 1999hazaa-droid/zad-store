@@ -26,6 +26,11 @@ const TB = {
   val: ["val_items", "slug,title,icon,cat,levels,created_at"], exp: ["exp_items", "slug,title,icon,cat,levels,created_at"], vid: ["video_items", "slug,title,icon,skill,subject,cat,poster_url,levels,created_at"],
   songs: ["song_items", "slug,title,icon,skill,cat,levels,created_at"], stories: ["stories", "slug,title,topic,cover_url,summary,levels,created_at"], quiz: ["qz_quizzes", "slug,title,icon,cat,skill,subject,levels,created_at"]
 };
+/* قسم النتيجة: يوضح للمستخدم من أين جاءت (ملف / لعبة / اختبار / مورد في المكتبة) */
+const KD = { file: "ملفات تعليمية", game: "ألعاب مجانية", res: "موارد المكتبة", quiz: "اختبارات" };
+const KDTAG = { file: "ملف تعليمي", game: "لعبة مجانية", res: "مورد في المكتبة", quiz: "اختبار" };
+const KDBTN = { file: "عرض الملف", game: "العب الآن", res: "افتح المورد", quiz: "ابدأ الاختبار" };
+const kdOf = (it) => (it.src === "lib" ? "file" : it.src === "games" ? "game" : it.src === "quiz" ? "quiz" : "res");
 const CAT_DOM = { early: "thinking", lang: "arabic", hyg: "life" };
 const SEC_DOM = { letters: "arabic", math: "math", color: "arts", think: "thinking" };
 const SEC_CT = { ws: "ws", letters: "ws", math: "ws", color: "ws", cards: "cards", stories: "story", home: "home", think: "ws", review: "quiz", extra: "res", teacher: "res" };
@@ -110,13 +115,14 @@ async function load() {
   X.loaded = (async () => {
     const fails = [], ov = {}, raws = [];
     const safe = async (name, p, d) => { try { return await p; } catch (e) { fails.push(name); return d; } };
-    const [cfg, ovs, syn, prods, stats, games] = await Promise.all([
+    const [cfg, ovs, syn, prods, stats, games, reg] = await Promise.all([
       safe("domains", rest("rp_config?kind=eq.domain&order=sort_order.asc&select=slug,title,data"), []),
       safe("overrides", rest("search_overrides?select=*&limit=5000"), []),
       safe("synonyms", rest("search_synonyms?status=eq.on&select=term,alts&limit=500"), []),
       safe("library", rest("products?select=id,name,slug,price,image_url,thumb_url,description,file_url,lib_section,lib_levels,lib_subject,lib_skill,pages,file_type,created_at,is_available,lib_type,lib_unit,lib_keywords&is_visible=eq.true&lib_status=eq.published&lib_section=not.is.null&order=created_at.desc&limit=2000"), []),
       safe("stats", rest("lib_stats?select=product_id,uses&limit=5000"), []),
-      safe("games", fetch(ROOT + "games/catalog.json").then((r) => { if (!r.ok) throw new Error("games"); return r.json(); }), [])
+      safe("games", fetch(ROOT + "games/catalog.json").then((r) => { if (!r.ok) throw new Error("games"); return r.json(); }), []),
+      safe("registry", fetch(ROOT + "games/registry.json").then((r) => { if (!r.ok) throw new Error("registry"); return r.json(); }), {})
     ]);
     X.doms = cfg.map((r) => ({ slug: r.slug, title: r.title, d: r.data || {} }));
     ovs.forEach((o) => { ov[o.src + ":" + o.slug] = o; });
@@ -132,6 +138,14 @@ async function load() {
       rows.forEach((x) => raws.push({ src, slug: x.slug, title: x.title, desc: firstLine(x.summary, 110), descFull: x.summary, skill: x.skill, subject: x.subject, cat: x.cat, catDom: CAT_DOM[x.cat] || x.cat, topic: x.topic, icon: x.icon, img: src === "stories" ? x.cover_url : src === "acts" ? x.image_url : x.poster_url, levels: src === "acts" ? lvOfActs(x) : x.levels || [], created_at: x.created_at, ct: SRC_CT[src], interactive: true, free: true, url: URLS[src](encodeURIComponent(x.slug)) }));
     }));
     (Array.isArray(games) ? games : []).forEach((g) => { const lv = gameLevels(g.age); if (g.id && g.t && lv.length) raws.push({ src: "games", slug: g.id, title: g.t, desc: firstLine(g.s, 110), skill: g.skill, subject: g.subj, levels: lv, ct: "game", interactive: true, free: true, url: URLS.games(encodeURIComponent(g.id)), ageTxt: g.age, created_at: null }); });
+    /* ألعاب المراحل المعتمدة في games/registry.json وغير الموجودة في catalog.json: العمر والصف من السجل نفسه، ولا تدخل إلا إن كانت معتمدة ولها فئة عمرية/صف */
+    const seenG = new Set(raws.filter((r) => r.src === "games").map((r) => r.slug));
+    Object.values((reg && reg.games) || {}).forEach((g) => {
+      if (!g || g.status !== "approved" || !g.id || !g.title || seenG.has(g.id)) return;
+      const lv = [...(g.ages || []).filter((a) => LVK.includes(a)), ...(g.grades || []).filter((x) => LVK.includes(x))];
+      if (!lv.length) return;
+      raws.push({ src: "games", slug: g.id, title: g.title, desc: "", skill: (g.skills || [])[0], subject: g.section || "", levels: [...new Set(lv)], ct: "game", interactive: true, free: true, url: URLS.games(encodeURIComponent(g.id)), created_at: null });
+    });
     X.all = raws.map((r) => build(r, ov)).filter(Boolean);
     X.items = X.all.filter((i) => !i.hidden && i.lv.length);
     X.ovs = ov;
@@ -204,6 +218,7 @@ function passes(it, F) {
   if (F.lv && F.lv.size && !it.lv.some((l) => F.lv.has(l))) return false;
   if (F.ct && F.ct.size && !F.ct.has(it.ct)) return false;
   if (F.dom && F.dom.size && !F.dom.has(it.dom)) return false;
+  if (F.kd && F.kd.size && !F.kd.has(kdOf(it))) return false;
   const av = F.av || new Set();
   if (av.has("free") !== av.has("paid") && (av.has("free") ? !it.free : !it.paid)) return false;
   if (av.has("preview") && !it.preview) return false;
@@ -298,7 +313,7 @@ function typeahead(input, onPick) {
 }
 
 /* ---------- مربع البحث المصغّر في صفحات المنصة ---------- */
-const PH = "ابحث عن قصة، ورقة عمل، نشاط أو درس…";
+const PH = "ابحث عن لعبة أو ملف أو قصة…";
 function mountBoxes() {
   D.querySelectorAll("[data-zfind]").forEach((el) => {
     if (el.dataset.ready) return; el.dataset.ready = 1;
@@ -310,5 +325,5 @@ function mountBoxes() {
 if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", mountBoxes); else mountBoxes();
 try { new MutationObserver(() => { if (D.querySelector("[data-zfind]:not([data-ready])")) mountBoxes(); }).observe(D.documentElement, { childList: true, subtree: true }); } catch (e) { /* */ }
 const reset = () => { X.loaded = null; X.all = []; X.items = []; };
-W.ZFIND = { reset, load, search, suggest, typeahead, logZero, norm, stem, qstems, X, LV, LVN, LVK, CT, CTK, KIND, NEEDS, ROOT, PH, esc, domName, imgOf, passes, rest, lget, mountBoxes };
+W.ZFIND = { KD, KDTAG, KDBTN, kdOf, reset, load, search, suggest, typeahead, logZero, norm, stem, qstems, X, LV, LVN, LVK, CT, CTK, KIND, NEEDS, ROOT, PH, esc, domName, imgOf, passes, rest, lget, mountBoxes };
 })();
