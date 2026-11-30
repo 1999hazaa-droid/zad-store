@@ -52,3 +52,12 @@
 /* تصحيح الطباعة: ملف activities.css يخفي كل عناصر الصفحة عند الطباعة، فنُعيد إظهار المحتوى الرئيسي فقط */
 @media print{body.pf>main{display:block!important}body.pf>.ztop,body.pf>.ztab,body.pf>script{display:none!important}}
 @media print{body.pf #pfkid,body.pf #pfedit{display:none!important}}
+/* إنجازاتي التعليمية: شارات وشهادات */
+.pf .achhero{margin:14px 0;padding:16px;border-radius:18px;background:linear-gradient(135deg,#f3ecff,#e6dcff);border:1px solid #d9c8fb}.pf .achhero h2{margin:0 0 4px;color:#4c1d95}.pf .achhero p{margin:0;color:#4a3b78}
+.pf .achgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.pf .achb{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:14px 10px;border-radius:18px;background:#fff;border:1px solid #e3d8fa;border-bottom:4px solid var(--z-pri);min-width:0}
+.pf .achb img{width:96px;height:96px}.pf .achb b{color:#4c1d95;font-size:16px}.pf .achb p{margin:0;font-size:13px;color:#555;line-height:1.55}
+.pf .achb.lock{background:#faf7ff;border-bottom-color:#d9c8fb}.pf .achb.lock img{filter:grayscale(1) opacity(.45)}.pf .achb.lock b{color:#6b5b95}
+.pf .achb .pfbar{width:100%}.pf .achd{color:#6b5b95;font-size:12px}.pf .achb .abtn{min-height:44px}
+.pf .achtwo{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:620px){.pf .achtwo{grid-template-columns:1fr}}
+.pf .pfcdis{margin:6px 0 0;font-size:clamp(9px,1.8cqw,12px);color:var(--z-ink2);opacity:.85}

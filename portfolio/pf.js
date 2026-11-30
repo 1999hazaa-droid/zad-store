@@ -5,7 +5,7 @@ const W = window, D = document, PAGE = D.body.dataset.page || "hub";
 const SB = String(W.ATHR_SUPABASE_URL || "https://zcnwzpevehudhnsuljdy.supabase.co").replace(/\/+$/, "");
 const KEY = W.ATHR_SUPABASE_PUBLISHABLE_KEY || "sb_publishable_BX7sdXrDSCMBBJVPGscMMg_jKbSmmam";
 const H = { apikey: KEY, Authorization: "Bearer " + KEY };
-const ROOT = new URL(PAGE === "hub" || PAGE === "rhub" ? "../" : "../../", D.baseURI).href;
+const ROOT = new URL(PAGE === "hub" || PAGE === "rhub" || PAGE === "ach" ? "../" : "../../", D.baseURI).href;
 const $ = (s, r) => (r || D).querySelector(s), $$ = (s, r) => [...(r || D).querySelectorAll(s)];
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const AD = (n) => String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
@@ -40,7 +40,7 @@ function loadDB() {
   try { DB = JSON.parse(localStorage.getItem(LK)); } catch { DB = null; }
   if (!DB || !DB.kids) DB = { cur: "k1", kids: { k1: {} } };
   if (!DB.kids[DB.cur]) DB.cur = Object.keys(DB.kids)[0];
-  S = DB.kids[DB.cur]; const p = (S.pf = S.pf || {}); p.hide = p.hide || {}; p.notes = p.notes || {}; p.certs = p.certs || {};
+  S = DB.kids[DB.cur]; const p = (S.pf = S.pf || {}); p.hide = p.hide || {}; p.notes = p.notes || {}; p.certs = p.certs || {}; p.badges = p.badges || {}; p.pdone = p.pdone || {};
   if (!p.lv) { const a = parseInt(S.age, 10); p.lv = !a ? "a5" : a <= 2 ? "a2" : a <= 6 ? "a" + a : "g" + Math.min(4, a - 6); }
   if (!LV[p.lv]) p.lv = "a5"; if (!CHS[p.ch]) p.ch = "boy"; P = p;
 }
@@ -134,7 +134,7 @@ function issue() {
 const works = () => REC.filter((x) => META[x.src] && META[x.src][x.slug]).map((x) => { const m = META[x.src][x.slug], cfg = SRC[x.src], key = x.src + ":" + x.slug; return { key, src: x.src, slug: x.slug, t: x.t, tab: cfg.tab, title: m.title, type: cfg.type, skill: m.skill || cfg.lab || (m.cat ? String(m.cat) : "") || m.subject || m.topic || "", text: m.descr || m.summary || m.goal || "", icon: m.icon || m.image_url || m.cover_url || "", pdf: m.pdf_url || "", url: cfg.url(x.slug), by: x.how === "parent" ? "بمساعدة ولي الأمر" : "" }; });
 const visible = () => works().filter((w) => !P.hide[w.key]).sort((a, b) => b.t - a.t);
 const hiddenCnt = () => works().filter((w) => P.hide[w.key]).length;
-async function prepare() { loadDB(); const raw = rawRecords(); REC = raw; await Promise.all([loadMeta(raw), loadCerts(), PAGE === "rhub" || PAGE === "rview" ? loadRp() : 0]); issue(); }
+async function prepare() { loadDB(); const raw = rawRecords(); REC = raw; await Promise.all([loadMeta(raw), loadCerts(), PAGE === "rhub" || PAGE === "rview" ? loadRp() : 0, PAGE === "ach" || PAGE === "cert" ? loadAch() : 0]); issue(); if (PAGE === "ach" || PAGE === "cert") issueAch(); }
 const skel = (m) => { const b = $("#aview"); b.innerHTML = m; const p = D.getElementById("avw"); if (p) p.setAttribute("aria-busy", "false"); return b; };
 const abtn = (h, t, c) => `<a class="abtn${c ? " " + c : ""}" href="${h}">${t}</a>`;
 function kidBar() {
@@ -158,13 +158,13 @@ function hubPage() {
   const stat = (n, l) => `<div class="pfstat"><b>${AD(n)}</b><span>${l}</span></div>`;
   const latest = v.slice(0, 5), empty = !v.length && !q.length;
   const b = skel(`${kidBar()}<div class="pfstats">${stat(acts, "نشاطًا مكتملًا")}${stat(les, "قصة أو درسًا أتمّها")}${stat(saved, "عملًا محفوظًا")}${stat(q.length, "اختبارًا مكتملًا")}${stat(EARNED.length, "شهادة إنجاز")}</div>
-<div class="btns pfmain"><a class="abtn go" href="${ROOT}portfolio/works/">عرض ملف الإنجاز</a><a class="abtn" href="${ROOT}portfolio/report/?print=1">تحميل أو طباعة الملف</a><a class="abtn" href="${ROOT}reports/">تقارير التقدم الأسبوعية والشهرية</a></div>
+<div class="btns pfmain"><a class="abtn go" href="${ROOT}portfolio/works/">عرض ملف الإنجاز</a><a class="abtn" href="${ROOT}achievements/">إنجازاتي وشاراتي</a><a class="abtn" href="${ROOT}portfolio/report/?print=1">تحميل أو طباعة الملف</a><a class="abtn" href="${ROOT}reports/">تقارير التقدم الأسبوعية والشهرية</a></div>
 ${CERR ? '<p class="hint">تعذر تحميل بعض بيانات الملف الآن. حاول لاحقًا.</p>' : ""}
 <section class="art"><h2>آخر الأعمال</h2>${latest.length ? `<div class="pfgrid">${latest.map(card).join("")}</div>` : `<div class="pfempty"><img src="${ROOT}images/zad/i_puzzle.webp" alt="" width="64" height="64"><p>${empty ? "ملف الإنجاز ما زال فارغًا، وسيمتلئ تلقائيًا عند إكمال أنشطة وقصص واختبارات في المنصة." : "لا أعمال مرئية في الملف الآن."}</p><div class="btns">${abtn(ROOT + "activities/", "أنشطة وأوراق عمل")}${abtn(ROOT + "stories/", "قصص تعليمية")}${abtn(ROOT + "quizzes/", "اختبارات ومسابقات")}</div></div>`}</section>
 <section class="art pfgal"><h2>معرض مشاريعي الآمن</h2>${galCard()}</section>
 <section class="art pfnext"><h2>خطوتك التعليمية القادمة</h2><div class="rec-mount" data-max="3"></div><p class="rmore"><a href="${ROOT}next/">كل الاقتراحات وإعداداتها</a> · <a href="${ROOT}plan/">خطتي التعليمية الأسبوعية</a> · <a href="${ROOT}calendar/">التقويم التعليمي</a></p></section>
-<section class="art pfacc"><h2>حساب ولي الأمر وحفظ الملف على الخادم</h2>${accHTML()}<p class="hint" id="pfam" role="status"></p></section>
-<section class="art pftr"><h2>نقل الملف إلى جهاز آخر</h2><p>بدون حساب، الملف محفوظ على هذا الجهاز فقط (والصور تبقى على الجهاز دائمًا). لنقله إلى جهاز آخر، صدّر ملفًا من هنا ثم افتحه في الجهاز الجديد بزر «استيراد». الملف يحتوي أعمال الطفل وشهاداته وصورها وتقدمه في الألعاب، فاحتفظ به عندك ولا ترسله لأحد غير مَن تثق به.</p><div class="btns"><button class="abtn go" type="button" id="pfexp">تصدير ملف الطفل</button><button class="abtn" type="button" id="pfimp">استيراد ملف</button></div><p class="hint" id="pftm"></p></section>
+<section class="art pfacc" id="pfacc"><h2>حساب ولي الأمر وحفظ الملف على الخادم</h2>${accHTML()}<p class="hint" id="pfam" role="status"></p></section>
+<section class="art pftr" id="pftr"><h2>نقل الملف إلى جهاز آخر</h2><p>بدون حساب، الملف محفوظ على هذا الجهاز فقط (والصور تبقى على الجهاز دائمًا). لنقله إلى جهاز آخر، صدّر ملفًا من هنا ثم افتحه في الجهاز الجديد بزر «استيراد». الملف يحتوي أعمال الطفل وشهاداته وصورها وتقدمه في الألعاب، فاحتفظ به عندك ولا ترسله لأحد غير مَن تثق به.</p><div class="btns"><button class="abtn go" type="button" id="pfexp">تصدير ملف الطفل</button><button class="abtn" type="button" id="pfimp">استيراد ملف</button></div><p class="hint" id="pftm"></p></section>
 <section class="art pfpriv"><h2>خصوصية الملف</h2><p>هذا الملف خاص بالطفل ووليّ أمره، ويُحفظ على هذا الجهاز، وعلى الخادم داخل حساب وليّ الأمر فقط إن وافق على ذلك. لا يظهر لأحد، ولا توجد قائمة ترتيب أو مقارنة بين الأطفال، ولا تُرفع الصور ولا معلومات شخصية. المشاركة الوحيدة تتم بطباعة الملف أو حفظه PDF بقرارك أنت.</p><div class="btns"><button class="abtn" type="button" id="pfhid">أعمال أخفيتها (${AD(hiddenCnt())})</button><button class="abtn qzdanger" type="button" id="pfdel">حذف ملف الإنجاز</button></div><p class="hint" id="pfmsg"></p></section>`);
   bindKid(); bindPriv(); bindPhotos(); bindTransfer(); bindAcc(); if (W.ZREC) D.querySelectorAll(".pfnext .rec-mount").forEach((e) => W.ZREC.mount(e, { max: 3 }));
 }
@@ -273,12 +273,109 @@ function certTab() {
 ${next.length ? `<h3>خطوات قادمة</h3><div class="pfgrid">${next.map((c) => `<article class="pfc"><div class="pfcb"><b>${esc(c.title)}</b><small>${AD(c.ev.have)} من ${AD(c.ev.need)}</small><div class="pfbar"><i style="width:${Math.round(Math.min(1, c.ev.have / c.ev.need) * 100)}%"></i></div></div></article>`).join("")}</div>` : ""}`;
 }
 function certPage() {
-  const slug = new URLSearchParams(location.search).get("c"), c = CERTS.find((x) => x.slug === slug), got = c && P.certs[slug];
+  const qp = new URLSearchParams(location.search), bs = qp.get("b"), ps = qp.get("p");
+  if (bs || ps) {
+    let o = null;
+    if (bs) { const b = BADGES.find((x) => x.slug === bs), g = b && P.badges[bs]; if (b && g && b.cert) o = { title: b.title, descr: b.descr, art: /^[a-z0-9_-]+$/.test(b.art || "") ? b.art : "star", design: "star", t: g.t, lv: g.lv }; }
+    else { const g = P.pdone[ps], ap = APATHS.find((x) => x.slug === ps); if (g) o = { title: "أكملتُ مسار: " + ((ap && ap.name) || g.n || "مسار تعليمي"), descr: "أكمل كل الأنشطة الأساسية في هذا المسار التعليمي بنجاح.", art: "persevere", design: "sun", t: g.t, lv: g.lv }; }
+    if (!o) return skel(`<div class="zbc"><a href="../../">الرئيسية</a> › <a href="../../achievements/">إنجازاتي التعليمية</a> › شهادة</div><div class="pfempty"><p>هذه الشهادة لم تصدر بعد أو غير متاحة.</p>${abtn(ROOT + "achievements/", "إنجازاتي التعليمية", "go")}</div>`);
+    skel(`<div class="zbc nopr"><a href="../../">الرئيسية</a> › <a href="../../achievements/">إنجازاتي التعليمية</a> › ${esc(o.title)}</div>${certBox(o)}<div class="btns nopr"><button type="button" class="abtn go" id="pfprint">طباعة الشهادة أو حفظها PDF</button>${abtn(ROOT + "achievements/", "إنجازاتي التعليمية")}</div><p class="hint nopr">لحفظها PDF اختر «حفظ بصيغة PDF» من نافذة الطباعة. اسم الطفل يظهر فقط إذا أدخله ولي الأمر في الملف، والشهادة خاصة ولا تُنشر.</p>`);
+    $("#pfprint").onclick = () => W.print(); return;
+  }
+  const slug = qp.get("c"), c = CERTS.find((x) => x.slug === slug), got = c && P.certs[slug];
   if (!got) return skel(`<div class="zbc"><a href="../../">الرئيسية</a> › <a href="../">ملف الإنجاز</a> › شهادة</div><div class="pfempty"><p>هذه الشهادة لم تصدر بعد أو غير متاحة.</p>${abtn(ROOT + "portfolio/works/?tab=cert", "شهاداتي", "go")}</div>`);
   skel(`<div class="zbc nopr"><a href="../../">الرئيسية</a> › <a href="../">ملف الإنجاز</a> › <a href="../works/?tab=cert">الشهادات</a> › ${esc(c.title)}</div>
 <div class="pfcert d-${esc(c.design)} ${young() ? "young" : ""}" id="pfcert" role="img" aria-label="شهادة ${esc(c.title)}"><div class="pfcin"><img class="pfclogo" src="${ROOT}images/icons/apple-touch-icon.png" alt="" width="64" height="64"><p class="pfcorg">منصة زاد التعليمية</p><p class="pfcsm">شهادة إنجاز</p><p class="pfcto">تُمنح إلى</p><h1 class="pfcname">${esc(kidName())}</h1><p class="pfcfor">تقديرًا لإنجازه</p><h2 class="pfcti">${esc(c.title)}</h2><p class="pfcde">${esc(c.descr)}</p><img class="pfcav" src="${ROOT}games/chars/${P.ch}-160.png" alt="" width="96" height="96"><p class="pfcdt">${esc(LV[got.lv || P.lv])} · ${fmt(got.t)}</p></div></div>
 <div class="btns nopr"><button type="button" class="abtn go" id="pfprint">طباعة الشهادة أو حفظها PDF</button>${abtn(ROOT + "portfolio/works/?tab=cert", "شهاداتي")}</div><p class="hint nopr">لحفظها PDF اختر «حفظ بصيغة PDF» من نافذة الطباعة. الشهادة خاصة بك ولا تُنشر.</p>`);
   $("#pfprint").onclick = () => W.print();
+}
+
+/* ===== الشارات والإنجازات: تُحسب من سجلات الإكمال الحقيقية فقط (نفس مصدر الشهادات)، وتُحفظ مرة واحدة ولا تُعدّ ثانية ===== */
+let BADGES = [], TAXI = null, APATHS = [], BERR = false;
+const TB = { lib: "products", acts: "activities", bank: "bank_items", proj: "proj_items", life: "life_items", ready: "ready_items", val: "val_items", exp: "exp_items", vid: "video_items", songs: "song_items", stories: "stories", quiz: "qz_quizzes", games: "game" };
+const postRpc = async (fn) => { const r = await fetch(SB + "/rest/v1/rpc/" + fn, { method: "POST", headers: Object.assign({ "Content-Type": "application/json" }, H), body: "{}" }); if (!r.ok) throw new Error(fn + " " + r.status); return r.json(); };
+async function loadAch() {
+  await Promise.all([
+    rest("pf_badges?status=eq.active&order=sort_order.asc&select=slug,title,descr,art,rule,cert").then((a) => { BADGES = a || []; }).catch((e) => { BADGES = []; BERR = true; reportErr("badges", e.message); }),
+    postRpc("taxonomy_public").then((j) => { TAXI = {}; Object.entries((j && j.links) || {}).forEach(([k, refs]) => refs.forEach((x) => { (TAXI[x] = TAXI[x] || new Set()).add(k); })); }).catch(() => { TAXI = null; }),
+    postRpc("paths_public").then((j) => { APATHS = (j && j.paths) || []; }).catch(() => { APATHS = []; })
+  ]);
+}
+/* إنجازات مكتملة فعلًا: "المصدر:المعرّف" → أول وقت معروف (٠ إن لم يُحفظ). الملفات المطبوعة لا تُحتسب لأن إكمالها لا يمكن التحقق منه. */
+function doneMap() {
+  const m = new Map(), put = (k, t) => { const o = m.get(k); m.set(k, o ? (o && t ? Math.min(o, t) : o || t) : (t || 0)); };
+  REC.forEach((x) => { if (x.src !== "lib") put(x.src + ":" + x.slug, x.t || 0); });
+  quizRecords().filter((x) => !x.contest).forEach((x) => put("quiz:" + x.key, x.first || 0));
+  const ws = (S.plan && S.plan.weeks) || {}; Object.values(ws).forEach((w) => (w.items || []).forEach((i) => { if (i && i.st === "done" && i.key && !/^(lib|pack)/.test(i.key)) put(i.key, 0); }));
+  return m;
+}
+const nthT = (ts, n) => { const k = ts.filter((x) => x > 0).sort((a, b) => a - b); return k.length >= n ? k[n - 1] : 0; };
+function pathsDone() {
+  const D = doneMap(), out = [];
+  APATHS.forEach((p) => {
+    const req = (p.items || []).filter((x) => x.r && !/^(lib|pack|game)/.test(x.k));
+    if (req.length < 3 || !req.every((x) => D.has(x.k))) return;
+    const ts = req.map((x) => D.get(x.k)); out.push({ slug: p.slug, name: p.name, t: ts.every((x) => x > 0) ? Math.max(...ts) : 0 });
+  });
+  return out;
+}
+function clauseHit(c, k) {
+  const i = k.indexOf(":"), src = k.slice(0, i), slug = k.slice(i + 1);
+  if (c.src && !c.src.includes(src)) return false;
+  if (c.items && !c.items.includes(k)) return false;
+  if (c.tx) { const tg = TAXI && TAXI[(TB[src] || "?") + "|" + slug]; if (!tg || !tg.has(c.tx)) return false; }
+  return true;
+}
+function evalBadge(b) {
+  const r = b.rule || {};
+  if (r.paths != null) { const n = +r.paths; if (!(n >= 1)) { reportErr("badge-rule", b.slug); return null; } const pd = pathsDone().filter((x) => !Array.isArray(r.only) || !r.only.length || r.only.includes(x.slug)); return { have: pd.length, need: n, done: pd.length >= n, t: nthT(pd.map((x) => x.t), n) }; }
+  const n = +r.n; if (!(n >= 1) || !Array.isArray(r.c) || !r.c.length) { reportErr("badge-rule", b.slug); return null; }
+  const ts = []; doneMap().forEach((t, k) => { if (r.c.some((c) => clauseHit(c, k))) ts.push(t); });
+  return { have: ts.length, need: n, done: ts.length >= n, t: nthT(ts, n) };
+}
+let BEARN = [], PEARN = [];
+function issueAch() {
+  let ch = false; BEARN = [];
+  BADGES.forEach((b) => {
+    const old = P.badges[b.slug], ev = evalBadge(b); b.ev = ev || { have: 0, need: 1, done: false, t: 0 };
+    if (old) { BEARN.push(b); return; }
+    if (ev && ev.done) { P.badges[b.slug] = { t: ev.t || 0, lv: P.lv }; BEARN.push(b); ch = true; }
+  });
+  pathsDone().forEach((x) => { if (!P.pdone[x.slug]) { P.pdone[x.slug] = { t: x.t || 0, lv: P.lv, n: x.name }; ch = true; } });
+  PEARN = Object.entries(P.pdone).map(([slug, v]) => { const ap = APATHS.find((p) => p.slug === slug); return { slug, name: (ap && ap.name) || v.n || "مسار تعليمي", t: v.t || 0, lv: v.lv }; }).sort((a, b) => b.t - a.t);
+  if (ch) save();
+}
+const hasName = () => !!(P.nick || S.name);
+const bImg = (b) => `<img src="${ROOT}images/badges/${esc(/^[a-z0-9_-]+$/.test(b.art || "") ? b.art : "star")}.svg" alt="" width="96" height="96" loading="lazy">`;
+const dateTxt = (t) => (t > 0 ? "بتاريخ " + fmt(t) : "تاريخ الإنجاز غير محفوظ");
+function storageNote() {
+  const on = SESS && consent();
+  return `<p>${on ? "إنجازاتك محفوظة على هذا الجهاز، ونسخة منها في حساب ولي الأمر لأنه وافق على ذلك، فتظهر على أجهزة أخرى عند تسجيل الدخول." : "إنجازاتك محفوظة على هذا الجهاز فقط ولا تُرفع إلى أي مكان. لن تظهر على جهاز آخر، وقد تضيع إذا مُسحت بيانات المتصفح، إلا إذا صدّرت ملف الطفل أو فعّل ولي الأمر حفظه في حسابه."}</p><div class="btns">${abtn(ROOT + "portfolio/#pfacc", "حساب ولي الأمر وحفظ الملف")}${abtn(ROOT + "portfolio/#pftr", "تصدير الملف أو نقله")}</div>`;
+}
+function achPage() {
+  const v = visible(), q = quizRecords().filter((x) => !x.contest), done = BEARN.length;
+  const stat = (n, l) => `<div class="pfstat"><b>${AD(n)}</b><span>${l}</span></div>`;
+  const card = (b) => {
+    const g = P.badges[b.slug], e = !!g, ev = b.ev || { have: 0, need: 1 }, pc = Math.round(Math.min(1, ev.have / ev.need) * 100);
+    return `<article class="achb${e ? " got" : " lock"}" aria-label="${esc(b.title)}">${bImg(b)}<b>${esc(b.title)}</b><p>${esc(b.descr)}</p>${e ? `<small class="achd">${dateTxt(g.t)}</small>${b.cert ? `<a class="abtn go" href="${ROOT}portfolio/cert/?b=${esc(b.slug)}">شهادة هذه الشارة</a>` : ""}` : `<div class="pfbar" aria-hidden="true"><i style="width:${pc}%"></i></div><small class="achd">في الطريق إليها: ${AD(Math.min(ev.have, ev.need))} من ${AD(ev.need)}</small>`}</article>`;
+  };
+  const rows = (a) => a.map((w) => `<li><a href="${esc(w.url)}">${esc(w.title)}</a> <small>${esc(w.type)}${w.t > 0 ? " · " + fmt(w.t) : ""}</small></li>`).join("");
+  const qrows = q.sort((a, b) => b.last - a.last).slice(0, 5).map((x) => `<li>${esc(x.title || "اختبار")} <small>أفضل نتيجة ${AD(x.best)} من ${AD(x.tot)}${x.last > 0 ? " · " + fmt(x.last) : ""}</small></li>`).join("");
+  skel(`${kidBar()}<div class="zbc"><a href="../">الرئيسية</a> › <a href="../portfolio/">ملف الإنجاز</a> › إنجازاتي التعليمية</div>
+<section class="achhero"><h2>إنجازاتي التعليمية</h2><p>${done ? "أحسنت! كل شارة هنا تعبّر عن شيء أنجزته فعلًا." : "كل نشاط تُكمله خطوة جميلة، وستظهر شاراتك هنا عندما تُنجز ما تطلبه كل شارة."}</p></section>
+<div class="pfstats">${stat(done, "شارة حصلت عليها")}${stat(PEARN.length, "مسارًا أكملته")}${stat(v.length, "نشاطًا مكتملًا")}${stat(q.length, "اختبارًا مكتملًا")}${stat(EARNED.length + PEARN.length + BEARN.filter((b) => b.cert).length, "شهادة إنجاز")}</div>
+${BERR ? '<p class="hint">تعذر تحميل الشارات الآن. حاول لاحقًا.</p>' : ""}
+<section class="art"><h2>شاراتي</h2>${BADGES.length ? `<div class="achgrid">${BADGES.map(card).join("")}</div>` : `<div class="pfempty"><p>لا توجد شارات متاحة الآن.</p></div>`}<p class="hint">لا تقلق إن لم تحصل على شارة بعد؛ تصل إليها في الوقت المناسب لك، وتبقى لك متى حصلت عليها.</p></section>
+<section class="art"><h2>مساراتي التي أكملتها</h2>${PEARN.length ? `<div class="pfgrid">${PEARN.map((x) => `<article class="pfc"><div class="pfcb"><b>${esc(x.name)}</b><small>${dateTxt(x.t)}</small><div class="btns"><a class="abtn go" href="${ROOT}portfolio/cert/?p=${esc(x.slug)}">شهادة إنجاز المسار</a></div></div></article>`).join("")}</div>` : `<div class="pfempty"><img src="${ROOT}images/zad/i_puzzle.webp" alt="" width="64" height="64"><p>لم تُكمل مسارًا بعد. اختر مسارًا يعجبك وابدأ بخطوة صغيرة.</p>${abtn(ROOT + "paths/", "المسارات التعليمية", "go")}</div>`}</section>
+<section class="art"><h2>أنشطتي واختباراتي</h2>${v.length || q.length ? `<div class="achtwo"><div><h3>آخر الأنشطة</h3><ul class="qzrl">${rows(v.slice(0, 5)) || "<li>لا أنشطة بعد.</li>"}</ul></div><div><h3>آخر الاختبارات</h3><ul class="qzrl">${qrows || "<li>لا اختبارات محفوظة بعد.</li>"}</ul></div></div><div class="btns">${abtn(ROOT + "portfolio/works/", "كل أعمالي")}</div>` : `<p class="hint">تظهر هنا الأنشطة والاختبارات التي أُكملت وحُفظت نتيجتها فعلًا على هذا الجهاز.</p><div class="btns">${abtn(ROOT + "activities/", "أنشطة وأوراق عمل")}${abtn(ROOT + "quizzes/", "اختبارات")}</div>`}</section>
+<section class="art"><h2>شهادات الإنجاز</h2>${EARNED.length || PEARN.length || BEARN.some((b) => b.cert) ? `<ul class="qzrl">${EARNED.map((c) => `<li><a href="${ROOT}portfolio/cert/?c=${esc(c.slug)}">${esc(c.title)}</a> <small>${dateTxt(P.certs[c.slug].t)}</small></li>`).join("")}${BEARN.filter((b) => b.cert).map((b) => `<li><a href="${ROOT}portfolio/cert/?b=${esc(b.slug)}">${esc(b.title)}</a> <small>${dateTxt(P.badges[b.slug].t)}</small></li>`).join("")}${PEARN.map((x) => `<li><a href="${ROOT}portfolio/cert/?p=${esc(x.slug)}">${esc(x.name)}</a> <small>${dateTxt(x.t)}</small></li>`).join("")}</ul>` : `<p class="hint">تصدر الشهادة تلقائيًا عند إكمال مسار أو إنجاز محدد.</p>`}<p class="hint">الشهادات تقديرية من منصة زاد، وليست شهادات رسمية ولا اعتمادًا أكاديميًا.</p></section>
+<section class="art"><h2>كيف تُمنح الشارات؟ (لولي الأمر)</h2><ul class="qzrl"><li>تُمنح الشارة فقط بعد إكمال النشاط المطلوب وتسجيل إكماله، لا بمجرد فتح الصفحة أو مشاهدتها.</li><li>كل نشاط يُحتسب مرة واحدة، فإعادته لا تزيد الإنجاز.</li><li>لا علاقة للشارات بعدد ساعات الاستخدام، ولا ترتيب ولا مقارنة بين الأطفال، ولا تُعرض أسماء أو إنجازات لأحد غيرك.</li><li>إكمال المسار يعني إكمال كل أنشطته الأساسية القابلة للتحقق؛ ملفات الطباعة لا تُحتسب لأن إكمالها لا يمكن التحقق منه.</li>${BADGES.map((b) => `<li><b>${esc(b.title)}:</b> ${esc(b.descr)}</li>`).join("")}</ul></section>
+<section class="art" id="achsave"><h2>أين تُحفظ إنجازاتي؟</h2>${storageNote()}</section>`);
+  bindKid();
+}
+/* شهادة شارة أو مسار */
+function certBox(o) {
+  return `<div class="pfcert d-${esc(o.design)} ${young() ? "young" : ""}" id="pfcert" role="img" aria-label="شهادة ${esc(o.title)}"><div class="pfcin"><img class="pfclogo" src="${ROOT}images/icons/apple-touch-icon.png" alt="" width="64" height="64"><p class="pfcorg">منصة زاد التعليمية</p><p class="pfcsm">شهادة تقدير وإنجاز</p>${hasName() ? `<p class="pfcto">تُمنح إلى</p><h1 class="pfcname">${esc(kidName())}</h1>` : ""}<p class="pfcfor">${hasName() ? "تقديرًا لإنجازه" : "تقديرًا للإنجاز"}</p><h2 class="pfcti">${esc(o.title)}</h2><p class="pfcde">${esc(o.descr)}</p><img class="pfcav" src="${ROOT}images/badges/${esc(o.art)}.svg" alt="" width="96" height="96">${o.t > 0 ? `<p class="pfcdt">${esc(LV[o.lv || P.lv])} · ${fmt(o.t)}</p>` : `<p class="pfcdt">${esc(LV[o.lv || P.lv])}</p>`}<p class="pfcdis">شهادة تقديرية من منصة زاد التعليمية، وليست شهادة رسمية ولا اعتمادًا أكاديميًا.</p></div></div>`;
 }
 /* ===== تقرير ولي الأمر ===== */
 function reportPage() {
@@ -458,6 +555,6 @@ ${due ? `<div class="rpbanner" role="status">تقرير الأسبوع الما�
   $("#rpdel").onclick = () => { if (!confirm("حذف إعدادات التقارير وسجل آخر تقرير لهذا الطفل؟ (لا تُحذف أنشطته)")) return; delete P.rp; save(); $("#rpdm").textContent = "تم الحذف."; setTimeout(() => location.reload(), 600); };
 }
 W.ZPF = { evalCert, rawRecords, works, quizRecords, get state() { return { P, EARNED, REC, META, CERTS }; } };
-async function init() { await checkConflict(); await prepare(); ({ hub: hubPage, works: worksPage, cert: certPage, report: reportPage, rhub: rhubPage, rview: rviewPage })[PAGE](); const p = D.getElementById("avw"); if (p) p.setAttribute("aria-busy", "false"); }
+async function init() { await checkConflict(); await prepare(); ({ hub: hubPage, ach: achPage, works: worksPage, cert: certPage, report: reportPage, rhub: rhubPage, rview: rviewPage })[PAGE](); const p = D.getElementById("avw"); if (p) p.setAttribute("aria-busy", "false"); }
 if (D.body.classList.contains("pf")) init().catch((e) => { reportErr("init", (e && e.message) || "init"); const b = $("#aview"); if (b) b.innerHTML = '<div class="sempty"><h3>تعذر تحميل ملف الإنجاز الآن</h3><p>حاول مرة أخرى بعد قليل.</p></div>'; });
 })();
