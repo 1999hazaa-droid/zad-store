@@ -7,7 +7,7 @@ const $ = (s, r) => (r || D).querySelector(s), $$ = (s, r) => [...(r || D).query
 const PAGE = 24, LK = "zad-learn-v3";
 const AVL = { free: "مجاني", paid: "مدفوع", preview: "متاح للمعاينة", print: "قابل للطباعة", inter: "تفاعلي" };
 const SORTS = { rel: "الأكثر صلة بالبحث", new: "الأحدث إضافة", pop: "الأكثر استخدامًا", lv: "حسب العمر أو الصف", ct: "حسب نوع المحتوى" };
-const ST = { q: "", lv: new Set(), ct: new Set(), dom: new Set(), kd: new Set(), av: new Set(), need: "", sort: "rel", saved: false, shown: PAGE, open: false };
+const ST = { q: "", lv: new Set(), ct: new Set(), dom: new Set(), kd: new Set(), av: new Set(), tx: new Set(), need: "", sort: "rel", saved: false, shown: PAGE, open: false };
 const AD = (n) => String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
 let READY = false, LOGGED = "";
 
@@ -16,13 +16,13 @@ function fromUrl() {
   const p = new URLSearchParams(location.search);
   ST.q = (p.get("q") || "").slice(0, 60);
   const set = (k, ok) => new Set((p.get(k) || "").split(",").filter((x) => ok(x)));
-  ST.lv = set("lv", (x) => Z.LVN[x]); ST.ct = set("ct", (x) => Z.CT[x]); ST.dom = set("d", (x) => /^[a-z]+$/.test(x)); ST.av = set("av", (x) => AVL[x]); ST.kd = set("k", (x) => Z.KD[x]);
+  ST.lv = set("lv", (x) => Z.LVN[x]); ST.ct = set("ct", (x) => Z.CT[x]); ST.dom = set("d", (x) => /^[a-z]+$/.test(x)); ST.av = set("av", (x) => AVL[x]); ST.kd = set("k", (x) => Z.KD[x]); ST.tx = set("tx", (x) => /^(subject|skill):[a-z0-9_]+$/.test(x));
   ST.need = Z.NEEDS[p.get("need")] ? p.get("need") : ""; ST.sort = SORTS[p.get("s")] ? p.get("s") : "rel"; ST.saved = p.get("sv") === "1";
 }
 function toUrl(push) {
   const p = new URLSearchParams();
   if (ST.q) p.set("q", ST.q); if (ST.lv.size) p.set("lv", [...ST.lv].join(",")); if (ST.ct.size) p.set("ct", [...ST.ct].join(",")); if (ST.dom.size) p.set("d", [...ST.dom].join(","));
-  if (ST.av.size) p.set("av", [...ST.av].join(",")); if (ST.kd.size) p.set("k", [...ST.kd].join(",")); if (ST.need) p.set("need", ST.need); if (ST.sort !== "rel") p.set("s", ST.sort); if (ST.saved) p.set("sv", "1");
+  if (ST.av.size) p.set("av", [...ST.av].join(",")); if (ST.kd.size) p.set("k", [...ST.kd].join(",")); if (ST.tx.size) p.set("tx", [...ST.tx].join(",")); if (ST.need) p.set("need", ST.need); if (ST.sort !== "rel") p.set("s", ST.sort); if (ST.saved) p.set("sv", "1");
   const u = location.pathname + (p.toString() ? "?" + p : "");
   try { history[push ? "pushState" : "replaceState"]({}, "", u); } catch (e) { /* */ }
 }
@@ -87,12 +87,12 @@ function planBox(it) {
 }
 function active() {
   const a = [];
-  ST.lv.forEach((l) => a.push(["lv", l, Z.LVN[l]])); ST.ct.forEach((c) => a.push(["ct", c, Z.CT[c]])); ST.dom.forEach((d) => a.push(["dom", d, Z.domName(d)])); ST.av.forEach((v) => a.push(["av", v, AVL[v]])); ST.kd.forEach((k) => a.push(["kd", k, Z.KD[k]]));
+  ST.lv.forEach((l) => a.push(["lv", l, Z.LVN[l]])); ST.ct.forEach((c) => a.push(["ct", c, Z.CT[c]])); ST.dom.forEach((d) => a.push(["dom", d, Z.domName(d)])); ST.av.forEach((v) => a.push(["av", v, AVL[v]])); ST.kd.forEach((k) => a.push(["kd", k, Z.KD[k]])); ST.tx.forEach((k) => { const t = (X.tax && X.tax.terms || []).find((x) => x.k === k); a.push(["tx", k, t ? t.label : k]); });
   if (ST.need) a.push(["need", ST.need, Z.NEEDS[ST.need].label]); if (ST.saved) a.push(["saved", "1", "المحتوى المحفوظ"]);
   return a;
 }
-const F = () => ({ lv: ST.lv, ct: ST.ct, dom: ST.dom, kd: ST.kd, av: ST.av, need: ST.need, saved: ST.saved ? savedSet() : null });
-function without(kind, val) { const c = { lv: new Set(ST.lv), ct: new Set(ST.ct), dom: new Set(ST.dom), kd: new Set(ST.kd), av: new Set(ST.av), need: ST.need, saved: ST.saved ? savedSet() : null }; if (kind === "need") c.need = ""; else if (kind === "saved") c.saved = null; else c[kind].delete(val); return c; }
+const F = () => ({ lv: ST.lv, ct: ST.ct, dom: ST.dom, kd: ST.kd, av: ST.av, tx: ST.tx, need: ST.need, saved: ST.saved ? savedSet() : null });
+function without(kind, val) { const c = { lv: new Set(ST.lv), ct: new Set(ST.ct), dom: new Set(ST.dom), kd: new Set(ST.kd), av: new Set(ST.av), tx: new Set(ST.tx), need: ST.need, saved: ST.saved ? savedSet() : null }; if (kind === "need") c.need = ""; else if (kind === "saved") c.saved = null; else c[kind].delete(val); return c; }
 
 function filterPanel() {
   const has = (fn) => X.items.some(fn);
@@ -103,8 +103,9 @@ function filterPanel() {
   const kds = Object.keys(Z.KD).filter((k) => has((i) => Z.kdOf(i) === k)).map((k) => pill("kd", k, Z.KD[k]));
   const cts = Z.CTK.filter((c) => has((i) => i.ct === c)).map((c) => pill("ct", c, Z.CT[c]));
   const doms = X.doms.filter((d) => has((i) => i.dom === d.slug)).map((d) => pill("dom", d.slug, d.title)); if (has((i) => i.dom === "other")) doms.push(pill("dom", "other", "متنوع"));
+  const txs = (k) => ((X.tax && X.tax.terms) || []).filter((t) => t.kind === k && has((i) => i.tx && i.tx.has(t.k))).map((t) => pill("tx", t.k, t.label));
   const avs = [["free", (i) => i.free], ["paid", (i) => i.paid], ["preview", (i) => i.preview], ["print", (i) => i.printable], ["inter", (i) => i.interactive]].filter(([, fn]) => has(fn)).map(([k]) => pill("av", k, AVL[k]));
-  return grp("حسب القسم", kds) + grp("حسب العمر", ages) + grp("حسب الصف الدراسي", grades) + grp("حسب نوع المحتوى", cts) + grp("حسب المادة أو المجال", doms) + grp("حسب توفر المحتوى", avs) +
+  return grp("حسب القسم", kds) + grp("حسب العمر", ages) + grp("حسب الصف الدراسي", grades) + grp("حسب نوع المحتوى", cts) + grp("حسب المادة", txs("subject")) + grp("حسب المهارة", txs("skill")) + grp("حسب المجال", doms) + grp("حسب توفر المحتوى", avs) +
     (savedSet().size ? `<fieldset><legend>المحتوى المحفوظ</legend><div class="fzchips"><button type="button" class="fzchip${ST.saved ? " on" : ""}" data-f="saved" aria-pressed="${ST.saved}">المحتوى المحفوظ فقط</button></div></fieldset>` : "") +
     `<button type="button" class="fzt" data-f="clear">مسح الفلاتر</button>`;
 }
@@ -161,7 +162,7 @@ D.addEventListener("click", (e) => {
   const t = e.target.closest("button,a"); if (!t) return;
   if (t.id === "fzftog") { ST.open = !ST.open; render(); return; }
   if (t.id === "fzclearqa") { e.preventDefault(); ST.q = ""; ST.shown = PAGE; toUrl(true); render(); $("#fzq").focus(); return; }
-  if (t.dataset.f === "clear") return change(() => { ST.lv.clear(); ST.ct.clear(); ST.dom.clear(); ST.kd.clear(); ST.av.clear(); ST.need = ""; ST.saved = false; });
+  if (t.dataset.f === "clear") return change(() => { ST.lv.clear(); ST.ct.clear(); ST.dom.clear(); ST.kd.clear(); ST.av.clear(); ST.tx.clear(); ST.need = ""; ST.saved = false; });
   if (t.dataset.f === "saved") return change(() => { ST.saved = !ST.saved; });
   if (t.dataset.f) { const g = t.dataset.f, v = t.dataset.v; return change(() => { ST[g].has(v) ? ST[g].delete(v) : ST[g].add(v); }); }
   if (t.dataset.need) return change(() => { ST.need = ST.need === t.dataset.need ? "" : t.dataset.need; });
@@ -182,6 +183,6 @@ window.addEventListener("popstate", () => { fromUrl(); render(); });
 
 fromUrl(); $("#fzq").value = ST.q; $("#fzclearq").hidden = !ST.q;
 Z.typeahead($("#fzq"), (s) => { $("#fzq").value = s.text; commit(s.text); });
-Promise.all([Z.load(), SV ? SV.ready() : 0]).then(() => { if (SV) SV.migrate(X.items); READY = true; ST.open = ST.lv.size + ST.ct.size + ST.dom.size + ST.kd.size + ST.av.size > 0 && matchMedia("(min-width:700px)").matches; render(); }).catch(() => { READY = true; render(); });
+Promise.all([Z.load(), SV ? SV.ready() : 0]).then(() => { if (SV) SV.migrate(X.items); READY = true; ST.open = ST.lv.size + ST.ct.size + ST.dom.size + ST.kd.size + ST.av.size + ST.tx.size > 0 && matchMedia("(min-width:700px)").matches; render(); }).catch(() => { READY = true; render(); });
 window.__findState = ST;
 })();

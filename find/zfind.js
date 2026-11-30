@@ -150,6 +150,16 @@ async function load() {
     const gov = {}; (await safe("game_overrides", rest("game_overrides?select=*&limit=2000"), [])).forEach((o) => { gov[o.game_id] = o; });
     for (let i = raws.length - 1; i >= 0; i--) { const r = raws[i]; if (r.src !== "games") continue; const o = gov[r.slug]; if (!o) continue; if (o.hidden) { raws.splice(i, 1); continue; } const lv = [...(o.ages || []), ...(o.grades || [])].filter((l) => LVK.includes(l)); if (lv.length) r.levels = lv; if (o.section) r.subject = o.section; }
     X.all = raws.map((r) => build(r, ov)).filter(Boolean);
+    /* التصنيف الموحد (المادة والمهارة): روابط العناصر المنشورة فقط من taxonomy_public؛ عند الفشل تبقى الفلاتر الأخرى تعمل */
+    const TXT = { lib: "products", acts: "activities", bank: "bank_items", proj: "proj_items", life: "life_items", ready: "ready_items", val: "val_items", exp: "exp_items", vid: "video_items", songs: "song_items", stories: "stories", quiz: "qz_quizzes", games: "game" };
+    X.tax = { terms: [], failed: false };
+    try {
+      if (!/\/find\/?(index\.html)?$/.test(location.pathname)) throw new Error("skip");
+      const tr = await fetch(SB + "/rest/v1/rpc/taxonomy_public", { method: "POST", headers: Object.assign({ "Content-Type": "application/json" }, H), body: "{}" }); if (!tr.ok) throw new Error("tax");
+      const tj = await tr.json(), idx = {}; X.tax.terms = tj.terms || [];
+      Object.entries(tj.links || {}).forEach(([k, refs]) => refs.forEach((x) => { (idx[x] = idx[x] || new Set()).add(k); }));
+      X.all.forEach((it) => { const tb = TXT[it.src]; it.tx = (tb && idx[tb + "|" + it.slug]) || new Set(); });
+    } catch (e) { X.tax.failed = e.message !== "skip"; X.all.forEach((it) => { it.tx = new Set(); }); }
     X.items = X.all.filter((i) => !i.hidden && i.lv.length);
     X.ovs = ov;
     X.vocab = new Set(); X.items.forEach((it) => ["T", "K", "M", "D"].forEach((k) => it.f[k].forEach((w) => X.vocab.add(w))));
@@ -222,6 +232,7 @@ function passes(it, F) {
   if (F.ct && F.ct.size && !F.ct.has(it.ct)) return false;
   if (F.dom && F.dom.size && !F.dom.has(it.dom)) return false;
   if (F.kd && F.kd.size && !F.kd.has(kdOf(it))) return false;
+  if (F.tx && F.tx.size) { const by = {}; F.tx.forEach((k) => { const g = k.split(":")[0]; (by[g] = by[g] || []).push(k); }); for (const g in by) if (!by[g].some((k) => it.tx && it.tx.has(k))) return false; }
   const av = F.av || new Set();
   if (av.has("free") !== av.has("paid") && (av.has("free") ? !it.free : !it.paid)) return false;
   if (av.has("preview") && !it.preview) return false;
