@@ -1,0 +1,24 @@
+/* مقترحات تعليمية لك — فوق grade.css وsubject.css */
+.rprv{margin:8px 0 0;font-size:13px;color:#4a3b78}
+.rgrp{margin:18px 0}
+.rgrp h2{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.rcard{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:16px;background:#fff;border:1px solid var(--z-tint2);border-bottom:4px solid var(--z-pri);box-shadow:var(--z-sh-1);min-width:0}
+.rcard .rt{display:flex;gap:10px;align-items:center;min-width:0}
+.rcard img{width:56px;height:56px;border-radius:12px;object-fit:cover;background:var(--z-tint);flex:none}
+.rcard h3{margin:0;font-size:16px;line-height:1.4;color:var(--z-pri-d);overflow-wrap:anywhere}
+.rcard .tp{align-self:flex-start;padding:1px 10px;border-radius:999px;background:var(--z-tint);color:var(--z-pri-d);font-size:12px;font-weight:700}
+.rcard .rm{font-size:13px;color:#4a3b78;line-height:1.5}
+.rcard .rd{font-size:13px;color:#555;line-height:1.5;overflow-wrap:anywhere}
+.rcard a.rb{margin-top:auto;align-self:flex-start;min-height:44px;display:inline-flex;align-items:center;padding:8px 16px;border-radius:999px;background:var(--z-pri);color:#fff;font-weight:700;text-decoration:none}
+.rcard a.rb:focus-visible{outline:3px solid var(--z-pri-l);outline-offset:2px}
+.rmore{margin-top:10px;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--z-pri);background:#fff;color:var(--z-pri-d);font:inherit;font-weight:700;cursor:pointer}
+@media(max-width:620px){.rgrid{grid-template-columns:1fr}}
+@media(min-width:1000px){.rgrid{grid-template-columns:repeat(4,1fr)}}
+/* بطاقة تعريفية صغيرة داخل صفحات الصفوف والمواد والرئيسية */
+.rwid{margin:18px 0}
+.rwid .rgrid{grid-template-columns:repeat(2,1fr)}
+@media(max-width:620px){.rwid .rgrid{grid-template-columns:1fr}}
+@media(min-width:1000px){.rwid .rgrid{grid-template-columns:repeat(4,1fr)}}
+.rcta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:14px;border-radius:16px;background:var(--z-tint);border:1px solid var(--z-tint2)}
+.rcta b{color:var(--z-pri-d)}.rcta a{min-height:44px;display:inline-flex;align-items:center;padding:8px 16px;border-radius:999px;background:var(--z-pri);color:#fff;font-weight:700;text-decoration:none}
