@@ -154,7 +154,7 @@ async function load() {
     const TXT = { lib: "products", acts: "activities", bank: "bank_items", proj: "proj_items", life: "life_items", ready: "ready_items", val: "val_items", exp: "exp_items", vid: "video_items", songs: "song_items", stories: "stories", quiz: "qz_quizzes", games: "game" };
     X.tax = { terms: [], failed: false };
     try {
-      if (!/\/find\/?(index\.html)?$/.test(location.pathname)) throw new Error("skip");
+      if (!/\/(find|grade\/[1-4])\/?(index\.html)?$/.test(location.pathname)) throw new Error("skip");
       const tr = await fetch(SB + "/rest/v1/rpc/taxonomy_public", { method: "POST", headers: Object.assign({ "Content-Type": "application/json" }, H), body: "{}" }); if (!tr.ok) throw new Error("tax");
       const tj = await tr.json(), idx = {}; X.tax.terms = tj.terms || [];
       Object.entries(tj.links || {}).forEach(([k, refs]) => refs.forEach((x) => { (idx[x] = idx[x] || new Set()).add(k); }));

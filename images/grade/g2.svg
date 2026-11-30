@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" role="img" aria-label="رسمة الصف"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10B981"/><stop offset="1" stop-color="#0E9F6E"/></linearGradient></defs><circle cx="100" cy="82" r="66" fill="#fff" opacity=".28"/><rect x="40" y="108" width="120" height="26" rx="6" fill="#8B5CF6" stroke="#fff" stroke-width="3"/><rect x="40" y="108" width="14" height="26" rx="4" fill="#6D3FE0"/>
+<rect x="50" y="82" width="104" height="26" rx="6" fill="#FF7AA8" stroke="#fff" stroke-width="3"/><rect x="50" y="82" width="14" height="26" rx="4" fill="#E0568A"/>
+<rect x="44" y="56" width="96" height="26" rx="6" fill="#38BDF8" stroke="#fff" stroke-width="3"/><rect x="44" y="56" width="14" height="26" rx="4" fill="#1E9BD8"/>
+<path d="M100 56c0-14 6-22 16-26-1 12-6 21-16 26z" fill="#34D399"/><circle cx="88" cy="40" r="15" fill="#FF5A5F" stroke="#fff" stroke-width="3"/><path d="M88 26c0-6 3-9 7-10" stroke="#7A4B1F" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M156 40l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="#FFD84D" stroke="#fff" stroke-width="2"/></svg>
