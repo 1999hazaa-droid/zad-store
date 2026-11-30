@@ -48,7 +48,7 @@
 <div class="ltabs" role="tablist" aria-label="عرض الملفات">
 <button type="button" role="tab" data-tab="all" aria-selected="true">كل الملفات</button>
 <button type="button" role="tab" data-tab="fav" aria-selected="false"><svg class="lsvg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>المفضلة <i id="lnfav" hidden></i></button>
-<button type="button" role="tab" data-tab="recent" aria-selected="false" aria-label="الأخيرة: الملفات التي استخدمتها مؤخرًا"><svg class="lsvg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>الأخيرة <i id="lnrec" hidden></i></button>
+<button type="button" role="tab" data-tab="recent" aria-selected="false" title="الأخيرة: الملفات التي استخدمتها مؤخرًا"><svg class="lsvg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>الأخيرة <i id="lnrec" hidden></i></button>
 </div>
 <div class="lfl" id="lfl">
 <div class="zrow" role="group" aria-label="العمر والصف" id="flv"></div>
@@ -97,6 +97,6 @@
 <script src="../next/rec.js?v=2" defer></script>
 <script>(function(){var q=document.getElementById("lq"),a=document.getElementById("lfind");if(!q||!a)return;var go=function(){var v=q.value.trim();return "../find/"+(v?"?q="+encodeURIComponent(v):"")};a.addEventListener("click",function(){a.href=go()});q.addEventListener("keydown",function(e){if(e.key==="Enter"&&q.value.trim()){e.preventDefault();location.href=go()}})})();</script>
 <script src="../js/zstat.js?v=1" defer></script>
-<script src="../js/zlang.js?v=5" defer></script><script src="../js/zsite.js?v=1" defer></script><script src="../js/znotice.js?v=1" defer></script>
+<script src="../js/zlang.js?v=5" defer></script><script src="../js/zaccess.js?v=1" defer></script><script src="../js/zsite.js?v=1" defer></script><script src="../js/znotice.js?v=1" defer></script>
 </body>
 </html>

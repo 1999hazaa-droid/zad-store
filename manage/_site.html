@@ -1,0 +1,31 @@
+<!doctype html><html lang=ar dir=rtl><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><body><div id=main></div><script>
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+function closeSheet(){$("#ov")?.remove()}
+function sheet(h,f){closeSheet();const o=document.createElement("div");o.id="ov";o.innerHTML='<div class=sheet>'+h+'</div>';document.body.appendChild(o);f&&f(o.firstChild);return o.firstChild}
+window.__go=()=>{};window.TOASTS=[];window.WRITES=[];window.FLAGS={};
+let ROW={site_content:window.__INIT||{}};
+function guard(ov,nv){if(typeof nv!=='object'||Array.isArray(nv))return 'site_content must be an object';
+ const al=['rev','at','general','visual','home','nav','edu','notices','perf','hist'];for(const k of Object.keys(nv))if(!al.includes(k))return 'site_content key not allowed: '+k;
+ const t=JSON.stringify(nv);if(/"[^"]*(secret|token|password|passwd|api_?key|service_?role|private_?key)[^"]*"\s*:/i.test(t))return 'secret-like key not allowed';
+ if(/"href"\s*:\s*"(?!\/zad-store\/)/.test(t))return 'href must stay inside the site';
+ if(nv.edu&&nv.edu.grades)for(const k of Object.keys(nv.edu.grades))if(!/^g[1-4]$/.test(k))return 'grade not allowed: '+k;
+ if((nv.rev??-1)!==(ov.rev??0)+1)return 'stale revision: expected '+((ov.rev??0)+1)+', got '+nv.rev;return null}
+function qb(table){const st={f:[],upd:null,sel:false};
+ const o={select(){st.sel=true;return o},eq(k,v){st.f.push(['eq',k,v]);return o},is(k,v){st.f.push(['is',k,v]);return o},update(v){st.upd=v;return o},order(){return o},limit(){return o},
+  maybeSingle(){return Promise.resolve(run(true))},then(a,b){return Promise.resolve(run(false)).then(a,b)}};
+ function run(single){
+  if(table==='announcements')return {data:[{status:'published'}],error:null};
+  if(st.upd){window.WRITES.push(st.upd);
+   if(window.FLAGS.conflict){ROW.site_content={...ROW.site_content,rev:(ROW.site_content.rev||0)+1};window.FLAGS.conflict=false}
+   const rf=st.f.find(x=>x[1]==='site_content->>rev');const cur=ROW.site_content.rev;
+   if(rf){ if(rf[0]==='is'&&cur!==undefined)return{data:[],error:null}; if(rf[0]==='eq'&&String(cur)!==rf[2])return{data:[],error:null}; }
+   const g=guard(ROW.site_content,st.upd.site_content);if(g)return{data:null,error:{message:g}};
+   if(!window.FLAGS.noPersist)ROW.site_content=JSON.parse(JSON.stringify(st.upd.site_content));
+   return{data:[{site_content:ROW.site_content}],error:null}}
+  const d={site_content:JSON.parse(JSON.stringify(ROW.site_content))};return single?{data:d,error:null}:{data:[d],error:null}}
+ return o}
+const sb={from:qb,rpc:async n=>n==='backup_list'?{data:[{taken_at:new Date().toISOString(),ok:true}]}:{data:[]},supabaseUrl:location.origin+'/stubdb',supabaseKey:'k'};
+window.__zp={sb,$,$$,esc,toast:m=>TOASTS.push(m),sheet,closeSheet,ask:()=>Promise.resolve(true),ACC:()=>({role:'owner'}),ROLE_AR:{owner:'مالك الموقع'},SUB:window.SUB={}};
+window.__row=()=>ROW.site_content;window.__set=v=>{ROW.site_content=v};
+</script><script src="/zad-store/manage/siteadm.js?x=1"></script></body>

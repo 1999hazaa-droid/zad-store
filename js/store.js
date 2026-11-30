@@ -62,7 +62,7 @@
                 <button class="stage-nav next" type="button" data-gal="1" aria-label="${r(s("التالي"))}">${c("next")}</button>
                 <span class="stage-count">${r(s("{i} من {n}",{i:o+1,n:n.length}))}</span>
             </div>
-            <div class="thumbs" role="tablist" aria-label="${r(s("صور المنتج"))}">
+            <div class="thumbs" role="group" aria-label="${r(s("صور المنتج"))}">
                 ${n.map((u,h)=>`<button type="button" data-gal-to="${h}" aria-current="${h===o}" aria-label="${r(u.type==="video"?s("فيديو المنتج"):s("صورة {n}",{n:h+1}))}">
                     ${u.type==="video"?`${e.image_url?`<img src="${r(m.img(e))}" alt="">`:""}<span class="play">▶</span>`:`<img src="${r(ATHR.thumb(u.url,"s"))}" alt="" loading="lazy">`}
                 </button>`).join("")}

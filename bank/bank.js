@@ -43,7 +43,7 @@ function stats() { const d = S.bank.done, ks = Object.keys(d).filter((k) => ITEM
 function awardBadges() { const st = stats(), got = []; BADGES.forEach(([id, n, , f]) => { if (!S.bank.badges[id] && f(st)) { S.bank.badges[id] = Date.now(); got.push(n); } }); return got; }
 function complete(it, wrong, total) { const first = !isDone(it.slug), stars = wrong === 0 ? 3 : wrong <= Math.max(2, Math.floor(total / 2)) ? 2 : 1; const r = (S.bank.done[it.slug] = S.bank.done[it.slug] || { d: 0, w: 0, best: 0, t: 0, last: 0 }); r.d++; r.w += wrong; r.last = wrong; r.best = Math.max(r.best, stars); r.t = Date.now(); const pts = first ? 10 + stars * 2 : 3; S.bank.pts += pts; const got = awardBadges(); save(); return { first, stars, pts, got }; }
 /* ===== واجهات ===== */
-function stagePills(lv, href) { return `<div class="dtabs" role="group" aria-label="مرحلة الطفل">${Object.keys(LV).map((k) => `<a class="zpill${k === lv ? " on" : ""}" href="${href}${href.includes("?") ? "&" : "?"}lv=${k}" data-lv="${k}" aria-pressed="${k === lv}">${esc(LV[k])}</a>`).join("")}</div>`; }
+function stagePills(lv, href) { return `<div class="dtabs" role="group" aria-label="مرحلة الطفل">${Object.keys(LV).map((k) => `<a class="zpill${k === lv ? " on" : ""}" href="${href}${href.includes("?") ? "&" : "?"}lv=${k}" data-lv="${k}" aria-current="${k === lv}">${esc(LV[k])}</a>`).join("")}</div>`; }
 const forLv = (lv) => ITEMS.filter((x) => x.levels.includes(lv));
 function btnLabel(x) { return x.type === "sheet" ? "افتح الورقة" : x.type === "link" ? "اذهب إلى القسم" : "ابدأ النشاط"; }
 function hrefOf(x, lv) { return x.type === "link" ? ROOT + x.href : `play/?s=${encodeURIComponent(x.slug)}&lv=${lv}`; }

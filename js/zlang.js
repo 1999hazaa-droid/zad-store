@@ -390,7 +390,7 @@
     try { if (sessionStorage.getItem(k)) return; } catch (e) {}
     if (old) return;
     var d = document.createElement("div"); d.id = "zl-note"; d.className = "zl-note"; d.setAttribute("data-zl-skip", ""); d.setAttribute("role", "status");
-    d.innerHTML = "<span>The English version of this page is still under review. Some text may appear in its original Arabic.</span><button type=\"button\" aria-label=\"Dismiss\">OK</button>";
+    d.innerHTML = "<span>The English version of this page is still under review. Some text may appear in its original Arabic.</span><button type=\"button\" aria-label=\"OK, dismiss notice\">OK</button>";
     d.querySelector("button").onclick = function () { try { sessionStorage.setItem(k, "1"); } catch (e) {} d.remove(); };
     document.body.appendChild(d);
   }

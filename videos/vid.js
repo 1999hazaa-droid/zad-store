@@ -69,7 +69,7 @@ function ui() {
 D.addEventListener("click", (e) => { const b = e.target.closest("[data-vplay]"); if (!b) return; const v = VIDS.find((x) => x.slug === b.dataset.vplay); if (!v) return; if (PL.v && PL.v.slug === v.slug && PL.state === "playing") pause(); else play(v); });
 W.addEventListener("pagehide", () => { stopAll(); savePos(); });
 /* ===== واجهات ===== */
-function stagePills(lv, href) { return `<div class="dtabs" role="group" aria-label="مرحلة الطفل">${Object.keys(LV).map((k) => `<a class="zpill${k === lv ? " on" : ""}" href="${href}${href.includes("?") ? "&" : "?"}lv=${k}" data-lv="${k}" aria-pressed="${k === lv}">${esc(LV[k])}</a>`).join("")}</div>`; }
+function stagePills(lv, href) { return `<div class="dtabs" role="group" aria-label="مرحلة الطفل">${Object.keys(LV).map((k) => `<a class="zpill${k === lv ? " on" : ""}" href="${href}${href.includes("?") ? "&" : "?"}lv=${k}" data-lv="${k}" aria-current="${k === lv}">${esc(LV[k])}</a>`).join("")}</div>`; }
 const forLv = (lv) => VIDS.filter((x) => x.levels.includes(lv));
 function card(x, lv, pre) { const n = S.vid.pos[x.slug]; return `<a class="vcardx${isDone(x.slug) ? " done" : ""}" data-slug="${esc(x.slug)}" href="${pre || "play/"}?s=${encodeURIComponent(x.slug)}&lv=${lv}"><img src="${icon(x.icon)}" alt="" width="56" height="56"><span><b>${esc(x.title)}</b><small>${esc(CATS[x.cat] || "")} · ${dur(x.duration_s)}${isDone(x.slug) ? " · أكملت النشاط" : n ? " · تابع من حيث توقفت" : ""}</small></span></a>`; }
 function row(list, lv, empty) { return list.length ? `<div class="vrow">${list.map((x) => card(x, lv)).join("")}</div>` : `<p class="tx">${empty}</p>`; }

@@ -72,7 +72,7 @@ function ui() {
 D.addEventListener("click", (e) => { const b = e.target.closest("[data-play]"); if (!b) return; const s = SONGS.find((x) => x.slug === b.dataset.play); if (!s) return; if (PL.slug === s.slug && PL.state === "playing") pause(); else play(s); });
 W.addEventListener("pagehide", stopAll);
 /* ===== واجهات ===== */
-function stagePills(lv, href) { return `<div class="dtabs" role="group" aria-label="مرحلة الطفل">${Object.keys(LV).map((k) => `<a class="zpill${k === lv ? " on" : ""}" href="${href}${href.includes("?") ? "&" : "?"}lv=${k}" data-lv="${k}" aria-pressed="${k === lv}">${esc(LV[k])}</a>`).join("")}</div>`; }
+function stagePills(lv, href) { return `<div class="dtabs" role="group" aria-label="مرحلة الطفل">${Object.keys(LV).map((k) => `<a class="zpill${k === lv ? " on" : ""}" href="${href}${href.includes("?") ? "&" : "?"}lv=${k}" data-lv="${k}" aria-current="${k === lv}">${esc(LV[k])}</a>`).join("")}</div>`; }
 const forLv = (lv) => SONGS.filter((x) => x.levels.includes(lv));
 function card(x, lv) { return `<div class="sgcard${isDone(x.slug) ? " done" : ""}" data-slug="${esc(x.slug)}"><img src="${icon(x.icon)}" alt="" width="52" height="52"><a href="play/?s=${encodeURIComponent(x.slug)}&lv=${lv}"><b>${esc(x.title)}</b><small>${esc(CATS[x.cat][0])}${isDone(x.slug) ? " · أكملت النشاط" : ""}</small><div class="sgbar"><i data-bar="${esc(x.slug)}"></i></div></a><button type="button" class="sgplay" data-play="${esc(x.slug)}" aria-pressed="false" aria-label="تشغيل">▶</button></div>`; }
 let FIL = "all";

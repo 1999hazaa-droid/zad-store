@@ -87,7 +87,7 @@ function record(key, title, cat, lv, items, opts) {
   const got = awardBadges(); save(); return { pts, got, improved, ok, n };
 }
 /* ===== الصفحة: مساعدات عرض ===== */
-function stagePills(lv, href) { return `<div class="dtabs" role="group" aria-label="مرحلة الطفل">${LVK.map((k) => `<a class="zpill${k === lv ? " on" : ""}" href="${href}${href.includes("?") ? "&" : "?"}lv=${k}" data-lv="${k}" aria-pressed="${k === lv}">${esc(LV[k])}</a>`).join("")}</div>`; }
+function stagePills(lv, href) { return `<div class="dtabs" role="group" aria-label="مرحلة الطفل">${LVK.map((k) => `<a class="zpill${k === lv ? " on" : ""}" href="${href}${href.includes("?") ? "&" : "?"}lv=${k}" data-lv="${k}" aria-current="${k === lv}">${esc(LV[k])}</a>`).join("")}</div>`; }
 function fail(box) { box.innerHTML = `<div class="sempty"><h3>تعذر تحميل الاختبارات الآن</h3><p>تحقق من الاتصال ثم أعد المحاولة.</p><p><button type="button" class="abtn go" id="rt">إعادة المحاولة</button></p></div>`; $("#rt").onclick = () => location.reload(); }
 const SH = { a2: "سنة", a3: "٣ سنوات", a4: "٤ سنوات", a5: "٥ سنوات", a6: "٦ سنوات" };
 const lvRange = (lv) => { const i = LVK.filter((k) => lv.includes(k)); if (!i.length) return ""; const f = i[0], l = i[i.length - 1]; const contiguous = LVK.indexOf(l) - LVK.indexOf(f) + 1 === i.length; if (!contiguous || i.length === 1) return i.map((k) => LV[k]).join("، "); if (f[0] === "a" && l[0] === "a") return "من " + SH[f] + " إلى " + SH[l]; if (f[0] === "g" && l[0] === "g") return LV[f] + " إلى " + LV[l]; return "من " + (f[0] === "a" ? SH[f] : LV[f]) + " إلى " + LV[l]; };
@@ -327,7 +327,7 @@ function quizPage() {
   document.title = z.title + " | الاختبارات | منصة زاد التعليمية"; const h = Q.h[z.slug];
   box.innerHTML = `<div class="hero"><img src="${icon(z.icon)}" alt=""><div><h1>${esc(z.title)}</h1><p>${esc(z.descr)}</p></div></div>
 <div class="qzdet"><dl><dt>الفئة المناسبة</dt><dd>${esc(lvRange(z.levels))}</dd><dt>المادة</dt><dd>${esc(z.subject)}</dd><dt>المهارة</dt><dd>${esc(z.skill)}</dd><dt>عدد الأسئلة</dt><dd>${AD(z.questions.length)}</dd><dt>مستوى الصعوبة</dt><dd>${esc(DIFF[z.difficulty])}</dd><dt>مدة مقترحة</dt><dd>${young(lv) ? "خذ وقتك، لا يوجد وقت محدد" : "نحو " + AD(z.minutes) + " دقائق، وليست إلزامية"}</dd>${h && h.n ? `<dt>محاولاتك السابقة</dt><dd>${AD(h.n)} · أفضل نتيجة ${AD(h.best)} من ${AD(h.tot)}</dd>` : ""}</dl>
-<div class="stg"><b>مرحلة الطفل</b><div class="dtabs">${z.levels.map((k) => `<a class="zpill${k === lv ? " on" : ""}" href="?q=${encodeURIComponent(z.slug)}&lv=${k}" aria-pressed="${k === lv}">${esc(LV[k])}</a>`).join("")}</div></div>
+<div class="stg"><b>مرحلة الطفل</b><div class="dtabs">${z.levels.map((k) => `<a class="zpill${k === lv ? " on" : ""}" href="?q=${encodeURIComponent(z.slug)}&lv=${k}" aria-current="${k === lv}">${esc(LV[k])}</a>`).join("")}</div></div>
 <p class="hint">${young(lv) ? "يجلس الكبير مع الطفل، ويقرأ السؤال، ويشجعه على المحاولة." : "ستظهر الأسئلة واحدا واحدا، ولكل سؤال محاولتان، ثم نراجع الإجابة معا."}</p>
 <div class="btns"><a class="abtn go" id="qgo" href="${ROOT}quizzes/play/?q=${encodeURIComponent(z.slug)}&lv=${lv}">ابدأ الاختبار</a><a class="abtn" href="${ROOT}${esc(z.link.href)}">${esc(z.link.label)}</a><a class="abtn" href="${ROOT}quizzes/?lv=${lv}">كل الاختبارات</a></div></div>`;
   setLv(lv);
