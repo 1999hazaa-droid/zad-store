@@ -1,5 +1,10 @@
+# ملاحظة: هذا الموقع مستضاف على مسار فرعي (/zad-store/) في github.io، ومحركات البحث لا تقرأ robots.txt إلا من جذر النطاق.
+# لذلك الحماية الفعلية للصفحات الخاصة هي وسم robots (noindex) داخل كل صفحة، وهذا الملف احتياطي ويُستخدم إذا نُقل الموقع إلى نطاق خاص.
 User-agent: *
 Allow: /
-Disallow: /backup/
+Disallow: /zad-store/manage/
+Disallow: /zad-store/admin.html
+Disallow: /zad-store/upload-files.html
+Disallow: /zad-store/backup/
 
 Sitemap: https://1999hazaa-droid.github.io/zad-store/sitemap.xml
