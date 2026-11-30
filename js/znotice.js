@@ -28,7 +28,11 @@ function css() {
 function dismissed(id) { try { return !!JSON.parse(localStorage.getItem("zad.nx") || "{}")[id]; } catch (e) { return false; } }
 function dismiss(id) { try { var m = JSON.parse(localStorage.getItem("zad.nx") || "{}"); m[id] = 1; localStorage.setItem("zad.nx", JSON.stringify(m)); } catch (e) { /* */ } }
 function safe(u) { return /^(https:\/\/|\/)[^\s<>"]+$/.test(u || ""); }
+function cfg() { var s = W.__zsite && W.__zsite.get && W.__zsite.get(), n = s && s.notices; return n && typeof n === "object" && !Array.isArray(n) ? n : {}; }
+var GENERAL = { update: 1, welcome: 1 }, CONTENT = { content_new: 1, game_new: 1, files_new: 1 };
 function show(list) {
+  var c = cfg(); if (c.show === false) return;
+  list = list.filter(function (n) { return !(c.general === false && GENERAL[n.type]) && !(c.content === false && CONTENT[n.type]); });
   var shown = list.filter(function (n) { return !dismissed(n.id); }); if (!shown.length) return;
   css();
   var host = D.createElement("div"); host.className = "zn-host"; host.setAttribute("role", "region"); host.setAttribute("aria-label", "إشعارات زاد");
@@ -44,9 +48,14 @@ function show(list) {
     b.appendChild(x); host.appendChild(b);
   });
   var h = D.querySelector("header.ztop, header.top, header");
-  if (h && h.parentNode) h.parentNode.insertBefore(host, h.nextSibling); else D.body.insertBefore(host, D.body.firstChild);
+  if (c.place === "bottom") D.body.appendChild(host);
+  else if (h && h.parentNode) h.parentNode.insertBefore(host, h.nextSibling); else D.body.insertBefore(host, D.body.firstChild);
+  var secs = Number(c.secs); if (secs >= 3 && secs <= 120) setTimeout(function () { host.remove(); }, secs * 1000);
 }
 function go() {
+  var w = W.__zsite && W.__zsite.ready; if (w && w.then) { w.then(go2, go2); } else go2();
+}
+function go2() {
   var ctl = W.AbortController ? new AbortController() : null, t = ctl && setTimeout(function () { ctl.abort(); }, 4000);
   fetch(U, { method: "POST", headers: { apikey: K, "Content-Type": "application/json" }, body: JSON.stringify({ p_place: place, p_section: section }), signal: ctl ? ctl.signal : undefined })
     .then(function (r) { return r.ok ? r.json() : []; }).then(function (l) { if (t) clearTimeout(t); if (Array.isArray(l)) show(l); }).catch(function () {});
