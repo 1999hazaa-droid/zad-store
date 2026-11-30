@@ -33,8 +33,8 @@
       /* رابط التخطي */
       ".za-skip{position:fixed;top:-100px;inset-inline-start:8px;z-index:100000;background:#351078;color:#fff;padding:10px 16px;border-radius:0 0 12px 12px;font:700 15px/1.4 Cairo,system-ui,sans-serif;text-decoration:none}.za-skip:focus{top:0}" +
       /* الزر واللوحة */
-      "#za-btn{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom,0px));inset-inline-start:12px;z-index:9997;width:48px;height:48px;border-radius:50%;border:2px solid #fff;background:#351078;color:#fff;display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 4px 16px rgba(36,10,94,.4);-webkit-tap-highlight-color:transparent}#za-btn svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}body[data-gm=\"1\"]~#za-btn,html:has(body[data-gm=\"1\"]) #za-btn{display:none}" +
-      "#za-panel{position:fixed;bottom:calc(70px + env(safe-area-inset-bottom,0px));inset-inline-start:12px;z-index:9999;width:min(340px,calc(100vw - 24px));max-height:calc(100vh - 100px);overflow:auto;background:#fff;color:#1b1038;border:2px solid #351078;border-radius:18px;padding:14px;box-shadow:0 12px 36px rgba(36,10,94,.35);font:600 15px/1.6 Cairo,system-ui,sans-serif;text-align:start}" +
+      "#za-btn{position:fixed;bottom:calc(var(--zas-b,12px) + env(safe-area-inset-bottom,0px));inset-inline-start:12px;z-index:9997;width:48px;height:48px;border-radius:50%;border:2px solid #fff;background:#351078;color:#fff;display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 4px 16px rgba(36,10,94,.4);-webkit-tap-highlight-color:transparent}#za-btn svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}body[data-gm=\"1\"]~#za-btn,html:has(body[data-gm=\"1\"]) #za-btn{display:none}" +
+      "#za-panel{position:fixed;bottom:calc(var(--zas-b,12px) + 58px + env(safe-area-inset-bottom,0px));inset-inline-start:12px;z-index:9999;width:min(340px,calc(100vw - 24px));max-height:calc(100vh - var(--zas-b,12px) - 80px);overflow:auto;background:#fff;color:#1b1038;border:2px solid #351078;border-radius:18px;padding:14px;box-shadow:0 12px 36px rgba(36,10,94,.35);font:600 15px/1.6 Cairo,system-ui,sans-serif;text-align:start}" +
       "#za-panel[hidden]{display:none}#za-panel h2{margin:0 0 8px;font-size:18px;color:#351078}#za-panel .za-row{display:flex;gap:8px;align-items:center;margin:10px 0}#za-panel .za-lab{flex:1 1 auto;font-weight:700}" +
       "#za-panel button{font:700 16px/1 Cairo,system-ui,sans-serif;min-width:48px;min-height:48px;border-radius:12px;border:2px solid #351078;background:#fff;color:#351078;cursor:pointer;padding:0 12px}#za-panel button:hover{background:#efe7ff}" +
       "#za-panel .za-val{min-width:52px;text-align:center;font-weight:800}#za-panel button[role=switch]{min-width:64px}#za-panel button[aria-checked=true]{background:#351078;color:#fff}#za-panel .za-reset{width:100%;margin-top:6px}#za-panel .za-x{position:absolute;inset-block-start:8px;inset-inline-end:8px;min-width:44px;min-height:44px;padding:0;border-radius:50%}#za-panel .za-note{font-size:13px;color:#4a3f6b;margin:8px 0 0}" +
@@ -184,8 +184,23 @@
       if (AR.test(l) && t && !AR.test(t)) { e.setAttribute("title", l); e.removeAttribute("aria-label"); }
     });
   }
+  /* لا نغطي الشريط السفلي: نقيس أي عنصر ثابت ملاصق للأسفل ونرفع الزر فوقه */
+  function bottomOffset() {
+    var m = 0;
+    try {
+      var scan = function (e) {
+        if (!e || e.id === "za-btn" || e.id === "za-panel" || e.id === "zas-btn" || e.id === "zas-p") return;
+        var cs = getComputedStyle(e); if (cs.position !== "fixed" || cs.display === "none" || cs.visibility === "hidden") return;
+        var r = e.getBoundingClientRect();
+        if (r.height > 0 && r.height < 200 && r.bottom >= innerHeight - 24 && r.top > innerHeight * 0.5 && r.right > 0 && r.left < innerWidth) m = Math.max(m, innerHeight - r.top);
+      };
+      [].forEach.call(D.body.children, scan);
+      [].forEach.call(D.querySelectorAll(".ztab,#buybar,.buybar,.zbuy"), scan);
+    } catch (e) { /* */ }
+    H.style.setProperty("--zas-b", (m + 12) + "px");
+  }
   function start() {
-    css(); apply(); build(); skipLink(); brandFix(); enLabels();
+    css(); apply(); build(); skipLink(); brandFix(); bottomOffset(); addEventListener("resize", bottomOffset); try { var bt; new MutationObserver(function () { clearTimeout(bt); bt = setTimeout(bottomOffset, 120); }).observe(D.body, { childList: true }); } catch (e) { /* */ } setTimeout(bottomOffset, 800); enLabels();
     var n = 0, iv = setInterval(function () { skipLink(); brandFix(); if (!D.getElementById("za-btn") && D.body) { btn = null; build(); } if (++n > 12) clearInterval(iv); }, 600);
     D.addEventListener("zlang", function () { setTimeout(enLabels, 400); paintPanel(); var s = D.querySelector(".za-skip"); if (s) s.textContent = tx("skip"); });
     if (mq.addEventListener) mq.addEventListener("change", function () { if (st.rm === null) apply(); });
