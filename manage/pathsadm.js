@@ -6,7 +6,7 @@
 const Z = window.__zp; if (!Z) return;
 const { sb, $, $$, esc, toast, SUB } = Z;
 const LV = { a2: "سنتان", a3: "3 سنوات", a4: "4 سنوات", a5: "5 سنوات", a6: "6 سنوات", g1: "الصف الأول", g2: "الصف الثاني", g3: "الصف الثالث", g4: "الصف الرابع" };
-const STG = { recognize: "التعرف", understand: "الفهم", practice: "التدريب", apply: "التطبيق", review: "المراجعة" };
+const STG = { recognize: "أتعرف", understand: "أتعلم", practice: "أتدرب", apply: "أطبّق", review: "أراجع" };
 const RANK = { recognize: 1, understand: 2, practice: 3, apply: 4, review: 5 };
 const TYPE = { lib: "ملف المكتبة", acts: "نشاط منزلي", bank: "نشاط تفاعلي", proj: "مشروع", life: "مهارات حياتية", ready: "استعداد مدرسي", val: "تربية وقيم", exp: "استكشاف", vid: "فيديو", songs: "أنشودة", stories: "قصة", quiz: "اختبار", pack: "حزمة" };
 const PROB = { level: "عمر المسار خارج هدفه", few: "موارد قليلة", gone: "مورد محذوف", unpub: "مورد غير منشور", levelres: "عمر المورد لا يتقاطع", goalmiss: "المورد خارج هدف المسار", goalhidden: "هدف المسار غير منشور", dup: "تكرار" };

@@ -6,10 +6,29 @@ const D = document, Z = W.ZFIND, S = W.ZSAVED, ROOT = Z.ROOT, esc = Z.esc;
 const SB = String(W.ATHR_SUPABASE_URL || "https://zcnwzpevehudhnsuljdy.supabase.co").replace(/\/+$/, "");
 const ANON = W.ATHR_SUPABASE_PUBLISHABLE_KEY || "sb_publishable_BX7sdXrDSCMBBJVPGscMMg_jKbSmmam";
 const $ = (s, r) => (r || D).querySelector(s);
-const STG = [["recognize", "التعرف", "تقديم الفكرة بصورة مبسطة"], ["understand", "الفهم", "شرح أو قصة أو مثال"], ["practice", "التدريب", "أنشطة وأوراق عمل للممارسة"], ["apply", "التطبيق", "استخدام ما تعلمه في موقف مناسب"], ["review", "المراجعة", "مراجعة قصيرة أو اختبار"]];
+const STG = [["recognize", "أتعرف", "تقديم الفكرة بصورة مبسطة"], ["understand", "أتعلم", "شرح أو قصة أو مثال"], ["practice", "أتدرب", "أنشطة وأوراق عمل للممارسة"], ["play", "ألعب", "لعبة تعليمية مرتبطة بالمهارة"], ["apply", "أطبّق", "استخدام ما تعلمه في موقف مناسب"], ["review", "أراجع", "مراجعة قصيرة أو اختبار"]];
+/* مرحلة «ألعب»: ألعاب مصنَّفة في التصنيف الموحد بالمادة والمهارة والمستوى معًا (لا تخمين). تُعرض فقط عند وجود تطابق مؤكد. */
+const GSUBJ = { arabic: "ar", math: "math", science: "sci", life: "life", creative: "art", english: "en" };
+const GLV = { a2: "age:a12", a3: "age:a34", a4: "age:a34", a5: "age:a56", a6: "age:a56", g1: "grade:g1", g2: "grade:g2", g3: "grade:g3", g4: "grade:g4" };
+function gameSkill(p) {
+  const n = String(p.skillName || "");
+  if (p.domain === "cognitive") return /الذاكرة|الانتباه/.test(n) ? "memory" : /التفكير|التركيز|المشكلات/.test(n) ? "think" : "";
+  if (p.domain === "arabic") return /الحروف|الحرف|القراءة/.test(n) ? "reading" : /المفردات|الاستماع/.test(n) ? "language" : "";
+  if (p.domain === "math") return /الأنماط/.test(n) ? "think" : /الأشكال/.test(n) ? "observe" : /الأعداد|العد|الجمع|الطرح|الضرب|القسمة|المقارنة|المسائل/.test(n) ? "number" : "";
+  if (p.domain === "science") return /الملاحظة|التصنيف|الكائنات|الجسم|الطبيعة/.test(n) ? "observe" : "";
+  if (p.domain === "creative") return "create";
+  if (p.domain === "english") return "language";
+  return "";
+}
+function gamesFor(p) {
+  const subj = GSUBJ[p.domain], sk = gameSkill(p); if (!sk || (!subj && p.domain !== "cognitive")) return [];
+  if (!Z.X.tax || Z.X.tax.failed) return [];
+  const lv = new Set(p.levels.map((l) => GLV[l]).filter(Boolean));
+  return (Z.X.items || []).filter((i) => i.src === "games" && !i.hidden && i.tx && i.tx.has("skill:" + sk) && (!subj || i.tx.has("subject:" + subj)) && [...lv].some((k) => i.tx.has(k))).sort((a, b) => a.title.localeCompare(b.title, "ar")).slice(0, 3);
+}
 const AD = (n) => String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
 const DAYS = ["السبت", "الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"];
-const PD = ["arabic", "math", "science", "life", "creative"], AGES = ["a2", "a3", "a4", "a5", "a6"], GRADES = ["g1", "g2", "g3", "g4"];
+const PD = ["arabic", "english", "math", "science", "cognitive", "life", "creative"], AGES = ["a2", "a3", "a4", "a5", "a6"], GRADES = ["g1", "g2", "g3", "g4"];
 const ADDABLE = ["acts", "bank", "proj", "life", "ready", "val", "exp", "vid", "songs", "stories", "quiz"];
 const ST = { lv: "", dom: "", age: "", grade: "", skill: "", goal: "", diff: "", pay: "", q: "", started: false, fav: false };
 const PK = "zad-pathprog-v1", LK = "zad-learn-v3";
@@ -47,7 +66,9 @@ function prep(sk) {
     if (p.items.some((x) => x.r && !its.some((y) => y.x.k === x.k))) return; /* مورد أساسي غير متاح فعلًا: لا نعرض المسار */
     if (its.length < 3) return;
     const mo = MORE.get(p.slug) || {};
-    PL.push(Object.assign({}, p, { diff: mo.diff || "", stages: mo.stages || [], prior: mo.prior || [], d: dm[p.domain], ri: its.map((y) => ({ it: y.it, stage: y.x.s, req: y.x.r })) }));
+    const ri = its.map((y) => ({ it: y.it, stage: y.x.s, req: y.x.r })), gm = gamesFor(p).filter((g) => !ri.some((r) => r.it.key === g.key)).map((g) => ({ it: g, stage: "play", req: false }));
+    if (gm.length) { let at = -1; ri.forEach((r, i) => { if (["recognize", "understand", "practice"].includes(r.stage)) at = i; }); ri.splice(at + 1, 0, ...gm); }
+    PL.push(Object.assign({}, p, { diff: mo.diff || "", stages: mo.stages || [], prior: mo.prior || [], d: dm[p.domain], ri }));
   });
 }
 const payOf = (p) => { const n = p.ri.filter((r) => r.it.paid).length; return n === 0 ? "free" : n === p.ri.length ? "paid" : "mixed"; };
