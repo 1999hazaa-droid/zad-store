@@ -91,7 +91,8 @@ async function loadPool(lv) {
   try { const cat = await (await fetch(ROOT + "games/catalog.json")).json(); cat.forEach((g) => { if (gameFits(g.age, lv)) out.push({ src: "games", slug: g.id, key: "games:" + g.id, title: g.t, skill: g.skill, subject: g.subj, ageTxt: g.age }); }); } catch (e) { reportErr("games " + e.message); }
   return (POOLS[lv] = out);
 }
-const imgOf = (x) => { if (x.src === "stories" && x.cover_url) return x.cover_url; if (x.src === "acts" && x.image_url) return x.image_url; if (x.poster_url) return x.poster_url; const c = x.icon; if (!c) return ROOT + (x.src === "games" ? "images/zad/i_trophy.webp" : "images/zad/i_puzzle.webp"); if (/^https?:|^\//.test(c)) return c; return String(c).startsWith("dg_") ? `${ROOT}images/dig/${c}.svg` : String(c).startsWith("rd_") ? `${ROOT}images/ready/${c}.svg` : `${ROOT}images/zad/${c}.webp`; };
+const absU = (u) => (/^(https?:|data:|\/)/i.test(String(u)) ? u : ROOT + String(u).replace(/^\.?\/+/, ""));
+const imgOf = (x) => { if (x.src === "stories" && x.cover_url) return absU(x.cover_url); if (x.src === "acts" && x.image_url) return absU(x.image_url); if (x.poster_url) return absU(x.poster_url); const c = x.icon; if (!c) return ROOT + (x.src === "games" ? "images/zad/i_trophy.webp" : "images/zad/i_puzzle.webp"); if (/^https?:|^\//.test(c)) return c; return String(c).startsWith("dg_") ? `${ROOT}images/dig/${c}.svg` : String(c).startsWith("rd_") ? `${ROOT}images/ready/${c}.svg` : `${ROOT}images/zad/${c}.webp`; };
 const lvRange = (x) => { if (x.src === "games") return x.ageTxt || ""; const l = (x.levels || []).filter((k) => LV[k]).sort((a, b) => LVK.indexOf(a) - LVK.indexOf(b)); if (!l.length) return ""; return l.length === 1 ? LV[l[0]] : LV[l[0]] + " إلى " + LV[l[l.length - 1]]; };
 const dur = (x) => (x.minutes > 0 ? AD(x.minutes) + " دقائق تقريبًا" : x.duration_s > 0 ? AD(Math.max(1, Math.round(x.duration_s / 60))) + " دقائق تقريبًا" : "");
 /* ---------- المحرك ---------- */

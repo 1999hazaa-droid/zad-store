@@ -41,7 +41,7 @@ const setLv = (v) => { try { localStorage.setItem(SK, v); } catch {} };
 const young = (lv) => lv === "a2" || lv === "a3";
 const isG = (lv) => lv && lv[0] === "g";
 let ITEMS = [];
-async function load() { try { ITEMS = await rest("qz_quizzes?status=eq.published&order=sort_order.asc&select=slug,cat,title,icon,levels,subject,skill,difficulty,descr,minutes,tags,questions,link,sort_order"); } catch { ITEMS = null; } }
+async function load() { try { ITEMS = await rest("qz_quizzes?status=eq.published&order=sort_order.asc&select=slug,cat,title,icon,levels,subject,skill,difficulty,descr,minutes,tags,questions,link,sort_order"); if (Array.isArray(ITEMS)) ITEMS = ITEMS.filter((z) => z && z.slug).map((z) => Object.assign({}, z, { questions: Array.isArray(z.questions) ? z.questions : [], levels: Array.isArray(z.levels) ? z.levels : [] })); } catch { ITEMS = null; } }
 let tT = 0; function toast(t) { let e = $("#ltoast"); if (!e) { e = D.createElement("div"); e.id = "ltoast"; e.setAttribute("role", "status"); D.body.appendChild(e); } e.textContent = t; e.classList.add("on"); clearTimeout(tT); tT = setTimeout(() => e.classList.remove("on"), 2600); }
 const tts = "speechSynthesis" in W && "SpeechSynthesisUtterance" in W;
 function speak(text, en) { if (!tts) return toast("الصوت غير متاح على هذا الجهاز."); try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = en ? "en-US" : "ar-SA"; u.rate = 0.8; speechSynthesis.speak(u); } catch { toast("تعذر تشغيل الصوت."); } }
