@@ -200,7 +200,7 @@
     H.style.setProperty("--zas-b", (m + 12) + "px");
   }
   function start() {
-    css(); apply(); build(); skipLink(); brandFix(); bottomOffset(); addEventListener("resize", bottomOffset); try { var bt; new MutationObserver(function () { clearTimeout(bt); bt = setTimeout(bottomOffset, 120); }).observe(D.body, { childList: true }); } catch (e) { /* */ } setTimeout(bottomOffset, 800); enLabels();
+    css(); apply(); build(); skipLink(); brandFix(); bottomOffset(); addEventListener("resize", bottomOffset); try { var bt; new MutationObserver(function () { clearTimeout(bt); bt = setTimeout(bottomOffset, 120); }).observe(D.body, { childList: true }); } catch (e) { /* */ } setTimeout(bottomOffset, 800); enLabels(); try { var lt; new MutationObserver(function () { if (!EN()) return; clearTimeout(lt); lt = setTimeout(enLabels, 250); }).observe(D.body, { childList: true, subtree: true }); } catch (e) { /* */ }
     var n = 0, iv = setInterval(function () { skipLink(); brandFix(); if (!D.getElementById("za-btn") && D.body) { btn = null; build(); } if (++n > 12) clearInterval(iv); }, 600);
     D.addEventListener("zlang", function () { setTimeout(enLabels, 400); paintPanel(); var s = D.querySelector(".za-skip"); if (s) s.textContent = tx("skip"); });
     if (mq.addEventListener) mq.addEventListener("change", function () { if (st.rm === null) apply(); });
@@ -209,5 +209,8 @@
   window.__zacc = { get: function () { return JSON.parse(JSON.stringify(st)); }, set: function (o) { st = Object.assign(st, o); save(); apply(); } };
   /* نطبّق الحجم والحركة والتباين مبكرًا قدر الإمكان */
   css(); apply();
-  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", start); else start();
+  /* الواجهة غير الحرجة (الزر واللوحة ورابط التخطي) تُبنى وقت الخمول كي لا تؤخّر أول عرض؛ أما الحجم والتباين والحركة فتُطبَّق فورًا أعلاه */
+  var idle = window.requestIdleCallback ? function (f) { window.requestIdleCallback(f, { timeout: 1200 }); } : function (f) { setTimeout(f, 200); };
+  function later() { idle(start); }
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", later); else later();
 })();

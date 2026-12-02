@@ -296,8 +296,11 @@
   function ensureBtn() {
     var cfg = Z.cfg && Z.cfg();
     var on = !(cfg && cfg.enabled === false);
+    if (document.body) document.documentElement.classList.add("zl-hasbtn");
     var b = document.getElementById("zl-btn");
     if (!on) { if (b) b.remove(); return; }
+    /* مسار سريع: الزر في مكانه وبحالته الصحيحة فلا نلمس DOM (يوفّر إعادة حساب التخطيط) */
+    if (b && b.parentNode && b.getAttribute("data-zl-l") === lang && b.isConnected && (b.parentNode.matches(".ztop .zw,#top .top-row") || b.classList.contains("zl-float"))) return;
     var host = document.querySelector(".ztop .zw");
     var before = host && host.querySelector(".zn-search");
     if (!host) { host = document.querySelector("#top .top-row"); before = host && host.querySelector(".srch-btn,#searchBox"); }
@@ -315,6 +318,7 @@
     b.setAttribute("aria-label", en ? "التبديل إلى العربية" : "Switch to English");
     b.setAttribute("data-zl-skip", "");
     b.classList.toggle("zl-float", floatMode);
+    b.setAttribute("data-zl-l", lang);
   }
 
   /* ---------- التطبيق ---------- */

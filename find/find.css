@@ -81,3 +81,5 @@
 /* v2: وسم قسم النتيجة */
 .fzcard .mt .kd{background:var(--z-pri,#5B2FC9);color:#fff;font-weight:800}
 .fzcard .mt .kd-game{background:#15693f}.fzcard .mt .kd-quiz{background:#b0306a}.fzcard .mt .kd-res{background:#6b4fc0}.fzcard .mt .kd-file{background:#8a5a00}
+/* حجز مساحة لنتائج البحث كي لا يتحرك ما تحتها عند وصولها (CLS) */
+#fzres{min-height:calc(100vh - 200px)}.fztool{min-height:44px}

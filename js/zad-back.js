@@ -13,6 +13,6 @@ function sync(){bar.hidden=isHome()}
 function go(){var ref="";try{ref=document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
 if(depth>0||ref){history.back()}else{location.href=base}}
 bar.querySelector("button").addEventListener("click",go);
-function mount(){var h=document.querySelector("header.top,header.ztop,header");if(h&&h.parentNode)h.parentNode.insertBefore(bar,h.nextSibling);else document.body.insertBefore(bar,document.body.firstChild);sync();
+function mount(){document.documentElement.classList.add("zbk-on");var h=document.querySelector("header.top,header.ztop,header");if(h&&h.parentNode)h.parentNode.insertBefore(bar,h.nextSibling);else document.body.insertBefore(bar,document.body.firstChild);sync();
 var v=document.getElementById("view");if(v)new MutationObserver(sync).observe(v,{attributes:true,attributeFilter:["data-route","data-lib"]});addEventListener("popstate",function(){setTimeout(sync,0)})}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount);else mount()})();

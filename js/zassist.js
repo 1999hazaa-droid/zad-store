@@ -336,5 +336,7 @@
   function close(ret) { UI.open = false; UI.panel.hidden = true; UI.btn.setAttribute("aria-expanded", "false"); if (ret) UI.btn.focus(); }
 
   window.ZASSIST = { ask: ask, answer: function (q) { return loadAll().then(function () { return answer(q); }); }, open: open, close: close };
-  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", build); else build();
+  var idle = window.requestIdleCallback ? function (f) { window.requestIdleCallback(f, { timeout: 1500 }); } : function (f) { setTimeout(f, 300); };
+  function later() { idle(build); }
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", later); else later();
 })();
