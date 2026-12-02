@@ -3441,7 +3441,7 @@ function reportHTML() {
 <h3>الحروف (${doneCount()} من ٢٨ متقنة)</h3><p>${L.map((l) => `${l.ch}: ${P(l.id).best}%`).join(" · ") || "—"}</p>
 <h3>كلمات يقرؤها</h3><p>${S.words.join("، ") || "—"}</p>
 <h3>الألعاب المكتملة</h3><p>${gamesList(S).map((g) => `${g.t} (${g.n})`).join("، ") || "—"}</p>
-<h3>الاستخدام</h3><p>نجوم: ${S.stars} · شارات: ${S.bd.length} · قصص وأناشيد: ${S.rd || 0} · إجمالي الوقت: ${wmin} دقيقة · أيام النشاط هذا الأسبوع: ${wkNow().d.length}</p><script src="../js/zlang.js?v=6" defer></script><script src="../js/zaccess.js?v=3" defer></script><script src="../js/zassist.js?v=2" defer></script></body></html>`;
+<h3>الاستخدام</h3><p>نجوم: ${S.stars} · شارات: ${S.bd.length} · قصص وأناشيد: ${S.rd || 0} · إجمالي الوقت: ${wmin} دقيقة · أيام النشاط هذا الأسبوع: ${wkNow().d.length}</p></body></html>`;
 }
 function dlReport() {
   const b = new Blob([reportHTML()], { type: "text/html;charset=utf-8" }), a = document.createElement("a");
@@ -3655,5 +3655,6 @@ if (hc && !recoveryCheck()) {
 } else if (!recoveryCheck()) start();
 })();
 </script>
+<script src="../js/zlang.js?v=6" defer></script><script src="../js/zaccess.js?v=3" defer></script><script src="../js/zassist.js?v=2" defer></script>
 </body>
 </html>
