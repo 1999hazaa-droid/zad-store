@@ -1888,3 +1888,6 @@ html.zv-mute body .rep .zx,html.zv-mute body .zrp .zx{display:inline}
 .zchal-w{margin:8px 0 0;font-weight:700;color:#047857;display:flex;gap:6px;align-items:center}
 
 .zerr{display:grid;place-items:center;gap:8px;text-align:center;padding:24px 16px}.zerr h2{margin:0;color:#6d28d9}.zerr p{margin:0;color:#4b5563}
+/* ux29: زر «ابدأ اللعب» ظاهر دائمًا فوق أزرار الوصول والمساعد */
+:root body .zv2.zhome .zhb>.zkgo{position:fixed;left:16px;right:16px;width:auto;max-width:560px;margin-inline:auto;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:40}
+:root body .zv2.zhome .zhb{padding-bottom:170px}

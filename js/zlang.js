@@ -287,6 +287,7 @@
       ".zl-btn:hover{background:rgba(255,255,255,.26)}.zl-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}" +
       "@media(max-width:900px){.ztop .zw{gap:6px}.ztop nav{gap:0}.ztop nav a{padding:8px 7px}.ztop .zl-btn{margin:0 2px;padding:0 9px;min-width:40px}}" +
       ".zl-btn.zl-float{position:fixed;bottom:calc(88px + env(safe-area-inset-bottom,0px));inset-inline-end:12px;z-index:9998;margin:0;background:#4a2a8a!important;border-color:#fff!important;box-shadow:0 4px 16px rgba(60,30,120,.35)}body[data-gm=\"1\"] .zl-btn.zl-float{display:none}" +
+      "body:has(header.zhd) .zl-btn.zl-float{position:absolute;bottom:auto;top:calc(80px + env(safe-area-inset-top,0px))}" +
       "html.zl-en .zbk svg,html.zl-en .zl-flip{transform:scaleX(-1)}" +
       "html.zl-en body{font-family:Cairo,'Segoe UI',system-ui,-apple-system,sans-serif}" +
       ".zl-note{position:fixed;inset-inline:12px;bottom:12px;z-index:9999;max-width:520px;margin:0 auto;background:#fff;color:#2b1a55;border:1px solid #c9b8f5;border-radius:14px;padding:10px 14px;font:600 13px/1.5 Cairo,system-ui,sans-serif;box-shadow:0 8px 28px rgba(60,30,120,.25);display:flex;gap:10px;align-items:center}" +
