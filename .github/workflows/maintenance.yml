@@ -1,0 +1,30 @@
+name: صيانة زاد
+on:
+  schedule:
+    - cron: '17 3 * * 0'   # أسبوعيًا، الأحد
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: python3 maint/check.py --json report.json --md report.md
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: static-report, path: 'report.*' }
+  live:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright && playwright install --with-deps chromium
+      - run: python3 maint/browser_check.py --base https://1999hazaa-droid.github.io/zad-store/ --json live.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: live-report, path: live.json }
