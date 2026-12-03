@@ -24,7 +24,7 @@
 /* التصفية */
 .lfl{display:grid;gap:8px;margin-bottom:6px}
 .lfl .zrow b{min-width:52px}
-.lfl .zpill{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;padding:4px 12px;min-height:40px}
+.lfl .zpill{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;padding:4px 12px;min-height:44px}
 .lfl .zpill img{width:22px;height:22px}
 .lsel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .lsel label{display:grid;gap:2px;font-size:12px;font-weight:700;color:var(--z-ink2)}
@@ -105,7 +105,7 @@
   .lact{grid-area:act;padding:0 10px 10px;gap:6px}
   .lbt{flex-direction:row;gap:5px;min-height:46px;font-size:13px}
   .lbt .lsvg{width:18px;height:18px}
-  .lfav{width:38px;height:38px;top:102px;inset-inline-start:76px;inset-inline-end:auto}
+  .lfav{width:44px;height:44px;top:102px;inset-inline-start:76px;inset-inline-end:auto}
   .lth .lpg{display:none}
   .lfav svg{width:20px;height:20px}
   .lib .zph h1 img{display:inline-block;width:36px;height:36px}

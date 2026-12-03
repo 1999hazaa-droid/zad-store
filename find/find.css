@@ -54,7 +54,7 @@
 .fzcard .ac a,.fzcard .ac button{flex:1;min-width:0;text-align:center;border-radius:99px;font:800 13px var(--z-font,inherit);padding:9px 8px;min-height:40px;cursor:pointer;text-decoration:none}
 .fzcard .ac a{background:var(--z-pri,#5b2bb8);color:#fff;border:0}
 .fzcard .ac button{background:#fff;color:var(--z-pri,#5b2bb8);border:2px solid var(--z-pri,#5b2bb8)}
-.fzcard .fv{position:absolute;top:8px;inset-inline-start:8px;width:38px;height:38px;border-radius:50%;border:0;background:#ffffffee;box-shadow:0 2px 6px #0003;cursor:pointer;display:grid;place-items:center}
+.fzcard .fv{position:absolute;top:8px;inset-inline-start:8px;width:44px;height:44px;min-width:44px;min-height:44px;border-radius:50%;border:0;background:#ffffffee;box-shadow:0 2px 6px #0003;cursor:pointer;display:grid;place-items:center}
 .fzcard .fv svg{width:20px;height:20px;fill:none;stroke:#b0357a;stroke-width:2}
 .fzcard .fv[aria-pressed=true] svg{fill:#d6336c;stroke:#d6336c}
 .fzplan{background:#f6f1ff;border-top:1px solid var(--z-tint2,#e4d9ff);padding:10px 12px;display:flex;flex-direction:column;gap:8px;font-size:13px}
@@ -83,3 +83,5 @@
 .fzcard .mt .kd-game{background:#15693f}.fzcard .mt .kd-quiz{background:#b0306a}.fzcard .mt .kd-res{background:#6b4fc0}.fzcard .mt .kd-file{background:#8a5a00}
 /* حجز مساحة لنتائج البحث كي لا يتحرك ما تحتها عند وصولها (CLS) */
 #fzres{min-height:calc(100vh - 200px)}.fztool{min-height:44px}
+/* مرحلة 35 (Z-017): أهداف لمس 44px للروابط النصية القصيرة في صفحة البحث */
+.zfmore a,.fzfoot a,.zbc a{display:inline-flex;align-items:center;min-height:44px}
