@@ -19,3 +19,4 @@
 | 2026-12-03 | 37 | اعتماد النسخة المستقرة: إصلاح ترجمة السمات وplaceholder (Z-030)، سجل `maint/RELEASE.md` | js/zlang.js, i18n/en.json, maint/RELEASE.md, maint/issues.json |
 | 2026-12-03 | 38–40 | أزرار نسخ رابط اللعبة والملف، صفحة /updates/ وروابطها، sitemap، وثائق RELEASES وGROWTH وPARTNERSHIPS | games/gshare.js, learning-files/files.js, updates/index.html, index.html, js/views.js, maint/*.md |
 | 2026-12-03 | 41 | نظام مراجعة المحتوى: حالة «مؤرشف» (quality_archive/restore)، معيار «حقوق الاستخدام» (8 معايير)، بوابة كتالوج الألعاب، وثيقة CONTENT_REVIEW.md | Supabase: phase41_review_archive_rights; manage/qualityadm.js; maint/tests/test_game_catalog.py; .github/workflows/maintenance.yml |
+| 2026-12-03 | 43–45 | وثائق تقنية (docs/PROJECT_GUIDE, CONTENT_REFERENCE, MAINTENANCE_GUIDE, STATUS_AND_LIMITS)، README، تدقيق شامل، إغلاق wiam-warm وtax_term_active أمام غير المصرّح، سجل الإغلاق maint/CLOSING.md | docs/*, README.md, maint/*, src/README.md | main |
