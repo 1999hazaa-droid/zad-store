@@ -28,3 +28,4 @@
 ## السجلات
 - `maint/ISSUES.md` — المشكلات والتحسينات بترتيب الأولوية (مصدرها `issues.json`).
 - `maint/CHANGELOG.md` — التغييرات المنشورة.
+- `maint/ROADMAP.md` — خارطة الطريق (مصدرها `roadmap.json`، تُولَّد بـ `python3 maint/roadmap.py`).
