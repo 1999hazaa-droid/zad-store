@@ -47,4 +47,4 @@ $("#sv").onclick=async()=>{try{const k=$("#k").value,t=$("#t").value.trim(),line
  const data=k==="story"?{m:$("#mo").value.trim(),s:lines.map(l=>[l[0],l[1]])}:k==="song"?{l:lines.map(l=>[l[0],l[1]])}:{items:lines.map(l=>[l[0],l[1],l[2]||""])};
  await sb("/rest/v1/learn_content",{method:"POST",h:{Prefer:"return=minimal"},body:{kind:k,title:t,emoji:$("#e").value.trim()||null,data,published:true}});
  $("#m").textContent="تم النشر ✅ (يظهر للأطفال فوراً)";$("#t").value=$("#tx").value="";list()}catch(e){$("#m").textContent=e.message}};
-</script><script src="../../js/zlang.js?v=14" defer></script><script src="../../js/zaccess.js?v=3" defer></script><script src="../../js/zassist.js?v=2" defer></script></body></html>
+</script><script src="../../js/zlang.js?v=17" defer></script><script src="../../js/zaccess.js?v=3" defer></script><script src="../../js/zassist.js?v=2" defer></script></body></html>

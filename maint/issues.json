@@ -352,11 +352,11 @@
   "pri": 4,
   "title": "نصوص placeholder في نموذج الملاحظات لا تُترجَم إلى الإنجليزية",
   "page": "help/",
-  "cause": "غير معروف",
+  "cause": "مُنقّي شجرة DOM في zlang.js لم يكن يعالج سمات العناصر غير الجذر، وTEXTAREA مستثناة كليًا",
   "action": "فحص آلية ترجمة placeholder في zlang.js",
-  "status": "مفتوحة",
-  "fix": "",
-  "test": "",
+  "status": "مُصلحة",
+  "fix": "معالجة السمات (placeholder/title/aria-label/alt) لكل عنصر غير مستثنى + مفتاحان في en.json",
+  "test": "help/?lang=en: placeholder الحقلين إنجليزية؛ t_i18n وt_i18n2 0 إخفاق؛ 211 لعبة 0 أخطاء",
   "found": "2026-12-03"
  },
  {

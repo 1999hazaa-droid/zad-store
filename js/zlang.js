@@ -125,6 +125,7 @@
     if (root.nodeType !== 1 && root.nodeType !== 9 && root.nodeType !== 11) return;
     var tw = document.createTreeWalker(root, 5 /* element|text */, {
       acceptNode: function (n) {
+        if (n.nodeType === 1 && !n.hasAttribute("data-zl-skip") && !n.hasAttribute("data-zl-keep") && (n.tagName === "TEXTAREA" || !SKIP[n.tagName])) doAttrs(n);
         if (n.nodeType === 1) return (SKIP[n.tagName] || n.hasAttribute("data-zl-skip") || n.hasAttribute("data-zl-keep")) ? 2 : 3;
         return 1;
       }
@@ -374,7 +375,7 @@
     if (dict) return cb();
     var done = false, fin = function (d) { if (done) return; done = true; dict = d || {}; cb(); };
     try {
-      fetch(base + "i18n/en.json?v=10").then(function (r) { return r.ok ? r.json() : {}; }).then(fin, function () { fin({}); });
+      fetch(base + "i18n/en.json?v=11").then(function (r) { return r.ok ? r.json() : {}; }).then(fin, function () { fin({}); });
     } catch (e) { fin({}); }
     setTimeout(function () { fin({}); }, 4000);
   }
