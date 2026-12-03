@@ -22,7 +22,7 @@
 <link rel="preload" href="/zad-store/fonts/cairo-regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/zad-store/fonts/cairo-bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/zad-store/css/store.css?v=a75f0da1d0">
-<link rel="stylesheet" href="/zad-store/css/home-simple.css?v=29">
+<link rel="stylesheet" href="/zad-store/css/home-simple.css?v=30">
 <link rel="stylesheet" href="/zad-store/next/rec.css?v=1">
 <link rel="stylesheet" href="/zad-store/find/find.css?v=7">
 <link rel="stylesheet" href="/zad-store/recent/recent.css?v=2">
@@ -56,8 +56,10 @@ if (/^#(admin|orders)$/.test(location.hash)) { location.replace(window.ATHR_BASE
     </div>
 </header>
 
+<div id="betabar" class="zbeta" role="note"><span class="zbeta-t"><b>نسخة تجريبية</b> — جرّب المحتوى وأخبرنا برأيك لنحسّن المنصة.</span><a class="zbeta-a" href="/zad-store/help/?from=/zad-store/#feedback">أرسل ملاحظة</a><button type="button" class="zbeta-x" id="betax" aria-label="إخفاء الشريط">×</button></div>
 <div id="bars" class="bars"></div>
 
+<script>(function(){try{if(localStorage.getItem("zbeta36")==="1"){var b=document.getElementById("betabar");if(b)b.hidden=true}}catch(e){}var x=document.getElementById("betax");if(x)x.onclick=function(){document.getElementById("betabar").hidden=true;try{localStorage.setItem("zbeta36","1")}catch(e){}}})()</script>
 <main id="view" tabindex="-1" data-route="home" data-prerendered="1"><section class="zm-hero" aria-labelledby="zm-h1"><div class="wrap zm-hg">
 <div class="zm-ht"><span class="zm-kick"><img src="/zad-store/images/ill/sparkle.svg" alt="" width="16" height="16">للأطفال من عمر سنة إلى الصف الرابع</span>
 <h1 id="zm-h1">مرحبًا بك في عالم <em>زاد!</em></h1>
@@ -120,6 +122,6 @@ if (/^#(admin|orders)$/.test(location.hash)) { location.replace(window.ATHR_BASE
 <script src="/zad-store/next/rec.js?v=3" defer></script>
 <script src="/zad-store/find/zfind.js?v=12" defer></script>
 <script src="/zad-store/recent/zrecent.js?v=1" defer></script>
-<script src="js/zlang.js?v=12" defer></script><script src="js/zaccess.js?v=3" defer></script><script src="js/zassist.js?v=2" defer></script><script src="js/zsite.js?v=1" defer></script><script src="js/znotice.js?v=1" defer></script>
+<script src="js/zlang.js?v=14" defer></script><script src="js/zaccess.js?v=3" defer></script><script src="js/zassist.js?v=2" defer></script><script src="js/zsite.js?v=1" defer></script><script src="js/znotice.js?v=1" defer></script>
 </body>
 </html>
