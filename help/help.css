@@ -52,3 +52,10 @@
 .hg-fig figcaption{margin-top:6px;font-size:13px;color:var(--z-ink2)}
 .hg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}.hg-grid>div{padding:12px 14px;border-radius:14px;background:#fff;border:2px solid var(--z-tint2)}.hg-grid b{display:block;color:var(--z-pri);margin-bottom:2px}.hg-grid p{margin:0;font-size:14.5px;line-height:1.8}
 @media(max-width:720px){.hg-row{grid-template-columns:minmax(0,1fr)}.hg-fig img{max-width:240px}}
+
+/* مرحلة 33: مركز الملاحظات */
+.hp-chk{display:flex!important;gap:10px;align-items:flex-start;font-weight:600!important;font-size:14px!important}.hp-chk[hidden]{display:none!important}.hp-chk input{width:22px!important;min-height:22px!important;margin-top:2px;flex:none}
+.hp-lk{background:none;border:0;padding:0 2px;min-height:44px;color:var(--z-pri);font:800 14px var(--z-font);text-decoration:underline;cursor:pointer}
+.hp-trk{margin-top:10px;padding:10px 12px;border-radius:14px;background:#fff;border:2px solid var(--z-tint2)}.hp-trk summary{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer;color:var(--z-pri)}.hp-trk .hp-btn3{margin-top:8px}
+.hp-err-b{background:#ffeef0;border:1px solid #f1b3bb;color:#8a1f33;border-radius:12px;padding:10px;margin-top:8px;font-size:15px;line-height:1.8}
+.hp-ref{display:block;margin:6px 0;font:800 22px monospace;letter-spacing:2px;direction:ltr;text-align:center;user-select:all}

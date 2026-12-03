@@ -373,7 +373,7 @@
     if (dict) return cb();
     var done = false, fin = function (d) { if (done) return; done = true; dict = d || {}; cb(); };
     try {
-      fetch(base + "i18n/en.json?v=7").then(function (r) { return r.ok ? r.json() : {}; }).then(fin, function () { fin({}); });
+      fetch(base + "i18n/en.json?v=9").then(function (r) { return r.ok ? r.json() : {}; }).then(fin, function () { fin({}); });
     } catch (e) { fin({}); }
     setTimeout(function () { fin({}); }, 4000);
   }
