@@ -9,27 +9,28 @@ const Z = window.__zp; if (!Z) return;
 const { sb, $, $$, esc, toast, SUB } = Z;
 const F = () => window.ZFIND;
 
-const ST = { draft: "مسودة", in_review: "قيد المراجعة", needs_changes: "يحتاج إلى تعديل", accepted: "مقبول", published: "منشور", suspended: "موقوف مؤقتًا" };
-const STC = { draft: "#7c7c8c", in_review: "#2f6fe0", needs_changes: "#d9822b", accepted: "#1f9a63", published: "#6b3fd4", suspended: "#c62f4a" };
+const ST = { draft: "مسودة", in_review: "قيد المراجعة", needs_changes: "يحتاج إلى تعديل", accepted: "مقبول", published: "منشور", suspended: "موقوف مؤقتًا", archived: "مؤرشف" };
+const STC = { draft: "#7c7c8c", in_review: "#2f6fe0", needs_changes: "#d9822b", accepted: "#1f9a63", published: "#6b3fd4", suspended: "#c62f4a", archived: "#4b4f5c" };
 const TYPE = { lib: "ملف المكتبة", acts: "نشاط منزلي", bank: "نشاط تفاعلي", proj: "مشروع أو تحدٍّ", life: "مهارات حياتية", ready: "استعداد مدرسي", val: "تربية وقيم", exp: "استكشاف وتجارب", vid: "فيديو", songs: "نشيد", stories: "قصة", quiz: "اختبار", pack: "حزمة تعليمية" };
 const ADM = { lib: "libadm", acts: "activitiesadm", bank: "bankadm", proj: "projadm", life: "lifeadm", ready: "readyadm", val: "valadm", exp: "expadm", vid: "videoadm", songs: "songadm", stories: "storiesadm", quiz: "quizadm", pack: "packsadm" };
 const LVN0 = { a2: "سنة إلى سنتين", a3: "3 سنوات", a4: "4 سنوات", a5: "5 سنوات", a6: "6 سنوات", g1: "الصف الأول", g2: "الصف الثاني", g3: "الصف الثالث", g4: "الصف الرابع" };
 const LV_OK = Object.keys(LVN0);
 const lvn = (l) => ((F() && F().LVN) || {})[l] || LVN0[l] || l;
-/* المعايير السبعة: edu = المراجع التعليمي، dsg = مراجع التصميم */
+/* المعايير الثمانية: edu = المراجع التعليمي، dsg = مراجع التصميم */
 const CRIT = [
-  ["accuracy", "صحة المعلومات", "edu", "المعلومات والإجابات النموذجية والأمثلة صحيحة وغير متناقضة"],
-  ["age", "ملاءمة العمر والصف", "edu", "مفردات مفهومة، ومهارات مناسبة للفئة، ونشاط قابل للتنفيذ"],
+  ["accuracy", "صحة المعلومات واللغة", "edu", "المعلومات والإجابات النموذجية والأمثلة صحيحة وغير متناقضة، واللغة سليمة والتعليمات واضحة"],
+  ["age", "ملاءمة العمر والصف والتصنيف", "edu", "مفردات مفهومة ومهارات مناسبة للفئة (من سنة إلى 6 سنوات أو الصفوف 1–4)، وتصنيف العمر والصف والمادة والمهارة صحيح"],
   ["goals", "الأهداف التعليمية", "edu", "هدف واضح والأنشطة مرتبطة به دون حشو"],
   ["design", "جودة التصميم", "dsg", "نصوص ورسومات واضحة، لا ازدحام ولا عناصر متداخلة"],
   ["usability", "سهولة الاستخدام", "dsg", "تعليمات واضحة، وإرشاد لولي الأمر، ويعمل على الهاتف والكمبيوتر"],
   ["files", "جودة الملفات", "dsg", "الملف يفتح، صفحات الطباعة مكتملة، لا صفحات فارغة"],
-  ["safety", "السلامة والخصوصية", "edu", "لا سلوك غير آمن، ولا طلب بيانات شخصية، وروابط خارجية آمنة"]
+  ["safety", "السلامة والخصوصية", "edu", "لا سلوك غير آمن، ولا طلب بيانات شخصية، وروابط خارجية آمنة"],
+  ["rights", "حقوق الاستخدام", "edu", "الصور والملفات والموارد مملوكة أو مرخّصة للنشر، والمصدر موثّق عند الحاجة"]
 ];
 const CNAME = Object.fromEntries(CRIT.map((c) => [c[0], c[1]]));
 const ROLES = [["content_editor", "مسؤول إضافة المحتوى", "يرسل الموارد للمراجعة"], ["edu_reviewer", "مراجع تعليمي", "يقيّم المعايير التعليمية ويعتمد"], ["design_reviewer", "مراجع تصميم", "يقيّم التصميم وسهولة الاستخدام والملفات"], ["publisher", "مسؤول نشر", "ينشر المقبول ويوقف مؤقتًا"], ["library_manager", "مدير المكتبة", "كل الصلاحيات وإدارة الأدوار"]];
 const RECHECK = ["خطأ تعليمي", "تحديث منهج أو معلومة", "ملاحظة من ولي أمر", "رابط أو ملف معطل", "مشكلة تصميم أو تفاعل", "تغيّر صلاحيات الوصول"];
-const EVT = { path_changed: "تغيّر مسار مرتبط", goal_changed: "تغيّر هدف مرتبط", skill_changed: "تغيّر تصنيف مهارة مرتبطة", submit: "أُرسل للمراجعة", card_save: "حُفظ التقييم", accepted: "اعتُمد", needs_changes: "طُلب تعديل", keep: "اجتاز إعادة التقييم ويبقى منشورًا", published: "نُشر", suspended: "أُوقف مؤقتًا", edit: "تعديل", recheck: "طُلبت إعادة تقييم", legacy: "نُشر دون مراجعة", seed: "سجل أولي", created: "أُضيف كمسودة", deleted: "حُذف من المصدر", renamed: "تغيّر رمزه", roles: "تغيير أدوار", version_created: "أُنشئت نسخة تحديث", version_submitted: "أُرسلت نسخة للمراجعة", version_changes: "نسخة تحتاج إلى تعديل", version_approved: "اعتُمدت نسخة", version_published: "نُشرت نسخة جديدة", version_reinstated: "نُشرت نسخة وأُعيد إتاحة المورد", version_restored: "استعادة نسخة سابقة", version_cancelled: "أُوقف تحديث", version_deleted: "حُذفت نسخة عمل" };
+const EVT = { archived: "أُرشف", restored: "استُعيد من الأرشيف", path_changed: "تغيّر مسار مرتبط", goal_changed: "تغيّر هدف مرتبط", skill_changed: "تغيّر تصنيف مهارة مرتبطة", submit: "أُرسل للمراجعة", card_save: "حُفظ التقييم", accepted: "اعتُمد", needs_changes: "طُلب تعديل", keep: "اجتاز إعادة التقييم ويبقى منشورًا", published: "نُشر", suspended: "أُوقف مؤقتًا", edit: "تعديل", recheck: "طُلبت إعادة تقييم", legacy: "نُشر دون مراجعة", seed: "سجل أولي", created: "أُضيف كمسودة", deleted: "حُذف من المصدر", renamed: "تغيّر رمزه", roles: "تغيير أدوار", version_created: "أُنشئت نسخة تحديث", version_submitted: "أُرسلت نسخة للمراجعة", version_changes: "نسخة تحتاج إلى تعديل", version_approved: "اعتُمدت نسخة", version_published: "نُشرت نسخة جديدة", version_reinstated: "نُشرت نسخة وأُعيد إتاحة المورد", version_restored: "استعادة نسخة سابقة", version_cancelled: "أُوقف تحديث", version_deleted: "حُذفت نسخة عمل" };
 const PAGE = 40;
 
 const S = { tab: "dash", me: { roles: [], name: "" }, items: [], dash: null, f: { q: "", st: "", type: "", lv: "", flag: "" }, page: 0, sel: null, staff: null };
@@ -93,7 +94,7 @@ function paint(m) {
 function dashHtml() {
   const d = S.dash; if (!d) return '<p class="mut">تعذّر تحميل بيانات اللوحة.</p>';
   const c = d.counts || {}, n = (k) => AD(c[k] || 0);
-  const cards = [["in_review", "قيد المراجعة"], ["needs_changes", "تحتاج إلى تعديل"], ["accepted", "مقبولة"], ["published", "منشورة"], ["suspended", "موقوفة مؤقتًا"], ["draft", "مسودات"]];
+  const cards = [["in_review", "قيد المراجعة"], ["needs_changes", "تحتاج إلى تعديل"], ["accepted", "مقبولة"], ["published", "منشورة"], ["suspended", "موقوفة مؤقتًا"], ["archived", "مؤرشفة"], ["draft", "مسودات"]];
   const rc = S.items.filter((i) => i.status === "published" && i.recheck).slice(0, 30);
   return `<div class="qc-grid">${cards.map(([k, l]) => `<div class="qc-card" data-st="${k}" role="button" tabindex="0"><b>${n(k)}</b><span>${l}</span></div>`).join("")}</div>
   <div class="qc-grid"><div class="qc-card" data-flag="legacy" role="button" tabindex="0"><b>${AD(d.legacy || 0)}</b><span>منشورة دون مراجعة جودة سابقة</span></div>
@@ -186,6 +187,8 @@ function drawDetail(m) {
   if (st === "published" && can("edu_reviewer")) a.push('<button class="chip pri" id="qkeep">اجتاز ويبقى منشورًا</button>');
   if (st === "accepted" && can("publisher")) a.push('<button class="chip pri" id="qpub">نشر</button>');
   if (st === "published" && can("publisher", "edu_reviewer", "design_reviewer")) a.push('<button class="chip bad" id="qsus">إيقاف مؤقت</button>');
+  if (st !== "archived" && can("publisher")) a.push('<button class="chip bad" id="qarch">أرشفة</button>');
+  if (st === "archived" && can("publisher")) a.push('<button class="chip pri" id="qrest">استعادة كمسودة</button>');
   const av = avgOf();
   const SRC_ST = { active: "فعّال", needs_review: "يحتاج إلى مراجعة", unapproved: "غير معتمد" }, SRC_RT = { conditions: "وفق شروط محددة", licensed: "مرخّص", quote_limited: "اقتباس ضمن حدود الترخيص", reference_only: "للاطلاع فقط", unclear: "حقوق غير واضحة" }, SRC_USE = { direct: "منقولة مباشرة", rephrased: "أُعيدت صياغتها", derived: "نشاط/استنتاج مبني على المصدر" };
   const sx = DET.sources, smap = new Map(sx.src.map((x) => [x.id, x])), bad = sx.links.filter((l) => { const s_ = smap.get(l.source_id) || {}; return s_.status !== "active" || s_.rights === "unclear" || s_.link_status === "broken"; });
@@ -205,7 +208,7 @@ function drawDetail(m) {
   const gBox = `<div class="qc-box" style="margin-top:12px" id="qgl"><b>الأهداف التعليمية المرتبطة</b>${(DET.goals || []).length ? DET.goals.map((l) => `<div class="mut" style="font-size:13px">• ${esc(l.g ? l.g.name : "هدف محذوف")} — ${SGN[l.stage] || l.stage} — ${l.role === "main" ? "رئيسي" : "فرعي"} — ${l.reviewed ? "مراجَع" : "غير مراجَع"}${l.g && l.g.status !== "active" ? " (الهدف " + (l.g.status === "draft" ? "مسودة" : "مخفي") + ")" : ""}</div>`).join("") : '<p class="mut">لا هدف تعليمي مرتبط بهذا المورد بعد؛ يتم الربط من مركز الأهداف بعد ربط المورد بمهارة.</p>'}<div class="qc-acts"><button class="chip" id="qglgo">فتح مركز الأهداف</button></div></div>`;
   const verBox = `<div class="qc-box" style="margin-top:12px" id="qver"><b>سجل النسخ والتحديثات</b>${(DET.ver || []).length ? DET.ver.slice(0, 5).map((v) => `<div class="mut" style="font-size:13px">• النسخة ${AD(v.major + "." + v.minor)} — ${VST[v.status] || v.status}${v.urgent ? " (عاجل)" : ""} — ${esc(v.summary || "")}</div>`).join("") + ((DET.ver || []).length > 5 ? `<div class="mut" style="font-size:12px">و${AD(DET.ver.length - 5)} نسخة أخرى…</div>` : "") : '<p class="mut">لا توجد نسخ مسجّلة؛ يبدأ السجل عند أول تحديث.</p>'}<div class="qc-acts"><button class="chip" id="qvergo">فتح مركز تحديث المحتوى</button></div></div>`;
   const fbBox = (DET.fb || []).length ? `<div class="qc-box" style="margin-top:12px" id="qfb"><b>ملاحظات أولياء الأمور</b>${fbOpen.length ? `<div class="qc-prob">${AD(fbOpen.length)} ملاحظة مفتوحة على هذا المورد؛ راجعها قبل الاعتماد أو إعادة النشر.</div>` : '<p class="mut">لا توجد ملاحظات مفتوحة.</p>'}${DET.fb.map((x) => `<div class="mut" style="font-size:13px">• ${esc(x.ref)} — ${FBK[x.status] || x.status}</div>`).join("")}<div class="qc-acts"><button class="chip" id="qfbgo">فتح ملاحظات أولياء الأمور</button></div></div>` : "";
-  const noteBox = ["in_review", "published", "draft", "needs_changes", "suspended"].includes(st) ? `<label class="mut" for="qnote">${st === "published" ? "سبب القرار / الإيقاف" : st === "in_review" ? "التعديل المطلوب (لطلب التعديل) أو ملاحظة" : "ملاحظة تُسجَّل مع الإجراء"}</label><textarea id="qnote" maxlength="400"></textarea>` : "";
+  const noteBox = ["in_review", "published", "draft", "needs_changes", "suspended", "archived", "accepted"].includes(st) ? `<label class="mut" for="qnote">${st === "published" ? "سبب القرار / الإيقاف" : st === "in_review" ? "التعديل المطلوب (لطلب التعديل) أو ملاحظة" : "ملاحظة تُسجَّل مع الإجراء"}</label><textarea id="qnote" maxlength="400"></textarea>` : "";
   const recheckBox = st === "published" && !it.recheck && can("content_editor", "edu_reviewer", "design_reviewer", "publisher") ? `<div class="qc-acts"><select id="qrs" aria-label="سبب إعادة التقييم">${RECHECK.map((r) => `<option>${r}</option>`).join("")}</select><button class="chip" id="qrc">طلب إعادة تقييم</button></div>` : "";
   const packBox = pack ? `<div class="qc-box" style="margin-top:12px"><b>مراجعة الحزمة كاملة</b>${pack.problems.length ? pack.problems.map((p) => `<div class="qc-prob">${esc(p)}</div>`).join("") : '<div class="qc-ok">كل الموارد منشورة وصالحة ومناسبة لعمر/صف الحزمة وعددها كافٍ.</div>'}
     ${pack.rows.map((r, i) => `<div class="qc-row" style="cursor:default"><div class="t">${AD(i + 1)}. ${esc(r.title)}</div>${r.qs === "static" ? '<span class="qc-f">لعبة ثابتة</span>' : r.qs === "missing" ? '<span class="qc-f w">غير موجود</span>' : badge(r.qs)}${r.lvm === "bad" ? '<span class="qc-f w">لا يناسب المستوى</span>' : ""}</div>`).join("")}
@@ -216,7 +219,7 @@ function drawDetail(m) {
   m.innerHTML = `<style>${CSS}</style><div class="qc"><button class="chip" id="qback">→ رجوع إلى المركز</button>
   <div class="qc-box" style="margin-top:8px"><h3 style="margin:0 0 6px">${esc(it.title || it.slug)} ${badge(st)}${flags(it)}</h3>
   <div class="mut" style="font-size:13px">النوع: ${esc(TYPE[it.src] || it.src)} · العمر/الصف: ${esc(lvs)} · المجال: ${esc(domOf(it.key))} · المراجع: ${esc(it.reviewer || "—")} · تاريخ المراجعة: ${fmt(it.reviewed_at)} · عدد الجولات: ${AD(it.round || 0)}</div>
-  ${it.status === "suspended" ? `<div class="qc-prob">موقوف مؤقتًا: ${esc(it.suspend_reason || "")}</div>` : ""}${st === "needs_changes" ? '<div class="qc-prob">يحتاج إلى تعديل — راجع الملاحظات في السجل، عدّل المورد من إدارة المحتوى، ثم أعد إرساله للمراجعة.</div>' : ""}
+  ${it.status === "suspended" ? `<div class="qc-prob">موقوف مؤقتًا: ${esc(it.suspend_reason || "")}</div>` : ""}${it.status === "archived" ? `<div class="qc-prob">مؤرشف (مخفي عن المستخدمين، وبياناته وروابطه محفوظة): ${esc(it.suspend_reason || "")}</div>` : ""}${st === "needs_changes" ? '<div class="qc-prob">يحتاج إلى تعديل — راجع الملاحظات في السجل، عدّل المورد من إدارة المحتوى، ثم أعد إرساله للمراجعة.</div>' : ""}
   ${it.legacy && st === "published" ? '<div class="qc-prob">هذا المورد نُشر قبل تفعيل مركز الجودة ولم تُسجَّل له مراجعة. ابدأ بالتقييم ثم اضغط «اجتاز ويبقى منشورًا» أو أوقفه مؤقتًا.</div>' : ""}</div>
   <div class="qc-det"><div><div class="qc-box"><b>بطاقة التقييم</b> <span class="mut" style="font-size:12px">(الدرجات داخلية للمراجع فقط ولا تُعرض للمستخدم)</span>${crit}
   <label class="mut" for="qsum">ملخص المراجعة</label><textarea id="qsum" maxlength="500" ${scoreEditable("edu") || scoreEditable("dsg") ? "" : "disabled"}>${esc(card.summary || "")}</textarea>
@@ -253,6 +256,8 @@ function bindDetail(m) {
   b("#qkeep", async () => { const r = await sv(); if (r.error) return fail(r.error); run(() => sb.rpc("quality_decide", { p_key: key, p_decision: "keep", p_note: note() }), "اجتاز المورد المراجعة ويبقى منشورًا"); });
   b("#qpub", () => run(() => sb.rpc("quality_publish", { p_key: key }), "نُشر المورد"));
   b("#qsus", () => run(() => sb.rpc("quality_decide", { p_key: key, p_decision: "suspended", p_note: note() }), "أُوقف المورد مؤقتًا"));
+  b("#qarch", () => run(() => sb.rpc("quality_archive", { p_key: key, p_note: note() }), "أُرشف المورد (مخفي مع حفظ بياناته)"));
+  b("#qrest", () => run(() => sb.rpc("quality_restore", { p_key: key, p_note: note() }), "استُعيد المورد كمسودة"));
   b("#qrc", () => run(() => sb.rpc("quality_recheck", { p_key: key, p_reason: ($("#qrs", m) || {}).value }), "طُلبت إعادة التقييم"));
 }
 

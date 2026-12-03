@@ -18,3 +18,4 @@
 | 2026-12-03 | 36 | إطلاق النسخة التجريبية: شريط «نسخة تجريبية» في الرئيسية مع رابط مركز الملاحظات، إصلاح تباين زر اللغة العائم (games، 390px)، وثيقة `maint/BETA.md` | index.html, css/home-simple.css, js/zlang.js, i18n/en.json, maint/BETA.md |
 | 2026-12-03 | 37 | اعتماد النسخة المستقرة: إصلاح ترجمة السمات وplaceholder (Z-030)، سجل `maint/RELEASE.md` | js/zlang.js, i18n/en.json, maint/RELEASE.md, maint/issues.json |
 | 2026-12-03 | 38–40 | أزرار نسخ رابط اللعبة والملف، صفحة /updates/ وروابطها، sitemap، وثائق RELEASES وGROWTH وPARTNERSHIPS | games/gshare.js, learning-files/files.js, updates/index.html, index.html, js/views.js, maint/*.md |
+| 2026-12-03 | 41 | نظام مراجعة المحتوى: حالة «مؤرشف» (quality_archive/restore)، معيار «حقوق الاستخدام» (8 معايير)، بوابة كتالوج الألعاب، وثيقة CONTENT_REVIEW.md | Supabase: phase41_review_archive_rights; manage/qualityadm.js; maint/tests/test_game_catalog.py; .github/workflows/maintenance.yml |

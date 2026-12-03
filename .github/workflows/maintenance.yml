@@ -15,6 +15,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
       - run: python3 maint/check.py --json report.json --md report.md
+      - run: python3 maint/tests/test_game_catalog.py
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: static-report, path: 'report.*' }
