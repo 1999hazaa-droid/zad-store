@@ -156,3 +156,6 @@
 @keyframes zpP{0%,80%,100%{transform:scale(1)}90%{transform:scale(1.08)}}
 @keyframes zpL{0%,100%{transform:rotate(0)}50%{transform:rotate(-3deg) translateY(2px)}}
 @media(prefers-reduced-motion:reduce){.zp{animation:none!important}}
+.gshare{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.gshb{min-height:44px;padding:0 18px;border:2px solid #5B2BB8;border-radius:999px;background:#fff;color:#5B2BB8;font:800 15px inherit;font-family:inherit;cursor:pointer}
+.gshb:focus-visible{outline:3px solid #5B2BB8;outline-offset:2px}.gshm{font-weight:700;color:#2F7A3E;font-size:14px}

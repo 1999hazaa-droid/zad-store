@@ -215,3 +215,4 @@ html.lpv-on,html.lpv-on body{overflow:hidden}
 .lib .lbt[disabled]{opacity:.55;cursor:not-allowed}
 .lib .lpv.nopv .lstage,.lib .lpv.nopv .lnav,.lib .lpv.nopv .lctl{display:none}.lib .lpv.nopv .lview{min-height:0}.lib .lpv.nopv .lload{position:static;display:block;margin:14px 16px;padding:26px 16px;border:2px dashed var(--z-tint2);border-radius:16px;text-align:center;color:var(--z-ink2);font-weight:700;background:#faf8ff}
 .lib .lpv.nopv .lview{flex:none;height:auto}.lib .lpv.nopv .lload{height:auto}
+.lshare{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}.lshare .lbt{min-height:44px}.lshm{font-weight:700;color:#2F7A3E;font-size:14px}

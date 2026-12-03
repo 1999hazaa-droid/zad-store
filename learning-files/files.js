@@ -429,6 +429,13 @@ function footer() {
     f.innerHTML = `<div class="lpva paid"><span class="lpz">${esc(money(p.price))}${p.old_price && Number(p.old_price) > Number(p.price) ? `<s>${esc(money(p.old_price))}</s>` : ""}</span>${ok ? `<a class="lbt ord" href="${esc(prodUrl(p))}">${ICON.cart}اطلب الملف</a>` : '<button type="button" class="lbt ord" disabled>غير متاح حاليًا</button>'}</div>`
       + `<p class="lpvn">ملف مدفوع: ${PV.mode === "pages" ? "هذه صفحات مختارة من الملف" : "هذه صور توضيحية من محتوى الملف"}. تحصل على الملف كاملًا بعد إتمام الطلب.</p>`;
   }
+  f.insertAdjacentHTML("beforeend", '<div class="lshare"><button type="button" class="lbt" data-pa="cp">🔗 نسخ رابط الملف</button><span class="lshm" role="status" aria-live="polite"></span></div>');
+}
+function copyLink(p, b) {
+  const url = location.origin + location.pathname + "#f=" + encodeURIComponent(p.slug || p.id), m = b.parentNode.querySelector(".lshm");
+  const say = (t) => { if (m) { m.textContent = t; setTimeout(() => { m.textContent = ""; }, 3500); } };
+  const old = () => { try { const i = D.createElement("input"); i.value = url; i.setAttribute("readonly", ""); i.style.cssText = "position:fixed;opacity:0;top:0"; D.body.appendChild(i); i.select(); const ok = D.execCommand("copy"); D.body.removeChild(i); say(ok ? "تم نسخ الرابط" : "تعذّر النسخ تلقائيًا، انسخ الرابط من شريط العنوان"); } catch (e) { say("تعذّر النسخ تلقائيًا، انسخ الرابط من شريط العنوان"); } };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(() => say("تم نسخ الرابط"), old); else old();
 }
 function fit() {
   const img = $("#limg"), st = $("#lstage");
@@ -493,7 +500,7 @@ D.addEventListener("click", (e) => {
   if ((b = t.closest("[data-tab]"))) return setF({ tab: b.dataset.tab });
   if ((b = t.closest("[data-pg]"))) return show(+b.dataset.pg);
   if ((b = t.closest("[data-bw]"))) { PV.bw = b.dataset.bw === "1"; footer(); $("#limg").classList.toggle("bw", PV.bw); return; }
-  if ((b = t.closest("[data-pa]"))) { const p = PV.p; if (!p) return; return b.dataset.pa === "dl" ? doDownload(p, PV.bw) : doPrint(p, PV.bw); }
+  if ((b = t.closest("[data-pa]"))) { const p = PV.p; if (!p) return; if (b.dataset.pa === "cp") return copyLink(p, b); return b.dataset.pa === "dl" ? doDownload(p, PV.bw) : doPrint(p, PV.bw); }
   if ((b = t.closest(".lopt"))) { const fn = shFn, bw = b.dataset.v === "1"; closeSheet(); if (fn) fn(bw); return; }
   if (t.closest("#lshx") || t.id === "lsh") return closeSheet();
   if (t.closest("#lpvx") || t.closest("#lpvback") || t.id === "lpv") return closePreview();
