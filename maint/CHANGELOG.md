@@ -22,3 +22,4 @@
 | 2026-12-03 | 43–45 | وثائق تقنية (docs/PROJECT_GUIDE, CONTENT_REFERENCE, MAINTENANCE_GUIDE, STATUS_AND_LIMITS)، README، تدقيق شامل، إغلاق wiam-warm وtax_term_active أمام غير المصرّح، سجل الإغلاق maint/CLOSING.md | docs/*, README.md, maint/*, src/README.md | main |
 | 2026-12-03 | صيانة أمنية 1 | Z-035: wiam-tts v8 + RPC wiam_tts_reserve (حجز ذري، حدود لكل عميل وسقوف يومية/شهرية بالأحرف، IP مجزّأ، رسالة عربية عند الرفض، إخفاء تفاصيل خطأ المزوّد) | maint/sql/sec1_*, maint/sql/wiam-tts.v8.ts, Supabase | main |
 | 2026-12-04 | صيانة أمنية 2 | Z-034: game-log v2 + RPC game_log_write (حدود لكل جلسة ومصدر وسقف عالمي، منع التكرار القريب، تحقق صارم، سحب صلاحيات الجدول عن anon/authenticated) | maint/sql/sec2_*, maint/sql/game-log.v2.ts, Supabase | main |
+| 2026-12-04 | صيانة 3–5 | Z-031: تأكيد أنها معطلة وخطوات تفعيل يدوية؛ تقرير اختبار وظيفي على مستوى قاعدة البيانات (rollback)؛ قائمة اختبار أجهزة | docs/*, maint/issues.json | main |

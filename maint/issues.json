@@ -368,7 +368,7 @@
   "action": "تفعيلها من لوحة Supabase (المالك) — R-04",
   "status": "مفتوحة",
   "fix": "",
-  "test": "",
+  "test": "2026-12-04: مستشار Supabase يؤكد أن الحماية معطلة (auth_leaked_password_protection). لا أداة في هذه البيئة لتغيير إعدادات المصادقة. تتطلب خطة Pro فأعلى. الخطوات اليدوية في docs/STATUS_AND_LIMITS.md.",
   "found": "2026-12-03"
  },
  {
