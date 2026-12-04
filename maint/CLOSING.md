@@ -6,3 +6,4 @@
 - **إصلاحات المرحلة 43–45:** `wiam-warm` (فحص مسؤول)، سحب EXECUTE من anon لـ`tax_term_active`، وثائق جديدة.
 - **النسخ الاحتياطية:** وسوما git محليان `backup-pre-phase43` و`backup-pre-phase45` (لم تُدفع إلى GitHub)، والتاريخ الكامل في `main`، وجداول `lib_backup_*` في قاعدة البيانات.
 - **بعد الإغلاق:** لا مراحل تطوير جديدة تلقائيًا ولا ميزات لمجرد المواصلة؛ التحديثات عند مشكلة حقيقية أو حاجة واضحة فقط، وفق `docs/MAINTENANCE_GUIDE.md`.
+- مراجعة الصيانة النهائية: [maint/MAINTENANCE_REVIEW.md](MAINTENANCE_REVIEW.md)
