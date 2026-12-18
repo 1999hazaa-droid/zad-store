@@ -449,3 +449,5 @@
 /* المتجر والملفات على الكمبيوتر: بطاقات أصغر (5 في الصف بدل 4) */
 @media(min-width:1100px){:root[data-zf=s][data-zx] .grid:not(.one){grid-template-columns:repeat(5,minmax(0,1fr));gap:16px 12px}}
 :root[data-zf=s][data-zx] .card-name{font-size:14.5px;line-height:1.45}
+/* روابط «العودة إلى الصفحة الرئيسية» المكررة (زر الرجوع والشعار والشريط السفلي تؤدي نفس الدور) */
+:root[data-zf=z][data-zx] .ab-back,:root[data-zf=z][data-zx] .hp-cta a[href="../"],:root[data-zf=z][data-zx] .hp-end{display:none}
