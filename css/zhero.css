@@ -71,7 +71,7 @@
 :root[data-zh][data-zh] :is(.zph,.gh,.zgh,.qz-hero):not(.zwh):has(h1){background:linear-gradient(135deg,var(--zwh-bg1),var(--zwh-bg2))!important;color:var(--zwh-ink)}
 :root[data-zh][data-zh] :is(.zph,.gh,.zgh,.qz-hero):not(.zwh):has(h1) :is(h1,p,.zbc,.zbc a){color:var(--zwh-ink)!important}
 :root[data-zh][data-zh] :is(.zph,.gh,.zgh):not(.zwh) :is(.lpose,.gill,.zw>img){display:none!important}
-:root[data-zh][data-zh] .zm-hero:not(.zwh) .zm-hv{display:none}
+/* الرئيسية لا تستخدم الواجهة الموحّدة: صورة الطفلين تبقى ظاهرة */
 
 /* الجوال الصغير جدًا */
 @media (max-width:380px){

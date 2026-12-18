@@ -617,3 +617,42 @@ body:has(.zm-hero,.zm-top) main#view{margin-top:0!important;padding:0!important;
 }
 @media(min-width:1100px){.zm-top .zgc-t{font-size:32px}.zgc{padding:28px 40px}}
 @media(prefers-reduced-motion:reduce){.zgc-b a{transition:none}}
+
+/* ===== الواجهة الترحيبية البنفسجية بالطفلين العُمانيين: بالعرض ومختصرة على كل المقاسات (2026-12-18) ===== */
+.zm-hero{padding:16px 0 18px}
+.zm-hero .zm-hg{grid-template-columns:minmax(0,1fr) 132px;gap:10px;align-items:center}
+.zm-hero .zm-kick{font-size:11px;padding:3px 10px;gap:5px}
+.zm-hero .zm-kick img{width:13px;height:13px}
+.zm-hero .zm-ht h1{margin:8px 0 4px;font-size:22px;line-height:1.3}
+.zm-hero .zm-lead{margin:0;font-size:14.5px;line-height:1.5}
+.zm-hero .zm-hv{height:128px;max-width:132px;width:100%;margin:0}
+.zm-hero .zm-circ{width:108px;height:108px;bottom:2px;box-shadow:0 0 0 6px #ffc83a2e}
+.zm-hero .zm-kid{height:118px}
+.zm-hero .zm-chip,.zm-hero .zm-spk,.zm-hero .zm-dot,.zm-hero .zm-sq{display:none}
+@media(max-width:360px){.zm-hero .zm-ht h1{font-size:20px}.zm-hero .zm-hg{grid-template-columns:minmax(0,1fr) 116px}.zm-hero .zm-hv{max-width:116px;height:116px}.zm-hero .zm-circ{width:96px;height:96px}.zm-hero .zm-kid{height:106px}}
+@media(min-width:641px){
+ .zm-hero{padding:22px 0 24px}
+ .zm-hero .zm-hg{grid-template-columns:minmax(0,1fr) 250px;gap:20px}
+ .zm-hero .zm-kick{font-size:12.5px;padding:4px 12px}
+ .zm-hero .zm-ht h1{font-size:30px;margin:10px 0 6px}
+ .zm-hero .zm-lead{font-size:17px}
+ .zm-hero .zm-hv{height:200px;max-width:250px}
+ .zm-hero .zm-circ{width:170px;height:170px;box-shadow:0 0 0 10px #ffc83a24}
+ .zm-hero .zm-kid{height:186px}
+ .zm-hero .zm-spk.s1{display:block;top:6px;inset-inline-end:8%}
+ .zm-hero .zm-dot.d1{display:block;top:30px;inset-inline-start:6%}
+}
+@media(min-width:1000px){
+ .zm-hero{padding:26px 0 28px}
+ .zm-hero .zm-hg{grid-template-columns:minmax(0,1fr) 380px;gap:32px}
+ .zm-hero .zm-ht h1{font-size:38px}
+ .zm-hero .zm-lead{font-size:19px}
+ .zm-hero .zm-hv{height:250px;max-width:380px}
+ .zm-hero .zm-circ{width:216px;height:216px}
+ .zm-hero .zm-kid{height:232px}
+ .zm-hero .zm-chip{display:inline-flex;font-size:12.5px;padding:5px 10px 5px 8px}
+ .zm-hero .zm-chip img{width:24px;height:24px}
+ .zm-hero .zm-chip.c1{top:14px;inset-inline-start:0}
+ .zm-hero .zm-chip.c2{top:14px;inset-inline-end:0}
+ .zm-hero .zm-chip.c3{display:none}
+}

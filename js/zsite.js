@@ -159,7 +159,7 @@ function home(s) {
   list.forEach(function (x) { if (isObj(x) && SECSEL[x.id] && !seen[x.id]) { seen[x.id] = 1; order.push({ id: x.id, show: x.show !== false }); } });
   if (order.length || ql.length || fl.length) {
     ["find", "recent", "quick", "grades", "subjects", "recs", "sections", "next", "featured", "why"].forEach(function (id) { if (!seen[id]) order.push({ id: id, show: true }); });
-    var ref = hero ? hero.nextSibling : top ? top.nextSibling : v.firstChild;
+    var ref = top ? top.nextSibling : hero ? hero.nextSibling : v.firstChild;
     order.forEach(function (x) { var el = q(SECSEL[x.id], v); if (!el) return; if (x.show) el.removeAttribute("data-zs-off"); else el.setAttribute("data-zs-off", "1"); if (el === top) return; if (el !== ref) v.insertBefore(el, ref); else ref = ref.nextSibling; });
   }
 }
