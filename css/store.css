@@ -2,6 +2,6 @@
 
 .hx-chars{display:flex;align-items:flex-end;gap:0;font-size:0}.hx-chars img{height:104px;width:auto;margin-inline-end:-10px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}@media(min-width:760px){.hx-chars img{height:190px}}
 
-/* الترويسة على الجوال: اسم المنصة لا يتداخل مع أزرار الشريط (2026-12-18) */
-@media(max-width:480px){.top-row .brand-name{font-size:16px;max-width:38vw}}
-@media(max-width:420px){.top-row .brand-name{display:none}}
+/* الترويسة على الجوال: بعد إزالة زر English صار فيه مكان لاسم المنصة بجانب الشعار (2026-12-18) */
+@media(max-width:480px){.top-row .brand-name{font-size:15px;max-width:44vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+@media(max-width:340px){.top-row .brand-name{display:none}}
