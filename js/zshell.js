@@ -98,7 +98,7 @@
     /* الجوال: قائمة كل مادة مطويّة حتى يضغط عليها، إلا إذا قلّت النتائج بعد البحث أو التصفية */
     var fold = FOLD_ON && grp && innerWidth <= 720;
     if (fold && groupedTotal() <= 8) fold = false;
-    if (fold) N = 0;
+    if (fold) { var first = D.querySelector(GROUPED) === e, st = e.dataset.zxOpen; all = st === "1" || (!st && first); N = 0; }
     if (!all) for (i = 0; i < k.length; i++) {
       var c = k[i]; if (c.classList.contains("zx-morebtn")) continue;
       if (!c.getClientRects().length) continue;
@@ -109,8 +109,9 @@
     if (!b) {
       b = el("div", { "class": "zx-morewrap" }, '<button type="button" class="zx-morebtn"><span>عرض المزيد</span> <b></b></button>');
       b.firstChild.addEventListener("click", function () {
-        var open = e.dataset.zxAll === "1" && e.dataset.zxFold === "1";
-        e.dataset.zxAll = open ? "" : "1"; applyCap(e);
+        var open = e.dataset.zxFold === "1" && b.firstChild.getAttribute("aria-expanded") === "true";
+        if (e.dataset.zxFold === "1") e.dataset.zxOpen = open ? "0" : "1"; else e.dataset.zxAll = "1";
+        applyCap(e);
         if (open) { var h = e.previousElementSibling; (h || e).scrollIntoView({ block: "nearest" }); }
       });
       e.parentNode.insertBefore(b, e.nextSibling);
