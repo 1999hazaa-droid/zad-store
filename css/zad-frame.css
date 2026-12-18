@@ -1,0 +1,265 @@
+/* =====================================================================
+   زاد التعليمية — الإطار المشترك لصفحات الألعاب (zad-frame.css)
+   يُحمَّل آخر ملف في كل صفحة ألعاب، ويعمل فقط عندما يحمل وسم <html> السمة data-zf:
+     data-zf="games"  تطبيق الألعاب games/ (كل الألعاب والأقسام والمسارات والنتائج)
+     data-zf="learn"  تعلّم والعب learn/
+     data-zf="z"      الصفحات المبنية على zad-ui.css (المغامرات، المسارات، ألعابي، صفحات «ابدأ اللعب»)
+   يوحّد الإطار الخارجي فقط: الشريط العلوي والشعار الرسمي، العناوين، البطاقات، الأزرار، الأحجام،
+   والأزرار العائمة. منطقة اللعب نفسها لا تُمسّ، فلكل لعبة مساحتها وأدواتها كما هي.
+   الألوان والأحجام تُضبط من المتغيرات أدناه.
+   ===================================================================== */
+:root[data-zf]{
+  --zf-bar:#351078;            /* لون الشريط العلوي (مطابق للصفحة الرئيسية) */
+  --zf-bar2:#2A0E6B;
+  --zf-p:#5B2FCC;              /* البنفسجي الملكي */
+  --zf-p2:#7C4DEB;
+  --zf-ink:#2A1766;            /* لون النص الداكن */
+  --zf-mut:#6A5A9A;            /* النص الثانوي */
+  --zf-line:#E6DCFF;
+  --zf-soft:#F4EEFF;
+  --zf-gold:linear-gradient(180deg,#FFD84D,#F5A623);
+  --zf-gold-sh:#B87A10;
+  --zf-h:56px;                 /* ارتفاع الشريط العلوي */
+  --zf-btn:40px;               /* أزرار الشريط (رجوع/صوت/موسيقى) */
+  --zf-r:18px;                 /* زوايا البطاقات */
+  --zf-font:Cairo,Tajawal,system-ui,sans-serif;
+  /* الشعار الرسمي: مربع أبيض بزوايا مستديرة + شعار زاد (نفس شعار الصفحة الرئيسية) */
+  --zf-logo:url(../images/logo-zad-s.png) center/80% no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='white'/%3E%3C/svg%3E") center/100% no-repeat;
+  --zas-b:12px;
+}
+
+/* ---------- الأزرار العائمة (المساعد + سهولة الوصول): أصغر ولا تغطي المحتوى ---------- */
+:root[data-zf] #zas-btn{width:46px;height:46px;padding:2px;box-shadow:0 3px 10px rgba(36,10,94,.3)}
+:root[data-zf] #za-btn{width:40px;height:40px;box-shadow:0 3px 10px rgba(36,10,94,.3)}
+:root[data-zf] #za-btn svg{width:20px;height:20px}
+:root[data-zf] body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+
+/* =====================================================================
+   1) تطبيق الألعاب games/
+   ===================================================================== */
+/* --- الشريط العلوي الموحّد: كل شاشات التطبيق (الرئيسية، الأقسام، الصفحات الداخلية، شاشة اللعب) --- */
+:root[data-zf=games] body .top,
+:root[data-zf=games] body .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:5;margin:-14px -14px 12px;padding:8px 12px;min-height:var(--zf-h);background:var(--zf-bar);border-radius:0 0 20px 20px;box-shadow:0 4px 12px #2a0e6b33}
+:root[data-zf=games] body .zv2 .zhd .top{margin:0;padding:8px 12px;min-height:var(--zf-h);background:var(--zf-bar);border-radius:0;box-shadow:0 4px 12px #2a0e6b33}
+:root[data-zf=games] body .zv2 .zhd::before{display:none}
+/* أزرار الشريط: نفس أسلوب أزرار الصفحة الرئيسية (شفافة بيضاء + أيقونة بيضاء) */
+:root[data-zf=games] body .top .pill,
+:root[data-zf=games] body .bar .pill,
+:root[data-zf=games] body .zv2 .zhd .top .pill{min-height:var(--zf-btn);height:var(--zf-btn);min-width:var(--zf-btn);padding:0 12px;border:0;border-radius:999px;background:#ffffff24;color:#fff;box-shadow:none;font:800 14px/1 var(--zf-font);display:inline-flex;align-items:center;justify-content:center;gap:4px}
+:root[data-zf=games] body .top .pill:hover,
+:root[data-zf=games] body .bar .pill:hover{background:#ffffff3d}
+:root[data-zf=games] body .top .pill svg,
+:root[data-zf=games] body .bar .pill svg,
+:root[data-zf=games] body .zv2 .zhd .top .pill svg{width:20px;height:20px;color:#fff}
+:root[data-zf=games] body .top .zdock,
+:root[data-zf=games] body .zv2 .zhd .top .zdock{display:flex;gap:6px}
+:root[data-zf=games] body .top .zdock .pill,
+:root[data-zf=games] body .zv2 .zhd .top .zdock .pill{width:var(--zf-btn);padding:0}
+:root[data-zf=games] body .top .pill:focus-visible,
+:root[data-zf=games] body .bar .pill:focus-visible{outline:3px solid #FFD34D;outline-offset:2px}
+/* زر حالة الألعاب بلا إنترنت داخل الشريط: دائرة بحجم بقية الأزرار */
+:root[data-zf=games] body .top #zo-pill{position:static;order:0;flex:none;width:var(--zf-btn);height:var(--zf-btn);min-height:0;padding:0;margin:0;border:0;border-radius:50%;background:#ffffff24;box-shadow:none;justify-content:center}
+:root[data-zf=games] body .top #zo-pill .zo-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:root[data-zf=games] body .top #zo-pill img,:root[data-zf=games] body .top #zo-pill .zo-il{width:22px;height:22px}
+/* الشعار الرسمي في وسط الشريط (بدل الشعار البديل) */
+:root[data-zf=games] body .top::after,
+:root[data-zf=games] body .zv2 .zhd .top::after{content:"منصة زاد التعليمية";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);order:0;flex:none;margin:0;width:auto;height:34px;aspect-ratio:auto;min-width:0;display:flex;align-items:center;padding-inline-start:42px;background:var(--zf-logo);background-position:right center,right center;background-size:28px 28px,34px 34px;color:#fff;font:800 15px/34px var(--zf-font);white-space:nowrap;filter:none;pointer-events:none}
+:root[data-zf=games].zl-en body .top::after{content:"Zad Learning";background-position:left center,left center}
+@media (max-width:440px){
+  :root[data-zf=games] body .top::after,
+  :root[data-zf=games] body .zv2 .zhd .top::after{content:"";padding:0;width:34px;background-size:28px 28px,34px 34px;background-position:center,center}
+}
+/* شاشة اللعب: الشعار الصغير قبل اسم اللعبة */
+:root[data-zf=games] body .bar .title{flex:1;min-width:0;text-align:center;color:#fff;font:900 clamp(15px,4.2vw,18px)/1.3 var(--zf-font);text-shadow:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:root[data-zf=games] body .bar .title::before{content:"";display:inline-block;width:26px;height:26px;margin-inline-end:6px;vertical-align:-7px;background:var(--zf-logo);background-size:21px 21px,26px 26px}
+@media(min-width:760px){
+  :root[data-zf=games] body .top,:root[data-zf=games] body .bar{margin:0 0 14px;border-radius:20px}
+  :root[data-zf=games] body .zv2 .zhd .top{margin:0;border-radius:0}
+}
+/* شريط «توجد تحديثات / نجهّز الألعاب»: سطر صغير */
+:root[data-zf=games] #zo-strip{min-height:34px;margin:0 0 8px;padding:4px 10px;border-radius:12px;font-size:13px;gap:6px}
+:root[data-zf=games] #zo-strip .zo-il{width:20px;height:20px}
+:root[data-zf=games] #zo-strip b{padding:3px 10px;font-size:12px}
+:root[data-zf=games] body .zv2 .zhd+#zo-strip,:root[data-zf=games] body .zv2 .zhd #zo-strip{margin:8px 12px}
+/* زر اللغة فوق رأس الصفحة: صغير ولا يغطي العنوان */
+:root[data-zf=games] body:has(header.zhd) .zl-btn.zl-float{top:calc(var(--zf-h) + 8px + env(safe-area-inset-top,0px));min-height:28px;min-width:0;padding:0 10px;font-size:12px;border-radius:999px;border-width:1px;background:#351078cc!important;box-shadow:0 2px 8px #2a0e6b40}
+:root[data-zf=games] .zl-btn.zl-float{min-height:32px;padding:0 10px;font-size:12px;border-radius:999px}
+
+/* --- رأس الصفحة الرئيسية للألعاب: أقصر بكثير مع الحفاظ على الرسم والشخصية --- */
+:root[data-zf=games] body .zv2 .zhd{padding:0 0 22px}
+:root[data-zf=games] body .zv2 .zhero{min-height:0;height:clamp(112px,30vw,168px);padding:6px 12px 0}
+:root[data-zf=games] body .zv2 .zhch{top:6px;bottom:-22px;left:0;width:28%;max-width:150px}
+:root[data-zf=games] body .zv2 .zhcl{width:min(62%,320px);margin:10px 4% 0 auto;padding:8px 10px 7px;border-radius:28px;box-shadow:0 4px 10px #3a1a9a33,inset 0 -3px 0 #EFE8FF}
+:root[data-zf=games].zl-en body .zv2 .zhcl{margin:10px auto 0 4%}
+:root[data-zf=games] body .zv2 .zhcl::before{top:-9px;width:38%}
+:root[data-zf=games] body .zv2 .zhcl::after{top:-7px;width:30%}
+:root[data-zf=games] body .zv2 .zhh1{font-size:clamp(16px,4.6vw,22px);line-height:1.3}
+:root[data-zf=games] body .zv2 .zhh1 .zhn{font-size:1.2em}
+:root[data-zf=games] body .zv2 .zhpl{max-width:62%;margin:6px 4% 0 auto;padding:3px 12px;font-size:12px;gap:6px}
+:root[data-zf=games].zl-en body .zv2 .zhpl{margin:6px auto 0 4%}
+:root[data-zf=games] body .zv2 .zhpl .zhpc{width:24px;height:16px}
+:root[data-zf=games] body .zv2 .zhb{margin-top:-18px;padding:12px 10px 8px;border-radius:24px 24px 0 0}
+:root[data-zf=games] body .zv2.zhome .zhb.zkf{margin-top:-18px}
+@media(min-width:760px){
+  :root[data-zf=games] body .zv2 .zhero{height:190px}
+  :root[data-zf=games] body .zv2 .zhh1{font-size:26px}
+  :root[data-zf=games] body .zv2 .zhb{padding:18px 16px 10px}
+}
+
+/* --- عناوين الأقسام داخل الصفحة --- */
+:root[data-zf=games] body .zv2 .zhwl{margin:0 4px 8px;font-size:14px}
+:root[data-zf=games] body .zgh{margin:16px 2px 8px}
+:root[data-zf=games] body .zgh .zht,:root[data-zf=games] body .zv2 .zht{font:900 clamp(17px,4.6vw,20px)/1.35 var(--zf-font);color:var(--zf-ink);margin:0}
+:root[data-zf=games] body .zgh .zhs,:root[data-zf=games] body .zv2 .zhs{font-size:12.5px;line-height:1.5;color:var(--zf-mut);margin:2px 0 0}
+:root[data-zf=games] body .zhh{margin:16px 2px 8px;font-size:16px}
+
+/* --- «ماذا ألعب الآن؟»: بطاقة مختصرة --- */
+:root[data-zf=games] body .zrec{flex-wrap:wrap;gap:8px 10px;padding:10px 12px;margin:0 0 10px;border-radius:var(--zf-r);box-shadow:0 4px 12px #6d28d933}
+:root[data-zf=games] body .zrec-z{width:52px;height:52px}
+:root[data-zf=games] body .zrec-b small{font-size:11.5px}
+:root[data-zf=games] body .zrec-b h2{font-size:15.5px;margin:1px 0 2px}
+:root[data-zf=games] body .zrec-b p{font-size:12.5px;line-height:1.45;margin:0 0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+:root[data-zf=games] body .zrec-g{padding:2px 8px;border-radius:12px}
+:root[data-zf=games] body .zrec-ic,:root[data-zf=games] body .zrec-ic img{width:26px;height:26px}
+:root[data-zf=games] body .zrec-g b{font-size:13.5px}
+:root[data-zf=games] body .zrec-tg{margin-top:4px;gap:4px}
+:root[data-zf=games] body .zrec-tg i{font-size:11px;padding:1px 8px}
+:root[data-zf=games] body .zrec-go{min-height:44px;padding:8px 16px;border-radius:999px;background:var(--zf-gold);color:#3A2400;font:900 16px/1 var(--zf-font);box-shadow:0 3px 0 var(--zf-gold-sh)}
+:root[data-zf=games] body .zrec-go .zem{width:20px;height:20px}
+
+/* --- إنجازاتي --- */
+:root[data-zf=games] body .zprog{gap:8px;margin:0 0 10px;padding:6px 10px;border-radius:var(--zf-r)}
+:root[data-zf=games] body .zprog .zpgz{height:42px}
+:root[data-zf=games] body .zprog .zpgi{gap:3px}
+:root[data-zf=games] body .zprog .zpgi>b{font-size:14px}
+:root[data-zf=games] body .zprog .zpgc{gap:4px 10px;font-size:12.5px}
+:root[data-zf=games] body .zprog .zpgc img{width:16px;height:16px}
+
+/* --- تحديات وبطاقات عامة --- */
+:root[data-zf=games] body .zchal{padding:10px 12px;margin:0 0 10px;border-radius:var(--zf-r)}
+:root[data-zf=games] body .zchal-l>div{padding:6px 8px}
+
+/* --- مسارات التعلّم: شبكة 2×2 ببطاقات متساوية ومختصرة --- */
+:root[data-zf=games] body .zpth{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:8px;margin:0 0 10px}
+:root[data-zf=games] body .zpt{gap:2px;padding:8px 6px;border-radius:16px;border-width:1.5px;justify-content:center}
+:root[data-zf=games] body .zpt>.zem{width:24px;height:24px}
+:root[data-zf=games] body .zpt b{font-size:13.5px;line-height:1.35}
+:root[data-zf=games] body .zpt-s img{width:13px;height:13px}
+:root[data-zf=games] body .zpt em{font-size:11.5px}
+:root[data-zf=games] body .zpt small{font-size:11px}
+:root[data-zf=games] body .zpt .zpbar{height:5px}
+@media(min-width:600px){:root[data-zf=games] body .zpth{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* --- بطاقات الأقسام (الفئات): أبعاد موحّدة وصورة متناسبة --- */
+:root[data-zf=games] body .zv2 .zcats{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:10px}
+:root[data-zf=games] body .zv2 .zcat{padding:0 0 8px;border-width:2px;border-radius:var(--zf-r);box-shadow:0 3px 10px #5b3fd11f,0 0 0 1px var(--zf-line);gap:1px}
+:root[data-zf=games] body .zv2 .zcat .zca img,
+:root[data-zf=games] body .zv2 .zcat .zca.zcf{aspect-ratio:16/7;object-fit:cover;object-position:center 40%}
+:root[data-zf=games] body .zv2 .zcat b{margin-top:0;padding:0 6px;font-size:clamp(13.5px,3.8vw,15.5px);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+:root[data-zf=games] body .zv2 .zcat small{min-height:0;padding:0 6px;font-size:11.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+:root[data-zf=games] body .zv2 .zcat .zcbadge{top:6px;left:6px;padding:2px 8px;font-size:10.5px}
+:root[data-zf=games] body .zv2 .zcmore{min-height:46px;margin:12px auto 6px;font-size:16px;box-shadow:0 3px 0 #43229F,0 6px 14px #5b2fd033}
+:root[data-zf=games] body .zv2 .zcmi .zhpc{width:30px;height:19px}
+@media(min-width:600px){:root[data-zf=games] body .zv2 .zcats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:760px){:root[data-zf=games] body .zv2 .zcats{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
+/* رأس القسم المفتوح */
+:root[data-zf=games] body .zv2 .zcathd{margin:2px 0 10px}
+:root[data-zf=games] body .zv2 .zcback{min-height:38px;padding:0 14px;font-size:14px}
+
+/* --- بطاقات الألعاب: أصغر وموحّدة --- */
+:root[data-zf=games] body .zhub .grid.zkg,:root[data-zf=games] body .zv2 .zkg{gap:10px;grid-auto-rows:1fr}
+:root[data-zf=games] body .zv2 .zkg .gcard,:root[data-zf=games] body .zhub .gcard{gap:2px;padding:10px 8px 46px;border-radius:var(--zf-r);border-width:2px;box-shadow:0 3px 10px #5b3fd11f,0 0 0 1px var(--zf-line)}
+:root[data-zf=games] body .zhub .gcard .ic.zgi,:root[data-zf=games] body .gcard .ic.zgi{width:68px!important;height:68px!important;border-radius:20px!important;margin-bottom:2px!important}
+:root[data-zf=games] body .zv2 .zkg .gcard b,:root[data-zf=games] body .zhub .gcard b{font-size:clamp(13.5px,3.8vw,15.5px);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+:root[data-zf=games] body .zhub .gcard small{font-size:11.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+:root[data-zf=games] body .zv2 .zkg .gcard .zgtg{margin-top:2px;gap:3px}
+:root[data-zf=games] body .zv2 .zkg .gcard .zgtg i{font-size:10px;padding:2px 7px}
+:root[data-zf=games] body .zhub .gcard .zpo{font-size:10.5px;padding:1px 8px}
+:root[data-zf=games] body .zv2 .zkg .gcard::after{inset:auto 10px 8px 10px;min-height:30px;font-size:13px;box-shadow:0 2px 0 #4A26AE}
+:root[data-zf=games] body .zfv{width:30px;height:30px;padding:6px;top:5px;inset-inline-start:5px}
+:root[data-zf=games] body .zplc{width:20px;height:20px;top:6px;inset-inline-end:6px}
+
+/* --- «ألعاب مقترحة لك»: قائمة مختصرة (سطر لكل لعبة) بدل البطاقات الطويلة --- */
+:root[data-zf=games] body .zhub .grid.zsugg{grid-template-columns:1fr;grid-auto-rows:auto;gap:8px}
+:root[data-zf=games] body .zhub .zsugg .gcard{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;align-items:center;justify-items:start;column-gap:10px;row-gap:0;padding:8px 10px;padding-inline-end:84px;text-align:start;min-height:0}
+:root[data-zf=games] body .zhub .zsugg .gcard .ic.zgi{grid-row:1/3;width:52px!important;height:52px!important;border-radius:16px!important;margin:0!important}
+:root[data-zf=games] body .zhub .zsugg .gcard b{grid-column:2;text-align:start;-webkit-line-clamp:1}
+:root[data-zf=games] body .zhub .zsugg .gcard small{grid-column:2;text-align:start}
+:root[data-zf=games] body .zhub .zsugg .gcard .zgtg,:root[data-zf=games] body .zhub .zsugg .gcard .zpo{display:none}
+:root[data-zf=games] body .zv2 .zsugg .gcard::after{content:"العب";inset:50% auto auto 10px;transform:translateY(-50%);width:66px;min-height:32px}
+:root[data-zf=games].zl-en body .zv2 .zsugg .gcard::after{content:"Play"}
+:root[data-zf=games] body .zhub .zsugg .zfv{top:50%;transform:translateY(-50%);inset-inline-start:auto;inset-inline-end:84px;display:none}
+@media(min-width:700px){:root[data-zf=games] body .zhub .grid.zsugg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* --- مقترحات لك + روابط أسفل الصفحة --- */
+:root[data-zf=games] body .zhub .zsg{padding:8px 10px;border-radius:14px}
+:root[data-zf=games] body .zhub .zsg b{font-size:13px}
+
+/* --- صفحة البداية (الشخصية والعمر) --- */
+:root[data-zf=games] body .zv2 .zkbt{gap:8px}
+:root[data-zf=games] body .zv2 .zkbt .zkb{padding:0 0 6px;border-radius:16px;font-size:15px;border-width:2px}
+:root[data-zf=games] body .zv2 .zkbi img{aspect-ratio:5/2}
+:root[data-zf=games] body .zv2 .zkgo{min-height:50px;font-size:18px;box-shadow:0 4px 0 var(--zf-gold-sh),0 8px 16px #f5a62333}
+@media(min-width:420px){:root[data-zf=games] body .zv2 .zkbt{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* --- رؤوس الصفحات الداخلية (إنجازاتي، المزيد، ملفي...) --- */
+:root[data-zf=games] body .ach-hero,:root[data-zf=games] body .wk-hero,:root[data-zf=games] body .cathead,:root[data-zf=games] body .zkhd{padding:10px 12px;border-radius:var(--zf-r)}
+:root[data-zf=games] body .ach-hero h1,:root[data-zf=games] body .wk-hero h1,:root[data-zf=games] body .cathead h1{font-size:18px}
+:root[data-zf=games] body .zkhd .zkavb .zp{--zh:84px;height:84px}
+:root[data-zf=games] body .ach-c,:root[data-zf=games] body .zkc{padding:12px;border-radius:var(--zf-r)}
+
+/* --- شاشة اللعب: الإطار فقط (منطقة اللعب تبقى كما هي لكل لعبة) --- */
+:root[data-zf=games] body .lvpick h2{font-size:19px}
+:root[data-zf=games] body .lvcard{min-height:62px;border-radius:var(--zf-r)}
+:root[data-zf=games] body .lvcard .lvt b{font-size:16px}
+:root[data-zf=games] body .lvcard .lvgo{padding:7px 14px;font-size:14px;min-height:40px}
+:root[data-zf=games] body .stage{border-radius:20px}
+/* النتائج: مختصرة وأزرار «العب مرة أخرى / التالية / رجوع» بحجم واحد */
+:root[data-zf=games] body .win{gap:6px;border-radius:22px}
+:root[data-zf=games] body .win>.zp.winc{--zh:88px;height:88px}
+:root[data-zf=games] body .win h2{font-size:clamp(19px,5.4vw,23px)}
+:root[data-zf=games] body .stars .ics{width:30px;height:30px}
+:root[data-zf=games] body .res b{font-size:18px}
+:root[data-zf=games] body .win .row{gap:8px}
+:root[data-zf=games] body .win .btn-big,:root[data-zf=games] body .btn-big{min-height:46px;font-size:15px;border-radius:999px}
+
+/* =====================================================================
+   2) الصفحات المبنية على zad-ui.css (data-zf="z")
+   الشريط العلوي فيها هو نفس شريط الصفحة الرئيسية وشعارها؛ هنا نوحّد اللون والأحجام.
+   ===================================================================== */
+:root[data-zf=z] .ztop{background:var(--zf-bar)!important}
+:root[data-zf=z] .ztop .zw{min-height:var(--zf-h)}
+:root[data-zf=z] .ztop .zlogo{font-size:16px}
+:root[data-zf=z] .ztop .zlogo:before{width:34px;height:34px;background:var(--zf-logo)!important;border-radius:0}
+:root[data-zf=z] .ztop .zn-search{width:var(--zf-btn);height:var(--zf-btn)}
+/* زر الرجوع: سطر صغير */
+:root[data-zf=z] .zbk-bar{padding:6px 12px 0}
+:root[data-zf=z] .zbk{min-height:36px;padding:0 12px 0 10px;font-size:13px;border-radius:999px}
+/* رأس الصفحة: بلون الهوية (بنفسجي ملكي) بدل الألوان المختلفة، وأقصر */
+:root[data-zf=z] .zph{background:linear-gradient(135deg,var(--zf-bar),var(--zf-p) 70%,var(--zf-p2))!important;padding:14px 0 16px}
+:root[data-zf=z] .zph h1{font-size:clamp(19px,5.2vw,26px);margin:2px 0}
+:root[data-zf=z] .zph p{font-size:13.5px;margin:0}
+:root[data-zf=z] .zph img{max-height:96px;width:auto}
+:root[data-zf=z] .zph .zst{gap:6px;margin-top:8px}
+:root[data-zf=z] .zph .zst span{padding:2px 10px;font-size:12px}
+/* البطاقات والأزرار */
+:root[data-zf=z] .zcard{border-radius:var(--zf-r)}
+:root[data-zf=z] .zbtn{min-height:44px;border-radius:999px;font-size:15px}
+:root[data-zf=z] .zcard h3{font-size:17px}
+:root[data-zf=z] .zav .zi{width:56px;height:56px;font-size:28px;border-radius:16px}
+:root[data-zf=z] .zav p{font-size:13.5px;line-height:1.55}
+:root[data-zf=z] .zstep{font-size:13px}
+/* الشريط السفلي موجود: نرفع الأزرار العائمة فوقه */
+:root[data-zf=z] body:has(.ztab){--zas-b:76px;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+
+/* =====================================================================
+   3) تعلّم والعب learn/ (data-zf="learn")
+   ===================================================================== */
+:root[data-zf=learn] #app .top{position:relative;display:flex;align-items:center;gap:6px;min-height:var(--zf-h);padding:8px 10px;margin:0 0 12px;background:var(--zf-bar);border-radius:18px;box-shadow:0 4px 12px #2a0e6b40;flex-wrap:nowrap}
+:root[data-zf=learn] #app .top::after{content:"";order:1;flex:none;width:34px;height:34px;margin-inline:auto;background:var(--zf-logo);background-size:28px 28px,34px 34px}
+:root[data-zf=learn] #app .top .row{order:2;margin-inline-start:0;gap:6px}
+:root[data-zf=learn] #app .top .storelink{min-height:var(--zf-btn);padding:0 12px;background:#ffffff24;color:#fff;box-shadow:none;font-size:14px;border-radius:999px}
+:root[data-zf=learn] #app .top .icon-btn{width:var(--zf-btn);height:var(--zf-btn);border-radius:50%;background:#ffffff24;box-shadow:none;font-size:18px;color:#fff}
+:root[data-zf=learn] #app .top .badge{background:#FFD34D;color:#321078;font-size:13px;padding:3px 10px;white-space:nowrap}
+:root[data-zf=learn] #app .top .stars{color:#fff;font-weight:800;font-size:14px;white-space:nowrap}
+@media(max-width:380px){:root[data-zf=learn] #app .top .badge{font-size:12px;padding:2px 8px}:root[data-zf=learn] #app .top .storelink{padding:0 10px;font-size:13px}}
