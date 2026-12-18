@@ -211,7 +211,7 @@
   var SHORT = {
     game: { label: "أريد لعبة مناسبة", ask: "لأي عمر أو صف تريد اللعبة؟", opts: LEVELS, q: function (v) { return "أريد لعبة مناسبة " + v; }, more: [{ href: BASE + "games/", label: "كل الألعاب" }] },
     file: { label: "أريد ملفًا تعليميًا", ask: "لأي عمر أو صف تريد الملف؟", opts: LEVELS, q: function (v) { return "ملفات " + v; }, more: [{ href: BASE + NAV.files.href, label: NAV.files.ar }] },
-    learn: { label: "ساعدني في التعلّم", ask: "أنا ما أشرح الدرس بنفسي، لكن أوصلك لدروس ومسارات وأنشطة المادة المنشورة في زاد. اختر المادة:", opts: SUBJECTS, q: function (v) { return "أنشطة " + v; }, more: [{ href: BASE + NAV.paths.href, label: NAV.paths.ar }] },
+    learn: { label: "ساعدني في التعلّم", ask: "أنا لا أشرح الدرس بنفسي، لكن أوصلك إلى دروس المادة ومساراتها وأنشطتها المنشورة في زاد. اختر المادة:", opts: SUBJECTS, q: function (v) { return "أنشطة " + v; }, more: [{ href: BASE + NAV.paths.href, label: NAV.paths.ar }] },
     act: { label: "اقترح نشاطًا لطفلي", ask: "كم عمر طفلك أو في أي صف؟", opts: LEVELS, q: function (v) { return "أنشطة مناسبة " + v; }, more: [{ href: BASE + "recommend/#activities", label: "أنشطة مقترحة حسب تقدّم طفلك" }] }
   };
   var ICO = {
@@ -373,7 +373,8 @@
     var dt = Date.now() - t0; if (dt < 350) await wait(350 - dt);
     w.innerHTML = render(r);
     w.setAttribute("role", "status");
-    scrollEnd();
+    /* نُظهر بداية الرد (لا نهايته) كي يقرأ الطفل الجواب من أوله */
+    var row = w.parentNode; UI.log.scrollTop = Math.max(0, row.offsetTop - UI.log.offsetTop - 60);
     return r;
   }
   /* اختصار: سؤال قصير بخيارات، وكل خيار يرسل سؤالًا حقيقيًا */
