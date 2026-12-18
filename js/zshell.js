@@ -53,7 +53,7 @@
 
   function footer() {
     if (D.querySelector("footer,.zfoot,#footer,.zsf")) return;
-    var L1 = [["free/", "الألعاب المجانية"], ["grades/", "اختر صفك"], ["library/", "المكتبة التعليمية"], ["learning-files/", "الملفات التعليمية"], ["tests/", "الاختبارات والتقييمات"], ["learn/", "تعلّم والعب مع زوزو"]];
+    var L1 = [["free/", "الألعاب المجانية"], ["grades/", "اختر صفك"], ["library/", "المكتبة التعليمية"], ["learning-files/", "الملفات التعليمية"], ["tests/", "الاختبارات والتقييمات"], ["learn/", "تعلّم والعب مع بومة زاد"]];
     var L2 = [["about/", "عن زاد التعليمية"], ["help/", "المساعدة والملاحظات"], ["updates/", "تحديثات زاد"], ["privacy/", "سياسة الخصوصية"], ["terms/", "شروط الاستخدام"]];
     function ul(a) { return "<ul>" + a.map(function (x) { return '<li><a href="' + BASE + x[0] + '">' + x[1] + "</a></li>"; }).join("") + "</ul>"; }
     var f = el("footer", { "class": "zsf", id: "zsf" },

@@ -234,7 +234,7 @@ function kidsBar() {
   return `<div class="qz-kids" role="group" aria-label="من يختبر الآن؟"><b>من يختبر الآن؟</b>${ids.map((id) => { const k = kidLoad(id); return `<button type="button" class="qz-kid" data-kid="${esc(id)}" aria-pressed="${id === KID.id}"><img src="${ROOT}games/chars/${esc(k.ch)}-160.png" alt="">${esc(k.n || id)}</button>`; }).join("")}<small>النتائج تُحفظ في ملف الطفل على هذا الجهاز وتظهر في لوحة ولي الأمر فقط.</small></div>`;
 }
 function hero(h1, p, bc, pose, bubble) {
-  return `<section class="qz-hero" style="background:linear-gradient(135deg,#351078,#5427D5 55%,#7045E8)"><div class="zw"><div>${bc ? `<div class="zbc">${bc}</div>` : ""}<h1>${h1}</h1><p>${p}</p></div><div class="qz-zz">${bubble ? `<span class="qz-say">${esc(bubble)}</span>` : ""}<img src="${IMG(pose || "owl-welcome")}" alt="زوزو" width="110" height="115"></div></div></section>`;
+  return `<section class="qz-hero" style="background:linear-gradient(135deg,#351078,#5427D5 55%,#7045E8)"><div class="zw"><div>${bc ? `<div class="zbc">${bc}</div>` : ""}<h1>${h1}</h1><p>${p}</p></div><div class="qz-zz">${bubble ? `<span class="qz-say">${esc(bubble)}</span>` : ""}<img src="${IMG(pose || "owl-welcome")}" alt="بومة زاد" width="110" height="115"></div></div></section>`;
 }
 /* ---------- بنك الأسئلة (بيانات تصنيف فقط، للمولّد) ---------- */
 let BANK = [];
@@ -252,7 +252,7 @@ function home() {
   const me = kidStage(KID.k), list = LIST || [];
   const cnt = (lv) => list.filter((q) => q.lv === lv).length;
   const name = KID.k ? (KID.k.n || KID.id) : "";
-  let h = hero("الاختبارات وبنوك الأسئلة", "اختبارات قصيرة وممتعة مع زوزو لتعرف ماذا تعلّمت، بدون وقت ضاغط.", `<a href="../">الرئيسية</a> › الاختبارات`, "owl-welcome", name ? `أهلًا ${name}! هيا نختبر معلوماتنا` : "أهلًا! أنا زوزو، سأرافقك في الاختبار");
+  let h = hero("الاختبارات وبنوك الأسئلة", "اختبارات قصيرة وممتعة مع بومة زاد لتعرف ماذا تعلّمت، بدون وقت ضاغط.", `<a href="../">الرئيسية</a> › الاختبارات`, "owl-welcome", name ? `أهلًا ${name}! هيا نختبر معلوماتنا` : "أهلًا! أنا بومة زاد، سأرافقك في الاختبار");
   h += `<main class="zw">${kidsBar()}<section class="qz-sec" style="margin-top:6px"><h2>اختر العمر أو الصف</h2><p>داخل كل فئة: المواد الدراسية بمستوياتها، ويمكنك التصفية بالفصل والوحدة والدرس.</p><div class="qz-lvs">`;
   LV.forEach((l) => { const n = cnt(l[0]), g = gradeOf(l[0]), b = g ? BANK.filter((x) => x.grade === g).length : 0; if (n || b) h += `<button type="button" class="qz-lv${l[0] === me ? " me" : ""}" data-go="#lv=${l[0]}"><img src="${IMG(l[2])}" alt="">${esc(l[1])}<small>${n ? n + " اختبارًا" : "تدريب مخصص"}</small></button>`; });
   h += `</div></section>`;
@@ -320,7 +320,7 @@ function genPage(h) {
   const lv = h.get("lv") && gradeOf(h.get("lv")) ? h.get("lv") : "", sj = h.get("sj") || "";
   const grades = uniq(BANK.map((b) => b.grade)).sort((a, b) => a - b);
   const g = lv ? gradeOf(lv) : grades[0] || 0;
-  let x = hero("تدريب مخصص", "اختر الصف والمادة وعدد الأسئلة، وزوزو يجهّز لك تدريبًا من بنك الأسئلة.", `<a href="../">الرئيسية</a> › <a href="#">الاختبارات</a> › تدريب مخصص`, "owl-thinking", "اختر ما تريد التدرّب عليه");
+  let x = hero("تدريب مخصص", "اختر الصف والمادة وعدد الأسئلة، وبومة زاد تجهّز لك تدريبًا من بنك الأسئلة.", `<a href="../">الرئيسية</a> › <a href="#">الاختبارات</a> › تدريب مخصص`, "owl-thinking", "اختر ما تريد التدرّب عليه");
   if (!grades.length) { app.innerHTML = x + `<main class="zw"><div class="qz-empty"><img src="${IMG("owl-thinking")}" alt=""><h3>لم تُنشر أسئلة في البنك بعد</h3><p>سيظهر المولّد عند نشر أول أسئلة.</p><a class="zbtn zb2" href="#">كل الاختبارات</a></div></main>`; return; }
   const opt = (a, cur) => a.map(([v, l]) => `<option value="${esc(v)}"${String(v) === String(cur) ? " selected" : ""}>${esc(l)}</option>`).join("");
   x += `<main class="zw"><form class="qz-gen" id="gf"><label><span>الصف</span><select id="gg">${opt(grades.map((n) => ["g" + n, LV[LVI["g" + n]][1]]), "g" + g)}</select></label><label><span>المادة</span><select id="gs"></select></label><label><span>الوحدة</span><select id="gu"></select></label><label><span>الدرس</span><select id="gl"></select></label><label><span>عدد الأسئلة</span><select id="gn"></select></label><label><span>المستوى</span><select id="gd"></select></label><p class="qz-note" id="gi" style="margin:0"></p><button type="submit" class="qp-btn pri" id="gb" style="min-height:54px">ابدأ التدريب</button></form></main>`;
@@ -383,7 +383,7 @@ function intro(q) {
     ? [young(q.lv) ? "زوزو يقرأ لك كل سؤال، ويمكنك سماعه مرة أخرى من زر السماعة." : "اقرأ السؤال، ويمكنك سماعه من زر السماعة.", "اختر الإجابة، وسيخبرك زوزو إن كانت صحيحة ويشرح لك.", "لا يوجد وقت، خذ وقتك."]
     : ["أجب عن الأسئلة بالترتيب، ويمكنك الرجوع لأي سؤال.", "في النهاية تراجع إجاباتك قبل التسليم.", "بعد التسليم ترى النتيجة وشرح الإجابات."];
   app.innerHTML = `<div class="qp s-${q.subj}"><div class="qp-top"><button type="button" class="qp-x" data-exit aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><div class="qp-tt"><b>${esc(q.title)}</b><small>${esc(S[0])} · ${esc(L[1])}</small></div>${muteBtn()}</div>
-  <div class="qi"><div class="qi-card"><div class="qi-hd"><img class="zz" src="${IMG("owl-welcome")}" alt="زوزو"><div><h1>${esc(q.title)}</h1><p>${esc(K[0])}: ${esc(K[2])}</p></div></div>
+  <div class="qi"><div class="qi-card"><div class="qi-hd"><img class="zz" src="${IMG("owl-welcome")}" alt="بومة زاد"><div><h1>${esc(q.title)}</h1><p>${esc(K[0])}: ${esc(K[2])}</p></div></div>
   <div class="qi-meta"><span class="sj">${esc(S[0])}</span><span>المهارة: ${esc(q.skill || "")}</span><span>${countQ(P.qs.length)}</span><span>${esc(L[1])}</span></div>
   ${q.intro ? `<p style="margin:0;font-size:15px;line-height:1.7">${fmt(q.intro)}</p>` : ""}
   <ul class="qi-ins">${ins.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
@@ -713,7 +713,7 @@ function finish() {
   const pose = pct >= 70 ? "owl-celebrating" : "owl-celebrating";
   const skH = Object.entries(sk).map(([k, v]) => `<div class="qs-skr ${v[0] === v[1] ? "ok" : "rv"}"><span>${esc(k)}</span><small>${v[0] === v[1] ? "أتقنتها" : "تحتاج تدريبًا"} · ${v[0]} من ${v[1]}</small></div>`).join("");
   const rvH = wrong.map((k) => { const q = P.qs[k]; return `<div class="qs-rq"><h4>${k + 1}. ${q.t === "fill" ? fmt(String(q.q).replace(/__+/g, "____")) : fmt(q.q || "")}</h4><div class="ln y">إجابتك: <b>${answerHTML(q, P.ans[k])}</b></div><div class="ln c">الصحيح: ${correctHTML(q)}</div>${q.ex ? `<p>${fmt(q.ex)}</p>` : ""}</div>`; }).join("");
-  const inner = `<div class="qi" style="padding:0"><div class="qi-card"><div class="qs-top"><img class="zz" src="${IMG(pose)}" alt="زوزو"><div class="qs-ring" style="--p:${pct}"><div><b>${s} من ${n}</b><small>إجابات صحيحة</small></div></div><div class="qs-stars" aria-label="${stars} نجوم">${[0, 1, 2].map((k) => `<img src="${IMG("i_star")}" alt="" class="${k < stars ? "" : "off"}">`).join("")}</div><p class="qs-msg">${esc(msg)}</p>${secs != null && P.timer ? `<small style="color:var(--z-ink2);font-weight:700">الوقت: ${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}</small>` : ""}</div></div>
+  const inner = `<div class="qi" style="padding:0"><div class="qi-card"><div class="qs-top"><img class="zz" src="${IMG(pose)}" alt="بومة زاد"><div class="qs-ring" style="--p:${pct}"><div><b>${s} من ${n}</b><small>إجابات صحيحة</small></div></div><div class="qs-stars" aria-label="${stars} نجوم">${[0, 1, 2].map((k) => `<img src="${IMG("i_star")}" alt="" class="${k < stars ? "" : "off"}">`).join("")}</div><p class="qs-msg">${esc(msg)}</p>${secs != null && P.timer ? `<small style="color:var(--z-ink2);font-weight:700">الوقت: ${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}</small>` : ""}</div></div>
   <div class="qi-card"><h2>المهارات</h2><div class="qs-sk">${skH}</div></div>
   ${Object.keys(tp).length ? `<div class="qi-card"><h2>الموضوعات</h2><div class="qs-sk">${Object.entries(tp).map(([k, v]) => `<div class="qs-skr ${v[0] === v[1] ? "ok" : "rv"}"><span>${esc(k)}</span><small>${v[0] === v[1] ? "أتقنته" : "يحتاج مراجعة"} · ${v[0]} من ${v[1]}</small></div>`).join("")}</div></div>` : ""}
   ${wrong.length ? `<div class="qi-card"><h2>أسئلة تحتاج إلى مراجعة</h2><div class="qs-rv">${rvH}</div></div>` : ""}

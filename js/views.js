@@ -135,7 +135,7 @@
         </section>`},a.learnBanner=function(e){return`<section class="wrap gift-promo custom-promo" aria-label="${t(n("تعلّم والعب"))}">
             <a class="gp" href="${a.asset("learn/")}">
                 <span class="gp-art" aria-hidden="true" style="font-size:24px"><img src="${a.asset("images/owl/owl-face.webp")}" alt="" width="48" height="48" decoding="async" style="width:1.3em;height:1.3em;object-fit:contain"></span>
-                <span class="gp-text"><b>${t(n("تعلّم والعب"))}</b><small>${t(n("طفلك يتعلّم الحروف بالصوت واللعب مع البومة زوزو. ٣ حروف مجاناً، والاشتراك الكامل 🔒 قريباً."))}</small></span>
+                <span class="gp-text"><b>${t(n("تعلّم والعب"))}</b><small>${t(n("طفلك يتعلّم الحروف بالصوت واللعب مع بومة زاد. ٣ حروف مجاناً، والاشتراك الكامل 🔒 قريباً."))}</small></span>
                 <span class="gp-go">${t(n("جرّب"))}${a.icon.side}</span>
             </a>
         </section>`},a.giftBanner=function(e){const s=e.cfg.sales;return!s.gift_enabled||s.gift_banner===!1?"":`<section class="wrap gift-promo" aria-label="${t(n("أرسل هدية"))}">
@@ -274,7 +274,7 @@ return`<section class="zm-hero" aria-labelledby="zm-h1"><div class="wrap zm-hg">
 ${S2("books","المكتبة التعليمية","قصص وبطاقات وأنشطة","library/","#FFF4D6","#8A5A00")}
 ${S2("notebook","الملفات التعليمية","أوراق عمل PDF، تطلبها على واتساب","learning-files/","#EFE8FC","#4B2A9A")}
 ${S2("target","الاختبارات والتقييمات","أسئلة قصيرة بالصور والصوت","tests/","#FFE9EF","#A3264B")}
-${S2("owl","تعلّم والعب مع زوزو","حروف وكلمات وأنشطة متدرّجة","learn/","#E4F6ED","#0B6B4A")}
+${S2("owl","تعلّم والعب مع بومة زاد","حروف وكلمات وأنشطة متدرّجة","learn/","#E4F6ED","#0B6B4A")}
 </div>
 <p class="zm-more"><a href="${A("recommend/")}">${X("مقترحات تعليمية لطفلك")}</a> · <a href="${A("about/")}">${X("لماذا زاد؟")}</a></p>
 </div></section>
@@ -302,7 +302,7 @@ a.heroHome=function(e){const s=e.cfg;if(!s.theme.hero_show)return`<h1 class="sr-
                     <span class="lp-owl" aria-hidden="true"><img src="${a.asset("images/owl/owl-face.webp")}" alt="" width="48" height="48" decoding="async" style="width:1.3em;height:1.3em;object-fit:contain"></span>
                     <div class="lp-tx">
                         <span class="lp-tag">${t(n("تطبيق تفاعلي للأطفال"))}</span>
-                        <h2>${t(n("تعلّم والعب مع زوزو"))}</h2>
+                        <h2>${t(n("تعلّم والعب مع بومة زاد"))}</h2>
                         <p>${t(n("٣ حروف مجاناً، والاشتراك الكامل 🔒 قريباً"))}</p>
                     </div>
                 </div>
@@ -572,7 +572,7 @@ a.heroHome=function(e){const s=e.cfg;if(!s.theme.hero_show)return`<h1 class="sr-
             </article>`},a.footerDelivery=function(e){const s=e.cfg,i=String(y(e,"texts.footer_delivery_text")||"").trim();if(i)return i.split(`
 `).filter(Boolean).map(l=>S(e,l));const r=(s.order.delivery||[]).filter(l=>l.enabled).map(l=>`${w(l,"name")} · ${a.deliveryPriceLabel(e,l)}${l.duration?` · ${c.duration(l.duration)}`:""}`),o=a.freeLine(e);return o&&r.push(o),a.paymentGroups(e).forEach((l,d,f)=>{r.push(f.length===1?n("الدفع: {names}",{names:l.names}):n("الدفع في {countries}: {names}",{countries:l.countries.map(p=>w(p,"name")).join(L()),names:l.names}))}),r},a.footer=function(e){const s=e.cfg,A=a.asset,N=n,T=t,wa=c.isValidWhatsapp(s.order.whatsapp)?`<a href="${T(c.waLink(s.order.whatsapp))}" target="_blank" rel="noopener">${T(N("التواصل معنا"))}</a>`:`<a href="${c.url.page("shipping")}">${T(N("التواصل معنا"))}</a>`;return`<div class="wrap foot zf">
 <div class="zf-brand"><img src="${T(A(s.logo_url||c.DEFAULTS.logo_url))}" alt="${T(c.storeName(s))}" width="40" height="40"><div><b>${T(c.storeName(s))}</b><p>${T(N("منصة تعليمية للأطفال من سنة إلى الصف الرابع."))}</p></div></div>
-<nav class="zf-cols" aria-label="${T(N("الأقسام"))}"><div><h3 class="zf-h">${T(N("تعلّم مع زاد"))}</h3><ul><li><a href="${A("free/")}">${T(N("الألعاب المجانية"))}</a></li><li><a href="${A("grades/")}">${T(N("اختر صفك"))}</a></li><li><a href="${A("library/")}">${T(N("المكتبة التعليمية"))}</a></li><li><a href="${A("learning-files/")}">${T(N("الملفات التعليمية"))}</a></li><li><a href="${A("tests/")}">${T(N("الاختبارات والتقييمات"))}</a></li><li><a href="${A("learn/")}">${T(N("تعلّم والعب مع زوزو"))}</a></li></ul></div><div><h3 class="zf-h">${T(N("عن المنصة"))}</h3><ul><li><a href="${A("about/")}">${T(N("عن زاد التعليمية"))}</a></li><li><a href="${A("help/")}">${T(N("المساعدة والملاحظات"))}</a></li><li><a href="${A("updates/")}">${T(N("تحديثات زاد"))}</a></li><li><a href="${c.url.page("privacy")}">${T(N("سياسة الخصوصية"))}</a></li><li><a href="${A("terms/")}">${T(N("شروط الاستخدام"))}</a></li><li>${wa}</li></ul></div></nav>
+<nav class="zf-cols" aria-label="${T(N("الأقسام"))}"><div><h3 class="zf-h">${T(N("تعلّم مع زاد"))}</h3><ul><li><a href="${A("free/")}">${T(N("الألعاب المجانية"))}</a></li><li><a href="${A("grades/")}">${T(N("اختر صفك"))}</a></li><li><a href="${A("library/")}">${T(N("المكتبة التعليمية"))}</a></li><li><a href="${A("learning-files/")}">${T(N("الملفات التعليمية"))}</a></li><li><a href="${A("tests/")}">${T(N("الاختبارات والتقييمات"))}</a></li><li><a href="${A("learn/")}">${T(N("تعلّم والعب مع بومة زاد"))}</a></li></ul></div><div><h3 class="zf-h">${T(N("عن المنصة"))}</h3><ul><li><a href="${A("about/")}">${T(N("عن زاد التعليمية"))}</a></li><li><a href="${A("help/")}">${T(N("المساعدة والملاحظات"))}</a></li><li><a href="${A("updates/")}">${T(N("تحديثات زاد"))}</a></li><li><a href="${c.url.page("privacy")}">${T(N("سياسة الخصوصية"))}</a></li><li><a href="${A("terms/")}">${T(N("شروط الاستخدام"))}</a></li><li>${wa}</li></ul></div></nav>
 <div class="footer-bottom">© ${new Date().getFullYear()} ${T(c.storeName(s))} – ${T(N("جميع الحقوق محفوظة"))}.</div>
 </div>`},a.asset=e=>!e||/^https?:|^data:|^\//i.test(e)?e:c.base()+e,a.brand=function(e){const s=e.cfg,i=s.logo_url||c.DEFAULTS.logo_url,r=!/logo\.png$/.test(i);return`<span class="brand-logo shape-${t(s.logo_shape||"rounded")}${r?" has-photo":""}" id="brandLogo"><img src="${t(a.asset(i))}" alt="" width="44" height="44"></span>
             <span class="brand-name" id="brandName"${s.show_name?"":" hidden"}>${t(c.storeName(s))}</span>`},a.favPage=function(e,s){const i=s.map(o=>e.byId.get(o)).filter(Boolean),r=i.filter(o=>o.is_available!==!1);return`<section class="catalog section fav-page" id="catalog">
