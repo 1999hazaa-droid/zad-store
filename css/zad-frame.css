@@ -311,7 +311,8 @@
 @media(max-width:720px){:root[data-zf=z][data-zx] .ztop nav{display:none}:root[data-zf=z][data-zx] .ztop .zlogo{margin-inline-end:auto}}
 @media(min-width:721px) and (max-width:1100px){:root[data-zf=z][data-zx] .ztop nav a img{display:none}:root[data-zf=z][data-zx] .ztop .zlogo{font-size:0;gap:0}:root[data-zf=z][data-zx] .ztop nav a{padding:6px 8px;font-size:13px}}
 :root[data-zf=z][data-zx] .ztop nav{min-width:0;overflow-x:auto;scrollbar-width:none}
-@media(max-width:400px){:root[data-zf=z][data-zx] .ztop .zlogo{font-size:0;gap:0}}
+/* بعد إزالة زر English: اسم المنصة يظهر بجانب الشعار على الجوال، ويختفي فقط في الشاشات الضيقة جدًا */
+@media(max-width:330px){:root[data-zf=z][data-zx] .ztop .zlogo{font-size:0;gap:0}}
 
 /* ---------- 4.2 الشريط العلوي (صفحات المتجر والرئيسية) ---------- */
 :root[data-zf=s][data-zx] .top .brand-logo{width:34px;height:34px;border-radius:10px;background:#fff}
