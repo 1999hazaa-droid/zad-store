@@ -439,3 +439,9 @@
 :root[data-zx] .zx-morebtn{min-height:44px;padding:0 22px;border:0;border-radius:999px;background:var(--zf-p);color:#fff;font:800 15px var(--zf-font);cursor:pointer;box-shadow:0 3px 0 #43229F}
 :root[data-zx] .zx-morebtn b{font-weight:700;opacity:.85}
 :root[data-zx] .zx-morebtn:focus-visible{outline:3px solid #FFD34D;outline-offset:2px}
+
+/* ---------- 4.12 تعديلات خاصة ببعض الصفحات ---------- */
+/* عن زاد: زر «العودة إلى الصفحة الرئيسية» في الرأس يكرر زر الرجوع والشريط السفلي */
+:root[data-zf=z][data-zx] .zph .ab-back{display:none}
+/* المساعدة: دليل الاستخدام المفصّل مطوي حتى تظهر الأسئلة والملاحظات والتواصل مباشرة */
+:root[data-zf=z][data-zx] .hg details.zx-more{margin-top:10px}
