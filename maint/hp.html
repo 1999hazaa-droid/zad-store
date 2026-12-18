@@ -104,5 +104,5 @@ if (/^#(admin|orders)$/.test(location.hash)) { location.replace(window.ATHR_BASE
 <script src="/zad-store/find/zfind.js?v=12" defer></script>
 <script src="/zad-store/recent/zrecent.js?v=1" defer></script>
 <script src="/zad-store/js/zaccess.js?v=4" defer></script><script src="/zad-store/js/zassist.js?v=4" defer></script><script src="/zad-store/js/zsite.js?v=2" defer></script><script src="/zad-store/js/znotice.js?v=1" defer></script>
-</body>
+<pre id="zdbg" style="white-space:pre-wrap;font:12px monospace;direction:ltr;background:#fff;color:#000"></pre><script>addEventListener("load",function(){setTimeout(function(){var o=[];[".zgc",".zgc-tx",".zgc-tag",".zgc-t",".zgc-d",".zgc-v",".zgc-kid",".zgc-b",".zgc-ov",".zgc-owl"].forEach(function(s){var e=document.querySelector(s);if(!e){o.push(s+" MISSING");return}var r=e.getBoundingClientRect(),c=getComputedStyle(e);o.push("DBG "+s+" t="+Math.round(r.top)+" h="+Math.round(r.height)+" w="+Math.round(r.width)+" pos="+c.position+" disp="+c.display+" m="+c.margin+" ga="+c.gridArea)});o.push("DBG css="+[].map.call(document.querySelectorAll("link[rel=stylesheet]"),function(l){return l.href.split("/").pop()}).join(","));document.getElementById("zdbg").textContent=o.join("\n")},1500)})</script></body>
 </html>
