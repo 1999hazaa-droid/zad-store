@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بومة زاد: الأصول الرسمية | صيانة زاد</title>
+<style>
+body{margin:0;padding:12px;font:14px system-ui,sans-serif;background:#f6f2ff;color:#2a1a5e}
+h1{font-size:20px;margin:0 0 4px}p{margin:0 0 12px;color:#5b4b8a}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.c{background:#fff;border-radius:14px;padding:10px;text-align:center;box-shadow:0 2px 8px #4a22c41a}
+.c img{display:block;margin:0 auto 6px;width:120px;height:120px;object-fit:contain}
+.c code{font-size:11px;direction:ltr;display:block;color:#6b5aa3}
+.dk{background:#4c1d95;color:#fff}.dk code{color:#d9ccff}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.fab{width:56px;height:56px;border-radius:50%;background:#5b34d6;display:grid;place-items:center;box-shadow:0 6px 16px #4a22c455}
+.fab img{width:44px;height:44px;object-fit:contain}
+</style></head><body>
+<!-- أداة صيانة: تعرض بومة زاد الرسمية ونسخها التعبيرية من مجلد images/owl بالأحجام المستخدمة في المنصة. -->
+<h1>بومة زاد: الأصول الرسمية</h1>
+<p>كل صور البومة في المنصة تأتي من مجلد <code>images/owl</code> فقط.</p>
+<div class="g" id="g"></div>
+<div class="row"><div class="fab"><img src="../images/owl/owl-face.webp" alt=""></div>
+<img src="../images/owl/owl-face.webp" alt="" width="40" height="40">
+<img src="../images/owl/owl-face.webp" alt="" width="64" height="64">
+<img src="../images/owl/owl-face.webp" alt="" width="96" height="96">
+<img src="../images/ill/owl.svg" alt="" width="56" height="56"></div>
+<div class="g dk" id="d" style="padding:10px;border-radius:14px"></div>
+<script>
+var N=[["owl-welcome","ترحيب وابتسامة"],["owl-thinking","تفكير"],["owl-explaining","شرح وتعليم"],["owl-celebrating","سعادة واحتفال"],["owl-encouraging","تشجيع"],["owl-waiting","انتظار"],["owl-face","وجه (أيقونة وزر)"]];
+["g","d"].forEach(function(id){document.getElementById(id).innerHTML=N.map(function(x){return '<div class="c'+(id=="d"?" dk":"")+'"><img src="../images/owl/'+x[0]+'.webp" alt=""><b>'+x[1]+'</b><code>'+x[0]+'.webp</code></div>'}).join("")});
+</script></body></html>

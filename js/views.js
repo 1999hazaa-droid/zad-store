@@ -134,7 +134,7 @@
             </a>
         </section>`},a.learnBanner=function(e){return`<section class="wrap gift-promo custom-promo" aria-label="${t(n("تعلّم والعب"))}">
             <a class="gp" href="${a.asset("learn/")}">
-                <span class="gp-art" aria-hidden="true" style="font-size:24px">🦉</span>
+                <span class="gp-art" aria-hidden="true" style="font-size:24px"><img src="${a.asset("images/owl/owl-face.webp")}" alt="" width="48" height="48" decoding="async" style="width:1.3em;height:1.3em;object-fit:contain"></span>
                 <span class="gp-text"><b>${t(n("تعلّم والعب"))}</b><small>${t(n("طفلك يتعلّم الحروف بالصوت واللعب مع البومة زوزو. ٣ حروف مجاناً، والاشتراك الكامل 🔒 قريباً."))}</small></span>
                 <span class="gp-go">${t(n("جرّب"))}${a.icon.side}</span>
             </a>
@@ -243,7 +243,7 @@
             </section>`:""}
             ${a.storeReviews(e)}
             ${a.homeFaq(e)}`},a.bundleCat=e=>(e.categories||[]).find(s=>/حزم|bundle/i.test(s.name||"")||/bundle/i.test(s.slug||"")),a.simpleHome=function(e){const A=a.asset,N=n,T=t;
-const I=(x,w)=>`<img src="${A("images/ill/"+x+".svg")}" alt="" width="${w||56}" height="${w||56}" loading="lazy" decoding="async">`,
+const I=(x,w)=>`<img src="${A(x==="owl"?"images/owl/owl-face.webp":"images/ill/"+x+".svg")}" alt="" width="${w||56}" height="${w||56}" loading="lazy" decoding="async">`,
 X=x=>T(N(x)),
 CH=`<svg class="zm-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>`,
 K=(ic,t1,d,tag,href,bg,ink)=>`<a class="zm-card" href="${A(href)}" style="--bg:${bg};--ink:${ink}"><span class="zm-ic" aria-hidden="true">${I(ic)}</span><span class="zm-tag">${X(tag)}</span><b>${X(t1)}</b><small>${X(d)}</small><span class="zm-go">${X("ادخل")}${CH}</span></a>`,
@@ -299,7 +299,7 @@ a.heroHome=function(e){const s=e.cfg;if(!s.theme.hero_show)return`<h1 class="sr-
         </section>`},a.catTiles=function(e){const s=e.categories.filter(r=>a.printables(e).some(o=>o.category_id===r.id&&o.is_available!==!1)),i=["🎨","🖍️","📚","🎓","👩‍🏫","🎁","📊","🧩"];return`<section class="wrap ct-sec" aria-label="${t(n("تصفح حسب القسم"))}"><div class="ct-row">${s.map((r,o)=>`<button type="button" class="ct c${o%6}" data-home-cat="${t(r.id)}" data-jump><span class="ct-e">${i[o%i.length]}</span><b>${t(a.cname(r))}</b></button>`).join("")}</div></section>`},a.learnPromo=function(e){const s=e.products.filter(r=>a.isLearn(r)&&r.is_available!==!1).sort((r,o)=>Number(r.price)-Number(o.price)),i=r=>/year|سنة/.test(r.slug+r.name)?n("سنة"):/3/.test(r.slug+r.name)?n("٣ أشهر"):n("شهر");return`<section class="wrap lp-sec" id="learn" aria-label="${t(n("تعلّم والعب"))}">
             <div class="lp">
                 <div class="lp-top">
-                    <span class="lp-owl" aria-hidden="true">🦉</span>
+                    <span class="lp-owl" aria-hidden="true"><img src="${a.asset("images/owl/owl-face.webp")}" alt="" width="48" height="48" decoding="async" style="width:1.3em;height:1.3em;object-fit:contain"></span>
                     <div class="lp-tx">
                         <span class="lp-tag">${t(n("تطبيق تفاعلي للأطفال"))}</span>
                         <h2>${t(n("تعلّم والعب مع زوزو"))}</h2>

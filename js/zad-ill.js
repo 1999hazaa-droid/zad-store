@@ -11,7 +11,7 @@ function fix(n){
   var out=document.createDocumentFragment(),last=0,m,hit=0;
   while((m=RE.exec(t))){var k=M[m[0]]||M[key(m[0])];if(!k)continue;hit=1;
     if(m.index>last)out.appendChild(document.createTextNode(t.slice(last,m.index)));
-    var i=document.createElement("img");i.className="zem";i.src=B+k+".svg";i.alt="";i.setAttribute("aria-hidden","true");i.decoding="async";out.appendChild(i);last=m.index+m[0].length}
+    var i=document.createElement("img");i.className="zem";i.src=k==="owl"?B.replace(/ill\/$/,"owl/owl-face.webp"):B+k+".svg";i.alt="";i.setAttribute("aria-hidden","true");i.decoding="async";out.appendChild(i);last=m.index+m[0].length}
   RE.lastIndex=0;if(!hit)return;
   if(last<t.length)out.appendChild(document.createTextNode(t.slice(last)));p.replaceChild(out,n)}
 function walk(r){var w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT,null),a=[],n;while((n=w.nextNode()))a.push(n);a.forEach(fix)}

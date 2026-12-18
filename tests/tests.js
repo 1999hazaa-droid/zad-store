@@ -10,7 +10,7 @@ const KEY = W.ATHR_SUPABASE_PUBLISHABLE_KEY || "sb_publishable_BX7sdXrDSCMBBJVPG
 const $ = (s, r) => (r || D).querySelector(s);
 const $$ = (s, r) => Array.from((r || D).querySelectorAll(s));
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const IMG = (n) => ROOT + "images/zad/" + n + ".webp";
+const IMG = (n) => ROOT + (n.startsWith("owl-") ? "images/owl/" : "images/zad/") + n + ".webp";
 const app = $("#app");
 
 /* ---------- التصنيفات ---------- */
@@ -217,7 +217,7 @@ function seedOf(s) { let h = 0; for (const c of String(s)) h = (h * 31 + c.charC
 function confirmDlg(title, text, yes, no) {
   return new Promise((res) => {
     const d = D.createElement("div"); d.className = "qz-dlg"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true");
-    d.innerHTML = `<div><img src="${IMG("zozo-help")}" alt="" width="80" style="margin:auto"><h2>${esc(title)}</h2><p>${esc(text)}</p><div class="row"><button type="button" class="qp-btn pri" data-y>${esc(yes)}</button><button type="button" class="qp-btn sec" data-n>${esc(no)}</button></div></div>`;
+    d.innerHTML = `<div><img src="${IMG("owl-encouraging")}" alt="" width="80" style="margin:auto"><h2>${esc(title)}</h2><p>${esc(text)}</p><div class="row"><button type="button" class="qp-btn pri" data-y>${esc(yes)}</button><button type="button" class="qp-btn sec" data-n>${esc(no)}</button></div></div>`;
     D.body.appendChild(d); $("[data-n]", d).focus();
     const done = (v) => { d.remove(); res(v); };
     $("[data-y]", d).onclick = () => done(true); $("[data-n]", d).onclick = () => done(false);
@@ -234,7 +234,7 @@ function kidsBar() {
   return `<div class="qz-kids" role="group" aria-label="من يختبر الآن؟"><b>من يختبر الآن؟</b>${ids.map((id) => { const k = kidLoad(id); return `<button type="button" class="qz-kid" data-kid="${esc(id)}" aria-pressed="${id === KID.id}"><img src="${ROOT}games/chars/${esc(k.ch)}-160.png" alt="">${esc(k.n || id)}</button>`; }).join("")}<small>النتائج تُحفظ في ملف الطفل على هذا الجهاز وتظهر في لوحة ولي الأمر فقط.</small></div>`;
 }
 function hero(h1, p, bc, pose, bubble) {
-  return `<section class="qz-hero" style="background:linear-gradient(135deg,#351078,#5427D5 55%,#7045E8)"><div class="zw"><div>${bc ? `<div class="zbc">${bc}</div>` : ""}<h1>${h1}</h1><p>${p}</p></div><div class="qz-zz">${bubble ? `<span class="qz-say">${esc(bubble)}</span>` : ""}<img src="${IMG(pose || "zozo-welcome")}" alt="زوزو" width="110" height="115"></div></div></section>`;
+  return `<section class="qz-hero" style="background:linear-gradient(135deg,#351078,#5427D5 55%,#7045E8)"><div class="zw"><div>${bc ? `<div class="zbc">${bc}</div>` : ""}<h1>${h1}</h1><p>${p}</p></div><div class="qz-zz">${bubble ? `<span class="qz-say">${esc(bubble)}</span>` : ""}<img src="${IMG(pose || "owl-welcome")}" alt="زوزو" width="110" height="115"></div></div></section>`;
 }
 /* ---------- بنك الأسئلة (بيانات تصنيف فقط، للمولّد) ---------- */
 let BANK = [];
@@ -252,7 +252,7 @@ function home() {
   const me = kidStage(KID.k), list = LIST || [];
   const cnt = (lv) => list.filter((q) => q.lv === lv).length;
   const name = KID.k ? (KID.k.n || KID.id) : "";
-  let h = hero("الاختبارات وبنوك الأسئلة", "اختبارات قصيرة وممتعة مع زوزو لتعرف ماذا تعلّمت، بدون وقت ضاغط.", `<a href="../">الرئيسية</a> › الاختبارات`, "zozo-welcome", name ? `أهلًا ${name}! هيا نختبر معلوماتنا` : "أهلًا! أنا زوزو، سأرافقك في الاختبار");
+  let h = hero("الاختبارات وبنوك الأسئلة", "اختبارات قصيرة وممتعة مع زوزو لتعرف ماذا تعلّمت، بدون وقت ضاغط.", `<a href="../">الرئيسية</a> › الاختبارات`, "owl-welcome", name ? `أهلًا ${name}! هيا نختبر معلوماتنا` : "أهلًا! أنا زوزو، سأرافقك في الاختبار");
   h += `<main class="zw">${kidsBar()}<section class="qz-sec" style="margin-top:6px"><h2>اختر العمر أو الصف</h2><p>داخل كل فئة: المواد الدراسية بمستوياتها، ويمكنك التصفية بالفصل والوحدة والدرس.</p><div class="qz-lvs">`;
   LV.forEach((l) => { const n = cnt(l[0]), g = gradeOf(l[0]), b = g ? BANK.filter((x) => x.grade === g).length : 0; if (n || b) h += `<button type="button" class="qz-lv${l[0] === me ? " me" : ""}" data-go="#lv=${l[0]}"><img src="${IMG(l[2])}" alt="">${esc(l[1])}<small>${n ? n + " اختبارًا" : "تدريب مخصص"}</small></button>`; });
   h += `</div></section>`;
@@ -288,7 +288,7 @@ function browse(h) {
   const base = all.filter((q) => (!f.lv || q.lv === f.lv) && (!f.sj || q.subj === f.sj));
   const list = base.filter((q) => (!f.sem || String(q.sem) === f.sem) && (!f.un || q.unit === f.un) && (!f.ls || q.lesson === f.ls) && (!f.sc || scopeOf(q) === f.sc));
   const title = (L ? "اختبارات " + L[1] : "كل الاختبارات") + (f.sj ? " · " + SUBJ[f.sj][0] : "") + (f.sc ? " · " + SCOPE[f.sc] : "");
-  let x = hero(L ? `<img src="${IMG(L[2])}" alt="" width="44" height="44" style="vertical-align:-10px"> ${esc(title)}` : esc(title), `${list.length} اختبارًا مطابقًا. ابدأ بالبسيط ثم التدريبي ثم الشامل.`, `<a href="../">الرئيسية</a> › <a href="#">الاختبارات</a> › ${esc(title)}`, "zozo-cheer", L && young(f.lv) ? "اضغط على الاختبار وسأقرأ لك الأسئلة" : "اختر المادة وابدأ بالتقييم البسيط");
+  let x = hero(L ? `<img src="${IMG(L[2])}" alt="" width="44" height="44" style="vertical-align:-10px"> ${esc(title)}` : esc(title), `${list.length} اختبارًا مطابقًا. ابدأ بالبسيط ثم التدريبي ثم الشامل.`, `<a href="../">الرئيسية</a> › <a href="#">الاختبارات</a> › ${esc(title)}`, "owl-celebrating", L && young(f.lv) ? "اضغط على الاختبار وسأقرأ لك الأسئلة" : "اختر المادة وابدأ بالتقييم البسيط");
   x += `<main class="zw">${kidsBar()}<section class="qz-filt">`;
   if (!f.lv) x += chipRow("الصف", LV.filter((l) => all.some((q) => q.lv === l[0])).map((l) => [l[0], l[1]]), f.lv, mk("lv"), "الكل");
   x += chipRow("المادة", SUBJ_ORDER.filter((s) => base.some((q) => q.subj === s) || all.some((q) => q.subj === s && (!f.lv || q.lv === f.lv))).map((s) => [s, SUBJ[s][0]]), f.sj, mk("sj"), "الكل");
@@ -301,8 +301,8 @@ function browse(h) {
   x += chipRow("النوع", SCOPE_ORDER.filter((s) => base.some((q) => scopeOf(q) === s)).map((s) => [s, SCOPE[s]]), f.sc, mk("sc"), "الكل");
   x += `</section>`;
   const g = gradeOf(f.lv);
-  if (g && BANK.some((b) => b.grade === g && (!f.sj || b.subj === f.sj))) x += `<div class="qz-genbar"><img src="${IMG("zozo-think")}" alt=""><span><b>تريد تدريبًا مختلفًا؟</b><small>اختر عدد الأسئلة والمستوى من بنك الأسئلة.</small></span><button type="button" class="zbtn zb2" data-go="${hq({ gen: 1, lv: f.lv, sj: f.sj })}">تدريب مخصص</button></div>`;
-  if (!list.length) x += `<div class="qz-empty"><img src="${IMG("zozo-think")}" alt=""><h3>لا توجد اختبارات مطابقة بعد</h3><p>جرّب تغيير التصفية أو اختر «الكل».</p></div>`;
+  if (g && BANK.some((b) => b.grade === g && (!f.sj || b.subj === f.sj))) x += `<div class="qz-genbar"><img src="${IMG("owl-thinking")}" alt=""><span><b>تريد تدريبًا مختلفًا؟</b><small>اختر عدد الأسئلة والمستوى من بنك الأسئلة.</small></span><button type="button" class="zbtn zb2" data-go="${hq({ gen: 1, lv: f.lv, sj: f.sj })}">تدريب مخصص</button></div>`;
+  if (!list.length) x += `<div class="qz-empty"><img src="${IMG("owl-thinking")}" alt=""><h3>لا توجد اختبارات مطابقة بعد</h3><p>جرّب تغيير التصفية أو اختر «الكل».</p></div>`;
   SUBJ_ORDER.forEach((s) => {
     const L2 = list.filter((q) => q.subj === s).sort((a, b) => KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind) || (a.sort_order || 0) - (b.sort_order || 0));
     if (!L2.length) return;
@@ -320,8 +320,8 @@ function genPage(h) {
   const lv = h.get("lv") && gradeOf(h.get("lv")) ? h.get("lv") : "", sj = h.get("sj") || "";
   const grades = uniq(BANK.map((b) => b.grade)).sort((a, b) => a - b);
   const g = lv ? gradeOf(lv) : grades[0] || 0;
-  let x = hero("تدريب مخصص", "اختر الصف والمادة وعدد الأسئلة، وزوزو يجهّز لك تدريبًا من بنك الأسئلة.", `<a href="../">الرئيسية</a> › <a href="#">الاختبارات</a> › تدريب مخصص`, "zozo-think", "اختر ما تريد التدرّب عليه");
-  if (!grades.length) { app.innerHTML = x + `<main class="zw"><div class="qz-empty"><img src="${IMG("zozo-think")}" alt=""><h3>لم تُنشر أسئلة في البنك بعد</h3><p>سيظهر المولّد عند نشر أول أسئلة.</p><a class="zbtn zb2" href="#">كل الاختبارات</a></div></main>`; return; }
+  let x = hero("تدريب مخصص", "اختر الصف والمادة وعدد الأسئلة، وزوزو يجهّز لك تدريبًا من بنك الأسئلة.", `<a href="../">الرئيسية</a> › <a href="#">الاختبارات</a> › تدريب مخصص`, "owl-thinking", "اختر ما تريد التدرّب عليه");
+  if (!grades.length) { app.innerHTML = x + `<main class="zw"><div class="qz-empty"><img src="${IMG("owl-thinking")}" alt=""><h3>لم تُنشر أسئلة في البنك بعد</h3><p>سيظهر المولّد عند نشر أول أسئلة.</p><a class="zbtn zb2" href="#">كل الاختبارات</a></div></main>`; return; }
   const opt = (a, cur) => a.map(([v, l]) => `<option value="${esc(v)}"${String(v) === String(cur) ? " selected" : ""}>${esc(l)}</option>`).join("");
   x += `<main class="zw"><form class="qz-gen" id="gf"><label><span>الصف</span><select id="gg">${opt(grades.map((n) => ["g" + n, LV[LVI["g" + n]][1]]), "g" + g)}</select></label><label><span>المادة</span><select id="gs"></select></label><label><span>الوحدة</span><select id="gu"></select></label><label><span>الدرس</span><select id="gl"></select></label><label><span>عدد الأسئلة</span><select id="gn"></select></label><label><span>المستوى</span><select id="gd"></select></label><p class="qz-note" id="gi" style="margin:0"></p><button type="submit" class="qp-btn pri" id="gb" style="min-height:54px">ابدأ التدريب</button></form></main>`;
   app.innerHTML = x; W.scrollTo(0, 0); D.title = "تدريب مخصص | منصة زاد التعليمية";
@@ -367,10 +367,10 @@ const P = { q: null, qs: [], i: 0, mode: "instant", ans: [], lock: [], ok: [], a
 function setPlay(on) { D.documentElement.classList.toggle("qz-on", !!on); if (!on) { clearInterval(P.tick); stopSay(); } }
 async function openQuiz(slug) {
   setPlay(false);
-  app.innerHTML = `<div class="qz-load"><img src="${IMG("zozo-think")}" alt="" width="120"><p>جاري تجهيز الاختبار…</p></div>`;
+  app.innerHTML = `<div class="qz-load"><img src="${IMG("owl-waiting")}" alt="" width="120"><p>جاري تجهيز الاختبار…</p></div>`;
   const q = await loadQuiz(slug);
   if (!q || !q.data || !Array.isArray(q.data.qs) || !q.data.qs.length) {
-    app.innerHTML = `<main class="zw"><div class="qz-empty"><img src="${IMG("zozo-help")}" alt=""><h3>تعذّر فتح الاختبار</h3><p>تأكد من الإنترنت ثم حاول مرة أخرى.</p><a class="zbtn zb2" href="#">كل الاختبارات</a></div></main>`;
+    app.innerHTML = `<main class="zw"><div class="qz-empty"><img src="${IMG("owl-encouraging")}" alt=""><h3>تعذّر فتح الاختبار</h3><p>تأكد من الإنترنت ثم حاول مرة أخرى.</p><a class="zbtn zb2" href="#">كل الاختبارات</a></div></main>`;
     return;
   }
   intro(q);
@@ -383,7 +383,7 @@ function intro(q) {
     ? [young(q.lv) ? "زوزو يقرأ لك كل سؤال، ويمكنك سماعه مرة أخرى من زر السماعة." : "اقرأ السؤال، ويمكنك سماعه من زر السماعة.", "اختر الإجابة، وسيخبرك زوزو إن كانت صحيحة ويشرح لك.", "لا يوجد وقت، خذ وقتك."]
     : ["أجب عن الأسئلة بالترتيب، ويمكنك الرجوع لأي سؤال.", "في النهاية تراجع إجاباتك قبل التسليم.", "بعد التسليم ترى النتيجة وشرح الإجابات."];
   app.innerHTML = `<div class="qp s-${q.subj}"><div class="qp-top"><button type="button" class="qp-x" data-exit aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><div class="qp-tt"><b>${esc(q.title)}</b><small>${esc(S[0])} · ${esc(L[1])}</small></div>${muteBtn()}</div>
-  <div class="qi"><div class="qi-card"><div class="qi-hd"><img class="zz" src="${IMG("zozo-welcome")}" alt="زوزو"><div><h1>${esc(q.title)}</h1><p>${esc(K[0])}: ${esc(K[2])}</p></div></div>
+  <div class="qi"><div class="qi-card"><div class="qi-hd"><img class="zz" src="${IMG("owl-welcome")}" alt="زوزو"><div><h1>${esc(q.title)}</h1><p>${esc(K[0])}: ${esc(K[2])}</p></div></div>
   <div class="qi-meta"><span class="sj">${esc(S[0])}</span><span>المهارة: ${esc(q.skill || "")}</span><span>${countQ(P.qs.length)}</span><span>${esc(L[1])}</span></div>
   ${q.intro ? `<p style="margin:0;font-size:15px;line-height:1.7">${fmt(q.intro)}</p>` : ""}
   <ul class="qi-ins">${ins.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
@@ -410,7 +410,7 @@ function frame(inner, foot) {
 function isAnswered(k) { const a = P.ans[k], q = P.qs[k]; if (a == null) return false; return complete(q, a); }
 function promptHTML(q) {
   const yng = young(P.q.lv), lis = !!q.listen, voice = q.snd || q.say !== "" ;
-  const zz = P.lock[P.i] ? (P.ok[P.i] ? "zozo-cheer" : "zozo-help") : "zozo-think";
+  const zz = P.lock[P.i] ? (P.ok[P.i] ? "owl-celebrating" : "owl-encouraging") : "owl-thinking";
   let h = "";
   if (q.psg && P.q.data.psg && P.q.data.psg[q.psg]) { const g = P.q.data.psg[q.psg]; h += `<div class="qp-psg">${g.t ? `<h3>${esc(g.t)}</h3>` : ""}${fmt(g.x)}${g.snd || !yng ? `<div style="margin-top:6px"><button type="button" class="qp-snd" data-psg aria-label="استمع إلى النص" style="width:40px;height:40px">${SPK}</button></div>` : ""}</div>`; }
   if (lis) {
@@ -446,7 +446,7 @@ function speakQ(q, btn) {
   return say(spoken(t), btn || $("[data-say]"));
 }
 function memo(q) {
-  const inner = `<div class="qp-q"><img class="zz" src="${IMG("zozo-think")}" alt=""><div class="qp-bub"><span class="tx">${esc(q.memoTx || "انظر جيدًا واحفظ الصور، ثم اضغط «حفظتها»")}</span></div></div><div class="qp-memo"><div class="row">${q.memo.map((x) => visual(x, "")).join("")}</div></div>`;
+  const inner = `<div class="qp-q"><img class="zz" src="${IMG("owl-thinking")}" alt=""><div class="qp-bub"><span class="tx">${esc(q.memoTx || "انظر جيدًا واحفظ الصور، ثم اضغط «حفظتها»")}</span></div></div><div class="qp-memo"><div class="row">${q.memo.map((x) => visual(x, "")).join("")}</div></div>`;
   app.innerHTML = frame(inner, `<button type="button" class="qp-btn pri" data-memo>حفظتها! أكمل</button>`);
   if (young(P.q.lv)) say(q.memoTx || "انظر جيدًا واحفظ الصور");
   $("[data-memo]").onclick = () => { memoSeen[P.attempt + P.i] = 1; show(P.i); };
@@ -476,7 +476,7 @@ function commit() {
   tone(P.ok[i] ? "ok" : "no");
   P.ui.reveal(); fbBox();
   $(".qp-foot .in").innerHTML = footHTML(); wireFoot();
-  const zz = $(".qp-q img.zz"); if (zz) zz.src = IMG(P.ok[i] ? "zozo-cheer" : "zozo-help");
+  const zz = $(".qp-q img.zz"); if (zz) zz.src = IMG(P.ok[i] ? "owl-celebrating" : "owl-encouraging");
   const b = $$(".qp-bar i")[i]; b && b.classList.add("d");
   if (young(P.q.lv)) say(P.ok[i] ? PRAISE[Math.floor(Math.random() * PRAISE.length)] : "لا بأس، لنتعلّم معًا");
   setTimeout(() => { const f = $("#qfb"); f && f.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 60);
@@ -484,7 +484,7 @@ function commit() {
 const PRAISE = ["أحسنت!", "رائع!", "ممتاز!", "برافو!", "جميل جدًا!"];
 function fbBox() {
   const i = P.i, q = P.qs[i], ok = P.ok[i], f = $("#qfb"); if (!f) return;
-  f.innerHTML = `<div class="qp-fb ${ok ? "ok" : "no"}"><img src="${IMG(ok ? "zozo-cheer" : "zozo-help")}" alt=""><div><b>${ok ? PRAISE[i % PRAISE.length] : "لا بأس! لنتعلّم معًا"}</b>${!ok ? `<p>الإجابة الصحيحة: ${correctHTML(q)}</p>` : ""}${q.ex ? `<p>${fmt(q.ex)}</p>` : ""}</div></div>`;
+  f.innerHTML = `<div class="qp-fb ${ok ? "ok" : "no"}"><img src="${IMG(ok ? "owl-celebrating" : "owl-encouraging")}" alt=""><div><b>${ok ? PRAISE[i % PRAISE.length] : "لا بأس! لنتعلّم معًا"}</b>${!ok ? `<p>الإجابة الصحيحة: ${correctHTML(q)}</p>` : ""}${q.ex ? `<p>${fmt(q.ex)}</p>` : ""}</div></div>`;
 }
 function next() {
   if (P.mode === "instant") { if (!P.lock[P.i]) return; if (P.i < P.qs.length - 1) show(P.i + 1); else finish(); return; }
@@ -493,7 +493,7 @@ function next() {
 function review() {
   stopSay();
   const n = P.qs.length, left = P.qs.map((_, k) => k).filter((k) => !isAnswered(k));
-  const inner = `<div class="qi" style="padding:0"><div class="qi-card"><div class="qi-hd"><img class="zz" src="${IMG("zozo-think")}" alt=""><div><h1>راجع إجاباتك</h1><p>${left.length ? `بقي ${countQ(left.length)} بدون إجابة. اضغط على الرقم للرجوع إليه.` : "أجبت عن كل الأسئلة. يمكنك الرجوع لأي سؤال قبل التسليم."}</p></div></div>
+  const inner = `<div class="qi" style="padding:0"><div class="qi-card"><div class="qi-hd"><img class="zz" src="${IMG("owl-thinking")}" alt=""><div><h1>راجع إجاباتك</h1><p>${left.length ? `بقي ${countQ(left.length)} بدون إجابة. اضغط على الرقم للرجوع إليه.` : "أجبت عن كل الأسئلة. يمكنك الرجوع لأي سؤال قبل التسليم."}</p></div></div>
   <div class="qr-grid">${P.qs.map((_, k) => `<button type="button" class="${isAnswered(k) ? "d" : ""}" data-goq="${k}" aria-label="السؤال ${k + 1}${isAnswered(k) ? " (أُجيب)" : " (بدون إجابة)"}">${k + 1}</button>`).join("")}</div></div></div>`;
   P.i = n - 1;
   app.innerHTML = frame(inner, `<button type="button" class="qp-btn sec" data-goq="${n - 1}">رجوع</button><button type="button" class="qp-btn sun" data-submit>تسليم الاختبار</button>`);
@@ -710,7 +710,7 @@ function finish() {
   tone("end");
   const stars = pct >= 90 ? 3 : pct >= 60 ? 2 : pct >= 30 ? 1 : 0;
   const msg = pct >= 90 ? "ممتاز! أتقنت هذه المهارات" : pct >= 70 ? "أحسنت! أنت تتقدّم" : pct >= 50 ? "أحسنت المحاولة، واصل التدريب" : "بداية جيدة! لنتدرّب معًا ثم نحاول مرة أخرى";
-  const pose = pct >= 70 ? "zozo-win" : "zozo-cheer";
+  const pose = pct >= 70 ? "owl-celebrating" : "owl-celebrating";
   const skH = Object.entries(sk).map(([k, v]) => `<div class="qs-skr ${v[0] === v[1] ? "ok" : "rv"}"><span>${esc(k)}</span><small>${v[0] === v[1] ? "أتقنتها" : "تحتاج تدريبًا"} · ${v[0]} من ${v[1]}</small></div>`).join("");
   const rvH = wrong.map((k) => { const q = P.qs[k]; return `<div class="qs-rq"><h4>${k + 1}. ${q.t === "fill" ? fmt(String(q.q).replace(/__+/g, "____")) : fmt(q.q || "")}</h4><div class="ln y">إجابتك: <b>${answerHTML(q, P.ans[k])}</b></div><div class="ln c">الصحيح: ${correctHTML(q)}</div>${q.ex ? `<p>${fmt(q.ex)}</p>` : ""}</div>`; }).join("");
   const inner = `<div class="qi" style="padding:0"><div class="qi-card"><div class="qs-top"><img class="zz" src="${IMG(pose)}" alt="زوزو"><div class="qs-ring" style="--p:${pct}"><div><b>${s} من ${n}</b><small>إجابات صحيحة</small></div></div><div class="qs-stars" aria-label="${stars} نجوم">${[0, 1, 2].map((k) => `<img src="${IMG("i_star")}" alt="" class="${k < stars ? "" : "off"}">`).join("")}</div><p class="qs-msg">${esc(msg)}</p>${secs != null && P.timer ? `<small style="color:var(--z-ink2);font-weight:700">الوقت: ${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}</small>` : ""}</div></div>
@@ -787,6 +787,6 @@ D.addEventListener("click", (e) => { const b = e.target.closest("button,[role=bu
 
 /* ---------- البداية ---------- */
 kidBoot();
-Promise.all([loadList(), loadBank()]).then(() => route()).catch(() => { app.innerHTML = `<main class="zw"><div class="qz-empty"><img src="${IMG("zozo-help")}" alt=""><h3>تعذّر تحميل الاختبارات</h3><p>تأكد من اتصالك بالإنترنت ثم أعد المحاولة.</p><button type="button" class="zbtn zb2" onclick="location.reload()">إعادة المحاولة</button></div></main>`; });
+Promise.all([loadList(), loadBank()]).then(() => route()).catch(() => { app.innerHTML = `<main class="zw"><div class="qz-empty"><img src="${IMG("owl-encouraging")}" alt=""><h3>تعذّر تحميل الاختبارات</h3><p>تأكد من اتصالك بالإنترنت ثم أعد المحاولة.</p><button type="button" class="zbtn zb2" onclick="location.reload()">إعادة المحاولة</button></div></main>`; });
 W.__qz = { P, check, complete, show, review, finish, results: () => results(), KID };
 })();

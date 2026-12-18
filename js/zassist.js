@@ -203,9 +203,9 @@
   var UI = { btn: null, panel: null, log: null, inp: null, send: null, open: false, min: false, started: false, talked: false, ready: "idle", menuOpen: false };
   /* صور المساعد كلها من هنا فقط: لتبديل شخصية البومة يكفي تغيير هذه المسارات */
   var ASSET = {
-    fab: BASE + "images/ill/owl.svg",     /* زر فتح المساعد العائم */
-    hello: BASE + "images/ill/owl.svg",   /* شاشة الترحيب */
-    avatar: BASE + "images/ill/owl.svg",  /* بجانب ردود المساعد */
+    fab: BASE + "images/owl/owl-face.webp",     /* زر فتح المساعد العائم */
+    hello: BASE + "images/owl/owl-welcome.webp",   /* شاشة الترحيب */
+    avatar: BASE + "images/owl/owl-face.webp",  /* بجانب ردود المساعد */
     logo: BASE + "images/logo-zad-s.png"  /* رأس النافذة: شعار زاد الرسمي */
   };
   var LEVELS = [

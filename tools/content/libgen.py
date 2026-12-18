@@ -4,7 +4,7 @@ import sys, os, random, json, html, subprocess, shutil
 from fractions import Fraction
 from decimal import Decimal
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-OWL = 'file://' + ROOT + '/images/zad/zozo-think.webp'
+OWL = 'file://' + ROOT + '/images/owl/owl-welcome.webp'
 LOGO = 'file://' + ROOT + '/images/logo-zad-s.png'
 FONT = 'file://' + ROOT + '/fonts/'
 E = html.escape

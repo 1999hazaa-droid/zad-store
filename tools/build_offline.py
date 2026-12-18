@@ -39,6 +39,9 @@ add("emo.js", "core")
 ZD = os.path.join(G, "..", "images", "zad")
 for f in sorted(os.listdir(ZD)):
     if f.endswith((".svg", ".webp")): add("../images/zad/" + f, "core")
+OW = os.path.join(G, "..", "images", "owl")
+for f in sorted(os.listdir(OW)):
+    if f.endswith(".webp"): add("../images/owl/" + f, "core")
 ZH = os.path.join(ZD, "h")
 for f in sorted(os.listdir(ZH)):
     if f.endswith((".webp", ".png")): add("../images/zad/h/" + f, "core")
