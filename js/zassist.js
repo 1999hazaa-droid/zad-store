@@ -2,9 +2,11 @@
    ما هو: محرك بحث وإرشاد يعمل على جهاز الزائر ويعتمد على بيانات الموقع الحالية (ملفات، ألعاب، قصص، أنشطة، اختبارات، مسارات، الأسئلة الشائعة).
    ما ليس هو: ليس نموذج ذكاء اصطناعي توليديًا، ولا يتصل بأي خدمة ذكاء اصطناعي. لا يُرسَل نص المحادثة إلى أي خادم، ولا يُحفظ.
    لا يكتب في قاعدة البيانات ولا يغيّر شيئًا، ولا يخترع محتوى: كل رابط يخرج من بيانات موجودة أو من صفحات الموقع المعروفة. */
+/* معاينة بومة زاد الجديدة: ?zas3=1 يفعّلها في هذا الجهاز، ?zas3=0 يلغيها */
+(function () { try { var q = location.search; if (/[?&]zas3=1/.test(q)) localStorage.setItem("zad-zas3", "1"); if (/[?&]zas3=0/.test(q)) localStorage.removeItem("zad-zas3"); if (localStorage.getItem("zad-zas3") === "1" && !window.__zasSkip) { window.__zasSkip = 1; var s = document.createElement("script"); s.src = document.currentScript.src.replace(/zassist\.js(\?.*)?$/, "zassist-next.js?v=" + Date.now()); document.head.appendChild(s); } } catch (e) { /* */ } })();
 (function () {
   "use strict";
-  if (window.ZASSIST) return;
+  if (window.ZASSIST || window.__zasSkip) return;
   var D = document, H = D.documentElement;
   var BASE = "/zad-store/";
   try { BASE = new URL(D.currentScript.src).pathname.replace(/js\/zassist\.js$/, ""); } catch (e) { /* */ }
