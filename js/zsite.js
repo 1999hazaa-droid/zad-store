@@ -131,7 +131,7 @@ var SECSEL = { find: ".zfwrap", recent: ".zrwrap", quick: "#zs-quick", grades: "
 function mkSec(id, cls, inner_) { var s = D.createElement("section"); s.id = id; s.className = "zm-sec " + cls; var w = D.createElement("div"); w.className = "wrap"; s.appendChild(w); w.appendChild(inner_); return s; }
 function home(s) {
   var v = q("#view"); if (!v || v.dataset.route !== "home" || v.dataset.lib) return;
-  var h = isObj(s.home) ? s.home : {}, hero = q(".zm-hero", v);
+  var h = isObj(s.home) ? s.home : {}, hero = q(".zm-hero", v), top = q(".zm-top", v); /* بطاقة الألعاب في أعلى الرئيسية تبقى أولًا */
   if (hero) {
     var kk = q(".zm-kick", hero), k = str(h.kick, 80); if (kk && k) { var tn = kk.lastChild; if (tn && tn.nodeType === 3) { if (tn.nodeValue !== k) tn.nodeValue = k; } }
     var h1 = q("h1", hero), t = str(h.title, 90), hl = str(h.hl, 40);
@@ -159,8 +159,8 @@ function home(s) {
   list.forEach(function (x) { if (isObj(x) && SECSEL[x.id] && !seen[x.id]) { seen[x.id] = 1; order.push({ id: x.id, show: x.show !== false }); } });
   if (order.length || ql.length || fl.length) {
     ["find", "recent", "quick", "grades", "subjects", "recs", "sections", "next", "featured", "why"].forEach(function (id) { if (!seen[id]) order.push({ id: id, show: true }); });
-    var ref = hero ? hero.nextSibling : v.firstChild;
-    order.forEach(function (x) { var el = q(SECSEL[x.id], v); if (!el) return; if (x.show) el.removeAttribute("data-zs-off"); else el.setAttribute("data-zs-off", "1"); if (el !== ref) v.insertBefore(el, ref); else ref = ref.nextSibling; });
+    var ref = hero ? hero.nextSibling : top ? top.nextSibling : v.firstChild;
+    order.forEach(function (x) { var el = q(SECSEL[x.id], v); if (!el) return; if (x.show) el.removeAttribute("data-zs-off"); else el.setAttribute("data-zs-off", "1"); if (el === top) return; if (el !== ref) v.insertBefore(el, ref); else ref = ref.nextSibling; });
   }
 }
 function edu(s) {
@@ -177,7 +177,7 @@ function edu(s) {
 function perf(s) {
   var p = isObj(s.perf) ? s.perf : {};
   if (p.lazy === false) return;
-  qa("img:not([loading])").forEach(function (i) { if (i.closest("header,.ztop,.top-row") || i.getAttribute("fetchpriority") === "high" || i.closest(".zm-hero")) return; i.setAttribute("loading", "lazy"); if (!i.getAttribute("decoding")) i.setAttribute("decoding", "async"); });
+  qa("img:not([loading])").forEach(function (i) { if (i.closest("header,.ztop,.top-row") || i.getAttribute("fetchpriority") === "high" || i.closest(".zm-hero,.zm-top")) return; i.setAttribute("loading", "lazy"); if (!i.getAttribute("decoding")) i.setAttribute("decoding", "async"); });
 }
 
 function applyAll() {
