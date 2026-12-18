@@ -36,6 +36,8 @@
       ".za-vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;padding:0}";
     (D.head || H).appendChild(z);
   }
+  /* المنصة بالعربية فقط: نحذف اختيار اللغة القديم المحفوظ في المتصفح */
+  try { localStorage.removeItem("zad-lang"); localStorage.removeItem("huroof_lang"); } catch (e) { /* */ }
   var EN = function () { return H.lang === "en"; };
   var T = {
     ar: { name: "سهولة الوصول", size: "حجم النص", inc: "تكبير النص", dec: "تصغير النص", rst: "إعادة الحجم الافتراضي", hc: "تباين مرتفع", rm: "تقليل الحركة", on: "مفعّل", off: "متوقف", reset: "إعادة ضبط كل الإعدادات", close: "إغلاق", skip: "انتقل إلى المحتوى", note: "تُحفظ إعداداتك على هذا الجهاز فقط.", sz: "حجم النص الآن ", max: "وصلت إلى أكبر حجم", min: "وصلت إلى أصغر حجم", done: "أُعيدت الإعدادات الافتراضية" },

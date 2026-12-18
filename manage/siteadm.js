@@ -161,7 +161,7 @@ function pGeneral() {
   <label class="f"><span>الشعار (من صور الموقع الموجودة)</span></label>${radios("g_logo", [["", "الحالي"]].concat(ASSETS.logos.map((l) => [l, `<img src="../${esc(l)}" alt="" height="48">`])), v.logo)}
   <label class="f"><span>أيقونة الموقع (favicon)</span></label>${radios("g_icon", [["", "الحالية"]].concat(ASSETS.icons.map((l) => [l, `<img src="../${esc(l)}" alt="" height="40">`])), v.icon)}
   <label class="f"><span>حقوق النشر أسفل الصفحات التي فيها تذييل (استخدم {year} للسنة)</span><input type="text" id="g_copy" maxlength="200" placeholder="© {year} منصة زاد التعليمية – جميع الحقوق محفوظة." value="${esc(v.copy || "")}"></label>
-  <label class="f"><span>اللغة</span></label><p class="mut">لغة الموقع الأساسية: العربية (من اليمين إلى اليسار) ولا تُستبدل. الموقع لا يدعم لغات أخرى كاملة.</p>${sw("g_en", "إظهار زر التبديل إلى English في الصفحة الرئيسية", v.en_switch !== false)}</div>
+  <label class="f"><span>اللغة</span></label><p class="mut">لغة الموقع الأساسية: العربية (من اليمين إلى اليسار) ولا تُستبدل. المنصة بالعربية فقط.</p></div>
   <div class="card"><h3>روابط التواصل المعتمدة</h3><p class="mut">https فقط ومن منصات معتمدة: ${SOC.map((s) => s[1]).join("، ")}. تظهر في تذييل الصفحات التي تحتوي تذييلًا (الرئيسية).</p><div id="g_soc">${soc.map((s, i) => socRow(s, i)).join("")}</div><button class="btn g mini" id="g_add"${soc.length >= 8 ? " disabled" : ""}>+ رابط</button></div>${actions("general")}`;
   const sync = () => { $$(".g_s", M).forEach((r) => { r.querySelector("[data-rm]").onclick = () => { DRAFT.general = collectGeneral(); DRAFT.general.social.splice(Number(r.dataset.i), 1); paint(); }; }); };
   sync(); $("#g_add", M).onclick = () => { DRAFT.general = collectGeneral(); DRAFT.general.social.push({ label: "", url: "https://" }); paint(); };
@@ -173,7 +173,6 @@ function collectGeneral() {
   const o = {}; const t = (k, id) => { const x = val(id); if (x) o[k] = x; };
   t("name", "g_name"); t("short", "g_short"); t("desc", "g_desc"); t("copy", "g_copy");
   const lg = rv("g_logo"), ic = rv("g_icon"); if (lg) o.logo = lg; if (ic) o.icon = ic;
-  if (!$("#g_en", M).checked) o.en_switch = false;
   o.social = $$(".g_s", M).map((r) => ({ label: r.querySelector(".gs_l").value.trim(), url: r.querySelector(".gs_u").value.trim() })).filter((s) => s.label || (s.url && s.url !== "https://"));
   return o;
 }
