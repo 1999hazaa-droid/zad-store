@@ -253,7 +253,7 @@ return`<section class="zm-hero" aria-labelledby="zm-h1"><div class="wrap zm-hg">
 <h1 id="zm-h1">${X("مرحبًا بك في عالم")} <em>${X("زاد!")}</em></h1>
 <p class="zm-lead">${X("تعلّم، العب، واكتشف عالم المعرفة")}</p>
 <p class="zm-sub">${X("ألعاب تعليمية مجانية، وأنشطة ممتعة، وملفات جاهزة للطباعة… كلها في مكان واحد.")}</p>
-<div class="zm-cta"><a class="zm-btn2" href="${A("games/#start")}">${X("الألعاب المجانية")}</a><a class="zm-btn3" href="${A("library/")}">${X("المكتبة التعليمية")}</a></div></div>
+<div class="zm-cta"><a class="zm-btn2" href="${A("games/#start")}">${X("الألعاب المجانية")}</a><a class="zm-btn3" href="${A("learning-files/")}">${X("ملفات للطباعة")}</a></div></div>
 <div class="zm-hv" aria-hidden="true"><span class="zm-circ"></span>
 <img class="zm-kid k1" src="${A("games/chars/poses/boy-welcome-320.png")}" alt="" width="168" height="320" decoding="async" fetchpriority="high">
 <img class="zm-kid k2" src="${A("games/chars/poses/girl1-welcome-320.png")}" alt="" width="161" height="320" decoding="async" fetchpriority="high">
@@ -261,6 +261,7 @@ return`<section class="zm-hero" aria-labelledby="zm-h1"><div class="wrap zm-hg">
 <img class="zm-spk s1" src="${A("images/ill/sparkle.svg")}" alt="" width="26" height="26"><img class="zm-spk s2" src="${A("images/ill/sparkle.svg")}" alt="" width="18" height="18"><span class="zm-dot d1"></span><span class="zm-dot d2"></span>
 <svg class="zm-sq" viewBox="0 0 60 30"><path d="M2 20C8 4 14 4 18 16S28 28 32 14 42 2 46 14 54 26 58 10"/></svg></div>
 </div></section>
+<section class="zm-sec" id="printables" aria-labelledby="zm-pr"><div class="wrap"><div class="zm-head"><h2 id="zm-pr">${X("ملفات")} <em>${X("جاهزة للطباعة")}</em></h2><p>${X("أوراق عمل وتلوين وكتب أنشطة لكل صف بصيغة PDF. اطلب على واتساب، وبعد تأكيد الدفع تصلك الملفات في نفس المحادثة خلال ساعات.")}</p></div><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="zm-btn" data-native href="${A("learning-files/")}" style="display:inline-flex;align-items:center;min-height:48px;padding:10px 24px;font-size:16px">${X("تصفّح الملفات")}</a><a class="zm-btn" href="https://wa.me/96877058066?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D9%85%D9%84%D9%81%D8%A7%D8%AA%20%D9%85%D9%86%20%D9%85%D9%86%D8%B5%D8%A9%20%D8%B2%D8%A7%D8%AF" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:48px;padding:10px 24px;font-size:16px;background:#5B34D6;color:#fff;box-shadow:none">${X("اطلب عبر واتساب")}</a></div></div></section>
 <section class="zm-sec zfwrap zfhome" aria-labelledby="zm-find"><div class="wrap"><div class="zm-head"><h2 id="zm-find">${X("ابحث في")} <em>${X("زاد التعليمية")}</em></h2><p class="zm-fsub">${X("ألعاب وملفات تعليمية وقصص وأنشطة واختبارات في مكان واحد.")}</p></div><div data-zfind="home"></div></div></section>
 
 <section class="zm-sec zrwrap" aria-label="تابع من حيث توقفت"><div class="wrap"><div data-zrecent="home"></div></div></section>
