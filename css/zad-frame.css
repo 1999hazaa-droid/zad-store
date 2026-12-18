@@ -320,7 +320,8 @@
 :root[data-zf=z][data-zx] .ztop .zl-btn{min-height:34px;padding:0 12px;font-size:13px;border-radius:999px;background:#ffffff1f;color:#fff;border:1px solid #ffffff40}
 /* الجوال: الشريط السفلي فيه كل الأقسام، فلا نكرر روابط الرأس */
 @media(max-width:720px){:root[data-zf=z][data-zx] .ztop nav{display:none}:root[data-zf=z][data-zx] .ztop .zlogo{margin-inline-end:auto}}
-@media(min-width:721px) and (max-width:1060px){:root[data-zf=z][data-zx] .ztop nav a img{display:none}}
+@media(min-width:721px) and (max-width:1100px){:root[data-zf=z][data-zx] .ztop nav a img{display:none}:root[data-zf=z][data-zx] .ztop .zlogo{font-size:0;gap:0}:root[data-zf=z][data-zx] .ztop nav a{padding:6px 8px;font-size:13px}}
+:root[data-zf=z][data-zx] .ztop nav{min-width:0;overflow-x:auto;scrollbar-width:none}
 @media(max-width:400px){:root[data-zf=z][data-zx] .ztop .zlogo{font-size:0;gap:0}}
 
 /* ---------- 4.2 الشريط العلوي (صفحات المتجر والرئيسية) ---------- */
