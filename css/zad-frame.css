@@ -281,7 +281,14 @@
 :root[data-zf=learn] #app .top .icon-btn{width:var(--zf-btn);height:var(--zf-btn);border-radius:50%;background:#ffffff24;box-shadow:none;font-size:18px;color:#fff}
 :root[data-zf=learn] #app .top .badge{background:#FFD34D;color:#321078;font-size:13px;padding:3px 10px;white-space:nowrap}
 :root[data-zf=learn] #app .top .stars{color:#fff;font-weight:800;font-size:14px;white-space:nowrap}
-@media(max-width:380px){:root[data-zf=learn] #app .top .badge{font-size:12px;padding:2px 8px}:root[data-zf=learn] #app .top .storelink{padding:0 10px;font-size:13px}}
+@media(max-width:400px){
+  :root[data-zf=learn] #app .top{gap:4px;padding:8px 6px}
+  :root[data-zf=learn] #app .top .row{gap:4px}
+  :root[data-zf=learn] #app .top .icon-btn{width:34px;height:34px;font-size:16px}
+  :root[data-zf=learn] #app .top::after{width:30px;height:30px;background-size:24px 24px,30px 30px}
+  :root[data-zf=learn] #app .top .badge{font-size:11px;padding:2px 7px}
+  :root[data-zf=learn] #app .top .storelink{min-height:34px;padding:0 8px;font-size:12px}
+}
 /* الهاتف الضيق: الشعار وحده دون الاسم (مثل الصفحة الرئيسية) حتى لا يلتف الشريط على سطرين */
 @media(max-width:420px){
   :root[data-zf=z] .ztop .zlogo{font-size:0;gap:0}
