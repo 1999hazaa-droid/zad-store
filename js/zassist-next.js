@@ -629,10 +629,10 @@
     if (!UI.started) open();
     if (text.length > 200) text = text.slice(0, 200);
     begin();
-    if (!rateOk()) { msg("u", esc(shown || text)); var d = msg("a", render({ text: "لنأخذ نفَسًا قصيرًا 🌿 اكتب رسالتك التالية بعد لحظات." })); setMood("waiting"); return; }
+    if (!rateOk()) { msg("u", mx(shown || text)); var d = msg("a", render({ text: "لنأخذ نفَسًا قصيرًا 🌿 اكتب رسالتك التالية بعد لحظات." })); setMood("waiting"); return; }
     var mathOnly = /^[\s\d٠-٩۰-۹+\-−–×xX*÷\/=؟?كم]+$/.test(text) && /[+\-−–×xX*÷\/]/.test(text);
     var priv = !mathOnly && PERSONAL.test(text);
-    msg("u", esc(priv ? "(أخفيت رسالتك لأنها قد تحتوي بيانات شخصية)" : (shown || text)));
+    msg("u", mx(priv ? "(أخفيت رسالتك لأنها قد تحتوي بيانات شخصية)" : (shown || text)));
     return reply(async function () {
       if (priv) return answer(text);
       var tr = tutorAnswer(text);
