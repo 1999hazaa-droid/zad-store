@@ -22,7 +22,7 @@
   var owlImg = function (x) { return '<img class="zwh-owl" src="' + owlSrc(x) + '" alt="" width="160" height="160" decoding="async">'; };
   var ctaHtml = function (c) {
     if (!c || !c.t) return "";
-    return '<a class="zwh-cta" href="' + esc(c.href || "#") + '"' + (c.go ? ' data-zh-go="' + esc(c.go) + '"' : "") + ">" + esc(c.t) + "</a>";
+    return '<a class="zwh-cta" href="' + esc(c.href || (/^#[\w-]+$/.test(c.go || "") ? c.go : "#")) + '"' + (c.go ? ' data-zh-go="' + esc(c.go) + '"' : "") + ">" + esc(c.t) + "</a>";
   };
   var badgesHtml = function (b) {
     b = (b || []).filter(Boolean);
@@ -48,7 +48,7 @@
     about: { tone: "home", owl: "welcome" },
     activities: { tone: "library", owl: "encouraging", cta: { t: "تصفّح الأنشطة", go: M } },
     adventures: { tone: "games", owl: "encouraging", cta: { t: "ابدأ مغامرة", go: "#list" } },
-    arts: { tone: "library", owl: "encouraging", cta: { t: "تصفّح الأعمال الفنية", go: M } },
+    arts: { tone: "library", owl: "encouraging" },
     cards: { tone: "library", owl: "learning", cta: { t: "افتح البطاقات", go: M } },
     daily: { tone: "library", owl: "explaining", cta: { t: "تصفّح المواقف", go: M } },
     eval: { tone: "account", owl: "thinking", cta: { t: "تصفّح المعايير", go: M } },
@@ -138,7 +138,7 @@
     /* أرقام/شرائح موجودة في الرأس (عدد الملفات، أعمار، إحصاءات الصف) تبقى كشرائح صغيرة */
     [].forEach.call(tx.querySelectorAll(".zst,.gst,.ab-chips,.mt"), function (x) { x.classList.add("zwh-chips"); });
     /* زر رئيسي واحد: من بيانات الصفحة، أو أول رابط في فقرة الأزرار الموجودة؛ بقية الروابط تبقى روابط نصية صغيرة */
-    var cps = [].slice.call(tx.querySelectorAll(".lh-cta,.ab-cta,.hp-cta,.lhl"));
+    var cps = [].slice.call(tx.querySelectorAll("p")).filter(function (p) { return p.querySelector("a") && !p.closest(".zbc,.zwh-chips") && !p.classList.contains("zwh-d"); });
     var cta = o.cta === false ? null : o.cta;
     if (!cta && cps.length) {
       var a0 = cps[0].querySelector("a");
@@ -181,7 +181,7 @@
     var tx = h.querySelector(":scope > div"); if (!tx) return;
     var c = cfg(), stg = h.nextElementSibling, hub = stg && stg.classList.contains("stg");
     var o = { tone: c.tone, owl: hub ? c.owl : "explaining", cta: hub ? c.cta : false, badges: [] };
-    if (hub) { var on = stg.querySelector(".zpill.on"); if (on) o.badges.push(on.textContent.trim()); }
+    if (hub) { var on = stg.querySelector(".zpill.on"); if (on && !/^الكل$/.test(on.textContent.trim())) o.badges.push(on.textContent.trim()); }
     [].forEach.call(h.querySelectorAll(":scope > img"), function (i) { i.classList.add("zwh-old"); });
     if (o.cta && o.cta.go === "@after") o.cta = { t: o.cta.t, go: "@after" };
     h.style.removeProperty("--bg");

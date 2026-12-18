@@ -40,6 +40,7 @@
 :root[data-zh][data-zh] .zwh .zwh-chips>*{display:inline-flex;align-items:center;min-height:24px;margin:0;padding:0 10px!important;border-radius:999px;background:#ffffffc7!important;border:1px solid var(--zwh-line)!important;color:var(--zwh-sub)!important;font-size:12px!important;font-weight:700;line-height:1.2;box-shadow:none}
 :root[data-zh][data-zh] .zwh .zwh-chips>* *{color:inherit!important}
 
+@media (max-width:600px){:root[data-zh][data-zh] .zwh .zwh-chips>*:nth-child(n+4){display:none}}
 /* الزر الرئيسي الواحد */
 :root[data-zh][data-zh] .zwh .zwh-cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin:8px 0 0;padding:0 20px;border-radius:999px;border:0;background:linear-gradient(180deg,#FFD84D,#FFBE1A)!important;color:#3B1A00!important;font-size:15px;font-weight:800;line-height:1.2;text-decoration:none!important;box-shadow:0 3px 0 #E9A400,0 6px 14px #ffb40033;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;transition:transform .15s,box-shadow .15s}
 :root[data-zh] .zwh .zwh-cta:hover{transform:translateY(-1px);box-shadow:0 4px 0 #E9A400,0 8px 16px #ffb40040}
