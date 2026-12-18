@@ -5,7 +5,7 @@
 (function () {
   "use strict";
   /* معاينة التصميم الجديد (2026-12-18): ?zas2=1 تفعّلها في هذا المتصفح فقط، و?zas2=0 تلغيها */
-  try { var zpv = /[?&]zas2=([01])\b/.exec(location.search); if (zpv) localStorage.setItem("zad-zas2", zpv[1]); if (localStorage.getItem("zad-zas2") === "1") { var zns = document.createElement("script"); zns.src = document.currentScript.src.replace(/zassist\.js(\?.*)?$/, "zassist-next.js?v=1"); document.head.appendChild(zns); return; } } catch (e) { /* */ }
+  try { var zpv = /[?&]zas2=([01])\b/.exec(location.search); if (zpv) localStorage.setItem("zad-zas2", zpv[1]); if (localStorage.getItem("zad-zas2") === "1") { var zns = document.createElement("script"); zns.src = document.currentScript.src.replace(/zassist\.js(\?.*)?$/, "zassist-next.js?v=2"); document.head.appendChild(zns); return; } } catch (e) { /* */ }
   if (window.ZASSIST) return;
   var D = document, H = D.documentElement;
   var BASE = "/zad-store/";

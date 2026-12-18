@@ -203,14 +203,14 @@
   var UI = { btn: null, panel: null, log: null, inp: null, send: null, open: false, min: false, started: false, talked: false, ready: "idle", menuOpen: false };
   var IMG_OWL = BASE + "images/ill/owl.svg", IMG_LOGO = BASE + "images/logo-zad-s.png";
   var LEVELS = [
-    ["سنة إلى سنتين", "سنتين"], ["3 سنوات", "لعمر 3 سنوات"], ["4 سنوات", "لعمر 4 سنوات"], ["5 سنوات", "لعمر 5 سنوات"], ["6 سنوات", "لعمر 6 سنوات"],
+    ["سنة إلى سنتين", "سنتين"], ["3 سنوات", "3 سنوات"], ["4 سنوات", "4 سنوات"], ["5 سنوات", "5 سنوات"], ["6 سنوات", "6 سنوات"],
     ["الصف الأول", "للصف الأول"], ["الصف الثاني", "للصف الثاني"], ["الصف الثالث", "للصف الثالث"], ["الصف الرابع", "للصف الرابع"]
   ];
-  var SUBJECTS = [["اللغة العربية", "العربية"], ["الرياضيات", "الرياضيات"], ["اللغة الإنجليزية", "الإنجليزية"], ["العلوم", "العلوم"]];
+  var SUBJECTS = [["اللغة العربية", "عربي"], ["الرياضيات", "رياضيات"], ["اللغة الإنجليزية", "انجليزي"], ["العلوم", "علوم"]];
   /* كل اختصار يفتح سؤالًا قصيرًا، والاختيار يُرسل سؤالًا حقيقيًا إلى محرك البحث نفسه (answer) */
   var SHORT = {
     game: { label: "أريد لعبة مناسبة", ask: "لأي عمر أو صف تريد اللعبة؟", opts: LEVELS, q: function (v) { return "أريد لعبة مناسبة " + v; }, more: [{ href: BASE + "games/", label: "كل الألعاب" }] },
-    file: { label: "أريد ملفًا تعليميًا", ask: "لأي عمر أو صف تريد الملف؟", opts: LEVELS, q: function (v) { return "ملفات تعليمية " + v; }, more: [{ href: BASE + NAV.files.href, label: NAV.files.ar }] },
+    file: { label: "أريد ملفًا تعليميًا", ask: "لأي عمر أو صف تريد الملف؟", opts: LEVELS, q: function (v) { return "ملفات " + v; }, more: [{ href: BASE + NAV.files.href, label: NAV.files.ar }] },
     learn: { label: "ساعدني في التعلّم", ask: "أنا ما أشرح الدرس بنفسي، لكن أوصلك لدروس ومسارات وأنشطة المادة المنشورة في زاد. اختر المادة:", opts: SUBJECTS, q: function (v) { return "أنشطة " + v; }, more: [{ href: BASE + NAV.paths.href, label: NAV.paths.ar }] },
     act: { label: "اقترح نشاطًا لطفلي", ask: "كم عمر طفلك أو في أي صف؟", opts: LEVELS, q: function (v) { return "أنشطة مناسبة " + v; }, more: [{ href: BASE + "recommend/#activities", label: "أنشطة مقترحة حسب تقدّم طفلك" }] }
   };
@@ -390,7 +390,7 @@
   function chosen(b) {
     var k = b.getAttribute("data-k"), v = b.getAttribute("data-v"), s = SHORT[k]; if (!s) return;
     var g = b.parentNode; [].forEach.call(g.querySelectorAll("button"), function (x) { x.disabled = true; });
-    ask(s.q(v), b.textContent);
+    ask(s.q(v), b.textContent).then(function () { if (!matchMedia("(pointer:coarse)").matches && UI.inp) UI.inp.focus(); });
   }
   function paint() {
     if (!UI.btn) return;
