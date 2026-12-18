@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة معاينة الصفحات | صيانة زاد</title>
+<style>body{margin:0;padding:6px;background:#ccc;font:12px system-ui}#r{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start}.f{display:flex;flex-direction:column;gap:2px;overflow:hidden}.f b{font-weight:600;direction:ltr}.box{overflow:hidden;border:1px solid #888;background:#fff}iframe{border:0;transform-origin:0 0}</style></head>
+<body><!-- أداة صيانة: تعرض عدة صفحات من الموقع جنبًا إلى جنب بعرض هاتف/تابلت.
+ الاستخدام: sheet.html?u=library/,grade/1/,about/&w=390&h=900&s=.5&d=1500
+ u: مسارات مفصولة بفواصل، w: عرض الصفحة، h: ارتفاعها، s: مقياس التصغير، d: تأخير التحميل بالملّي ثانية -->
+<div id="r"></div>
+<script>
+var q=new URLSearchParams(location.search),us=(q.get("u")||"").split(",").map(function(x){return x.trim().replace(/^\/+/,"")}).filter(function(x){return x&&!/^(https?:)?\/\//.test(x)&&x.indexOf("..")<0}),
+w=Math.min(1600,Math.max(240,+q.get("w")||390)),h=Math.min(4000,Math.max(300,+q.get("h")||900)),s=Math.min(1,Math.max(.2,+q.get("s")||.5)),d=+q.get("d")||1200;
+setTimeout(function(){us.forEach(function(u){var c=document.createElement("div");c.className="f";var t=document.createElement("b");t.textContent=u;c.appendChild(t);var b=document.createElement("div");b.className="box";b.style.width=w*s+"px";b.style.height=h*s+"px";var f=document.createElement("iframe");f.src="../"+u;f.width=w;f.height=h;f.style.transform="scale("+s+")";f.setAttribute("tabindex","-1");f.setAttribute("aria-hidden","true");b.appendChild(f);c.appendChild(b);document.getElementById("r").appendChild(c)})},d);
+</script></body></html>
