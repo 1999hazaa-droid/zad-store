@@ -251,10 +251,21 @@ S2=(ic,t1,d,href,bg,ink)=>`<a class="zm-card" href="${A(href)}" style="--bg:${bg
 LK=`<svg class="zm-ch" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`,
 S3=(ic,t1,d,href,bg,ink)=>`<a class="zm-card zm-lk" href="${A(href)}" data-zk="1" style="--bg:${bg};--ink:${ink}"><span class="zm-ic" aria-hidden="true">${I(ic)}<span class="zm-lki">${LK}</span></span><span class="zm-tag">${X("قسم خاص - مغلق")}</span><b>${X(t1)}</b><small>${X(d)}</small><span class="zm-go">${X("مغلق")}${LK}</span></a>`,
 H=(ic,big,sm,c)=>`<div class="zm-st" style="--bg:${c}"><span class="zm-sti" aria-hidden="true">${I(ic,48)}</span><b>${X(big)}</b><small>${X(sm)}</small></div>`;
-return`<section class="zm-sec zm-top" id="sections" aria-labelledby="zm-h1"><div class="wrap">
+return`<section class="zm-hero" aria-labelledby="zm-h1"><div class="wrap zm-hg">
+<div class="zm-ht"><span class="zm-kick"><img src="${A("images/ill/sparkle.svg")}" alt="" width="16" height="16">${X("للأطفال من عمر سنة إلى الصف الرابع")}</span>
+<h1 id="zm-h1">${X("مرحبًا بك في عالم")} <em>${X("زاد!")}</em></h1>
+<p class="zm-lead">${X("تعلّم، العب، واكتشف عالم المعرفة")}</p></div>
+<div class="zm-hv" aria-hidden="true"><span class="zm-circ"></span>
+<img class="zm-kid k1" src="${A("games/chars/poses/boy-welcome-320.png")}" alt="" width="168" height="320" decoding="async" fetchpriority="high">
+<img class="zm-kid k2" src="${A("games/chars/poses/girl1-welcome-320.png")}" alt="" width="161" height="320" decoding="async" fetchpriority="high">
+<span class="zm-chip c1">${I("blocks",28)}${X("ألعاب مجانية")}</span><span class="zm-chip c2">${I("notebook",28)}${X("ملفات للطباعة")}</span><span class="zm-chip c3">${I("tablet",28)}${X("بدون إنترنت")}</span>
+<img class="zm-spk s1" src="${A("images/ill/sparkle.svg")}" alt="" width="26" height="26"><img class="zm-spk s2" src="${A("images/ill/sparkle.svg")}" alt="" width="18" height="18"><span class="zm-dot d1"></span><span class="zm-dot d2"></span>
+<svg class="zm-sq" viewBox="0 0 60 30"><path d="M2 20C8 4 14 4 18 16S28 28 32 14 42 2 46 14 54 26 58 10"/></svg></div>
+</div></section>
+<section class="zm-sec zm-top" id="sections" aria-labelledby="zm-gh"><div class="wrap">
 <div class="zgc"><a class="zgc-ov" href="${A("games/#start")}" tabindex="-1" aria-hidden="true"></a>
 <div class="zgc-tx"><span class="zgc-tag">${X("من سنة إلى الصف الرابع")}</span>
-<h1 id="zm-h1" class="zgc-t">${X("الألعاب التعليمية المجانية")}</h1>
+<h2 id="zm-gh" class="zgc-t">${X("الألعاب التعليمية المجانية")}</h2>
 <p class="zgc-d">${X("أكثر من 80 لعبة لكل عمر وصف.")}</p></div>
 <div class="zgc-b"><a class="zgc-play" href="${A("games/#start")}">${X("ابدأ اللعب")}</a><a href="${A("games/#lv")}">${X("حسب العمر")}</a><a href="${A("games/#lv")}">${X("حسب الصف")}</a><a class="zgc-more" href="${A("games/#more")}">${X("المزيد")}</a></div>
 <div class="zgc-v" aria-hidden="true"><img class="zgc-bl" src="${A("images/ill/blocks.svg")}" alt="" width="64" height="64" decoding="async"><img class="zgc-kid" src="${A("games/chars/poses/boy-joy-160.png")}" srcset="${A("games/chars/poses/boy-joy-160.png")} 116w, ${A("games/chars/poses/boy-joy-320.png")} 232w" sizes="(min-width:768px) 130px, 88px" alt="" width="116" height="160" decoding="async" fetchpriority="high"><img class="zgc-owl" src="${A("images/owl/sm/owl-welcome.webp")}" alt="" width="56" height="56" decoding="async"></div>
