@@ -28,10 +28,7 @@
   --zas-b:12px;
 }
 
-/* ---------- الأزرار العائمة (المساعد + سهولة الوصول): أصغر ولا تغطي المحتوى ---------- */
-:root[data-zf] #zas-btn{width:46px;height:46px;padding:2px;box-shadow:0 3px 10px rgba(36,10,94,.3)}
-:root[data-zf] #za-btn{width:40px;height:40px;box-shadow:0 3px 10px rgba(36,10,94,.3)}
-:root[data-zf] #za-btn svg{width:20px;height:20px}
+/* ---------- مساحة زر المساعد العائم (حجمه وشكله في js/zassist.js) ---------- */
 :root[data-zf] body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
 
 /* =====================================================================
@@ -412,8 +409,6 @@
 @media(max-width:720px){:root[data-zx] body:has(.ztab) .zsf{padding-bottom:12px}}
 
 /* ---------- 4.9 الأزرار العائمة: صغيرة وفوق الشريط السفلي، ولا تغطي المحتوى ---------- */
-:root[data-zx] #zas-btn{width:44px;height:44px}
-:root[data-zx] #za-btn{width:38px;height:38px}
 @media(max-width:720px){:root[data-zf=s][data-zx] .wa-float{bottom:calc(74px + env(safe-area-inset-bottom,0px));width:46px;height:46px}}
 
 /* ---------- 4.10 المكتبة ومراكز الأقسام ---------- */
