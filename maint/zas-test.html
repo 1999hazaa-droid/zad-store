@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>اختبار بومة زاد (داخلي)</title>
+<link rel="stylesheet" href="../css/zad-frame.css?v=23">
+<style>body{font-family:Cairo,system-ui,sans-serif;margin:0;padding:16px;background:#fff;color:#1b1038}main{max-width:720px;margin:auto}button.t{min-height:40px;margin:4px;padding:0 12px}</style>
+</head>
+<body>
+<main>
+<h1>اختبار بومة زاد</h1>
+<p>صفحة داخلية لاختبار المساعد. المساعد هنا داخل الصفحة نفسها كي تراه أدوات الفحص. لا تُعرض للزوار.</p>
+<p><button class="t" type="button" onclick="ZASSIST.simulateOffline(true);this.textContent='انقطاع البيانات: مفعّل'">محاكاة انقطاع البيانات</button>
+<button class="t" type="button" onclick="ZASSIST.simulateOffline(false);this.previousElementSibling.textContent='محاكاة انقطاع البيانات'">إلغاء المحاكاة</button>
+<button class="t" type="button" onclick="try{localStorage.removeItem('zad-rec-lv')}catch(e){};location.reload()">مسح العمر المحفوظ</button></p>
+<p id="mood" aria-live="polite"></p>
+</main>
+<script>window.ZAS_MOUNT = "body"; setInterval(function () { var m = window.ZASSIST && ZASSIST.mood && ZASSIST.mood(); if (m) document.getElementById("mood").textContent = "التعبير الحالي: " + m; }, 400);</script>
+<script src="../js/zassist-next.js?v=2"></script>
+</body>
+</html>

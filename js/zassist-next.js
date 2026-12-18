@@ -694,7 +694,8 @@
     b.setAttribute("aria-label", "افتح بومة زاد، مساعدك في التعلّم"); b.title = "بومة زاد";
     var p = D.createElement("section"); p.id = "zas-p"; p.hidden = true; p.setAttribute("role", "dialog"); p.setAttribute("aria-labelledby", "zas-t"); p.setAttribute("lang", "ar"); p.setAttribute("dir", "rtl"); p.setAttribute("data-zl-skip", ""); p.setAttribute("data-za-skip", "");
     UI.btn = b; UI.panel = p;
-    H.appendChild(b); H.appendChild(p);
+    var M = window.ZAS_MOUNT === "body" ? D.body : H; /* صفحة الاختبار تضعه داخل body كي تراه أدوات الفحص */
+    M.appendChild(b); M.appendChild(p);
     b.addEventListener("click", function () { open(); });
     D.addEventListener("keydown", function (e) {
       if (!UI.open) return;
