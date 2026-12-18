@@ -217,7 +217,7 @@ function seedOf(s) { let h = 0; for (const c of String(s)) h = (h * 31 + c.charC
 function confirmDlg(title, text, yes, no) {
   return new Promise((res) => {
     const d = D.createElement("div"); d.className = "qz-dlg"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true");
-    d.innerHTML = `<div><img src="${IMG("owl-encouraging")}" alt="" width="80" style="margin:auto"><h2>${esc(title)}</h2><p>${esc(text)}</p><div class="row"><button type="button" class="qp-btn pri" data-y>${esc(yes)}</button><button type="button" class="qp-btn sec" data-n>${esc(no)}</button></div></div>`;
+    d.innerHTML = `<div><img src="${IMG("owl-thinking")}" alt="" width="80" style="margin:auto"><h2>${esc(title)}</h2><p>${esc(text)}</p><div class="row"><button type="button" class="qp-btn pri" data-y>${esc(yes)}</button><button type="button" class="qp-btn sec" data-n>${esc(no)}</button></div></div>`;
     D.body.appendChild(d); $("[data-n]", d).focus();
     const done = (v) => { d.remove(); res(v); };
     $("[data-y]", d).onclick = () => done(true); $("[data-n]", d).onclick = () => done(false);
@@ -288,7 +288,7 @@ function browse(h) {
   const base = all.filter((q) => (!f.lv || q.lv === f.lv) && (!f.sj || q.subj === f.sj));
   const list = base.filter((q) => (!f.sem || String(q.sem) === f.sem) && (!f.un || q.unit === f.un) && (!f.ls || q.lesson === f.ls) && (!f.sc || scopeOf(q) === f.sc));
   const title = (L ? "اختبارات " + L[1] : "كل الاختبارات") + (f.sj ? " · " + SUBJ[f.sj][0] : "") + (f.sc ? " · " + SCOPE[f.sc] : "");
-  let x = hero(L ? `<img src="${IMG(L[2])}" alt="" width="44" height="44" style="vertical-align:-10px"> ${esc(title)}` : esc(title), `${list.length} اختبارًا مطابقًا. ابدأ بالبسيط ثم التدريبي ثم الشامل.`, `<a href="../">الرئيسية</a> › <a href="#">الاختبارات</a> › ${esc(title)}`, "owl-celebrating", L && young(f.lv) ? "اضغط على الاختبار وسأقرأ لك الأسئلة" : "اختر المادة وابدأ بالتقييم البسيط");
+  let x = hero(L ? `<img src="${IMG(L[2])}" alt="" width="44" height="44" style="vertical-align:-10px"> ${esc(title)}` : esc(title), `${list.length} اختبارًا مطابقًا. ابدأ بالبسيط ثم التدريبي ثم الشامل.`, `<a href="../">الرئيسية</a> › <a href="#">الاختبارات</a> › ${esc(title)}`, "owl-success", L && young(f.lv) ? "اضغط على الاختبار وسأقرأ لك الأسئلة" : "اختر المادة وابدأ بالتقييم البسيط");
   x += `<main class="zw">${kidsBar()}<section class="qz-filt">`;
   if (!f.lv) x += chipRow("الصف", LV.filter((l) => all.some((q) => q.lv === l[0])).map((l) => [l[0], l[1]]), f.lv, mk("lv"), "الكل");
   x += chipRow("المادة", SUBJ_ORDER.filter((s) => base.some((q) => q.subj === s) || all.some((q) => q.subj === s && (!f.lv || q.lv === f.lv))).map((s) => [s, SUBJ[s][0]]), f.sj, mk("sj"), "الكل");
@@ -370,7 +370,7 @@ async function openQuiz(slug) {
   app.innerHTML = `<div class="qz-load"><img src="${IMG("owl-waiting")}" alt="" width="120"><p>جاري تجهيز الاختبار…</p></div>`;
   const q = await loadQuiz(slug);
   if (!q || !q.data || !Array.isArray(q.data.qs) || !q.data.qs.length) {
-    app.innerHTML = `<main class="zw"><div class="qz-empty"><img src="${IMG("owl-encouraging")}" alt=""><h3>تعذّر فتح الاختبار</h3><p>تأكد من الإنترنت ثم حاول مرة أخرى.</p><a class="zbtn zb2" href="#">كل الاختبارات</a></div></main>`;
+    app.innerHTML = `<main class="zw"><div class="qz-empty"><img src="${IMG("owl-apology")}" alt=""><h3>تعذّر فتح الاختبار</h3><p>تأكد من الإنترنت ثم حاول مرة أخرى.</p><a class="zbtn zb2" href="#">كل الاختبارات</a></div></main>`;
     return;
   }
   intro(q);
@@ -410,7 +410,7 @@ function frame(inner, foot) {
 function isAnswered(k) { const a = P.ans[k], q = P.qs[k]; if (a == null) return false; return complete(q, a); }
 function promptHTML(q) {
   const yng = young(P.q.lv), lis = !!q.listen, voice = q.snd || q.say !== "" ;
-  const zz = P.lock[P.i] ? (P.ok[P.i] ? "owl-celebrating" : "owl-encouraging") : "owl-thinking";
+  const zz = P.lock[P.i] ? (P.ok[P.i] ? "owl-success" : "owl-encouraging") : "owl-thinking";
   let h = "";
   if (q.psg && P.q.data.psg && P.q.data.psg[q.psg]) { const g = P.q.data.psg[q.psg]; h += `<div class="qp-psg">${g.t ? `<h3>${esc(g.t)}</h3>` : ""}${fmt(g.x)}${g.snd || !yng ? `<div style="margin-top:6px"><button type="button" class="qp-snd" data-psg aria-label="استمع إلى النص" style="width:40px;height:40px">${SPK}</button></div>` : ""}</div>`; }
   if (lis) {
@@ -476,7 +476,7 @@ function commit() {
   tone(P.ok[i] ? "ok" : "no");
   P.ui.reveal(); fbBox();
   $(".qp-foot .in").innerHTML = footHTML(); wireFoot();
-  const zz = $(".qp-q img.zz"); if (zz) zz.src = IMG(P.ok[i] ? "owl-celebrating" : "owl-encouraging");
+  const zz = $(".qp-q img.zz"); if (zz) zz.src = IMG(P.ok[i] ? "owl-success" : "owl-encouraging");
   const b = $$(".qp-bar i")[i]; b && b.classList.add("d");
   if (young(P.q.lv)) say(P.ok[i] ? PRAISE[Math.floor(Math.random() * PRAISE.length)] : "لا بأس، لنتعلّم معًا");
   setTimeout(() => { const f = $("#qfb"); f && f.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 60);
@@ -484,7 +484,7 @@ function commit() {
 const PRAISE = ["أحسنت!", "رائع!", "ممتاز!", "برافو!", "جميل جدًا!"];
 function fbBox() {
   const i = P.i, q = P.qs[i], ok = P.ok[i], f = $("#qfb"); if (!f) return;
-  f.innerHTML = `<div class="qp-fb ${ok ? "ok" : "no"}"><img src="${IMG(ok ? "owl-celebrating" : "owl-encouraging")}" alt=""><div><b>${ok ? PRAISE[i % PRAISE.length] : "لا بأس! لنتعلّم معًا"}</b>${!ok ? `<p>الإجابة الصحيحة: ${correctHTML(q)}</p>` : ""}${q.ex ? `<p>${fmt(q.ex)}</p>` : ""}</div></div>`;
+  f.innerHTML = `<div class="qp-fb ${ok ? "ok" : "no"}"><img src="${IMG(ok ? "owl-success" : "owl-encouraging")}" alt=""><div><b>${ok ? PRAISE[i % PRAISE.length] : "لا بأس! لنتعلّم معًا"}</b>${!ok ? `<p>الإجابة الصحيحة: ${correctHTML(q)}</p>` : ""}${q.ex ? `<p>${fmt(q.ex)}</p>` : ""}</div></div>`;
 }
 function next() {
   if (P.mode === "instant") { if (!P.lock[P.i]) return; if (P.i < P.qs.length - 1) show(P.i + 1); else finish(); return; }
@@ -493,7 +493,7 @@ function next() {
 function review() {
   stopSay();
   const n = P.qs.length, left = P.qs.map((_, k) => k).filter((k) => !isAnswered(k));
-  const inner = `<div class="qi" style="padding:0"><div class="qi-card"><div class="qi-hd"><img class="zz" src="${IMG("owl-thinking")}" alt=""><div><h1>راجع إجاباتك</h1><p>${left.length ? `بقي ${countQ(left.length)} بدون إجابة. اضغط على الرقم للرجوع إليه.` : "أجبت عن كل الأسئلة. يمكنك الرجوع لأي سؤال قبل التسليم."}</p></div></div>
+  const inner = `<div class="qi" style="padding:0"><div class="qi-card"><div class="qi-hd"><img class="zz" src="${IMG("owl-learning")}" alt=""><div><h1>راجع إجاباتك</h1><p>${left.length ? `بقي ${countQ(left.length)} بدون إجابة. اضغط على الرقم للرجوع إليه.` : "أجبت عن كل الأسئلة. يمكنك الرجوع لأي سؤال قبل التسليم."}</p></div></div>
   <div class="qr-grid">${P.qs.map((_, k) => `<button type="button" class="${isAnswered(k) ? "d" : ""}" data-goq="${k}" aria-label="السؤال ${k + 1}${isAnswered(k) ? " (أُجيب)" : " (بدون إجابة)"}">${k + 1}</button>`).join("")}</div></div></div>`;
   P.i = n - 1;
   app.innerHTML = frame(inner, `<button type="button" class="qp-btn sec" data-goq="${n - 1}">رجوع</button><button type="button" class="qp-btn sun" data-submit>تسليم الاختبار</button>`);
@@ -710,7 +710,7 @@ function finish() {
   tone("end");
   const stars = pct >= 90 ? 3 : pct >= 60 ? 2 : pct >= 30 ? 1 : 0;
   const msg = pct >= 90 ? "ممتاز! أتقنت هذه المهارات" : pct >= 70 ? "أحسنت! أنت تتقدّم" : pct >= 50 ? "أحسنت المحاولة، واصل التدريب" : "بداية جيدة! لنتدرّب معًا ثم نحاول مرة أخرى";
-  const pose = pct >= 70 ? "owl-celebrating" : "owl-celebrating";
+  const pose = pct >= 70 ? "owl-success" : "owl-encouraging";
   const skH = Object.entries(sk).map(([k, v]) => `<div class="qs-skr ${v[0] === v[1] ? "ok" : "rv"}"><span>${esc(k)}</span><small>${v[0] === v[1] ? "أتقنتها" : "تحتاج تدريبًا"} · ${v[0]} من ${v[1]}</small></div>`).join("");
   const rvH = wrong.map((k) => { const q = P.qs[k]; return `<div class="qs-rq"><h4>${k + 1}. ${q.t === "fill" ? fmt(String(q.q).replace(/__+/g, "____")) : fmt(q.q || "")}</h4><div class="ln y">إجابتك: <b>${answerHTML(q, P.ans[k])}</b></div><div class="ln c">الصحيح: ${correctHTML(q)}</div>${q.ex ? `<p>${fmt(q.ex)}</p>` : ""}</div>`; }).join("");
   const inner = `<div class="qi" style="padding:0"><div class="qi-card"><div class="qs-top"><img class="zz" src="${IMG(pose)}" alt="بومة زاد"><div class="qs-ring" style="--p:${pct}"><div><b>${s} من ${n}</b><small>إجابات صحيحة</small></div></div><div class="qs-stars" aria-label="${stars} نجوم">${[0, 1, 2].map((k) => `<img src="${IMG("i_star")}" alt="" class="${k < stars ? "" : "off"}">`).join("")}</div><p class="qs-msg">${esc(msg)}</p>${secs != null && P.timer ? `<small style="color:var(--z-ink2);font-weight:700">الوقت: ${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}</small>` : ""}</div></div>
@@ -787,6 +787,6 @@ D.addEventListener("click", (e) => { const b = e.target.closest("button,[role=bu
 
 /* ---------- البداية ---------- */
 kidBoot();
-Promise.all([loadList(), loadBank()]).then(() => route()).catch(() => { app.innerHTML = `<main class="zw"><div class="qz-empty"><img src="${IMG("owl-encouraging")}" alt=""><h3>تعذّر تحميل الاختبارات</h3><p>تأكد من اتصالك بالإنترنت ثم أعد المحاولة.</p><button type="button" class="zbtn zb2" onclick="location.reload()">إعادة المحاولة</button></div></main>`; });
+Promise.all([loadList(), loadBank()]).then(() => route()).catch(() => { app.innerHTML = `<main class="zw"><div class="qz-empty"><img src="${IMG("owl-apology")}" alt=""><h3>تعذّر تحميل الاختبارات</h3><p>تأكد من اتصالك بالإنترنت ثم أعد المحاولة.</p><button type="button" class="zbtn zb2" onclick="location.reload()">إعادة المحاولة</button></div></main>`; });
 W.__qz = { P, check, complete, show, review, finish, results: () => results(), KID };
 })();
