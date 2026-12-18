@@ -451,3 +451,5 @@
 :root[data-zf=s][data-zx] .card-name{font-size:14.5px;line-height:1.45}
 /* روابط «العودة إلى الصفحة الرئيسية» المكررة (زر الرجوع والشعار والشريط السفلي تؤدي نفس الدور) */
 :root[data-zf=z][data-zx] .ab-back,:root[data-zf=z][data-zx] .hp-cta a[href="../"],:root[data-zf=z][data-zx] .hp-end{display:none}
+/* 4.13 بطاقات القوائم المقسّمة (بنك الأنشطة، المشاريع، القاموس) على الجوال: صورة أصغر، والزرّان في سطر واحد تحت النص */
+@media(max-width:720px){:root[data-zx] .dg .bkc{gap:6px 10px;padding:8px 10px}:root[data-zx] .dg .bkc>img{width:44px;height:44px}:root[data-zx] .dg .bkb{flex:1 1 calc(100% - 64px)}:root[data-zx] .dg .bkgo,:root[data-zx] .dg .bkfav{min-height:40px;font-size:13px;padding:4px 12px}:root[data-zx] .dg .bkgo{margin-inline-start:54px}}

@@ -68,11 +68,13 @@
   /* القوائم الطويلة جدًا (عشرات البطاقات في صفحة واحدة): نعرض أول مجموعة وزر «عرض المزيد» بدل تمرير طويل.
      لا يُحذف أي عنصر؛ كل العناصر تبقى في الصفحة ويظهر الباقي بضغطة، وتبقى فلاتر الصفحة تعمل كما هي. */
   var CAP_MIN = 16;
-  function capN() { return innerWidth <= 720 ? 10 : 20; }
+  /* قوائم مقسّمة حسب المجال أو المرحلة (بنك الأنشطة، المشاريع، القاموس، الحزم): كل مجموعة تعرض أول 4 على الجوال */
+  var GROUPED = ".bkl,.pk-grid";
+  function capN(e) { var g = e && e.matches(GROUPED); return innerWidth <= 720 ? (g ? 4 : 10) : (g ? 8 : 20); }
   function cardLike(e) {
-    var k = e.children, n = k.length; if (n < CAP_MIN) return false;
+    var k = e.children, n = k.length; if (n < (e.matches(GROUPED) ? 7 : CAP_MIN)) return false;
     if (e.closest("nav,select,table,svg,form,.ztab,[data-zx-nocap],.stage,.zsf,header,footer,[role=group],[role=tablist],[role=radiogroup],[role=listbox],[role=toolbar]")) return false;
-    if (/^(BUTTON|INPUT|OPTION|LABEL|SPAN|B|I|IMG)$/.test(k[0].tagName)) return false;
+    if (/^(INPUT|OPTION|LABEL|SPAN|B|I|IMG)$/.test(k[0].tagName)) return false;
     var hs = 0, m = 0; for (var j = 0; j < n && m < 6; j++) { var h = k[j].offsetHeight; if (h) { hs += h; m++; } }
     if (!m || hs / m < 70) return false;
     var c = {}, best = 0;
@@ -81,7 +83,7 @@
   }
   var capped = [];
   function applyCap(e) {
-    var k = e.children, N = capN(), shown = 0, hidden = 0, i;
+    var k = e.children, N = capN(e), shown = 0, hidden = 0, i;
     for (i = 0; i < k.length; i++) if (k[i].hasAttribute("data-zxh")) k[i].removeAttribute("data-zxh");
     var all = e.dataset.zxAll === "1";
     if (!all) for (i = 0; i < k.length; i++) {
@@ -89,7 +91,7 @@
       if (!c.getClientRects().length) continue;
       if (shown < N) shown++; else { c.setAttribute("data-zxh", ""); hidden++; }
     }
-    if (hidden && hidden < 4) { for (i = 0; i < k.length; i++) k[i].removeAttribute("data-zxh"); hidden = 0; }
+    if (hidden && hidden < (e.matches(GROUPED) ? 3 : 4)) { for (i = 0; i < k.length; i++) k[i].removeAttribute("data-zxh"); hidden = 0; }
     var b = e.nextElementSibling && e.nextElementSibling.classList.contains("zx-morewrap") ? e.nextElementSibling : null;
     if (!b) {
       b = el("div", { "class": "zx-morewrap" }, '<button type="button" class="zx-morebtn"><span>عرض المزيد</span> <b></b></button>');
