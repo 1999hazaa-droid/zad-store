@@ -249,7 +249,7 @@
       "#zas-h .zas-hb{width:40px;height:40px;flex:none;display:grid;place-items:center;border:0;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;padding:0}#zas-h .zas-hb:hover{background:rgba(255,255,255,.26)}" +
       "#zas-h .zas-hb:focus-visible{outline:3px solid " + Y + "!important;outline-offset:1px!important;box-shadow:none!important}" +
       /* قائمة الخيارات */
-      "#zas-menu{position:absolute;top:54px;inset-inline-end:96px;z-index:3;min-width:170px;background:#fff;color:#1b1038;border-radius:14px;box-shadow:0 10px 28px rgba(53,16,120,.25);padding:6px;border:1px solid #E6DCFF}#zas-menu[hidden]{display:none}" +
+      "#zas-menu{position:absolute;top:58px;inset-inline-end:96px;z-index:3;min-width:170px;background:#fff;color:#1b1038;border-radius:14px;box-shadow:0 10px 28px rgba(53,16,120,.25);padding:6px;border:1px solid #E6DCFF}#zas-menu[hidden]{display:none}" +
       "#zas-menu button{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:#fff;color:#1b1038;font:700 14px " + F + ";cursor:pointer;text-align:start}#zas-menu button:hover,#zas-menu button:focus-visible{background:#F3EEFF}#zas-menu button[aria-disabled=true]{color:#9a90b8;cursor:not-allowed}" +
       /* المحادثة */
       "#zas-log{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:14px 12px 10px;display:flex;flex-direction:column;gap:10px;background:#FAF7FF}" +
@@ -276,7 +276,7 @@
       "#zas-cf{position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:rgba(27,16,56,.42);padding:16px}#zas-cf[hidden]{display:none}#zas-cf .bx{width:100%;max-width:300px;background:#fff;border-radius:18px;padding:16px;text-align:center;box-shadow:0 12px 32px rgba(0,0,0,.25)}#zas-cf h3{margin:0 0 4px;font:800 16px " + F + ";color:" + PD + "}#zas-cf p{margin:0 0 12px;font-size:13px;color:#4a3f6b}" +
       "#zas-cf .bt{display:flex;gap:8px}#zas-cf .bt button{flex:1;min-height:44px;border-radius:12px;font:700 14px " + F + ";cursor:pointer}#zas-cf .ok{background:" + P + ";color:#fff;border:0}#zas-cf .no{background:#fff;color:" + P + ";border:1.5px solid " + P + "}" +
       /* التصغير: يبقى الرأس فقط، والمحادثة محفوظة */
-      "#zas-p.zas-min{max-height:none;width:min(300px,calc(100vw - 24px))}#zas-p.zas-min #zas-log,#zas-p.zas-min #zas-ch,#zas-p.zas-min #zas-f,#zas-p.zas-min #zas-note,#zas-p.zas-min .zas-more{display:none}#zas-p.zas-min #zas-h{cursor:pointer}" +
+      "#zas-p.zas-min{max-height:none;width:min(280px,calc(100vw - 24px))}#zas-p.zas-min [data-a=menu],#zas-p.zas-min .zas-sub>span:first-child,#zas-p.zas-min #zas-menu{display:none}#zas-p.zas-min #zas-log,#zas-p.zas-min #zas-ch,#zas-p.zas-min #zas-f,#zas-p.zas-min #zas-note,#zas-p.zas-min .zas-more{display:none}#zas-p.zas-min #zas-h{cursor:pointer}" +
       ".zas-vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;padding:0}" +
       /* الجوال: النافذة بعرض الشاشة تقريبًا وفوق الشريط السفلي؛ ومع لوحة المفاتيح ترتفع فوقها */
       "@media(max-width:560px){#zas-p:not(.zas-min){inset-inline:8px;width:auto;border-radius:20px;max-height:calc(var(--zas-vh,100vh) - var(--zas-b,12px) - 72px)}#zas-menu{inset-inline-end:92px}}" +
