@@ -70,8 +70,8 @@
   var CAP_MIN = 16;
   /* قوائم مقسّمة حسب المجال أو المرحلة (بنك الأنشطة، المشاريع، القاموس، الحزم): كل مجموعة تعرض أول 4 على الجوال */
   var GROUPED = ".bkl,.pk-grid";
-  /* طيّ قوائم المواد على الجوال: FOLD_LIVE=false يعني أنه يعمل فقط مع ?zxf=1 للاختبار (و?zxf=0 يلغيه) */
-  var FOLD_LIVE = false, FOLD_ON = FOLD_LIVE;
+  /* طيّ قوائم المواد على الجوال: مفعّل للجميع (FOLD_LIVE=true)؛ اجعله false ليعمل فقط مع ?zxf=1 للاختبار */
+  var FOLD_LIVE = true, FOLD_ON = FOLD_LIVE;
   try { if (/[?&]zxf=1\b/.test(location.search)) localStorage.setItem("zad-zxf", "1"); if (/[?&]zxf=0\b/.test(location.search)) localStorage.removeItem("zad-zxf"); FOLD_ON = FOLD_LIVE || localStorage.getItem("zad-zxf") === "1"; } catch (x) { /* */ }
   function capN(e) { var g = e && e.matches(GROUPED); return innerWidth <= 720 ? (g ? 4 : 10) : (g ? 8 : 20); }
   function cardLike(e) {
