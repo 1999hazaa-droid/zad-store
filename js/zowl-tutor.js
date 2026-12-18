@@ -165,7 +165,7 @@
   }
   function mk(a, b, op) {
     var ans = op === "+" ? a + b : op === "−" ? a - b : op === "×" ? a * b : (a / b);
-    return { kind: "op", a: a, b: b, op: op, ans: ans, exact: op !== "÷" || a % b === 0, text: a + " " + op + " " + b };
+    return { kind: "op", a: a, b: b, op: op, ans: ans, exact: op !== "÷" || a % b === 0, text: a + " " + op + " " + b, q: "كم " + a + " " + op + " " + b + "؟" };
   }
   /* تلميحات متدرّجة: لا تكشف الناتج */
   function hints(p) {

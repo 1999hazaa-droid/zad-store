@@ -356,30 +356,32 @@
     return O.shuf(res.slice(0, 24)).slice(0, n || 3);
   }
   var SUBDOM = { arabic: "عربي", math: "رياضيات", english: "إنجليزي", science: "علوم" };
+  var SUBFULL = { arabic: "اللغة العربية", math: "الرياضيات", english: "اللغة الإنجليزية", science: "العلوم" };
+  function forLv(l) { return /^g/.test(l) ? "ل" + LVA[l].replace(/^ال/, "لل").replace(/^لل/, "ل") : "لعمر " + LVA[l]; }
   function gamesReply(lv, dom) {
     var items = contentFor("game", lv, dom, 3);
     if (!items.length) return { mood: "apology", text: "لم أجد لعبة منشورة لهذا الاختيار. جرّب مادة أخرى أو افتح صفحة الألعاب.", xlinks: [{ href: BASE + "games/", label: "كل الألعاب" }] };
-    return { mood: "explaining", text: "هذه ألعاب مناسبة ل" + LVA[lv] + (dom ? " في " + SUBDOM[dom] : "") + ". اضغط «العب الآن» 🎮", cards: items.map(function (it) { var c = card(it); c.play = true; return c; }),
+    return { mood: "explaining", text: "هذه ألعاب مناسبة " + forLv(lv) + (dom ? " في " + SUBFULL[dom] : "") + ". اضغط «العب الآن» 🎮", cards: items.map(function (it) { var c = card(it); c.play = true; return c; }),
       chips: [{ l: "🔀 ألعاب أخرى", a: "gmore", v: dom || "" }].concat(Object.keys(SUBDOM).filter(function (k) { return k !== dom; }).map(function (k) { return { l: "ألعاب " + SUBDOM[k], a: "gsub", v: k }; })),
       xlinks: [{ href: BASE + "games/", label: "كل الألعاب" }], src: "site" };
   }
   function filesReply(lv, dom) {
     var items = contentFor("file", lv, dom, 3);
     if (!items.length) return { mood: "apology", text: "لم أجد ملفًا منشورًا ومصنّفًا لهذا الاختيار. جرّب مادة أخرى أو اكتب اسم الملف.", links: ["files", "find"] };
-    return { mood: "learning", text: "هذه ملفات تعليمية ل" + LVA[lv] + (dom ? " في " + SUBDOM[dom] : "") + ". تجد في كل بطاقة الصف ونوع الملف:", cards: items.map(card),
+    return { mood: "learning", text: "هذه ملفات تعليمية " + forLv(lv) + (dom ? " في " + SUBFULL[dom] : "") + ". تجد في كل بطاقة الصف ونوع الملف:", cards: items.map(card),
       chips: Object.keys(SUBDOM).filter(function (k) { return k !== dom; }).map(function (k) { return { l: "ملفات " + SUBDOM[k], a: "fsub", v: k }; }).concat([{ l: "🔀 غيرها", a: "fmore", v: dom || "" }]),
       note: "أو اكتب ما تبحث عنه، مثل: أوراق عمل الجمع.", links: ["files"], src: "site" };
   }
   function actReply(lv) {
     var items = contentFor("res", lv, null, 2);
     if (!items.length) return { mood: "apology", text: "لم أجد نشاطًا منشورًا لهذا المستوى الآن.", xlinks: [{ href: BASE + "recommend/#activities", label: "أنشطة مقترحة" }] };
-    return { mood: "explaining", text: "نشاط اليوم ل" + LVA[lv] + " ⭐ جرّب واحدًا منها:", cards: items.map(card), chips: [{ l: "🔀 نشاط آخر", a: "act", v: "" }], src: "site" };
+    return { mood: "explaining", text: "نشاط اليوم " + forLv(lv) + " ⭐ جرّب واحدًا منها:", cards: items.map(card), chips: [{ l: "🔀 نشاط آخر", a: "act", v: "" }], src: "site" };
   }
   /* يحتاج المستوى؟ نسأل مرة واحدة ثم نكمل */
   function needLv(next, why) {
     var lv = getLv(); if (lv) return null;
     UI.pending = next;
-    return { mood: "explaining", text: why || "كم عمرك أو في أي صف أنت؟ حتى أختار لك ما يناسبك.", lvpick: true };
+    return { mood: "explaining", text: why || "اختر العمر أو الصف، حتى أختار لك ما يناسب:", lvpick: true };
   }
 
   /* ---------- الواجهة ---------- */
@@ -456,7 +458,7 @@
       ".zas-m{max-width:88%;padding:9px 13px;border-radius:16px;overflow-wrap:anywhere;font-size:14.5px}.zas-m.u{align-self:flex-end;background:" + P + ";color:#fff;border-end-end-radius:4px}.zas-m.a{background:#fff;color:#1b1038;border:1px solid #E6DCFF;border-end-start-radius:4px;box-shadow:0 1px 2px rgba(53,16,120,.06)}" +
       ".zas-row{display:flex;align-items:flex-end;gap:8px;align-self:flex-start;max-width:96%}.zas-row .zas-m{max-width:none;flex:1;min-width:0}.zas-row .zas-av{width:30px;height:30px;flex:none;border-radius:50%;background:#fff;border:1px solid #E6DCFF;padding:2px;object-fit:contain}" +
       ".zas-m b.q{display:block;color:#4a22a8;margin-bottom:2px;font-size:15px}.zas-src{display:block;margin-top:6px;font-size:11px;color:#5d527c}" +
-      ".zas-m p{margin:0}.zas-st2{margin:6px 0 0;padding-inline-start:20px}.zas-st2 li{margin:2px 0}" +
+      ".zas-m p{margin:0}.zm{unicode-bidi:isolate;white-space:nowrap;font-weight:800}.zas-st2{margin:6px 0 0;padding-inline-start:20px}.zas-st2 li{margin:2px 0}" +
       ".zas-ex{margin-top:7px;padding:7px 10px;border-radius:12px;background:#F3EEFF;color:#2a1260;font-weight:700}.zas-tip{margin-top:7px;padding:7px 10px;border-radius:12px;background:#FFF6D6;color:#5b4300}.zas-tip:before{content:\"💡 \"}" +
       ".zas-ask{margin-top:8px;font-weight:800;color:#3b1a8f}.zas-nt{display:block;margin-top:6px;font-size:12px;color:#5d527c}" +
       ".zas-g{margin:8px 0 2px;font-weight:800;font-size:12.5px;color:#4a22a8}.zas-c{display:flex;align-items:center;gap:8px;margin:5px 0;padding:8px 10px;border:1px solid #E0D4FB;border-radius:12px;text-decoration:none;color:#1b1038;background:#F7F3FF;min-height:48px}.zas-c:hover{background:#EEE6FF}.zas-c .ct{flex:1;min-width:0}.zas-c b{display:block;color:#3b1a8f;font-size:13.5px;line-height:1.45}.zas-c span{font-size:11.5px;color:#5d527c}" +
@@ -538,6 +540,8 @@
     else UI.log.appendChild(d);
     scrollEnd(); return d;
   }
+  /* العمليات الحسابية تُعرض من اليسار لليمين ولا تنكسر بين سطرين */
+  function mx(s) { return esc(s).replace(/\d[\d ]*(?:[+\-−×÷=<>\/] *\d[\d ]*)+/g, function (m) { return '<span class="zm" dir="ltr">' + m.trim() + "</span>" + (/ $/.test(m) ? " " : ""); }); }
   function chipsHtml(list, cls) {
     if (!list || !list.length) return "";
     return '<div class="zas-q' + (cls ? " " + cls : "") + '" role="group">' + list.map(function (c) { return '<button type="button" data-x="' + esc(c.a) + '" data-v="' + esc(c.v) + '">' + esc(c.l) + "</button>"; }).join("") + "</div>";
@@ -545,12 +549,12 @@
   function render(r) {
     var h = "";
     if (r.title) h += '<b class="q">' + esc(r.title) + "</b>";
-    if (r.text) h += "<p>" + esc(r.text) + "</p>";
-    if (r.steps && r.steps.length) h += '<ul class="zas-st2">' + r.steps.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>";
-    if (r.ex) h += '<div class="zas-ex">' + esc(r.ex) + "</div>";
-    if (r.tip) h += '<div class="zas-tip">' + esc(r.tip) + "</div>";
-    if (r.again) h += '<div class="zas-ask">' + esc(r.again) + "</div>";
-    if (r.quiz) h += '<div class="zas-ask">سؤال صغير: ' + esc(r.quiz.q) + "</div>" + chipsHtml(r.quiz.o.map(function (o) { return { l: o, a: "cq", v: o }; }), "ans");
+    if (r.text) h += "<p>" + mx(r.text) + "</p>";
+    if (r.steps && r.steps.length) h += '<ul class="zas-st2">' + r.steps.map(function (s) { return "<li>" + mx(s) + "</li>"; }).join("") + "</ul>";
+    if (r.ex) h += '<div class="zas-ex">' + mx(r.ex) + "</div>";
+    if (r.tip) h += '<div class="zas-tip">' + mx(r.tip) + "</div>";
+    if (r.again) h += '<div class="zas-ask">' + mx(r.again) + "</div>";
+    if (r.quiz) h += '<div class="zas-ask">سؤال صغير: ' + mx(r.quiz.q) + "</div>" + chipsHtml(r.quiz.o.map(function (o) { return { l: o, a: "cq", v: o }; }), "ans");
     if (r.opts) h += chipsHtml(r.opts.map(function (o) { return { l: o, a: "pg", v: o }; }), "ans");
     if (r.lvpick) h += chipsHtml(LEVELS.map(function (l) { return { l: l[0], a: "lv", v: l[1] }; }));
     if (r.cards && r.cards.length) {
@@ -585,7 +589,7 @@
   function startLoad() {
     if (UI.ready === "ok" || UI.ready === "err") return S.loading;
     if (!S.loading) status("wait");
-    var tut = window.ZOWL ? Promise.resolve() : loadScript2(BASE + "js/zowl-tutor.js?v=1");
+    var tut = window.ZOWL ? Promise.resolve() : loadScript2(BASE + "js/zowl-tutor.js?v=2");
     return Promise.all([loadAll(), tut.catch(function () { /* */ })]).then(function () { O = window.ZOWL || null; status(S.loadErr || !Z || !O ? "err" : "ok"); });
   }
   function loadScript2(src) { return new Promise(function (res, rej) { var s = D.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; D.head.appendChild(s); }); }
