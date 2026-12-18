@@ -498,3 +498,30 @@ body:has(.zm-hero) main#view{margin-top:0!important;padding:0!important;border-r
 .zbeta-a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;background:#5427D5;color:#fff;font-weight:700;text-decoration:none}
 .zbeta-x{min-width:44px;min-height:44px;border:0;background:transparent;color:#2e1a7a;font-size:22px;cursor:pointer}
 .zbeta-a:focus-visible,.zbeta-x:focus-visible{outline:3px solid #2e1a7a;outline-offset:2px}
+
+/* الرئيسية على الجوال: بطاقات أصغر وصفحة أقصر (2026-12-18) */
+@media(max-width:640px){
+.zg-sec .zm-head{margin-bottom:10px}
+.zg-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.zg-card{padding:22px 4px 8px;gap:2px;border-radius:14px;border-bottom-width:4px}
+.zg-card img{max-width:46px}
+.zg-card b{font-size:13px;line-height:1.3}
+.zg-b{display:none}
+.zg-n{width:22px;height:22px;font-size:12px;top:5px;inset-inline-start:5px}
+.zs-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.zs-card{padding:8px 4px}
+.zs-card img{max-width:58px}
+.zs-d{display:none}
+main:has(> .zm-hero){display:flex;flex-direction:column}
+main:has(> .zm-hero)>.zrwrap{order:1}
+main:has(> .zm-hero)>.zm-band{order:2}
+.zrwrap .zr-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+.zrwrap .zr-c{flex-direction:row;align-items:center;border-radius:14px}
+.zrwrap .zr-c:nth-child(n+3){display:none}
+.zrwrap .zr-th{flex:0 0 64px;width:64px;aspect-ratio:3/4}
+.zrwrap .zr-bd{padding:6px 10px;min-width:0}
+.zrwrap .zr-mt,.zrwrap .zr-d{display:none}
+.zrwrap .zr-ac{flex-direction:row;flex:0 0 auto;padding:6px 8px}
+.zrwrap .zr-ac button{display:none}
+.zrwrap .zr-ac>*{width:auto;flex:none;padding:6px 14px;min-height:40px}
+}
