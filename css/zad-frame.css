@@ -431,3 +431,11 @@
 :root[data-zx] details.zx-more>summary::after{content:"";margin-inline-start:auto;width:9px;height:9px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .15s}
 :root[data-zx] details.zx-more[open]>summary::after{transform:rotate(-135deg)}
 :root[data-zx] details.zx-more>:not(summary){margin:0 0 12px}
+
+/* ---------- 4.11 القوائم الطويلة: «عرض المزيد» (js/zshell.js) ---------- */
+:root[data-zx] [data-zxh]{display:none!important}
+:root[data-zx] .zx-morewrap{display:flex;justify-content:center;margin:12px 0 4px}
+:root[data-zx] .zx-morewrap[hidden]{display:none}
+:root[data-zx] .zx-morebtn{min-height:44px;padding:0 22px;border:0;border-radius:999px;background:var(--zf-p);color:#fff;font:800 15px var(--zf-font);cursor:pointer;box-shadow:0 3px 0 #43229F}
+:root[data-zx] .zx-morebtn b{font-weight:700;opacity:.85}
+:root[data-zx] .zx-morebtn:focus-visible{outline:3px solid #FFD34D;outline-offset:2px}
