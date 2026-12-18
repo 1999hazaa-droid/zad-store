@@ -282,3 +282,8 @@
 :root[data-zf=learn] #app .top .badge{background:#FFD34D;color:#321078;font-size:13px;padding:3px 10px;white-space:nowrap}
 :root[data-zf=learn] #app .top .stars{color:#fff;font-weight:800;font-size:14px;white-space:nowrap}
 @media(max-width:380px){:root[data-zf=learn] #app .top .badge{font-size:12px;padding:2px 8px}:root[data-zf=learn] #app .top .storelink{padding:0 10px;font-size:13px}}
+/* الهاتف الضيق: الشعار وحده دون الاسم (مثل الصفحة الرئيسية) حتى لا يلتف الشريط على سطرين */
+@media(max-width:420px){
+  :root[data-zf=z] .ztop .zlogo{font-size:0;gap:0}
+  :root[data-zf=z] .ztop nav a{white-space:nowrap}
+}
