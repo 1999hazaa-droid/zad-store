@@ -9,7 +9,7 @@ refs = re.findall(r'(?:href|src)="([^"]+)"', html)
 for r in refs:
     if r.startswith(("http", "#", "data:")): continue
     core.append(r)
-core += ["../fonts/cairo-regular.woff", "../fonts/cairo-bold.woff", "../images/logo.png", "icon-192.png", "icon-512.png"]
+core += ["../fonts/cairo-regular.woff", "../fonts/cairo-bold.woff", "../images/logo.png", "../images/logo-zad-s.png", "icon-192.png", "icon-512.png"]
 seen = []; [seen.append(x) for x in core if x not in seen]; core = seen
 files = []; h = hashlib.sha1()
 def add(u, kind):
