@@ -20,7 +20,7 @@
 .zwh-card{position:relative;display:flex;align-items:center;gap:12px;padding:14px 14px 14px 10px;border-radius:20px;background:linear-gradient(135deg,var(--zwh-bg1),var(--zwh-bg2));border:1px solid var(--zwh-line);box-shadow:0 6px 18px #3b1f8f14;overflow:hidden;isolation:isolate;color:var(--zwh-ink);text-align:start}
 .zwh-card::before{content:"";position:absolute;inset-inline-end:-30px;bottom:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#fff 0,#ffffff00 70%);opacity:.9;z-index:-1}
 .zwh-tx{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:0!important;margin:0!important;max-width:none!important}
-.zwh-owl{flex:none;width:78px;height:78px;object-fit:contain;align-self:flex-end;margin:-6px 0 -10px;filter:drop-shadow(0 4px 6px #3b1f8f26)}
+.zwh .zwh-owl,.zwh-owl{display:block!important;max-height:none!important;flex:none;width:78px;height:78px;object-fit:contain;align-self:flex-end;margin:-6px 0 -10px;filter:drop-shadow(0 4px 6px #3b1f8f26)}
 
 /* النصوص */
 :root[data-zh] .zwh .zwh-bc{order:-2;margin:0;padding:0!important;font-size:12px!important;font-weight:600;color:var(--zwh-sub)!important;opacity:1}
@@ -75,19 +75,19 @@
 /* الجوال الصغير جدًا */
 @media (max-width:380px){
   .zwh-card{padding:12px 12px 12px 8px;gap:8px}
-  .zwh-owl{width:64px;height:64px}
+  .zwh .zwh-owl{width:64px;height:64px}
   :root[data-zh][data-zh] .zwh .zwh-cta{min-height:42px;padding:0 16px;font-size:14px}
 }
 /* التابلت والكمبيوتر */
 @media (min-width:768px){
   :root[data-zh][data-zh] .zwh.zwh{padding:16px 0 6px!important}
   .zwh-card{padding:20px 26px 20px 18px;gap:20px;border-radius:24px}
-  .zwh-owl{width:112px;height:112px;margin:-10px 0 -14px}
+  .zwh .zwh-owl{width:112px;height:112px;margin:-10px 0 -14px}
   :root[data-zh][data-zh] .zwh h1.zwh-t,:root[data-zh][data-zh] .zwh .zwh-tx>h1{font-size:30px!important}
   :root[data-zh][data-zh] .zwh .zwh-d{font-size:15px!important}
   :root[data-zh] .zhd[data-zh] .zwh-games{padding:14px 16px 2px!important}
 }
-@media (min-width:1100px){.zwh-card{padding:22px 32px 22px 22px}.zwh-owl{width:124px;height:124px}}
+@media (min-width:1100px){.zwh-card{padding:22px 32px 22px 22px}.zwh .zwh-owl{width:124px;height:124px}}
 @media print{.zwh-owl,.zwh-cta{display:none!important}}
 /* رأس الألعاب قبل الترقية بلحظة: لا يظهر مشهد القلعة ثم يختفي؛ ويعود للظهور إن تعذّر تحميل المكوّن */
 :root[data-zh] .zhd:not([data-zh]) .zhero{visibility:hidden;animation:zwhshow 0s 2.5s forwards}
