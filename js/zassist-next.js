@@ -542,7 +542,7 @@
     scrollEnd(); return d;
   }
   /* العمليات الحسابية تُعرض من اليسار لليمين ولا تنكسر بين سطرين */
-  function mx(s) { return esc(s).replace(/\d[\d ]*(?:[+\-−×÷=<>\/] *\d[\d ]*)+/g, function (m) { return '<span class="zm" dir="ltr">' + m.trim() + "</span>" + (/ $/.test(m) ? " " : ""); }); }
+  function mx(s) { return esc(s).replace(/\d[\d ]*(?:[+\-−×÷=<>\/] *\d[\d ]*)+/g, function (m) { return '<span class="zm" dir="ltr">\u2066' + m.trim() + "\u2069</span>" + (/ $/.test(m) ? " " : ""); }); }
   function chipsHtml(list, cls) {
     if (!list || !list.length) return "";
     return '<div class="zas-q' + (cls ? " " + cls : "") + '" role="group">' + list.map(function (c) { return '<button type="button" data-x="' + esc(c.a) + '" data-v="' + esc(c.v) + '">' + esc(c.l) + "</button>"; }).join("") + "</div>";
@@ -565,7 +565,7 @@
         h += '<a class="zas-c" href="' + esc(c.href) + '"><span class="ct"><b>' + esc(c.title) + "</b><span>" + esc(c.type) + (c.lv ? " • " + esc(c.lv) : "") + (c.subj ? " • " + esc(c.subj) : "") + "</span></span>" + (c.play ? '<span class="pl">' + ICO.play + "العب الآن</span>" : "") + "</a>";
       });
     }
-    if (r.note) h += '<span class="zas-nt">' + esc(r.note) + "</span>";
+    if (r.note) h += '<span class="zas-nt">' + mx(r.note) + "</span>";
     h += chipsHtml(r.chips);
     h += chipsHtml(r.chips2, "sec");
     var ls = [];
