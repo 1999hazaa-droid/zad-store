@@ -620,20 +620,21 @@ body:has(.zm-hero,.zm-top) main#view{margin-top:0!important;padding:0!important;
 
 /* ===== الواجهة الترحيبية البنفسجية بالطفلين العُمانيين: بالعرض ومختصرة على كل المقاسات (2026-12-18) ===== */
 .zm-hero{padding:16px 0 18px}
-.zm-hero .zm-hg{grid-template-columns:minmax(0,1fr) 132px;gap:10px;align-items:center}
-.zm-hero .zm-kick{font-size:11px;padding:3px 10px;gap:5px}
-.zm-hero .zm-kick img{width:13px;height:13px}
-.zm-hero .zm-ht h1{margin:8px 0 4px;font-size:22px;line-height:1.3}
-.zm-hero .zm-lead{margin:0;font-size:14.5px;line-height:1.5}
-.zm-hero .zm-hv{height:128px;max-width:132px;width:100%;margin:0}
-.zm-hero .zm-circ{width:108px;height:108px;bottom:2px;box-shadow:0 0 0 6px #ffc83a2e}
-.zm-hero .zm-kid{height:118px}
+.zm-hero .zm-hg{grid-template-columns:minmax(0,1fr) 118px;gap:8px;align-items:center}
+.zm-hero .zm-kick{font-size:10.5px;padding:2px 9px;gap:4px;white-space:nowrap;max-width:100%}
+.zm-hero .zm-kick img{display:none}
+.zm-hero .zm-ht h1{margin:7px 0 3px;font-size:21px;line-height:1.3}
+.zm-hero .zm-lead{margin:0;font-size:13.5px;line-height:1.5}
+.zm-hero .zm-hv{height:116px;max-width:118px;width:100%;margin:0}
+.zm-hero .zm-circ{width:98px;height:98px;bottom:2px;box-shadow:0 0 0 6px #ffc83a2e}
+.zm-hero .zm-kid{height:110px}
 .zm-hero .zm-chip,.zm-hero .zm-spk,.zm-hero .zm-dot,.zm-hero .zm-sq{display:none}
-@media(max-width:360px){.zm-hero .zm-ht h1{font-size:20px}.zm-hero .zm-hg{grid-template-columns:minmax(0,1fr) 116px}.zm-hero .zm-hv{max-width:116px;height:116px}.zm-hero .zm-circ{width:96px;height:96px}.zm-hero .zm-kid{height:106px}}
+@media(max-width:360px){.zm-hero .zm-ht h1{font-size:19px}.zm-hero .zm-lead{font-size:12.5px}.zm-hero .zm-kick{font-size:10px}.zm-hero .zm-hg{grid-template-columns:minmax(0,1fr) 104px}.zm-hero .zm-hv{max-width:104px;height:104px}.zm-hero .zm-circ{width:88px;height:88px}.zm-hero .zm-kid{height:98px}}
 @media(min-width:641px){
  .zm-hero{padding:22px 0 24px}
  .zm-hero .zm-hg{grid-template-columns:minmax(0,1fr) 250px;gap:20px}
  .zm-hero .zm-kick{font-size:12.5px;padding:4px 12px}
+ .zm-hero .zm-kick img{display:inline;width:15px;height:15px}
  .zm-hero .zm-ht h1{font-size:30px;margin:10px 0 6px}
  .zm-hero .zm-lead{font-size:17px}
  .zm-hero .zm-hv{height:200px;max-width:250px}
