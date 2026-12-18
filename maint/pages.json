@@ -1,0 +1,1955 @@
+[
+{
+"path": "404.html",
+"url": "404.html",
+"type": "الرئيسية",
+"family": "store",
+"title": "منصة زاد التعليمية"
+},
+{
+"path": "about/index.html",
+"url": "about/",
+"type": "البحث والمساعدة والسياسات",
+"family": "zui",
+"title": "عن زاد التعليمية"
+},
+{
+"path": "achievements/index.html",
+"url": "achievements/",
+"type": "الحساب والمتابعة",
+"family": "zui",
+"title": "إنجازاتي التعليمية"
+},
+{
+"path": "activities/index.html",
+"url": "activities/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "الأنشطة التعليمية"
+},
+{
+"path": "activities/view/index.html",
+"url": "activities/view/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "النشاط"
+},
+{
+"path": "admin.html",
+"url": "admin.html",
+"type": "الإدارة",
+"family": "own",
+"title": "زاد التعليمية"
+},
+{
+"path": "adventures/index.html",
+"url": "adventures/",
+"type": "الألعاب",
+"family": "zui",
+"title": "المغامرات التعليمية مع زوزو"
+},
+{
+"path": "arts/gallery/index.html",
+"url": "arts/gallery/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "معرض إبداعات زاد"
+},
+{
+"path": "arts/index.html",
+"url": "arts/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "عالم الإبداع والفنون"
+},
+{
+"path": "arts/studio/index.html",
+"url": "arts/studio/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "استوديو التلوين والرسم"
+},
+{
+"path": "arts/view/index.html",
+"url": "arts/view/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "تجربة علمية"
+},
+{
+"path": "bank/guide/index.html",
+"url": "bank/guide/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "دليل الاستخدام – بنك الأنشطة التعليمية"
+},
+{
+"path": "bank/index.html",
+"url": "bank/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "بنك الأنشطة التعليمية"
+},
+{
+"path": "bank/play/index.html",
+"url": "bank/play/",
+"type": "الألعاب",
+"family": "zui",
+"title": "ابدأ اللعب – بنك الأنشطة التعليمية"
+},
+{
+"path": "bank/progress/index.html",
+"url": "bank/progress/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "متابعة التقدم – بنك الأنشطة التعليمية"
+},
+{
+"path": "c/العلوم/index.html",
+"url": "c/العلوم/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "العلوم"
+},
+{
+"path": "c/المواد-المصاحبة/index.html",
+"url": "c/المواد-المصاحبة/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "المواد المصاحبة"
+},
+{
+"path": "c/الهوية-والمواطنة/index.html",
+"url": "c/الهوية-والمواطنة/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "الهوية والمواطنة"
+},
+{
+"path": "c/تعليمي-للأطفال/index.html",
+"url": "c/تعليمي-للأطفال/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "تعليمي للأطفال"
+},
+{
+"path": "c/حزم-التوفير/index.html",
+"url": "c/حزم-التوفير/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "حزم التوفير"
+},
+{
+"path": "c/طلاب-الصفوف-1-إلى-4/index.html",
+"url": "c/طلاب-الصفوف-1-إلى-4/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "طلاب الصفوف 1 إلى 4"
+},
+{
+"path": "c/كتب-أنشطة/index.html",
+"url": "c/كتب-أنشطة/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "كتب أنشطة"
+},
+{
+"path": "c/كتب-التلوين/index.html",
+"url": "c/كتب-التلوين/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "كتب التلوين"
+},
+{
+"path": "c/للمعلمات/index.html",
+"url": "c/للمعلمات/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "للمعلمات"
+},
+{
+"path": "calendar/index.html",
+"url": "calendar/",
+"type": "المقترحات والخطط",
+"family": "zui",
+"title": "التقويم التعليمي"
+},
+{
+"path": "cards/index.html",
+"url": "cards/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "البطاقات التعليمية التفاعلية"
+},
+{
+"path": "cart/index.html",
+"url": "cart/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "السلة"
+},
+{
+"path": "checkout/index.html",
+"url": "checkout/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "إتمام الطلب"
+},
+{
+"path": "custom/index.html",
+"url": "custom/",
+"type": "الملفات والمتجر",
+"family": "own",
+"title": "ملف باسم طفلك"
+},
+{
+"path": "d/index.html",
+"url": "d/",
+"type": "الملفات والمتجر",
+"family": "own",
+"title": "تحميل الملف"
+},
+{
+"path": "daily/index.html",
+"url": "daily/",
+"type": "المقترحات والخطط",
+"family": "zui",
+"title": "التعلم من خلال المواقف اليومية"
+},
+{
+"path": "dict/guide/index.html",
+"url": "dict/guide/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "دليل الاستخدام – المعجم المصور والمفاهيم الأساسية"
+},
+{
+"path": "dict/index.html",
+"url": "dict/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "المعجم المصور والمفاهيم الأساسية"
+},
+{
+"path": "dict/play/index.html",
+"url": "dict/play/",
+"type": "الألعاب",
+"family": "zui",
+"title": "ابدأ اللعب – المعجم المصور والمفاهيم الأساسية"
+},
+{
+"path": "dict/progress/index.html",
+"url": "dict/progress/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "متابعة التقدم – المعجم المصور والمفاهيم الأساسية"
+},
+{
+"path": "dict/word/index.html",
+"url": "dict/word/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "تفاصيل الكلمة – المعجم المصور والمفاهيم الأساسية"
+},
+{
+"path": "digital/index.html",
+"url": "digital/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "المهارات الرقمية والتقنية"
+},
+{
+"path": "digital/play/index.html",
+"url": "digital/play/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "نشاط من المهارات الرقمية"
+},
+{
+"path": "digital/print/index.html",
+"url": "digital/print/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "أوراق وجداول للطباعة"
+},
+{
+"path": "digital/progress/index.html",
+"url": "digital/progress/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "تقدّم الطفل في المهارات الرقمية"
+},
+{
+"path": "done/index.html",
+"url": "done/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "تم استلام طلبك"
+},
+{
+"path": "eval/index.html",
+"url": "eval/",
+"type": "الاختبارات والتقييم",
+"family": "zui",
+"title": "مركز معايير تقييم المشاريع"
+},
+{
+"path": "experiments/index.html",
+"url": "experiments/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "التجارب والمشاريع العلمية"
+},
+{
+"path": "experiments/view/index.html",
+"url": "experiments/view/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "تفاصيل – تجربة علمية"
+},
+{
+"path": "explore/guide/index.html",
+"url": "explore/guide/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "دليل ولي الأمر"
+},
+{
+"path": "explore/index.html",
+"url": "explore/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "الثقافة العامة والمعرفة والاستكشاف"
+},
+{
+"path": "explore/play/index.html",
+"url": "explore/play/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "نشاط"
+},
+{
+"path": "explore/print/index.html",
+"url": "explore/print/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "أوراق للطباعة"
+},
+{
+"path": "explore/progress/index.html",
+"url": "explore/progress/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "لوحة المتابعة"
+},
+{
+"path": "fav/index.html",
+"url": "fav/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "المفضلة"
+},
+{
+"path": "find/index.html",
+"url": "find/",
+"type": "البحث والمساعدة والسياسات",
+"family": "zui",
+"title": "البحث في زاد التعليمية: ألعاب وملفات وقصص وأنشطة"
+},
+{
+"path": "free/index.html",
+"url": "free/",
+"type": "الألعاب",
+"family": "zui",
+"title": "الألعاب المجانية"
+},
+{
+"path": "gallery/index.html",
+"url": "gallery/",
+"type": "المقترحات والخطط",
+"family": "zui",
+"title": "معرض مشاريعي الآمن"
+},
+{
+"path": "games/characters.html",
+"url": "games/characters.html",
+"type": "الألعاب",
+"family": "games",
+"title": "دليل شخصيات زاد التعليمية"
+},
+{
+"path": "games/identity.html",
+"url": "games/identity.html",
+"type": "الألعاب",
+"family": "own",
+"title": "الهوية البصرية الجديدة لزاد"
+},
+{
+"path": "games/index.html",
+"url": "games/",
+"type": "الألعاب",
+"family": "games",
+"title": "ألعاب تعليمية مجانية للأطفال بالعربية"
+},
+{
+"path": "games/status.html",
+"url": "games/status.html",
+"type": "الألعاب",
+"family": "own",
+"title": "حالة الألعاب"
+},
+{
+"path": "goals/index.html",
+"url": "goals/",
+"type": "المقترحات والخطط",
+"family": "zui",
+"title": "الأهداف التعليمية"
+},
+{
+"path": "grade/1/index.html",
+"url": "grade/1/",
+"type": "الصفوف والمواد",
+"family": "zui",
+"title": "الصف الأول: ملفات وألعاب وأنشطة واختبارات تعليمية"
+},
+{
+"path": "grade/2/index.html",
+"url": "grade/2/",
+"type": "الصفوف والمواد",
+"family": "zui",
+"title": "الصف الثاني: ملفات وألعاب وأنشطة واختبارات تعليمية"
+},
+{
+"path": "grade/3/index.html",
+"url": "grade/3/",
+"type": "الصفوف والمواد",
+"family": "zui",
+"title": "الصف الثالث: ملفات وألعاب وأنشطة واختبارات تعليمية"
+},
+{
+"path": "grade/4/index.html",
+"url": "grade/4/",
+"type": "الصفوف والمواد",
+"family": "zui",
+"title": "الصف الرابع: ملفات وألعاب وأنشطة واختبارات تعليمية"
+},
+{
+"path": "grade/index.html",
+"url": "grade/",
+"type": "الصفوف والمواد",
+"family": "zui",
+"title": "الصفوف الدراسية"
+},
+{
+"path": "grades/index.html",
+"url": "grades/",
+"type": "الصفوف والمواد",
+"family": "zui",
+"title": "الصفوف والمواد: من الصف الأول إلى الرابع"
+},
+{
+"path": "guides/index.html",
+"url": "guides/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "الأدلة الإرشادية لأولياء الأمور والمعلمين والأطفال"
+},
+{
+"path": "guides/view/index.html",
+"url": "guides/view/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "دليل إرشادي"
+},
+{
+"path": "help/index.html",
+"url": "help/",
+"type": "البحث والمساعدة والسياسات",
+"family": "zui",
+"title": "التواصل والمساعدة"
+},
+{
+"path": "home/index.html",
+"url": "home/",
+"type": "الرئيسية",
+"family": "own",
+"title": "زاد التعليمية"
+},
+{
+"path": "index.html",
+"url": "",
+"type": "الرئيسية",
+"family": "store",
+"title": "منصة زاد التعليمية"
+},
+{
+"path": "integrated/index.html",
+"url": "integrated/",
+"type": "المقترحات والخطط",
+"family": "zui",
+"title": "الأنشطة التعليمية الشاملة"
+},
+{
+"path": "language/dict/index.html",
+"url": "language/dict/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "القواميس المصورة"
+},
+{
+"path": "language/forms/index.html",
+"url": "language/forms/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "أشكال الحرف في الكلمة"
+},
+{
+"path": "language/index.html",
+"url": "language/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "عالم اللغات والمفردات"
+},
+{
+"path": "language/listen/index.html",
+"url": "language/listen/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "الاستماع والنطق"
+},
+{
+"path": "language/practice/index.html",
+"url": "language/practice/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "تدريبات اللغة"
+},
+{
+"path": "language/story/index.html",
+"url": "language/story/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "القصص اللغوية المصورة"
+},
+{
+"path": "language/write/index.html",
+"url": "language/write/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "تتبّع الحروف ونسخ الكلمات"
+},
+{
+"path": "learn/admin/index.html",
+"url": "learn/admin/",
+"type": "الإدارة",
+"family": "own",
+"title": "لوحة إدارة تعلّم والعب"
+},
+{
+"path": "learn/index.html",
+"url": "learn/",
+"type": "الألعاب",
+"family": "own",
+"title": "تعلّم والعب · الحروف العربية"
+},
+{
+"path": "learning-files/index.html",
+"url": "learning-files/",
+"type": "الملفات والمتجر",
+"family": "zui",
+"title": "الملفات التعليمية: أوراق عمل وملخصات ومراجعات PDF"
+},
+{
+"path": "library/index.html",
+"url": "library/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "المكتبة التعليمية: قصص وبطاقات وأنشطة وموارد"
+},
+{
+"path": "life/index.html",
+"url": "life/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "المهارات الحياتية والتطبيقات اليومية"
+},
+{
+"path": "life/play/index.html",
+"url": "life/play/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "نشاط من المهارات الحياتية"
+},
+{
+"path": "life/print/index.html",
+"url": "life/print/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "أوراق للطباعة – أوراق وجداول للطباعة"
+},
+{
+"path": "life/progress/index.html",
+"url": "life/progress/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "تقدّم الطفل في المهارات الحياتية"
+},
+{
+"path": "maint/sheet.html",
+"url": "maint/sheet.html",
+"type": "أدوات الصيانة",
+"family": "own",
+"title": "لوحة معاينة الصفحات"
+},
+{
+"path": "maint/viewport.html",
+"url": "maint/viewport.html",
+"type": "أدوات الصيانة",
+"family": "own",
+"title": "معاينة المقاسات"
+},
+{
+"path": "manage/_site.html",
+"url": "manage/_site.html",
+"type": "الإدارة",
+"family": "own",
+"title": ""
+},
+{
+"path": "manage/index.html",
+"url": "manage/",
+"type": "الإدارة",
+"family": "own",
+"title": "لوحة تحكم زاد"
+},
+{
+"path": "map/index.html",
+"url": "map/",
+"type": "المقترحات والخطط",
+"family": "zui",
+"title": "خريطة المهارات"
+},
+{
+"path": "media/index.html",
+"url": "media/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "الوسائل التعليمية والعروض والخرائط الذهنية"
+},
+{
+"path": "media/view/index.html",
+"url": "media/view/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "وسيلة تعليمية"
+},
+{
+"path": "my/index.html",
+"url": "my/",
+"type": "الألعاب",
+"family": "zui",
+"title": "ألعابي التعليمية — زاد"
+},
+{
+"path": "next/index.html",
+"url": "next/",
+"type": "المقترحات والخطط",
+"family": "zui",
+"title": "ماذا نتعلم بعد ذلك؟"
+},
+{
+"path": "p/ABC-أتعلّم-الإنجليزية/index.html",
+"url": "p/ABC-أتعلّم-الإنجليزية/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "ABC – أتعلّم الإنجليزية"
+},
+{
+"path": "p/English-Time-الصف-الأول/index.html",
+"url": "p/English-Time-الصف-الأول/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "English Time – الصف الأول"
+},
+{
+"path": "p/English-Time-الصف-الثالث/index.html",
+"url": "p/English-Time-الصف-الثالث/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "English Time – الصف الثالث"
+},
+{
+"path": "p/English-Time-الصف-الثاني/index.html",
+"url": "p/English-Time-الصف-الثاني/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "English Time – الصف الثاني"
+},
+{
+"path": "p/English-Time-الصف-الرابع/index.html",
+"url": "p/English-Time-الصف-الرابع/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "English Time – الصف الرابع"
+},
+{
+"path": "p/English-الصف-الأول/index.html",
+"url": "p/English-الصف-الأول/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "English الصف الأول"
+},
+{
+"path": "p/English-الصف-الثالث/index.html",
+"url": "p/English-الصف-الثالث/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "English الصف الثالث"
+},
+{
+"path": "p/English-الصف-الثاني/index.html",
+"url": "p/English-الصف-الثاني/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "English الصف الثاني"
+},
+{
+"path": "p/English-الصف-الرابع/index.html",
+"url": "p/English-الصف-الرابع/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "English الصف الرابع"
+},
+{
+"path": "p/english-letters-tracing/index.html",
+"url": "p/english-letters-tracing/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "English Letters Tracing"
+},
+{
+"path": "p/learn-play-3-months/index.html",
+"url": "p/learn-play-3-months/",
+"type": "الملفات والمتجر",
+"family": "own",
+"title": "تعلّم والعب"
+},
+{
+"path": "p/learn-play-month/index.html",
+"url": "p/learn-play-month/",
+"type": "الملفات والمتجر",
+"family": "own",
+"title": "تعلّم والعب"
+},
+{
+"path": "p/learn-play-year/index.html",
+"url": "p/learn-play-year/",
+"type": "الملفات والمتجر",
+"family": "own",
+"title": "تعلّم والعب"
+},
+{
+"path": "p/أتعلّم-الصلاة-للصفوف-1-4/index.html",
+"url": "p/أتعلّم-الصلاة-للصفوف-1-4/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "أتعلّم الصلاة (للصفوف 1–4)"
+},
+{
+"path": "p/أحفظ-وأتعلّم-سور-وأذكار/index.html",
+"url": "p/أحفظ-وأتعلّم-سور-وأذكار/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "أحفظ وأتعلّم: سور وأذكار"
+},
+{
+"path": "p/أدوات-إدارة-الصف/index.html",
+"url": "p/أدوات-إدارة-الصف/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "أدوات إدارة الصف"
+},
+{
+"path": "p/ألوّن-الحيوانات/index.html",
+"url": "p/ألوّن-الحيوانات/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "ألوّن الحيوانات"
+},
+{
+"path": "p/ألوّن-الطبيعة/index.html",
+"url": "p/ألوّن-الطبيعة/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "ألوّن الطبيعة"
+},
+{
+"path": "p/ألوّن-المركبات/index.html",
+"url": "p/ألوّن-المركبات/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "ألوّن المركبات"
+},
+{
+"path": "p/ألوّن-عالم-البحر/index.html",
+"url": "p/ألوّن-عالم-البحر/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "ألوّن عالم البحر"
+},
+{
+"path": "p/ألوّن-عُمان/index.html",
+"url": "p/ألوّن-عُمان/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "ألوّن عُمان"
+},
+{
+"path": "p/ألوّن-وأتعلّم/index.html",
+"url": "p/ألوّن-وأتعلّم/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "ألوّن وأتعلّم"
+},
+{
+"path": "p/أنماط-وتسلسل/index.html",
+"url": "p/أنماط-وتسلسل/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "أنماط وتسلسل"
+},
+{
+"path": "p/ابحث-وعد/index.html",
+"url": "p/ابحث-وعد/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "ابحث وعُدّ"
+},
+{
+"path": "p/التربية-الإسلامية-الصف-الأول/index.html",
+"url": "p/التربية-الإسلامية-الصف-الأول/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "التربية الإسلامية الصف الأول"
+},
+{
+"path": "p/التربية-الإسلامية-الصف-الثالث/index.html",
+"url": "p/التربية-الإسلامية-الصف-الثالث/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "التربية الإسلامية الصف الثالث"
+},
+{
+"path": "p/التربية-الإسلامية-الصف-الثاني/index.html",
+"url": "p/التربية-الإسلامية-الصف-الثاني/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "التربية الإسلامية الصف الثاني"
+},
+{
+"path": "p/التربية-الإسلامية-الصف-الرابع/index.html",
+"url": "p/التربية-الإسلامية-الصف-الرابع/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "التربية الإسلامية الصف الرابع"
+},
+{
+"path": "p/الحزمة-الشاملة-الصف-الأول/index.html",
+"url": "p/الحزمة-الشاملة-الصف-الأول/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "الحزمة الشاملة – الصف الأول"
+},
+{
+"path": "p/الحزمة-الشاملة-الصف-الثالث/index.html",
+"url": "p/الحزمة-الشاملة-الصف-الثالث/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "الحزمة الشاملة – الصف الثالث"
+},
+{
+"path": "p/الحزمة-الشاملة-الصف-الثاني/index.html",
+"url": "p/الحزمة-الشاملة-الصف-الثاني/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "الحزمة الشاملة – الصف الثاني"
+},
+{
+"path": "p/الحزمة-الشاملة-الصف-الرابع/index.html",
+"url": "p/الحزمة-الشاملة-الصف-الرابع/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "الحزمة الشاملة – الصف الرابع"
+},
+{
+"path": "p/الخطة-الأسبوعية-للمعلمة/index.html",
+"url": "p/الخطة-الأسبوعية-للمعلمة/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "الخطة الأسبوعية للمعلمة"
+},
+{
+"path": "p/الرياضيات-الصف-الأول/index.html",
+"url": "p/الرياضيات-الصف-الأول/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "الرياضيات الصف الأول"
+},
+{
+"path": "p/الرياضيات-الصف-الثالث/index.html",
+"url": "p/الرياضيات-الصف-الثالث/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "الرياضيات الصف الثالث"
+},
+{
+"path": "p/الرياضيات-الصف-الثاني/index.html",
+"url": "p/الرياضيات-الصف-الثاني/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "الرياضيات الصف الثاني"
+},
+{
+"path": "p/الرياضيات-الصف-الرابع/index.html",
+"url": "p/الرياضيات-الصف-الرابع/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "الرياضيات الصف الرابع"
+},
+{
+"path": "p/العب-وتعلم-كتاب-أنشطة/index.html",
+"url": "p/العب-وتعلم-كتاب-أنشطة/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "العب وتعلّم: كتاب أنشطة"
+},
+{
+"path": "p/الكسور-بالرسم/index.html",
+"url": "p/الكسور-بالرسم/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "الكسور بالرسم"
+},
+{
+"path": "p/اللغة-العربية-الصف-الأول/index.html",
+"url": "p/اللغة-العربية-الصف-الأول/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "اللغة العربية الصف الأول"
+},
+{
+"path": "p/اللغة-العربية-الصف-الثالث/index.html",
+"url": "p/اللغة-العربية-الصف-الثالث/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "اللغة العربية الصف الثالث"
+},
+{
+"path": "p/اللغة-العربية-الصف-الثاني/index.html",
+"url": "p/اللغة-العربية-الصف-الثاني/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "اللغة العربية الصف الثاني"
+},
+{
+"path": "p/اللغة-العربية-الصف-الرابع/index.html",
+"url": "p/اللغة-العربية-الصف-الرابع/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "اللغة العربية الصف الرابع"
+},
+{
+"path": "p/المهن-للتلوين/index.html",
+"url": "p/المهن-للتلوين/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "المهن للتلوين"
+},
+{
+"path": "p/بطاقات-أنشطة-للفصل/index.html",
+"url": "p/بطاقات-أنشطة-للفصل/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "بطاقات أنشطة للفصل"
+},
+{
+"path": "p/بنك-أنشطة-وأسئلة-المعلمة-الخصوصية/index.html",
+"url": "p/بنك-أنشطة-وأسئلة-المعلمة-الخصوصية/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "بنك أنشطة وأسئلة المعلمة الخصوصية"
+},
+{
+"path": "p/تتبع-وكتابة-الحروف-العربية/index.html",
+"url": "p/تتبع-وكتابة-الحروف-العربية/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "تتبّع وكتابة الحروف العربية"
+},
+{
+"path": "p/تدريبات-جدول-الضرب/index.html",
+"url": "p/تدريبات-جدول-الضرب/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "تدريبات جدول الضرب"
+},
+{
+"path": "p/جسم-الإنسان-من-الداخل/index.html",
+"url": "p/جسم-الإنسان-من-الداخل/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "جسم الإنسان من الداخل"
+},
+{
+"path": "p/حروف-عربية-للتلوين/index.html",
+"url": "p/حروف-عربية-للتلوين/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "حروف عربية للتلوين"
+},
+{
+"path": "p/حزمة-الإنجليزية-للأطفال/index.html",
+"url": "p/حزمة-الإنجليزية-للأطفال/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "حزمة الإنجليزية للأطفال"
+},
+{
+"path": "p/حزمة-التربية-الإسلامية/index.html",
+"url": "p/حزمة-التربية-الإسلامية/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "حزمة التربية الإسلامية"
+},
+{
+"path": "p/حزمة-التلوين/index.html",
+"url": "p/حزمة-التلوين/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "حزمة التلوين"
+},
+{
+"path": "p/حزمة-الصف-الأول-رياضيات-لغتي/index.html",
+"url": "p/حزمة-الصف-الأول-رياضيات-لغتي/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "حزمة الصف الأول: رياضيات + لغتي"
+},
+{
+"path": "p/حزمة-الصف-الثالث-رياضيات-لغتي/index.html",
+"url": "p/حزمة-الصف-الثالث-رياضيات-لغتي/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "حزمة الصف الثالث: رياضيات + لغتي"
+},
+{
+"path": "p/حزمة-الصف-الثاني-رياضيات-لغتي/index.html",
+"url": "p/حزمة-الصف-الثاني-رياضيات-لغتي/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "حزمة الصف الثاني: رياضيات + لغتي"
+},
+{
+"path": "p/حزمة-الصف-الرابع-رياضيات-لغتي/index.html",
+"url": "p/حزمة-الصف-الرابع-رياضيات-لغتي/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "حزمة الصف الرابع: رياضيات + لغتي"
+},
+{
+"path": "p/حزمة-المعلمة-الكاملة/index.html",
+"url": "p/حزمة-المعلمة-الكاملة/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "حزمة المعلمة الكاملة"
+},
+{
+"path": "p/حزمة-كتب-الأنشطة-الكاملة-10-كتب/index.html",
+"url": "p/حزمة-كتب-الأنشطة-الكاملة-10-كتب/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "حزمة كتب الأنشطة الكاملة (10 كتب)"
+},
+{
+"path": "p/حيوانات-المزرعة/index.html",
+"url": "p/حيوانات-المزرعة/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "حيوانات المزرعة"
+},
+{
+"path": "p/دفتر-المعلمة-خطط-وجداول/index.html",
+"url": "p/دفتر-المعلمة-خطط-وجداول/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "دفتر المعلمة: خطط وجداول"
+},
+{
+"path": "p/دقيقة-يا-أخي-–-نلعب-ونتشارك/index.html",
+"url": "p/دقيقة-يا-أخي-–-نلعب-ونتشارك/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "دقيقة يا أخي – نلعب ونتشارك"
+},
+{
+"path": "p/رحلة-المعرفة-والإبداع/index.html",
+"url": "p/رحلة-المعرفة-والإبداع/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "رحلة المعرفة والإبداع"
+},
+{
+"path": "p/رحلتي-إلى-المجموعة-الشمسية/index.html",
+"url": "p/رحلتي-إلى-المجموعة-الشمسية/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "رحلتي إلى المجموعة الشمسية"
+},
+{
+"path": "p/رياضيات-ممتعة---الصف-الأول/index.html",
+"url": "p/رياضيات-ممتعة---الصف-الأول/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "رياضيات ممتعة – الصف الأول"
+},
+{
+"path": "p/رياضيات-ممتعة---الصف-الثالث/index.html",
+"url": "p/رياضيات-ممتعة---الصف-الثالث/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "رياضيات ممتعة – الصف الثالث"
+},
+{
+"path": "p/رياضيات-ممتعة---الصف-الثاني/index.html",
+"url": "p/رياضيات-ممتعة---الصف-الثاني/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "رياضيات ممتعة – الصف الثاني"
+},
+{
+"path": "p/رياضيات-ممتعة---الصف-الرابع/index.html",
+"url": "p/رياضيات-ممتعة---الصف-الرابع/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "رياضيات ممتعة – الصف الرابع"
+},
+{
+"path": "p/سجلات-المعلمة/index.html",
+"url": "p/سجلات-المعلمة/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "سجلات المعلمة"
+},
+{
+"path": "p/شهادات-التقدير-والتشجيع/index.html",
+"url": "p/شهادات-التقدير-والتشجيع/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "شهادات التقدير والتشجيع"
+},
+{
+"path": "p/شهادات-تقدير/index.html",
+"url": "p/شهادات-تقدير/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "شهادات تقدير"
+},
+{
+"path": "p/صلاتي-خطوة-بخطوة/index.html",
+"url": "p/صلاتي-خطوة-بخطوة/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "صلاتي خطوة بخطوة"
+},
+{
+"path": "p/عالم-البحر/index.html",
+"url": "p/عالم-البحر/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "عالم البحر"
+},
+{
+"path": "p/علوم-الصف-الأول-الحيوانات-وبيوتها/index.html",
+"url": "p/علوم-الصف-الأول-الحيوانات-وبيوتها/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "علوم الصف الأول: الحيوانات وبيوتها"
+},
+{
+"path": "p/علوم-الصف-الأول-الطقس-والفصول/index.html",
+"url": "p/علوم-الصف-الأول-الطقس-والفصول/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "علوم الصف الأول: الطقس والفصول"
+},
+{
+"path": "p/علوم-الصف-الأول-المواد-من-حولنا/index.html",
+"url": "p/علوم-الصف-الأول-المواد-من-حولنا/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "علوم الصف الأول: المواد من حولنا"
+},
+{
+"path": "p/علوم-الصف-الأول-النباتات-من-حولنا/index.html",
+"url": "p/علوم-الصف-الأول-النباتات-من-حولنا/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "علوم الصف الأول: النباتات من حولنا"
+},
+{
+"path": "p/علوم-الصف-الأول-حواسّي-الخمس/index.html",
+"url": "p/علوم-الصف-الأول-حواسّي-الخمس/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "علوم الصف الأول: حواسّي الخمس"
+},
+{
+"path": "p/علومي-الممتعة-الصف-الأول/index.html",
+"url": "p/علومي-الممتعة-الصف-الأول/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "علومي الممتعة – الصف الأول"
+},
+{
+"path": "p/علومي-الممتعة-الصف-الثالث/index.html",
+"url": "p/علومي-الممتعة-الصف-الثالث/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "علومي الممتعة – الصف الثالث"
+},
+{
+"path": "p/علومي-الممتعة-الصف-الثاني/index.html",
+"url": "p/علومي-الممتعة-الصف-الثاني/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "علومي الممتعة – الصف الثاني"
+},
+{
+"path": "p/علومي-الممتعة-الصف-الرابع/index.html",
+"url": "p/علومي-الممتعة-الصف-الرابع/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "علومي الممتعة – الصف الرابع"
+},
+{
+"path": "p/عيّنة-مجانية-الإنجليزية-الصف-الأول/index.html",
+"url": "p/عيّنة-مجانية-الإنجليزية-الصف-الأول/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "عيّنة مجانية: الإنجليزية – الصف الأول"
+},
+{
+"path": "p/عيّنة-مجانية-العلوم-الصف-الأول/index.html",
+"url": "p/عيّنة-مجانية-العلوم-الصف-الأول/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "عيّنة مجانية: العلوم – الصف الأول"
+},
+{
+"path": "p/عيّنة-مجانية-رياضيات-الصف-الأول/index.html",
+"url": "p/عيّنة-مجانية-رياضيات-الصف-الأول/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "عيّنة مجانية: رياضيات الصف الأول"
+},
+{
+"path": "p/عيّنة-مجانية-لغتي-الصف-الأول/index.html",
+"url": "p/عيّنة-مجانية-لغتي-الصف-الأول/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "عيّنة مجانية: لغتي – الصف الأول"
+},
+{
+"path": "p/فوانيس-رمضان-والعيد/index.html",
+"url": "p/فوانيس-رمضان-والعيد/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "فوانيس رمضان والعيد"
+},
+{
+"path": "p/قراءة-وفهم/index.html",
+"url": "p/قراءة-وفهم/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "قراءة وفهم"
+},
+{
+"path": "p/قص-ولصق-وتتبع/index.html",
+"url": "p/قص-ولصق-وتتبع/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "قص ولصق وتتبّع"
+},
+{
+"path": "p/قوالب-الاختبارات-القصيرة/index.html",
+"url": "p/قوالب-الاختبارات-القصيرة/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "قوالب الاختبارات القصيرة"
+},
+{
+"path": "p/كلماتي-الأولى-بالإنجليزية/index.html",
+"url": "p/كلماتي-الأولى-بالإنجليزية/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "كلماتي الأولى بالإنجليزية"
+},
+{
+"path": "p/لغتي-الجميلة---الصف-الأول/index.html",
+"url": "p/لغتي-الجميلة---الصف-الأول/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "لغتي الجميلة – الصف الأول"
+},
+{
+"path": "p/لغتي-الجميلة---الصف-الثالث/index.html",
+"url": "p/لغتي-الجميلة---الصف-الثالث/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "لغتي الجميلة – الصف الثالث"
+},
+{
+"path": "p/لغتي-الجميلة---الصف-الثاني/index.html",
+"url": "p/لغتي-الجميلة---الصف-الثاني/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "لغتي الجميلة – الصف الثاني"
+},
+{
+"path": "p/لغتي-الجميلة---الصف-الرابع/index.html",
+"url": "p/لغتي-الجميلة---الصف-الرابع/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "لغتي الجميلة – الصف الرابع"
+},
+{
+"path": "p/لوحات-الحروف-للحائط/index.html",
+"url": "p/لوحات-الحروف-للحائط/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "لوحات الحروف للحائط"
+},
+{
+"path": "p/لوحة-النجوم-والسلوك/index.html",
+"url": "p/لوحة-النجوم-والسلوك/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "لوحة النجوم والسلوك"
+},
+{
+"path": "p/لون-وعد-من-1-إلى-10/index.html",
+"url": "p/لون-وعد-من-1-إلى-10/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "لوّن وعُدّ من 1 إلى 10"
+},
+{
+"path": "p/متاهات-ممتعة/index.html",
+"url": "p/متاهات-ممتعة/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "متاهات ممتعة"
+},
+{
+"path": "p/مستكشف-الفضاء-الصغير/index.html",
+"url": "p/مستكشف-الفضاء-الصغير/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "مستكشف الفضاء الصغير"
+},
+{
+"path": "p/مشاعري-وعاداتي/index.html",
+"url": "p/مشاعري-وعاداتي/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "مشاعري وعاداتي"
+},
+{
+"path": "p/ملف-إنجاز-الطالب/index.html",
+"url": "p/ملف-إنجاز-الطالب/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "ملف إنجاز الطالب"
+},
+{
+"path": "p/ملف-المعلمة-الخصوصية/index.html",
+"url": "p/ملف-المعلمة-الخصوصية/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "ملف المعلمة الخصوصية"
+},
+{
+"path": "p/مهاراتي-ومواهبي-الصف-الأول/index.html",
+"url": "p/مهاراتي-ومواهبي-الصف-الأول/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "مهاراتي ومواهبي – الصف الأول"
+},
+{
+"path": "p/مهاراتي-ومواهبي-الصف-الثالث/index.html",
+"url": "p/مهاراتي-ومواهبي-الصف-الثالث/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "مهاراتي ومواهبي – الصف الثالث"
+},
+{
+"path": "p/مهاراتي-ومواهبي-الصف-الثاني/index.html",
+"url": "p/مهاراتي-ومواهبي-الصف-الثاني/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "مهاراتي ومواهبي – الصف الثاني"
+},
+{
+"path": "p/مهاراتي-ومواهبي-الصف-الرابع/index.html",
+"url": "p/مهاراتي-ومواهبي-الصف-الرابع/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "مهاراتي ومواهبي – الصف الرابع"
+},
+{
+"path": "p/هدية-مجانية-حروف-عربية-للتلوين/index.html",
+"url": "p/هدية-مجانية-حروف-عربية-للتلوين/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "هدية مجانية: حروف عربية للتلوين"
+},
+{
+"path": "p/هدية-مجانية-لوّن-وعُدّ-من-1-إلى-5/index.html",
+"url": "p/هدية-مجانية-لوّن-وعُدّ-من-1-إلى-5/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "هدية مجانية: لوّن وعُدّ من 1 إلى 5"
+},
+{
+"path": "p/هويتي-ومواطنتي-الصف-الأول/index.html",
+"url": "p/هويتي-ومواطنتي-الصف-الأول/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "هويتي ومواطنتي – الصف الأول"
+},
+{
+"path": "p/هويتي-ومواطنتي-الصف-الثالث/index.html",
+"url": "p/هويتي-ومواطنتي-الصف-الثالث/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "هويتي ومواطنتي – الصف الثالث"
+},
+{
+"path": "p/هويتي-ومواطنتي-الصف-الثاني/index.html",
+"url": "p/هويتي-ومواطنتي-الصف-الثاني/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "هويتي ومواطنتي – الصف الثاني"
+},
+{
+"path": "p/هويتي-ومواطنتي-الصف-الرابع/index.html",
+"url": "p/هويتي-ومواطنتي-الصف-الرابع/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "هويتي ومواطنتي – الصف الرابع"
+},
+{
+"path": "p/وجوه-تعبّر-عن-مشاعري/index.html",
+"url": "p/وجوه-تعبّر-عن-مشاعري/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "وجوه تعبّر عن مشاعري"
+},
+{
+"path": "packs/index.html",
+"url": "packs/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "الحزم التعليمية الجاهزة"
+},
+{
+"path": "packs/view/index.html",
+"url": "packs/view/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "حزمة تعليمية"
+},
+{
+"path": "parent/index.html",
+"url": "parent/",
+"type": "الحساب والمتابعة",
+"family": "zui",
+"title": "متابعة ولي الأمر"
+},
+{
+"path": "paths/index.html",
+"url": "paths/",
+"type": "الألعاب",
+"family": "zui",
+"title": "المسارات التعليمية"
+},
+{
+"path": "plan/index.html",
+"url": "plan/",
+"type": "المقترحات والخطط",
+"family": "zui",
+"title": "خطتي التعليمية"
+},
+{
+"path": "plans/index.html",
+"url": "plans/",
+"type": "البحث والمساعدة والسياسات",
+"family": "zui",
+"title": "تعلّم والعب مع زوزو: مناطق ومواد المنهج من سنة إلى الصف الرابع"
+},
+{
+"path": "portfolio/cert/index.html",
+"url": "portfolio/cert/",
+"type": "الحساب والمتابعة",
+"family": "zui",
+"title": "شهادة إنجاز"
+},
+{
+"path": "portfolio/index.html",
+"url": "portfolio/",
+"type": "الحساب والمتابعة",
+"family": "zui",
+"title": "ملف إنجاز الطفل"
+},
+{
+"path": "portfolio/report/index.html",
+"url": "portfolio/report/",
+"type": "الحساب والمتابعة",
+"family": "zui",
+"title": "تقرير ولي الأمر"
+},
+{
+"path": "portfolio/works/index.html",
+"url": "portfolio/works/",
+"type": "الحساب والمتابعة",
+"family": "zui",
+"title": "أعمال ملف الإنجاز"
+},
+{
+"path": "privacy/index.html",
+"url": "privacy/",
+"type": "البحث والمساعدة والسياسات",
+"family": "store",
+"title": "سياسة الخصوصية"
+},
+{
+"path": "projects/guide/index.html",
+"url": "projects/guide/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "دليل الاستخدام – المشاريع والتحديات التعليمية"
+},
+{
+"path": "projects/index.html",
+"url": "projects/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "المشاريع والتحديات التعليمية"
+},
+{
+"path": "projects/play/index.html",
+"url": "projects/play/",
+"type": "الألعاب",
+"family": "zui",
+"title": "ابدأ اللعب – المشاريع والتحديات التعليمية"
+},
+{
+"path": "projects/progress/index.html",
+"url": "projects/progress/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "متابعة التقدم – المشاريع والتحديات التعليمية"
+},
+{
+"path": "quizzes/guide/index.html",
+"url": "quizzes/guide/",
+"type": "الاختبارات والتقييم",
+"family": "zui",
+"title": "دليل ولي الأمر"
+},
+{
+"path": "quizzes/index.html",
+"url": "quizzes/",
+"type": "الاختبارات والتقييم",
+"family": "zui",
+"title": "الاختبارات والمسابقات التعليمية"
+},
+{
+"path": "quizzes/play/index.html",
+"url": "quizzes/play/",
+"type": "الألعاب",
+"family": "zui",
+"title": "حل الاختبار"
+},
+{
+"path": "quizzes/progress/index.html",
+"url": "quizzes/progress/",
+"type": "الاختبارات والتقييم",
+"family": "zui",
+"title": "لوحة المتابعة"
+},
+{
+"path": "quizzes/quiz/index.html",
+"url": "quizzes/quiz/",
+"type": "الألعاب",
+"family": "zui",
+"title": "الاختبار"
+},
+{
+"path": "ready/check/index.html",
+"url": "ready/check/",
+"type": "الألعاب",
+"family": "zui",
+"title": "اختبار المهارات الأولية"
+},
+{
+"path": "ready/day/index.html",
+"url": "ready/day/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "يومي الأول في المدرسة"
+},
+{
+"path": "ready/guide/index.html",
+"url": "ready/guide/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "دليل ولي الأمر"
+},
+{
+"path": "ready/index.html",
+"url": "ready/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "الاستعداد المدرسي والتعلم المبكر"
+},
+{
+"path": "ready/play/index.html",
+"url": "ready/play/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "نشاط من الاستعداد المدرسي"
+},
+{
+"path": "ready/print/index.html",
+"url": "ready/print/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "أوراق للطباعة – أوراق للطباعة – أوراق وجداول للطباعة"
+},
+{
+"path": "ready/progress/index.html",
+"url": "ready/progress/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "تقدّم الطفل في الاستعداد المدرسي"
+},
+{
+"path": "recent/index.html",
+"url": "recent/",
+"type": "الحساب والمتابعة",
+"family": "zui",
+"title": "تابع من حيث توقفت"
+},
+{
+"path": "recommend/index.html",
+"url": "recommend/",
+"type": "المقترحات والخطط",
+"family": "zui",
+"title": "مقترحات تعليمية لك"
+},
+{
+"path": "reports/index.html",
+"url": "reports/",
+"type": "الحساب والمتابعة",
+"family": "zui",
+"title": "تقارير تقدم الطفل"
+},
+{
+"path": "reports/view/index.html",
+"url": "reports/view/",
+"type": "الحساب والمتابعة",
+"family": "zui",
+"title": "تقرير التقدم"
+},
+{
+"path": "review/index.html",
+"url": "review/",
+"type": "الاختبارات والتقييم",
+"family": "zui",
+"title": "مراجعة المهارات"
+},
+{
+"path": "saved/index.html",
+"url": "saved/",
+"type": "الحساب والمتابعة",
+"family": "zui",
+"title": "محتواي المحفوظ"
+},
+{
+"path": "search/index.html",
+"url": "search/",
+"type": "البحث والمساعدة والسياسات",
+"family": "store",
+"title": "بحث"
+},
+{
+"path": "series/index.html",
+"url": "series/",
+"type": "المقترحات والخطط",
+"family": "zui",
+"title": "السلاسل التعليمية المتدرجة"
+},
+{
+"path": "shipping/index.html",
+"url": "shipping/",
+"type": "الملفات والمتجر",
+"family": "store",
+"title": "طريقة الاستلام والدفع"
+},
+{
+"path": "skills/index.html",
+"url": "skills/",
+"type": "المقترحات والخطط",
+"family": "zui",
+"title": "ابحث حسب المهارة"
+},
+{
+"path": "skp/index.html",
+"url": "skp/",
+"type": "الاختبارات والتقييم",
+"family": "zui",
+"title": "مركز المهارات المكتسبة من المشاريع"
+},
+{
+"path": "songs/guide/index.html",
+"url": "songs/guide/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "دليل الاستخدام – الأناشيد والأغاني التعليمية"
+},
+{
+"path": "songs/index.html",
+"url": "songs/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "الأناشيد والأغاني التعليمية"
+},
+{
+"path": "songs/play/index.html",
+"url": "songs/play/",
+"type": "الألعاب",
+"family": "zui",
+"title": "ابدأ اللعب – الأناشيد والأغاني التعليمية"
+},
+{
+"path": "songs/progress/index.html",
+"url": "songs/progress/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "متابعة التقدم – الأناشيد والأغاني التعليمية"
+},
+{
+"path": "stories/index.html",
+"url": "stories/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "القصص التعليمية المصوّرة للأطفال"
+},
+{
+"path": "stories/read/index.html",
+"url": "stories/read/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "قراءة قصة"
+},
+{
+"path": "subject/ar/index.html",
+"url": "subject/ar/",
+"type": "الصفوف والمواد",
+"family": "zui",
+"title": "اللغة العربية: ملفات وألعاب وأنشطة تعليمية للأطفال"
+},
+{
+"path": "subject/art/index.html",
+"url": "subject/art/",
+"type": "الصفوف والمواد",
+"family": "zui",
+"title": "التربية الفنية: ملفات وألعاب وأنشطة تعليمية للأطفال"
+},
+{
+"path": "subject/en/index.html",
+"url": "subject/en/",
+"type": "الصفوف والمواد",
+"family": "zui",
+"title": "اللغة الإنجليزية: ملفات وألعاب وأنشطة تعليمية للأطفال"
+},
+{
+"path": "subject/index.html",
+"url": "subject/",
+"type": "الصفوف والمواد",
+"family": "zui",
+"title": "المواد التعليمية"
+},
+{
+"path": "subject/life/index.html",
+"url": "subject/life/",
+"type": "الصفوف والمواد",
+"family": "zui",
+"title": "المهارات الحياتية: ملفات وألعاب وأنشطة تعليمية للأطفال"
+},
+{
+"path": "subject/math/index.html",
+"url": "subject/math/",
+"type": "الصفوف والمواد",
+"family": "zui",
+"title": "الرياضيات: ملفات وألعاب وأنشطة تعليمية للأطفال"
+},
+{
+"path": "subject/sci/index.html",
+"url": "subject/sci/",
+"type": "الصفوف والمواد",
+"family": "zui",
+"title": "العلوم: ملفات وألعاب وأنشطة تعليمية للأطفال"
+},
+{
+"path": "summaries/index.html",
+"url": "summaries/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "الملخصات والمراجعات الدراسية"
+},
+{
+"path": "summaries/view/index.html",
+"url": "summaries/view/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "ملخص أو مراجعة"
+},
+{
+"path": "support/index.html",
+"url": "support/",
+"type": "المقترحات والخطط",
+"family": "zui",
+"title": "مركز دعم التعلم والتدريب الإضافي"
+},
+{
+"path": "tasks/index.html",
+"url": "tasks/",
+"type": "المقترحات والخطط",
+"family": "zui",
+"title": "المهام التعليمية اليومية"
+},
+{
+"path": "terms/index.html",
+"url": "terms/",
+"type": "البحث والمساعدة والسياسات",
+"family": "zui",
+"title": "شروط الاستخدام"
+},
+{
+"path": "tests/index.html",
+"url": "tests/",
+"type": "الاختبارات والتقييم",
+"family": "zui",
+"title": "الاختبارات وبنوك الأسئلة: من سنة إلى الصف الرابع"
+},
+{
+"path": "updates/index.html",
+"url": "updates/",
+"type": "البحث والمساعدة والسياسات",
+"family": "zui",
+"title": "تحديثات زاد"
+},
+{
+"path": "upload-files.html",
+"url": "upload-files.html",
+"type": "الإدارة",
+"family": "own",
+"title": "رفع ملفات المنتجات – زاد"
+},
+{
+"path": "values/guide/index.html",
+"url": "values/guide/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "دليل ولي الأمر"
+},
+{
+"path": "values/index.html",
+"url": "values/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "التربية والقيم والسلوك الإيجابي"
+},
+{
+"path": "values/play/index.html",
+"url": "values/play/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "نشاط من التربية والقيم"
+},
+{
+"path": "values/print/index.html",
+"url": "values/print/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "أوراق للطباعة"
+},
+{
+"path": "values/progress/index.html",
+"url": "values/progress/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "لوحة ولي الأمر"
+},
+{
+"path": "videos/guide/index.html",
+"url": "videos/guide/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "دليل الاستخدام – الفيديوهات والدروس التعليمية المصورة"
+},
+{
+"path": "videos/index.html",
+"url": "videos/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "الفيديوهات والدروس التعليمية المصورة"
+},
+{
+"path": "videos/play/index.html",
+"url": "videos/play/",
+"type": "الألعاب",
+"family": "zui",
+"title": "ابدأ اللعب – الفيديوهات والدروس التعليمية المصورة"
+},
+{
+"path": "videos/progress/index.html",
+"url": "videos/progress/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "متابعة التقدم – الفيديوهات والدروس التعليمية المصورة"
+},
+{
+"path": "week/index.html",
+"url": "week/",
+"type": "المقترحات والخطط",
+"family": "zui",
+"title": "المهام التعليمية الأسبوعية"
+},
+{
+"path": "wiki/index.html",
+"url": "wiki/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "الموسوعة التعليمية المصغرة"
+},
+{
+"path": "wiki/view/index.html",
+"url": "wiki/view/",
+"type": "المكتبة والقصص والأنشطة",
+"family": "zui",
+"title": "موضوع من الموسوعة"
+}
+]

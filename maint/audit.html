@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فحص قياسات الصفحات | صيانة زاد</title>
+<style>body{margin:0;padding:8px;font:12px/1.5 system-ui;background:#f4f4f4}#out{white-space:pre;direction:ltr;text-align:left;font:11px/1.45 ui-monospace,monospace;background:#fff;padding:6px;border:1px solid #bbb}#st{font-weight:700;margin:4px 0}#frames{position:fixed;left:-5000px;top:0;display:flex;gap:4px}iframe{border:0;background:#fff}</style></head>
+<body><!-- أداة صيانة: تفتح كل صفحة من maint/pages.json داخل إطار بعرض هاتف وتقيس:
+ ox = تمرير أفقي بالبكسل، hd = ارتفاع الشريط العلوي، hero = ارتفاع رأس الصفحة، H = طول الصفحة، wide = أول عنصر أعرض من الشاشة،
+ tap = أزرار/روابط أصغر من 32px، sm = نصوص أصغر من 11px، tab/ft = وجود الشريط السفلي/التذييل، logo = مصدر الشعار، err = أخطاء JS.
+ الاستخدام: audit.html?w=360&only=zui&wait=3500&par=4&f=library  (f: يحتوي على نص في المسار) -->
+<div id="st">…</div><div id="out"></div><div id="frames" inert aria-hidden="true"></div>
+<script>
+var q=new URLSearchParams(location.search),W=+q.get("w")||360,H=+q.get("h")||800,WAIT=+q.get("wait")||3500,PAR=Math.min(6,+q.get("par")||4),ONLY=q.get("only"),F=q.get("f"),TYPE=q.get("t"),SKIP=/^(maint\/|admin\.html|upload-files|manage\/|learn\/admin)/;
+var out=document.getElementById("out"),st=document.getElementById("st"),res=[],queue=[],done=0,total=0;
+function pad(s,n){s=String(s);return s.length>=n?s.slice(0,n):s+" ".repeat(n-s.length)}
+function measure(f,pg){var r={u:pg.url||"/",ox:"?",hd:0,hero:0,H:0,wide:"",tap:0,sm:0,tab:0,ft:0,logo:"",err:f._err||0};
+ try{var w=f.contentWindow,d=w.document,de=d.documentElement,b=d.body;r.ox=Math.max(0,de.scrollWidth-w.innerWidth);r.H=Math.round(Math.max(de.scrollHeight,b?b.scrollHeight:0));
+  var hd=d.querySelector("header");if(hd){r.hd=Math.round(hd.getBoundingClientRect().height);var n=hd.nextElementSibling;while(n&&(n.id==="zbk"||n.tagName==="SCRIPT"||n.tagName==="STYLE"||n.offsetHeight===0))n=n.nextElementSibling;if(n)r.hero=Math.round(n.getBoundingClientRect().height)}
+  var all=d.querySelectorAll("body *"),k=0;for(var i=0;i<all.length;i++){var e=all[i],bb=e.getBoundingClientRect();if(!bb.width)continue;
+   if(!r.wide&&bb.right>w.innerWidth+2&&getComputedStyle(e).position!=="fixed"){var ov=e,ok=true;while(ov&&ov!==b){var cs=getComputedStyle(ov);if(/(auto|scroll|hidden|clip)/.test(cs.overflowX)&&ov!==e){ok=false;break}ov=ov.parentElement}if(ok)r.wide=(e.tagName.toLowerCase()+(e.id?"#"+e.id:"")+(e.className&&typeof e.className==="string"?"."+e.className.trim().split(/\s+/).slice(0,2).join("."):"")).slice(0,40)}
+   if((e.tagName==="A"||e.tagName==="BUTTON")&&bb.height>0&&bb.height<32&&bb.width<32&&getComputedStyle(e).visibility!=="hidden")r.tap++;
+   if(e.childNodes.length&&e.firstChild.nodeType===3&&e.firstChild.nodeValue.trim()&&parseFloat(getComputedStyle(e).fontSize)<11)r.sm++}
+  r.tab=d.querySelector(".ztab,#zshell-tab")&&getComputedStyle(d.querySelector(".ztab,#zshell-tab")).display!=="none"?1:0;r.ft=d.querySelector("footer,.zfoot")?1:0;
+  var li=d.querySelector('header img[src*="logo"],header .zlogo');r.logo=li?(li.tagName==="IMG"?li.getAttribute("src").replace(/^.*images\//,""):"css"):"-";
+ }catch(x){r.ox="X"}return r}
+function line(r){return pad(r.u,34)+" ox="+pad(r.ox,4)+" hd="+pad(r.hd,4)+" hero="+pad(r.hero,5)+" H="+pad(r.H,6)+" tap="+pad(r.tap,3)+" sm="+pad(r.sm,3)+" tab="+r.tab+" ft="+r.ft+" err="+r.err+" logo="+pad(r.logo,14)+" "+r.wide}
+function render(){st.textContent="تم "+done+" من "+total+" (عرض "+W+"px)";var bad=res.filter(function(r){return r.ox>0||r.err}),s="PROBLEMS ("+bad.length+"): ox>0 or err\n"+bad.map(line).join("\n")+"\n\nALL:\n"+res.map(line).join("\n");out.textContent=s}
+function next(slot){var pg=queue.shift();if(!pg){return}var f=document.createElement("iframe");f.width=W;f.height=H;f._err=0;
+ f.onload=function(){try{f.contentWindow.addEventListener("error",function(){f._err++})}catch(e){}setTimeout(function(){res.push(measure(f,pg));done++;render();f.remove();next(slot)},WAIT)};
+ f.src="../"+pg.url+(pg.url.indexOf("?")<0?"?":"&")+"zaudit=1";slot.appendChild(f)}
+fetch("pages.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(list){
+ queue=list.filter(function(p){return !SKIP.test(p.path)&&(!ONLY||p.family===ONLY)&&(!F||p.path.indexOf(F)>=0)&&(!TYPE||p.type===TYPE)});total=queue.length;render();
+ var fr=document.getElementById("frames");for(var i=0;i<PAR;i++){var s=document.createElement("div");fr.appendChild(s);next(s)}});
+</script></body></html>
