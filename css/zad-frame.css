@@ -258,7 +258,7 @@
 :root[data-zf=z] .zph{background:linear-gradient(135deg,var(--zf-bar),var(--zf-p) 70%,var(--zf-p2))!important;padding:14px 0 16px}
 :root[data-zf=z] .zph h1{font-size:clamp(19px,5.2vw,26px);margin:2px 0}
 :root[data-zf=z] .zph p{font-size:13.5px;margin:0}
-:root[data-zf=z] .zph img{max-height:96px;width:auto}
+:root[data-zf=z] .zph .zw>img{max-height:96px;width:auto}
 :root[data-zf=z] .zph .zst{gap:6px;margin-top:8px}
 :root[data-zf=z] .zph .zst span{padding:2px 10px;font-size:12px}
 /* البطاقات والأزرار */
