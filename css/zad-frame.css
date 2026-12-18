@@ -57,8 +57,16 @@
 :root[data-zf=games] body .zv2 .zhd .top .zdock .pill{width:var(--zf-btn);padding:0}
 :root[data-zf=games] body .top .pill:focus-visible,
 :root[data-zf=games] body .bar .pill:focus-visible{outline:3px solid #FFD34D;outline-offset:2px}
+/* أزرار الرجوع والصوت والموسيقى لها قواعد بالمعرّف في zui.css، فنوحّدها هنا بنفس الأسلوب */
+:root[data-zf=games] body #vmute,:root[data-zf=games] body #mute{width:var(--zf-btn)!important;height:var(--zf-btn)!important;min-width:var(--zf-btn)!important;min-height:var(--zf-btn)!important;background:#ffffff24!important;border:0!important;color:#fff!important;box-shadow:none!important}
+:root[data-zf=games] body #vmute svg.zsi,:root[data-zf=games] body #mute svg.zsi{width:20px!important;height:20px!important}
+:root[data-zf=games] body #vmute .zic.zsv,:root[data-zf=games] body #mute .zic.zsv{width:20px;height:20px}
+:root[data-zf=games] body .top .zic.zsv.off,:root[data-zf=games] body .bar .zic.zsv.off{color:#ffffffa6}
+:root[data-zf=games] body .top .pill.btn#back,:root[data-zf=games] body .top #zhome,:root[data-zf=games] body .bar #back{min-height:var(--zf-btn);height:var(--zf-btn);background:#ffffff24;border:0;color:#fff;font-size:14px}
+:root[data-zf=games] body .top #back .ics,:root[data-zf=games] body .top #zhome .ics,:root[data-zf=games] body .bar #back .ics{color:#fff}
+:root[data-zf=games] body .top #back:hover,:root[data-zf=games] body .top #zhome:hover,:root[data-zf=games] body .bar #back:hover{background:#ffffff3d}
 /* زر حالة الألعاب بلا إنترنت داخل الشريط: دائرة بحجم بقية الأزرار */
-:root[data-zf=games] body .top #zo-pill{position:static;order:0;flex:none;width:var(--zf-btn);height:var(--zf-btn);min-height:0;padding:0;margin:0;border:0;border-radius:50%;background:#ffffff24;box-shadow:none;justify-content:center}
+:root[data-zf=games] body .top #zo-pill{position:static;order:2;flex:none;width:var(--zf-btn);height:var(--zf-btn);min-height:0;padding:0;margin:0;margin-inline-start:auto;border:0;border-radius:50%;background:#ffffff24;box-shadow:none;justify-content:center}
 :root[data-zf=games] body .top #zo-pill .zo-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :root[data-zf=games] body .top #zo-pill img,:root[data-zf=games] body .top #zo-pill .zo-il{width:22px;height:22px}
 /* الشعار الرسمي في وسط الشريط (بدل الشعار البديل) */
@@ -141,7 +149,7 @@
 
 /* --- مسارات التعلّم: شبكة 2×2 ببطاقات متساوية ومختصرة --- */
 :root[data-zf=games] body .zpth{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:8px;margin:0 0 10px}
-:root[data-zf=games] body .zpt{gap:2px;padding:8px 6px;border-radius:16px;border-width:1.5px;justify-content:center}
+:root[data-zf=games] body .zpt{gap:1px;padding:6px 6px;border-radius:16px;border-width:1.5px;justify-content:center}
 :root[data-zf=games] body .zpt>.zem{width:24px;height:24px}
 :root[data-zf=games] body .zpt b{font-size:13.5px;line-height:1.35}
 :root[data-zf=games] body .zpt-s img{width:13px;height:13px}
@@ -181,14 +189,15 @@
 
 /* --- «ألعاب مقترحة لك»: قائمة مختصرة (سطر لكل لعبة) بدل البطاقات الطويلة --- */
 :root[data-zf=games] body .zhub .grid.zsugg{grid-template-columns:1fr;grid-auto-rows:auto;gap:8px}
-:root[data-zf=games] body .zhub .zsugg .gcard{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;align-items:center;justify-items:start;column-gap:10px;row-gap:0;padding:8px 10px;padding-inline-end:84px;text-align:start;min-height:0}
+:root[data-zf=games] body .zhub .zsugg .gcard{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;align-items:center;justify-items:start;column-gap:10px;row-gap:0;padding:8px 10px;padding-inline-end:120px;text-align:start;min-height:0}
 :root[data-zf=games] body .zhub .zsugg .gcard .ic.zgi{grid-row:1/3;width:52px!important;height:52px!important;border-radius:16px!important;margin:0!important}
 :root[data-zf=games] body .zhub .zsugg .gcard b{grid-column:2;text-align:start;-webkit-line-clamp:1}
 :root[data-zf=games] body .zhub .zsugg .gcard small{grid-column:2;text-align:start}
 :root[data-zf=games] body .zhub .zsugg .gcard .zgtg,:root[data-zf=games] body .zhub .zsugg .gcard .zpo{display:none}
 :root[data-zf=games] body .zv2 .zsugg .gcard::after{content:"العب";inset:50% auto auto 10px;transform:translateY(-50%);width:66px;min-height:32px}
 :root[data-zf=games].zl-en body .zv2 .zsugg .gcard::after{content:"Play"}
-:root[data-zf=games] body .zhub .zsugg .zfv{top:50%;transform:translateY(-50%);inset-inline-start:auto;inset-inline-end:84px;display:none}
+:root[data-zf=games] body .zhub .zsugg .zplc{inset-inline-end:auto;inset-inline-start:6px}
+:root[data-zf=games] body .zhub .zsugg .zfv{top:50%;transform:translateY(-50%);inset-inline-start:auto;inset-inline-end:82px}
 @media(min-width:700px){:root[data-zf=games] body .zhub .grid.zsugg{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* --- مقترحات لك + روابط أسفل الصفحة --- */
