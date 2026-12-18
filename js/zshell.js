@@ -70,9 +70,12 @@
   var CAP_MIN = 16;
   /* قوائم مقسّمة حسب المجال أو المرحلة (بنك الأنشطة، المشاريع، القاموس، الحزم): كل مجموعة تعرض أول 4 على الجوال */
   var GROUPED = ".bkl,.pk-grid";
+  /* طيّ قوائم المواد على الجوال: FOLD_LIVE=false يعني أنه يعمل فقط مع ?zxf=1 للاختبار (و?zxf=0 يلغيه) */
+  var FOLD_LIVE = false, FOLD_ON = FOLD_LIVE;
+  try { if (/[?&]zxf=1\b/.test(location.search)) localStorage.setItem("zad-zxf", "1"); if (/[?&]zxf=0\b/.test(location.search)) localStorage.removeItem("zad-zxf"); FOLD_ON = FOLD_LIVE || localStorage.getItem("zad-zxf") === "1"; } catch (x) { /* */ }
   function capN(e) { var g = e && e.matches(GROUPED); return innerWidth <= 720 ? (g ? 4 : 10) : (g ? 8 : 20); }
   function cardLike(e) {
-    var k = e.children, n = k.length; if (n < (e.matches(GROUPED) ? 7 : CAP_MIN)) return false;
+    var k = e.children, n = k.length; if (n < (e.matches(GROUPED) ? (FOLD_ON ? 3 : 7) : CAP_MIN)) return false;
     if (e.closest("nav,select,table,svg,form,.ztab,[data-zx-nocap],.stage,.zsf,header,footer,[role=group],[role=tablist],[role=radiogroup],[role=listbox],[role=toolbar]")) return false;
     if (/^(INPUT|OPTION|LABEL|SPAN|B|I|IMG)$/.test(k[0].tagName)) return false;
     var hs = 0, m = 0; for (var j = 0; j < n && m < 6; j++) { var h = k[j].offsetHeight; if (h) { hs += h; m++; } }
@@ -82,23 +85,44 @@
     return best / n >= 0.8;
   }
   var capped = [];
+  /* عدد العناصر الظاهرة في كل القوائم المقسّمة (بعد بحث الصفحة وفلاترها) */
+  function groupedTotal() {
+    var t = 0;
+    [].forEach.call(D.querySelectorAll(GROUPED), function (g) { [].forEach.call(g.children, function (c) { if (c.hasAttribute("data-zxh") || c.getClientRects().length) t++; }); });
+    return t;
+  }
   function applyCap(e) {
-    var k = e.children, N = capN(e), shown = 0, hidden = 0, i;
+    var k = e.children, N = capN(e), shown = 0, hidden = 0, i, grp = e.matches(GROUPED);
     for (i = 0; i < k.length; i++) if (k[i].hasAttribute("data-zxh")) k[i].removeAttribute("data-zxh");
     var all = e.dataset.zxAll === "1";
+    /* الجوال: قائمة كل مادة مطويّة حتى يضغط عليها، إلا إذا قلّت النتائج بعد البحث أو التصفية */
+    var fold = FOLD_ON && grp && innerWidth <= 720;
+    if (fold && groupedTotal() <= 8) fold = false;
+    if (fold) N = 0;
     if (!all) for (i = 0; i < k.length; i++) {
       var c = k[i]; if (c.classList.contains("zx-morebtn")) continue;
       if (!c.getClientRects().length) continue;
       if (shown < N) shown++; else { c.setAttribute("data-zxh", ""); hidden++; }
     }
-    if (hidden && hidden < (e.matches(GROUPED) ? 3 : 4)) { for (i = 0; i < k.length; i++) k[i].removeAttribute("data-zxh"); hidden = 0; }
+    if (!fold && hidden && hidden < (grp ? 3 : 4)) { for (i = 0; i < k.length; i++) k[i].removeAttribute("data-zxh"); hidden = 0; }
     var b = e.nextElementSibling && e.nextElementSibling.classList.contains("zx-morewrap") ? e.nextElementSibling : null;
     if (!b) {
       b = el("div", { "class": "zx-morewrap" }, '<button type="button" class="zx-morebtn"><span>عرض المزيد</span> <b></b></button>');
-      b.firstChild.addEventListener("click", function () { e.dataset.zxAll = "1"; applyCap(e); });
+      b.firstChild.addEventListener("click", function () {
+        var open = e.dataset.zxAll === "1" && e.dataset.zxFold === "1";
+        e.dataset.zxAll = open ? "" : "1"; applyCap(e);
+        if (open) { var h = e.previousElementSibling; (h || e).scrollIntoView({ block: "nearest" }); }
+      });
       e.parentNode.insertBefore(b, e.nextSibling);
     }
-    b.hidden = !hidden; b.querySelector("b").textContent = "(" + hidden + ")";
+    e.dataset.zxFold = fold ? "1" : "";
+    var bt = b.firstChild, sp = bt.querySelector("span"), cnt = 0;
+    for (i = 0; i < k.length; i++) if (k[i].getClientRects().length || k[i].hasAttribute("data-zxh")) cnt++;
+    if (fold && all) { b.hidden = false; sp.textContent = "إخفاء القائمة"; bt.querySelector("b").textContent = ""; bt.setAttribute("aria-expanded", "true"); bt.classList.add("zx-less"); return; }
+    bt.classList.remove("zx-less");
+    if (fold) { b.hidden = !hidden; sp.textContent = "اعرض القائمة"; bt.querySelector("b").textContent = "(" + hidden + ")"; bt.setAttribute("aria-expanded", "false"); return; }
+    bt.removeAttribute("aria-expanded");
+    b.hidden = !hidden; sp.textContent = "عرض المزيد"; bt.querySelector("b").textContent = "(" + hidden + ")";
   }
   var capT = 0;
   function capAll() {

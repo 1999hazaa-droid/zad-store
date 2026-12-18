@@ -17,5 +17,5 @@
   if (!document.querySelector('link[href*="zad-frame.css"]')) {
     var l = document.createElement("link"); l.rel = "stylesheet"; l.href = base + "css/zad-frame.css?v=21"; l.setAttribute("blocking", "render"); document.head.appendChild(l);
   }
-  var s = document.createElement("script"); s.src = base + "js/zshell.js?v=6"; s.defer = true; document.head.appendChild(s);
+  var s = document.createElement("script"); s.src = base + "js/zshell.js?v=7"; s.defer = true; document.head.appendChild(s);
 })();
