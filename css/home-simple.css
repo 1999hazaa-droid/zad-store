@@ -512,9 +512,6 @@ body:has(.zm-hero) main#view{margin-top:0!important;padding:0!important;border-r
 .zs-card{padding:8px 4px}
 .zs-card img{max-width:58px}
 .zs-d{display:none}
-main:has(> .zm-hero){display:flex;flex-direction:column}
-main:has(> .zm-hero)>.zrwrap{order:1}
-main:has(> .zm-hero)>.zm-band{order:2}
 .zrwrap .zr-grid{grid-template-columns:minmax(0,1fr);gap:8px}
 .zrwrap .zr-c{flex-direction:row;align-items:center;border-radius:14px}
 .zrwrap .zr-c:nth-child(n+3){display:none}
@@ -524,4 +521,45 @@ main:has(> .zm-hero)>.zm-band{order:2}
 .zrwrap .zr-ac{flex-direction:row;flex:0 0 auto;padding:6px 8px}
 .zrwrap .zr-ac button{display:none}
 .zrwrap .zr-ac>*{width:auto;flex:none;padding:6px 14px;min-height:40px}
+}
+
+/* إعادة تنظيم الرئيسية (2026-12-18): بطاقة الألعاب منفردة، اختصارات التعلّم، متابعة التعلّم عند وجود سجل فقط */
+.zm-gone{grid-template-columns:minmax(0,1fr)!important}
+.zm-gone>.zm-feat{grid-column:auto!important}
+.zm-short{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.zm-short>.zm-card:last-child{grid-column:auto!important}
+@media(min-width:1024px){.zm-short{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+.zm-more{text-align:center;margin:14px 0 0;font-size:14.5px;font-weight:700;color:#5F5780}
+.zm-more a{color:#5427D5;text-decoration:underline;display:inline-flex;align-items:center;min-height:40px}
+.zrwrap:has([data-zrecent]:empty),.zrwrap:has(.zr-empty),.zrwrap:has(.zr-sk){display:none}
+@media(max-width:640px){
+.zm-hero{padding:14px 0 16px}
+.zm-hg{grid-template-columns:minmax(0,1fr) 120px;gap:8px}
+.zm-hv{height:138px;max-width:120px;margin:0}
+.zm-circ{width:104px;height:104px;bottom:4px;box-shadow:0 0 0 6px #ffc83a2e}
+.zm-kid{height:128px}
+.zm-chip,.zm-spk,.zm-dot,.zm-sq{display:none}
+.zm-kick{font-size:11.5px;padding:4px 10px}
+.zm-ht h1{font-size:23px;margin:8px 0 4px}
+.zm-lead{font-size:15px;margin:0}
+.zm-sec{padding:16px 0}
+.zm-head{margin-bottom:10px}
+.zm-head h2{font-size:20px}
+.zm-feat{padding:12px 14px;gap:6px}
+.zm-feat b{font-size:17px}
+.zm-feat small{font-size:12.5px;line-height:1.6}
+.zm-fb{margin-top:4px;gap:5px}
+.zm-fb a{min-height:36px;padding:0 10px;font-size:12.5px}
+.zm-fi img:first-child{width:36px;height:36px}
+.zm-fi img:last-child{height:92px}
+.zm-short{gap:8px}
+.zm-short .zm-card{padding:10px}
+.zm-short .zm-ic{width:40px;height:40px;margin-bottom:2px}
+.zm-short .zm-ic img{width:32px;height:32px}
+.zm-short .zm-card b{font-size:14px}
+.zm-short .zm-card small{font-size:12px;line-height:1.5}
+.zf{padding-bottom:84px}
+.zf-cols a{min-height:38px;font-size:14.5px}
+html body #zas-btn{width:46px;height:46px}
+html body #za-btn{width:40px;height:40px}
 }
