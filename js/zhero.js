@@ -210,6 +210,7 @@
 
   /* 4) رأس الصفحة الرئيسية .zm-hero */
   function upHome(s) {
+    return; /* الرئيسية تعرض بطاقة الألعاب التعليمية المجانية بدل الواجهة الترحيبية (طلب المالك 2026-12-18) */
     if (s.classList.contains("zwh") || hasOther()) return;
     var tx = s.querySelector(".zm-ht"), wrap = s.querySelector(".zm-hg"); if (!tx || !wrap) return;
     var lead = tx.querySelector(".zm-lead"); if (lead) lead.classList.add("zwh-d");
