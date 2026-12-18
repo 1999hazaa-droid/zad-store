@@ -267,7 +267,7 @@
     var c = O.findConcept(n, Z.norm);
     var mm = MEANING.exec(n);
     if (/^(?:معني|معنا|معني كلمه)$/.test(n)) return { meaning: "" };
-    if (mm && !hasType) { if (c) return conceptReply(c); return { meaning: mm[1].trim() }; }
+    if (mm && !hasType) return { meaning: mm[1].trim(), concept: c ? c.id : null };
     /* شرح مفهوم */
     if (c && !hasType && (EXPLAIN.test(n) || n.split(" ").length <= 3)) return conceptReply(c);
     if (EXPLAIN.test(n) && /^(?:اشرح|اشرح لي|شرح|علمني|فهمني)$/.test(n)) return learnMenu();
@@ -276,13 +276,14 @@
   function homeChips() { return [{ l: "🎮 لعبة", a: "s", v: "game" }, { l: "📄 ملف", a: "s", v: "file" }, { l: "💡 اشرح لي", a: "s", v: "learn" }, { l: "✏️ تدرّب معي", a: "s", v: "prac" }]; }
 
   /* معنى كلمة من معجم زاد المصوّر فقط */
-  async function meaningReply(word) {
+  async function meaningReply(word, cid) {
     if (!word) return { mood: "explaining", text: "اكتب الكلمة التي تريد معناها، مثل: ما معنى سحابة؟" };
     await loadDict();
     if (!DICT.list) return { mood: "apology", text: "تعذّر فتح معجم زاد الآن. تأكد من الإنترنت ثم جرّب مرة أخرى.", links: ["dict"] };
     var w = Z.norm(word).replace(/^(?:كلمه\s+)/, "").split(" ")[0], w2 = w.replace(/^ال/, "");
     var hit = null;
     DICT.list.some(function (x) { var a = Z.norm(x.ar), a2 = a.replace(/^ال/, ""); if (a === w || a2 === w2 || (x.pl && Z.norm(x.pl).replace(/^ال/, "") === w2)) { hit = x; return true; } return false; });
+    if (!hit && cid && O.byId(cid)) return conceptReply(O.byId(cid));
     if (!hit) return { mood: "apology", text: "لم أجد كلمة «" + word + "» في معجم زاد المصوّر بعد، ولا أريد أن أخمّن معناها. اسأل معلمك أو أحد والديك، أو تصفّح المعجم.", links: ["dict"] };
     var st = [];
     if (hit.example) st.push("مثال: " + hit.example);
@@ -300,7 +301,7 @@
     if (young()) body = body.slice(0, 1);
     UI.cq = { open: true, c: c, tries: 0 };
     return { mood: "explaining", title: c.t, text: pre + body[0], steps: body.slice(1), ex: c.ex, tip: c.tip,
-      quiz: { q: c.q.s, o: c.q.o }, src: "zowl", findQ: c.find };
+      quiz: { q: c.q.s, o: O.shuf(c.q.o) }, src: "zowl", findQ: c.find };
   }
   function cqMatch(raw) {
     var n = Z.norm(raw), c = UI.cq.c, hit = null;
@@ -315,7 +316,7 @@
     }
     q.tries++;
     if (q.tries >= 2) { q.open = false; return { mood: "encouraging", text: "لا بأس 🌱 الجواب الصحيح: " + c.q.a + ". " + c.q.h, chips: [{ l: "🔁 اقرأ الشرح مرة أخرى", a: "con", v: c.id }, { l: "💡 درس آخر", a: "s", v: "learn" }] }; }
-    return { mood: "encouraging", text: pick(CHEER), tip: c.q.h, quiz: { q: c.q.s, o: c.q.o } };
+    return { mood: "encouraging", text: pick(CHEER), tip: c.q.h, quiz: { q: c.q.s, o: O.shuf(c.q.o) } };
   }
   function learnMenu() {
     var lv = getLv(), list = O.forLevel(lv || "g2");
@@ -458,7 +459,7 @@
       ".zas-m{max-width:88%;padding:9px 13px;border-radius:16px;overflow-wrap:anywhere;font-size:14.5px}.zas-m.u{align-self:flex-end;background:" + P + ";color:#fff;border-end-end-radius:4px}.zas-m.a{background:#fff;color:#1b1038;border:1px solid #E6DCFF;border-end-start-radius:4px;box-shadow:0 1px 2px rgba(53,16,120,.06)}" +
       ".zas-row{display:flex;align-items:flex-end;gap:8px;align-self:flex-start;max-width:96%}.zas-row .zas-m{max-width:none;flex:1;min-width:0}.zas-row .zas-av{width:30px;height:30px;flex:none;border-radius:50%;background:#fff;border:1px solid #E6DCFF;padding:2px;object-fit:contain}" +
       ".zas-m b.q{display:block;color:#4a22a8;margin-bottom:2px;font-size:15px}.zas-src{display:block;margin-top:6px;font-size:11px;color:#5d527c}" +
-      ".zas-m p{margin:0}.zm{unicode-bidi:isolate;white-space:nowrap;font-weight:800}.zas-st2{margin:6px 0 0;padding-inline-start:20px}.zas-st2 li{margin:2px 0}" +
+      ".zas-m p{margin:0}.zm{direction:ltr!important;unicode-bidi:isolate!important;display:inline-block;white-space:nowrap;font-weight:800}.zas-st2{margin:6px 0 0;padding-inline-start:20px}.zas-st2 li{margin:2px 0}" +
       ".zas-ex{margin-top:7px;padding:7px 10px;border-radius:12px;background:#F3EEFF;color:#2a1260;font-weight:700}.zas-tip{margin-top:7px;padding:7px 10px;border-radius:12px;background:#FFF6D6;color:#5b4300}.zas-tip:before{content:\"💡 \"}" +
       ".zas-ask{margin-top:8px;font-weight:800;color:#3b1a8f}.zas-nt{display:block;margin-top:6px;font-size:12px;color:#5d527c}" +
       ".zas-g{margin:8px 0 2px;font-weight:800;font-size:12.5px;color:#4a22a8}.zas-c{display:flex;align-items:center;gap:8px;margin:5px 0;padding:8px 10px;border:1px solid #E0D4FB;border-radius:12px;text-decoration:none;color:#1b1038;background:#F7F3FF;min-height:48px}.zas-c:hover{background:#EEE6FF}.zas-c .ct{flex:1;min-width:0}.zas-c b{display:block;color:#3b1a8f;font-size:13.5px;line-height:1.45}.zas-c span{font-size:11.5px;color:#5d527c}" +
@@ -635,7 +636,7 @@
     return reply(async function () {
       if (priv) return answer(text);
       var tr = tutorAnswer(text);
-      if (tr && tr.meaning != null) return meaningReply(tr.meaning);
+      if (tr && tr.meaning != null) return meaningReply(tr.meaning, tr.concept);
       if (tr) return tr;
       UI.prac && (UI.prac.open = false); UI.cq && (UI.cq.open = false);
       var r = answer(text);
@@ -832,7 +833,7 @@
 
   window.ZASSIST = {
     ask: function (q) { return ask(q); }, open: open, close: close,
-    answer: function (q) { return startLoad().then(function () { var r = tutorAnswer(q); if (r && r.meaning != null) return meaningReply(r.meaning); return r || answer(q); }); },
+    answer: function (q) { return startLoad().then(function () { var r = tutorAnswer(q); if (r && r.meaning != null) return meaningReply(r.meaning, r.concept); return r || answer(q); }); },
     minimize: function () { if (UI.open) minimize(); },
     shortcut: function (k) { if (!UI.open) open(); if (SHORT[k]) act("s", k, SHORT[k].label); },
     mood: function () { return UI.mood; },
