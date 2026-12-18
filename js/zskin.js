@@ -5,8 +5,8 @@
   var d = document.documentElement, on = false, LIVE = false;
   try {
     var q = location.search, L = localStorage;
-    if (/[?&]zx=1\b/.test(q)) L.setItem("zad-zx", "1");
-    if (/[?&]zx=0\b/.test(q)) L.removeItem("zad-zx");
+    if (/[?&]zx=1\b/.test(q)) { L.setItem("zad-zx", "1"); L.removeItem("zad-zx-off"); }
+    if (/[?&]zx=0\b/.test(q)) { L.removeItem("zad-zx"); L.setItem("zad-zx-off", "1"); }
     on = LIVE ? L.getItem("zad-zx-off") !== "1" : L.getItem("zad-zx") === "1";
   } catch (e) { on = LIVE; }
   if (!on) return;
@@ -15,7 +15,7 @@
   if (!d.getAttribute("data-zf")) d.setAttribute("data-zf", "z");
   d.setAttribute("data-zx", "");
   if (!document.querySelector('link[href*="zad-frame.css"]')) {
-    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = base + "css/zad-frame.css?v=15"; l.setAttribute("blocking", "render"); document.head.appendChild(l);
+    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = base + "css/zad-frame.css?v=16"; l.setAttribute("blocking", "render"); document.head.appendChild(l);
   }
-  var s = document.createElement("script"); s.src = base + "js/zshell.js?v=3"; s.defer = true; document.head.appendChild(s);
+  var s = document.createElement("script"); s.src = base + "js/zshell.js?v=4"; s.defer = true; document.head.appendChild(s);
 })();

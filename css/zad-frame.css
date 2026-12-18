@@ -339,7 +339,7 @@
 :root[data-zx] .zbk-bar{padding:6px 12px 0;max-width:1180px}
 :root[data-zx] .zbk{min-height:34px;padding:0 12px 0 10px;font-size:13px;border-radius:999px;border:0;background:#ffffffe6;box-shadow:0 1px 4px #2a175c26}
 :root[data-zx] .zbk svg{width:16px;height:16px}
-:root[data-zx] header.ztop{margin-bottom:0!important}
+:root[data-zx]:not(.zbk-on) header.ztop{margin-bottom:40px!important}
 
 /* ---------- 4.4 رؤوس الصفحات: أقصر، بلون الهوية، ووصف مختصر على الجوال ---------- */
 :root[data-zf=z][data-zx] :is(.zph,.gh,.zgh){background:linear-gradient(135deg,var(--zf-bar),var(--zf-p) 70%,var(--zf-p2))!important;padding:12px 0 18px}
