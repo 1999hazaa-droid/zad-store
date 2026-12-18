@@ -169,7 +169,7 @@
 :root[data-zf=games] body .zv2 .zcat .zca.zcf{aspect-ratio:5/2;object-fit:cover;object-position:center 45%}
 :root[data-zf=games] body .zv2 .zcat b{margin-top:0;padding:0 6px;font-size:clamp(13.5px,3.8vw,15.5px);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 :root[data-zf=games] body .zv2 .zcat small{min-height:0;padding:0 6px;font-size:11.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
-:root[data-zf=games] body .zv2 .zcat .zcbadge{top:6px;left:6px;padding:2px 8px;font-size:10.5px}
+:root[data-zf=games] body .zv2 .zcat .zcbadge{top:6px;left:6px;padding:2px 8px;font-size:11px}
 :root[data-zf=games] body .zv2 .zcmore{min-height:46px;margin:12px auto 6px;font-size:16px;box-shadow:0 3px 0 #43229F,0 6px 14px #5b2fd033}
 :root[data-zf=games] body .zv2 .zcmi .zhpc{width:30px;height:19px}
 @media(min-width:600px){:root[data-zf=games] body .zv2 .zcats{grid-template-columns:repeat(3,minmax(0,1fr))}}
