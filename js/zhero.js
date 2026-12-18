@@ -167,7 +167,7 @@
       if (m) o.owl = m[1];
       zz.classList.add("zwh-old");
       var app = s.parentNode || D;
-      o.cta = app.querySelector(".qz-lvs") ? { t: "ابدأ اختبارًا", go: ".qz-lvs" } : app.querySelector(".qz-gen,.qz-genbar") ? false : app.querySelector(".qz-list .qz-card,.qz-list button,.qz-list a") ? { t: "ابدأ أول اختبار", go: ".qz-list" } : false;
+      o.cta = app.querySelector(".qz-lvs") ? { t: "ابدأ اختبارًا", go: ".qz-lvs" } : app.querySelector(".qz-gen,.qz-genbar") ? false : app.querySelector(".qz-list .qz-card,.qz-list button,.qz-list a") ? { t: "اختر اختبارًا", go: ".qz-list" } : false;
     }
     [].forEach.call(zw.querySelectorAll(":scope > img, :scope > div > img.lpose"), function (i) { i.classList.add("zwh-old"); });
     s.removeAttribute("style");
