@@ -93,3 +93,5 @@
 /* رأس الألعاب قبل الترقية بلحظة: لا يظهر مشهد القلعة ثم يختفي؛ ويعود للظهور إن تعذّر تحميل المكوّن */
 :root[data-zh] .zhd:not([data-zh]) .zhero{visibility:hidden;animation:zwhshow 0s 2.5s forwards}
 @keyframes zwhshow{to{visibility:visible}}
+/* مربع البحث بعد الواجهة: كان يرتفع فوق الرأس القديم البنفسجي، والآن يأتي تحت البطاقة مباشرة بدون تغطية */
+:root[data-zh][data-zh] .zwh + .zsrch{margin-top:10px}
