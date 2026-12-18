@@ -1,6 +1,6 @@
 /* الصفحة الرئيسية المبسّطة + صفحة الملفات + التذييل — للجوال أولًا ثم التابلت والكمبيوتر */
 .top-row.hide-s .search{display:none}
-.top-row.hide-s{grid-template-columns:auto 1fr auto auto auto;grid-template-areas:"menu brand lang cur cart"}
+.top-row.hide-s{grid-template-columns:auto 1fr auto auto;grid-template-areas:"menu brand cur cart"}
 /* ===== الصفحة الرئيسية: خلفية بنفسجية كاملة + أقسام ملوّنة ===== */
 html{background:#351078;--head-bg:#351078;--head-ink:#fff;--logo-filter:none}
 body{background:radial-gradient(70% 40% at 90% 4%,#A58BFF55 0,transparent 70%),radial-gradient(60% 36% at 5% 55%,#28A9E833 0,transparent 70%),linear-gradient(170deg,#351078 0,#5427D5 42%,#7045E8 78%,#6a45e0 100%)!important;background-repeat:no-repeat!important;background-color:#351078!important}
@@ -356,7 +356,7 @@ body:has(.zm-hero) main#view{margin-top:0!important;padding:0!important;border-r
 @media(min-width:880px){.zm-kid{height:270px}.zm-chip.c2{top:4px}.zm-chip.c3{bottom:24px}}
 /* إزالة أيقونة السلة (العائمة وأعلى الصفحة) */
 .cart-float,#cartFloat,.top .cart-btn,.cart-btn{display:none!important}
-.top-row.hide-s{grid-template-columns:auto 1fr auto auto;grid-template-areas:"menu brand lang cur"}
+.top-row.hide-s{grid-template-columns:auto 1fr auto;grid-template-areas:"menu brand cur"}
 .zm-grid>.zm-card:last-child{grid-column:1/-1}
 /* تصغير «لماذا زاد؟» و«ابدأ رحلة التعلّم» */
 .zm-band{padding:16px 0 18px}
@@ -474,9 +474,9 @@ body:has(.zm-hero) main#view{margin-top:0!important;padding:0!important;border-r
 .zm-sec .rmore{line-height:1.2}
 
 /* بحث موحّد: أيقونة الرأس + مربع تحت الأبطال */
-.top-row.hide-s{grid-template-columns:auto 1fr auto auto auto auto;grid-template-areas:"menu brand lang cur srch cart"}
+.top-row.hide-s{grid-template-columns:auto 1fr auto auto auto;grid-template-areas:"menu brand cur srch cart"}
 .top-row .srch-btn{grid-area:srch}
-@media(max-width:700px){.top-row.hide-s{grid-template-columns:auto 1fr auto auto auto;grid-template-areas:"menu brand lang srch cart"}}
+@media(max-width:700px){.top-row.hide-s{grid-template-columns:auto 1fr auto auto auto;grid-template-areas:"menu brand cur srch cart"}}
 .zfhome{padding:10px 0 4px}.zfhome .zm-head{margin-bottom:8px}.zfhome .zm-fsub{margin:4px 0 0;font-size:14px;color:#6a5f86}
 
 /* اختر صفك الدراسي */
