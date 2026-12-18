@@ -73,12 +73,12 @@
 /* الشعار الرسمي في وسط الشريط (بدل الشعار البديل) */
 :root[data-zf=games] body .top::after,
 :root[data-zf=games] body .zv2 .zhd .top::after{content:"منصة زاد التعليمية";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);order:0;flex:none;margin:0;width:auto;height:34px;aspect-ratio:auto;min-width:0;display:flex;align-items:center;padding:0 42px 0 0;direction:rtl;background:var(--zf-logo);background-position:right center,right center;background-size:28px 28px,34px 34px;color:#fff;font:800 15px/34px var(--zf-font);white-space:nowrap;filter:none;pointer-events:none}
-:root[data-zf=games].zl-en body .top::after,:root[data-zf=games].zl-en body .zv2 .zhd .top::after{content:"Zad Learning";direction:ltr;padding:0 0 0 42px;background-position:left center,left center}
+:root[data-zf=games]:is(.zl-en,[lang|=en]) body .top::after,:root[data-zf=games]:is(.zl-en,[lang|=en]) body .zv2 .zhd .top::after{content:"Zad Learning";direction:ltr;padding:0 0 0 42px;background-position:left center,left center}
 :root[data-zf=games] body .top #zo-pill{margin-inline-start:auto!important;margin-inline-end:0!important}
 :root[data-zf=games] body .top .zdock{margin-inline:0!important}
 @media (max-width:440px){
   :root[data-zf=games] body .top::after,
-  :root[data-zf=games] body .zv2 .zhd .top::after,:root[data-zf=games].zl-en body .top::after,:root[data-zf=games].zl-en body .zv2 .zhd .top::after{content:"";padding:0;width:34px;background-size:28px 28px,34px 34px;background-position:center,center}
+  :root[data-zf=games] body .zv2 .zhd .top::after,:root[data-zf=games]:is(.zl-en,[lang|=en]) body .top::after,:root[data-zf=games]:is(.zl-en,[lang|=en]) body .zv2 .zhd .top::after{content:"";padding:0;width:34px;background-size:28px 28px,34px 34px;background-position:center,center}
 }
 /* شاشة اللعب: الشعار الصغير قبل اسم اللعبة */
 :root[data-zf=games] body .bar .title{flex:1;min-width:0;text-align:center;color:#fff;font:900 clamp(15px,4.2vw,18px)/1.3 var(--zf-font);text-shadow:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -102,13 +102,13 @@
 :root[data-zf=games] body .zv2 .zhero{min-height:0;height:clamp(112px,30vw,168px);padding:6px 12px 0}
 :root[data-zf=games] body .zv2 .zhch{top:6px;bottom:-22px;left:0;width:28%;max-width:150px}
 :root[data-zf=games] body .zv2 .zhcl{width:min(62%,320px);margin:10px 4% 0 auto;padding:8px 10px 7px;border-radius:28px;box-shadow:0 4px 10px #3a1a9a33,inset 0 -3px 0 #EFE8FF}
-:root[data-zf=games].zl-en body .zv2 .zhcl{margin:10px auto 0 4%}
+:root[data-zf=games]:is(.zl-en,[lang|=en]) body .zv2 .zhcl{margin:10px auto 0 4%}
 :root[data-zf=games] body .zv2 .zhcl::before{top:-9px;width:38%}
 :root[data-zf=games] body .zv2 .zhcl::after{top:-7px;width:30%}
 :root[data-zf=games] body .zv2 .zhh1{font-size:clamp(16px,4.6vw,22px);line-height:1.3}
 :root[data-zf=games] body .zv2 .zhh1 .zhn{font-size:1.2em}
 :root[data-zf=games] body .zv2 .zhpl{max-width:62%;margin:6px 4% 0 auto;padding:3px 12px;font-size:12px;gap:6px}
-:root[data-zf=games].zl-en body .zv2 .zhpl{margin:6px auto 0 4%}
+:root[data-zf=games]:is(.zl-en,[lang|=en]) body .zv2 .zhpl{margin:6px auto 0 4%}
 :root[data-zf=games] body .zv2 .zhpl .zhpc{width:24px;height:16px}
 :root[data-zf=games] body .zv2 .zhb{margin-top:-18px;padding:12px 10px 8px;border-radius:24px 24px 0 0}
 :root[data-zf=games] body .zv2.zhome .zhb.zkf{margin-top:-18px}
@@ -207,7 +207,7 @@
 :root[data-zf=games] body .zhub .zsugg .gcard small{grid-column:2;text-align:start}
 :root[data-zf=games] body .zhub .zsugg .gcard .zgtg,:root[data-zf=games] body .zhub .zsugg .gcard .zpo{display:none}
 :root[data-zf=games] body .zv2 .zsugg .gcard::after{content:"العب";inset:50% auto auto 10px;transform:translateY(-50%);width:66px;min-height:32px}
-:root[data-zf=games].zl-en body .zv2 .zsugg .gcard::after{content:"Play"}
+:root[data-zf=games]:is(.zl-en,[lang|=en]) body .zv2 .zsugg .gcard::after{content:"Play"}
 :root[data-zf=games] body .zhub .zsugg .zplc{inset-inline-end:auto;inset-inline-start:6px}
 :root[data-zf=games] body .zhub .zsugg .zfv{top:50%;transform:translateY(-50%);inset-inline-start:auto;inset-inline-end:82px}
 @media(min-width:700px){:root[data-zf=games] body .zhub .grid.zsugg{grid-template-columns:repeat(3,minmax(0,1fr))}}
