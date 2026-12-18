@@ -6,5 +6,7 @@
 <div class="row" id="r"></div>
 <script>
 var q=new URLSearchParams(location.search),u=(q.get("u")||"games/").replace(/^\/+/,"").replace(/^(https?:)?\/\//,""),ws=(q.get("w")||"360,390").split(",").map(Number).filter(function(n){return n>=240&&n<=1400}),h=+q.get("h")||780;
-ws.forEach(function(w){var d=document.createElement("div");d.className="f";d.textContent=w+"px";var f=document.createElement("iframe");f.src="../"+u;f.width=w;f.height=h;d.appendChild(f);document.getElementById("r").appendChild(d)});
+ws.forEach(function(w){var d=document.createElement("div");d.className="f";d.textContent=w+"px";var f=document.createElement("iframe");f.src="../"+u;f.width=w;f.height=h;d.appendChild(f);document.getElementById("r").appendChild(d);
+/* اختياري للصيانة: &s=محدد CSS يعرض بعض القيم المحسوبة تحت الإطار */
+var sel=q.get("s");if(sel){var o=document.createElement("pre");o.style.cssText="white-space:pre-wrap;max-width:"+w+"px;margin:0";d.appendChild(o);setInterval(function(){try{var doc=f.contentDocument,e=doc.querySelector(sel);if(!e){o.textContent="—";return}var c=getComputedStyle(e,q.get("p")||null),h=doc.documentElement;o.textContent=["html: lang="+h.lang+" dir="+h.dir+" class="+h.className,"content="+c.content,"direction="+c.direction,"padding="+c.padding,"bg-pos="+c.backgroundPosition].join("\n")}catch(x){o.textContent=String(x)}},1500)}});
 </script></body></html>
