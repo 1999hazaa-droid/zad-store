@@ -173,13 +173,21 @@
 @media(min-width:600px){:root[data-zf=games] body .zv2 .zcats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:760px){:root[data-zf=games] body .zv2 .zcats{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
 /* رأس القسم المفتوح */
+:root[data-zf=games] body .zv2 .zcht{margin-top:8px;gap:10px;border-width:2px;border-radius:var(--zf-r);box-shadow:0 3px 10px #5b3fd11f,0 0 0 1px var(--zf-line)}
+:root[data-zf=games] body .zv2 .zcht .zca{flex:0 0 34%;max-width:170px}
+:root[data-zf=games] body .zv2 .zcht .zca img{aspect-ratio:5/2}
+:root[data-zf=games] body .zv2 .zcht .zca.zcf{height:68px}
+:root[data-zf=games] body .zv2 .zcht .zctx{padding:8px 4px}
+:root[data-zf=games] body .zv2 .zcht .zht{font-size:clamp(16px,4.4vw,19px)}
+:root[data-zf=games] body .zv2 .zcht .zhs{font-size:12px}
+
 :root[data-zf=games] body .zv2 .zcathd{margin:2px 0 10px}
 :root[data-zf=games] body .zv2 .zcback{min-height:38px;padding:0 14px;font-size:14px}
 
 /* --- بطاقات الألعاب: أصغر وموحّدة --- */
 :root[data-zf=games] body .zhub .grid.zkg,:root[data-zf=games] body .zv2 .zkg{gap:10px;grid-auto-rows:1fr}
 :root[data-zf=games] body .zv2 .zkg .gcard,:root[data-zf=games] body .zhub .gcard{gap:2px;padding:10px 8px 46px;border-radius:var(--zf-r);border-width:2px;box-shadow:0 3px 10px #5b3fd11f,0 0 0 1px var(--zf-line)}
-:root[data-zf=games] body .zhub .gcard .ic.zgi,:root[data-zf=games] body .gcard .ic.zgi{width:68px!important;height:68px!important;border-radius:20px!important;margin-bottom:2px!important}
+:root[data-zf=games] body .zhub .gcard .ic.zgi,:root[data-zf=games] body .gcard .ic.zgi{width:62px!important;height:62px!important;border-radius:18px!important;margin-bottom:2px!important}
 :root[data-zf=games] body .zv2 .zkg .gcard b,:root[data-zf=games] body .zhub .gcard b{font-size:clamp(13.5px,3.8vw,15.5px);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 :root[data-zf=games] body .zhub .gcard small{font-size:11.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 :root[data-zf=games] body .zv2 .zkg .gcard .zgtg{margin-top:2px;gap:3px}

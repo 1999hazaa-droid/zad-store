@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>معاينة المقاسات | صيانة زاد</title>
+<style>body{margin:0;padding:8px;background:#ddd;font:13px system-ui}.row{display:flex;gap:10px;align-items:flex-start}.f{display:flex;flex-direction:column;gap:4px}iframe{border:1px solid #999;background:#fff}</style></head>
+<body><!-- أداة صيانة: تعرض صفحة من الموقع بعدة عروض هاتف في إطارات. الاستخدام: viewport.html?u=games/&w=360,390&h=780 -->
+<div class="row" id="r"></div>
+<script>
+var q=new URLSearchParams(location.search),u=(q.get("u")||"games/").replace(/^\/+/,"").replace(/^(https?:)?\/\//,""),ws=(q.get("w")||"360,390").split(",").map(Number).filter(function(n){return n>=240&&n<=1400}),h=+q.get("h")||780;
+ws.forEach(function(w){var d=document.createElement("div");d.className="f";d.textContent=w+"px";var f=document.createElement("iframe");f.src="../"+u;f.width=w;f.height=h;d.appendChild(f);document.getElementById("r").appendChild(d)});
+</script></body></html>
