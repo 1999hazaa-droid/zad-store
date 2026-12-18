@@ -67,11 +67,14 @@
 
   /* القوائم الطويلة جدًا (عشرات البطاقات في صفحة واحدة): نعرض أول مجموعة وزر «عرض المزيد» بدل تمرير طويل.
      لا يُحذف أي عنصر؛ كل العناصر تبقى في الصفحة ويظهر الباقي بضغطة، وتبقى فلاتر الصفحة تعمل كما هي. */
-  var CAP_MIN = 30;
-  function capN() { return innerWidth <= 720 ? 12 : 24; }
+  var CAP_MIN = 16;
+  function capN() { return innerWidth <= 720 ? 10 : 20; }
   function cardLike(e) {
     var k = e.children, n = k.length; if (n < CAP_MIN) return false;
-    if (e.closest("nav,select,table,svg,form,.ztab,[data-zx-nocap],.stage,.zsf,header,footer")) return false;
+    if (e.closest("nav,select,table,svg,form,.ztab,[data-zx-nocap],.stage,.zsf,header,footer,[role=group],[role=tablist],[role=radiogroup],[role=listbox],[role=toolbar]")) return false;
+    if (/^(BUTTON|INPUT|OPTION|LABEL|SPAN|B|I|IMG)$/.test(k[0].tagName)) return false;
+    var hs = 0, m = 0; for (var j = 0; j < n && m < 6; j++) { var h = k[j].offsetHeight; if (h) { hs += h; m++; } }
+    if (!m || hs / m < 70) return false;
     var c = {}, best = 0;
     for (var i = 0; i < n; i++) { var t = k[i].tagName + "." + (k[i].classList[0] || ""); c[t] = (c[t] || 0) + 1; if (c[t] > best) best = c[t]; }
     return best / n >= 0.8;
@@ -86,6 +89,7 @@
       if (!c.getClientRects().length) continue;
       if (shown < N) shown++; else { c.setAttribute("data-zxh", ""); hidden++; }
     }
+    if (hidden && hidden < 4) { for (i = 0; i < k.length; i++) k[i].removeAttribute("data-zxh"); hidden = 0; }
     var b = e.nextElementSibling && e.nextElementSibling.classList.contains("zx-morewrap") ? e.nextElementSibling : null;
     if (!b) {
       b = el("div", { "class": "zx-morewrap" }, '<button type="button" class="zx-morebtn"><span>عرض المزيد</span> <b></b></button>');
@@ -120,7 +124,13 @@
   function run() {
     try {
       if (FAM === "s") { tabBar(); searchToggle(); }
-      if (FAM === "z") { footer(); if (!/(^|\/)(play|quiz|check|studio|read)\//.test(REL)) capAll(); new MutationObserver(function (m) { if (m.some(function (x) { for (var i = 0; i < x.addedNodes.length; i++) { var n = x.addedNodes[i]; if (n.nodeType === 1 && !(n.classList && n.classList.contains("zx-morewrap"))) return true; } return false; })) capAll(); }).observe(D.querySelector("main") || D.body, { childList: true, subtree: true }); }
+      if (FAM === "z") {
+        var PLAY = /(^|\/)(play|quiz|check|studio|read)\//.test(REL);
+        if (!PLAY) {
+          footer(); tabBar(); capAll();
+          new MutationObserver(function (m) { if (m.some(function (x) { for (var i = 0; i < x.addedNodes.length; i++) { var n = x.addedNodes[i]; if (n.nodeType === 1 && !(n.classList && n.classList.contains("zx-morewrap"))) return true; } return false; })) capAll(); }).observe(D.querySelector("main") || D.body, { childList: true, subtree: true });
+        }
+      }
       collapse();
     } catch (e) { /* لا نعطّل الصفحة أبدًا */ }
   }
