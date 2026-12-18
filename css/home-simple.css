@@ -593,12 +593,23 @@ body:has(.zm-hero,.zm-top) main#view{margin-top:0!important;padding:0!important;
 .zgc-b .zgc-play:hover{background:#FFD35E}
 .zgc-b .zgc-more{flex:0 0 auto;padding:0 4px;background:none;border-color:transparent;color:#E4DCFF;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 .zgc-b .zgc-more:hover{background:none;color:#fff}
-@media(max-width:380px){
+@media(max-width:374px){
  .zgc{padding:12px}
  .zm-top .zgc-t{font-size:18px}
  .zgc-d{font-size:12.5px}
  .zgc-v{width:76px;height:98px}.zgc-kid{height:98px}
  .zgc-b{gap:5px}.zgc-b a{padding:0 7px;font-size:12.5px;min-height:40px}.zgc-b .zgc-play{font-size:13.5px}
+}
+/* جوال 375 فأكثر: الطفل بجانب النص والأزرار معًا لتقليل الارتفاع، و«المزيد» في أعلى البطاقة */
+@media(min-width:375px) and (max-width:767px){
+ .zgc{grid-template-areas:"tx v" "b v";gap:8px 4px}
+ .zgc-tx{align-self:start}
+ .zgc-v{width:76px;height:112px;margin-bottom:-12px}.zgc-kid{height:112px}
+ .zgc-owl{bottom:12px}
+ .zgc-b{position:static;align-self:end}
+ .zgc-b a{position:relative;z-index:2;padding:0 9px;font-size:12.5px}
+ .zgc-b .zgc-play{font-size:13.5px}
+ .zgc-b .zgc-more{position:absolute;top:8px;inset-inline-end:96px;min-height:32px;font-size:12px}
 }
 @media(min-width:768px){
  .zm-sec.zm-top{padding:22px 0 6px}
