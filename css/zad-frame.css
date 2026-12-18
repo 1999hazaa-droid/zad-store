@@ -296,3 +296,137 @@
   :root[data-zf=z] .ztop .zlogo{font-size:0;gap:0}
   :root[data-zf=z] .ztop nav a{white-space:nowrap}
 }
+
+/* =====================================================================
+   4) نظام التصميم الموحّد لكل المنصة (data-zx)
+   يعمل على كل الصفحات: z = صفحات zad-ui.css، s = صفحات المتجر والرئيسية (store.css).
+   js/zskin.js يضع data-zf/data-zx على <html> ويحمّل هذا الملف، وjs/zshell.js يضيف المكوّنات المشتركة
+   (الشريط السفلي في صفحات المتجر، التذييل في صفحات zad-ui، زر البحث المختصر).
+   المبدأ: نفس الشعار والشريط العلوي والتذييل والشريط السفلي والأزرار في كل الصفحات،
+   ورؤوس صفحات أقصر، وأقسام وبطاقات أصغر على الجوال، مع ترك منطقة اللعب والقراءة والاختبار كما هي.
+   ===================================================================== */
+:root[data-zx]{--zx-gap:12px;--zx-sec:22px;--zx-h1:clamp(20px,5.6vw,30px);--zx-h2:clamp(17px,4.6vw,22px);--zx-p:clamp(13.5px,3.6vw,15.5px)}
+@media(min-width:768px){:root[data-zx]{--zx-gap:16px;--zx-sec:30px}}
+
+/* ---------- 4.1 الشريط العلوي (صفحات zad-ui) ---------- */
+:root[data-zf=z][data-zx] .ztop{background:var(--zf-bar)!important;border-bottom:1px solid #ffffff1f}
+:root[data-zf=z][data-zx] .ztop .zw{min-height:var(--zf-h);gap:8px}
+:root[data-zf=z][data-zx] .ztop .zlogo{gap:8px;font-size:16px;line-height:1.2;color:#fff;white-space:nowrap}
+:root[data-zf=z][data-zx] .ztop .zlogo:before{width:34px;height:34px;border-radius:10px;background:var(--zf-logo)!important}
+:root[data-zf=z][data-zx] .ztop nav a{color:#E9E2FF;font-size:13.5px;padding:6px 10px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+:root[data-zf=z][data-zx] .ztop nav a:hover,:root[data-zf=z][data-zx] .ztop nav a[aria-current],:root[data-zf=z][data-zx] .ztop nav a.zn-main{background:#ffffff1f;color:#fff}
+:root[data-zf=z][data-zx] .ztop nav a img{width:20px;height:20px}
+:root[data-zf=z][data-zx] .ztop .zn-search{width:var(--zf-btn);height:var(--zf-btn);background:#ffffff1f}
+:root[data-zf=z][data-zx] .ztop .zl-btn{min-height:34px;padding:0 12px;font-size:13px;border-radius:999px;background:#ffffff1f;color:#fff;border:1px solid #ffffff40}
+/* الجوال: الشريط السفلي فيه كل الأقسام، فلا نكرر روابط الرأس */
+@media(max-width:720px){:root[data-zf=z][data-zx] .ztop nav{display:none}:root[data-zf=z][data-zx] .ztop .zlogo{margin-inline-end:auto}}
+@media(min-width:721px) and (max-width:1060px){:root[data-zf=z][data-zx] .ztop nav a img{display:none}}
+@media(max-width:400px){:root[data-zf=z][data-zx] .ztop .zlogo{font-size:0;gap:0}}
+
+/* ---------- 4.2 الشريط العلوي (صفحات المتجر والرئيسية) ---------- */
+:root[data-zf=s][data-zx] .top .brand-logo{width:34px;height:34px;border-radius:10px;background:#fff}
+:root[data-zf=s][data-zx] .top .brand-logo img{width:28px;height:28px}
+/* البحث في المتجر: زر صغير في الشريط يفتح خانة البحث نفسها بدل سطر ثانٍ دائم */
+@media(max-width:700px){
+  :root[data-zf=s][data-zx] .top-row:not(.hide-s):not(.zx-so){grid-template-columns:auto 1fr auto auto auto;grid-template-areas:"menu brand lang srch cart"}
+  :root[data-zf=s][data-zx] .top-row:not(.hide-s):not(.zx-so) .search{display:none}
+  :root[data-zf=s][data-zx] .top-row.zx-so .search{grid-column:1/-1}
+}
+:root[data-zf=s][data-zx] .top-row .zx-srch{grid-area:srch;display:none}
+@media(max-width:700px){:root[data-zf=s][data-zx] .top-row:not(.hide-s) .zx-srch{display:inline-grid;place-items:center}}
+
+/* ---------- 4.3 زر الرجوع: سطر صغير بنفس الشكل في كل الصفحات ---------- */
+:root[data-zx] .zbk-bar{padding:6px 12px 0;max-width:1180px}
+:root[data-zx] .zbk{min-height:34px;padding:0 12px 0 10px;font-size:13px;border-radius:999px;border:0;background:#ffffffe6;box-shadow:0 1px 4px #2a175c26}
+:root[data-zx] .zbk svg{width:16px;height:16px}
+:root[data-zx] header.ztop{margin-bottom:0!important}
+
+/* ---------- 4.4 رؤوس الصفحات: أقصر، بلون الهوية، ووصف مختصر على الجوال ---------- */
+:root[data-zf=z][data-zx] :is(.zph,.gh,.zgh){background:linear-gradient(135deg,var(--zf-bar),var(--zf-p) 70%,var(--zf-p2))!important;padding:12px 0 18px}
+@media(min-width:768px){:root[data-zf=z][data-zx] :is(.zph,.gh,.zgh){padding:20px 0 26px}}
+:root[data-zf=z][data-zx] :is(.zph,.gh,.zgh) h1{font-size:var(--zx-h1);line-height:1.25;margin:2px 0 4px}
+:root[data-zf=z][data-zx] :is(.zph,.gh,.zgh) h1 img{width:32px;height:32px;vertical-align:-6px}
+:root[data-zf=z][data-zx] :is(.zph,.gh,.zgh) p{font-size:var(--zx-p);line-height:1.6;margin:0;font-weight:600;max-width:62ch}
+:root[data-zf=z][data-zx] :is(.zph,.gh,.zgh) .zbc{padding:0 0 4px;font-size:12.5px}
+:root[data-zf=z][data-zx] :is(.zph,.gh,.zgh) .zw>img,:root[data-zf=z][data-zx] .gh .gill,:root[data-zf=z][data-zx] .zph img.lpose{max-height:110px;width:auto}
+@media(max-width:560px){
+  :root[data-zf=z][data-zx] :is(.zph,.gh,.zgh)>.zw>p:not([class]),:root[data-zf=z][data-zx] :is(.zph,.gh,.zgh)>.zw>div>p:not([class]){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  :root[data-zf=z][data-zx] :is(.zph,.gh,.zgh) .zbtn{min-height:40px;padding:0 16px;font-size:14px}
+}
+:root[data-zf=z][data-zx] .zph .zst span,:root[data-zf=z][data-zx] .zph .zchip{padding:2px 10px;font-size:12px}
+
+/* ---------- 4.5 الأقسام والعناوين والبطاقات ---------- */
+:root[data-zf=z][data-zx] .zsec{padding:var(--zx-sec) 0 0}
+:root[data-zf=z][data-zx] .zsec:last-of-type{padding-bottom:var(--zx-sec)}
+:root[data-zf=z][data-zx] main h2,:root[data-zf=z][data-zx] .zsec h2{font-size:var(--zx-h2);line-height:1.35}
+:root[data-zf=z][data-zx] .zsec .zsub,:root[data-zf=z][data-zx] .zhead p{font-size:13.5px;margin-bottom:10px}
+:root[data-zf=z][data-zx] .zhead{margin-bottom:10px}
+:root[data-zf=z][data-zx] :is(.zgrid,.zgrid.w2){gap:var(--zx-gap)}
+:root[data-zf=z][data-zx] .zcard{border-radius:var(--zf-r);box-shadow:0 2px 8px #5b3fd114}
+:root[data-zf=z][data-zx] .zbtn{min-height:44px;padding:0 18px;font-size:15px;border-radius:999px}
+:root[data-zf=z][data-zx] .zsubj{padding:10px 12px;gap:10px}
+:root[data-zf=z][data-zx] .zsubj i{width:44px;height:44px;font-size:24px;border-radius:12px}
+:root[data-zf=z][data-zx] .zgr{padding:12px 6px}
+:root[data-zf=z][data-zx] .zgr b{font-size:28px}
+:root[data-zf=z][data-zx] .zzone{min-height:104px;padding:12px}
+:root[data-zf=z][data-zx] .zzone i{font-size:34px}
+:root[data-zf=z][data-zx] .zband{padding:16px;border-radius:var(--zf-r);gap:12px}
+:root[data-zf=z][data-zx] .zband img{height:84px}
+:root[data-zf=z][data-zx] .zfeat{padding:12px}
+@media(max-width:560px){:root[data-zf=z][data-zx] .zgrid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}}
+/* صفحات المحتوى (نشاط، قصة، وسيلة، تجربة...): رأس المحتوى أصغر */
+:root[data-zf=z][data-zx] .avw{padding-top:10px}
+:root[data-zf=z][data-zx] .avw .hd{padding:10px;gap:10px;border-radius:var(--zf-r)}
+:root[data-zf=z][data-zx] .avw .sec{padding:10px 12px;border-radius:16px}
+@media(max-width:560px){:root[data-zf=z][data-zx] .avw .hd{grid-template-columns:76px 1fr}:root[data-zf=z][data-zx] .avw h1{font-size:18px}}
+
+/* ---------- 4.6 البحث: خانة واحدة في الصفحة ---------- */
+/* صفحات الأقسام التي لها بحثها الخاص: خانة «ابحث في المكتبة» المكررة تختفي ويبقى رابط «بحث متقدم» تحت بحث الصفحة */
+:root[data-zf=z][data-zx] body:has([data-zx-own-search]) .zfpg .zfbox{display:none}
+:root[data-zf=z][data-zx] .zfpg{padding-top:4px}
+:root[data-zf=z][data-zx] .zfbox{min-height:46px}
+
+/* ---------- 4.7 التذييل الموحّد ---------- */
+:root[data-zx] .zsf{background:#27105F;color:#EDE6FF;margin-top:28px;padding:18px 0 14px;font-size:13px}
+:root[data-zx] .zsf .zsf-in{display:grid;gap:10px;max-width:1180px;margin:0 auto;padding:0 16px}
+:root[data-zx] .zsf .zsf-b{display:flex;gap:10px;align-items:center}
+:root[data-zx] .zsf .zsf-b img{width:34px;height:34px;border-radius:10px;background:#fff;flex:none}
+:root[data-zx] .zsf .zsf-b b{display:block;color:#fff;font-size:15px}
+:root[data-zx] .zsf .zsf-b small{display:block;color:#DCD1FF;font-size:12px;line-height:1.5}
+:root[data-zx] .zsf .zsf-c{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
+:root[data-zx] .zsf h3{margin:0 0 2px;font-size:11.5px;font-weight:800;color:#FFD34D}
+:root[data-zx] .zsf ul{list-style:none;margin:0;padding:0}
+:root[data-zx] .zsf a{display:inline-flex;align-items:center;min-height:32px;color:#EDE6FF;text-decoration:none}
+:root[data-zx] .zsf a:hover{color:#fff;text-decoration:underline}
+:root[data-zx] .zsf .zsf-x{margin:2px 0 0;padding-top:10px;border-top:1px solid #ffffff26;color:#CFC2FA;font-size:11.5px;text-align:center}
+@media(min-width:768px){:root[data-zx] .zsf .zsf-in{grid-template-columns:1.2fr 2fr;align-items:start}:root[data-zx] .zsf .zsf-x{grid-column:1/-1}}
+
+/* ---------- 4.8 الشريط السفلي للجوال (نفسه في كل الصفحات) ---------- */
+:root[data-zf=s][data-zx] .ztab{position:fixed;inset-inline:0;bottom:0;z-index:40;display:none;background:#fff;border-top:1px solid #E6DCFF;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 14px #2a0e6b14}
+:root[data-zx] .ztab a{flex:1;display:grid;justify-items:center;gap:0;font:700 11px/1.3 var(--zf-font);color:#6A5A9A;padding:3px 2px;text-decoration:none;border-radius:12px}
+:root[data-zx] .ztab a b{font-size:20px;line-height:1.1}
+:root[data-zx] .ztab a img{width:26px;height:26px;display:block}
+:root[data-zx] .ztab a.on{color:var(--zf-p);background:#F4EEFF}
+@media(max-width:720px){:root[data-zf=s][data-zx] .ztab{display:flex}:root[data-zf=s][data-zx] body{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}}
+@media(max-width:720px){:root[data-zx] body:has(.ztab) .zsf{padding-bottom:12px}}
+
+/* ---------- 4.9 الأزرار العائمة: صغيرة وفوق الشريط السفلي، ولا تغطي المحتوى ---------- */
+:root[data-zx] #zas-btn{width:44px;height:44px}
+:root[data-zx] #za-btn{width:38px;height:38px}
+:root[data-zf=s][data-zx] .wa-float{display:none!important}
+
+/* ---------- 4.10 المكتبة ومراكز الأقسام ---------- */
+:root[data-zf=z][data-zx] .lh-files{margin:10px 0 2px;padding:10px 12px;gap:10px;border-radius:16px}
+:root[data-zf=z][data-zx] .lh-files img{width:38px;height:38px}
+:root[data-zf=z][data-zx] .lh-files b{font-size:15.5px}
+:root[data-zf=z][data-zx] .lh-files span,:root[data-zf=z][data-zx] .lh-files small{font-size:12.5px;line-height:1.5}
+/* زر «الملفات التعليمية» في رأس المكتبة يكرر بطاقة الملفات تحته مباشرة */
+:root[data-zf=z][data-zx] .lhub .lh-cta{display:none}
+/* قائمة الأدوات الطويلة: تُطوى تحت «المزيد» (js/zshell.js يطوي details.zx-more) */
+:root:not([data-zx]) details.zx-more>summary{display:none}
+:root[data-zx] details.zx-more{margin:14px 0 0;border:1px solid #E6DCFF;border-radius:16px;background:#fff;padding:0 12px}
+:root[data-zx] details.zx-more>summary{cursor:pointer;min-height:46px;display:flex;align-items:center;gap:8px;font:800 14.5px var(--zf-font);color:var(--zf-p);list-style:none}
+:root[data-zx] details.zx-more>summary::-webkit-details-marker{display:none}
+:root[data-zx] details.zx-more>summary::after{content:"";margin-inline-start:auto;width:9px;height:9px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .15s}
+:root[data-zx] details.zx-more[open]>summary::after{transform:rotate(-135deg)}
+:root[data-zx] details.zx-more>:not(summary){margin:0 0 12px}
