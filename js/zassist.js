@@ -201,7 +201,13 @@
 
   /* ---------- الواجهة (تصميم 2026-12-18: هوية زاد، بلا مساحات فارغة، اختصارات تعمل فعلًا) ---------- */
   var UI = { btn: null, panel: null, log: null, inp: null, send: null, open: false, min: false, started: false, talked: false, ready: "idle", menuOpen: false };
-  var IMG_OWL = BASE + "images/ill/owl.svg", IMG_LOGO = BASE + "images/logo-zad-s.png";
+  /* صور المساعد كلها من هنا فقط: لتبديل شخصية البومة يكفي تغيير هذه المسارات */
+  var ASSET = {
+    fab: BASE + "images/ill/owl.svg",     /* زر فتح المساعد العائم */
+    hello: BASE + "images/ill/owl.svg",   /* شاشة الترحيب */
+    avatar: BASE + "images/ill/owl.svg",  /* بجانب ردود المساعد */
+    logo: BASE + "images/logo-zad-s.png"  /* رأس النافذة: شعار زاد الرسمي */
+  };
   var LEVELS = [
     ["سنة إلى سنتين", "سنتين"], ["3 سنوات", "3 سنوات"], ["4 سنوات", "4 سنوات"], ["5 سنوات", "5 سنوات"], ["6 سنوات", "6 سنوات"],
     ["الصف الأول", "للصف الأول"], ["الصف الثاني", "للصف الثاني"], ["الصف الثالث", "للصف الثالث"], ["الصف الرابع", "للصف الرابع"]
@@ -312,7 +318,7 @@
   function scrollEnd() { if (UI.log) UI.log.scrollTop = UI.log.scrollHeight; }
   function msg(cls, html) {
     var d = D.createElement("div"); d.className = "zas-m " + cls; d.innerHTML = html;
-    if (cls === "a") { var row = D.createElement("div"); row.className = "zas-row"; row.innerHTML = '<img class="zas-av" src="' + esc(IMG_OWL) + '" alt="">'; row.appendChild(d); UI.log.appendChild(row); }
+    if (cls === "a") { var row = D.createElement("div"); row.className = "zas-row"; row.innerHTML = '<img class="zas-av" src="' + esc(ASSET.avatar) + '" alt="">'; row.appendChild(d); UI.log.appendChild(row); }
     else UI.log.appendChild(d);
     scrollEnd(); return d;
   }
@@ -401,7 +407,7 @@
     if (UI.btn || !D.body) return;
     css();
     var b = D.createElement("button"); b.type = "button"; b.id = "zas-btn"; b.setAttribute("aria-haspopup", "dialog"); b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", "zas-p"); b.setAttribute("data-zl-skip", ""); b.setAttribute("data-za-skip", "");
-    b.innerHTML = '<img src="' + esc(IMG_OWL) + '" alt="" width="40" height="40"><span class="zas-dot" aria-hidden="true"></span>';
+    b.innerHTML = '<img src="' + esc(ASSET.fab) + '" alt="" width="40" height="40"><span class="zas-dot" aria-hidden="true"></span>';
     var p = D.createElement("section"); p.id = "zas-p"; p.hidden = true; p.setAttribute("role", "dialog"); p.setAttribute("aria-labelledby", "zas-t"); p.setAttribute("lang", "ar"); p.setAttribute("dir", "rtl"); p.setAttribute("data-zl-skip", ""); p.setAttribute("data-za-skip", "");
     UI.btn = b; UI.panel = p;
     H.appendChild(b); H.appendChild(p);
@@ -430,14 +436,14 @@
   function build2() {
     var p = UI.panel;
     p.innerHTML =
-      '<div id="zas-h"><span class="zas-logo"><img src="' + esc(IMG_LOGO) + '" alt="شعار زاد" width="30" height="30"></span>' +
+      '<div id="zas-h"><span class="zas-logo"><img src="' + esc(ASSET.logo) + '" alt="شعار زاد" width="30" height="30"></span>' +
       '<div class="zas-tt"><h2 id="zas-t">مساعد زاد</h2><div class="zas-sub"><span>رفيقك في رحلة التعلّم</span><span id="zas-st" role="status" hidden></span></div></div>' +
       '<button type="button" class="zas-hb" data-a="menu" aria-haspopup="menu" aria-expanded="false" aria-controls="zas-menu" aria-label="خيارات" title="خيارات">' + ICO.more + "</button>" +
       '<button type="button" class="zas-hb" data-a="min" aria-label="تصغير المساعد" title="تصغير">' + ICO.min + "</button>" +
       '<button type="button" class="zas-hb" data-a="close" aria-label="إغلاق المساعد" title="إغلاق">' + ICO.x + "</button>" +
       '<div id="zas-menu" role="menu" hidden><button type="button" role="menuitem" data-a="clear">' + ICO.trash + "مسح المحادثة</button></div></div>" +
       '<div id="zas-log" role="log" aria-live="polite" aria-label="المحادثة">' +
-      '<div class="zas-hi"><img src="' + esc(IMG_OWL) + '" alt="" width="52" height="52"><p>أهلًا بك! أنا مساعد زاد، كيف أساعدك اليوم؟</p></div>' + shortcutsGrid() + "</div>" +
+      '<div class="zas-hi"><img src="' + esc(ASSET.hello) + '" alt="" width="52" height="52"><p>أهلًا بك! أنا مساعد زاد، كيف أساعدك اليوم؟</p></div>' + shortcutsGrid() + "</div>" +
       '<div id="zas-ch" role="group" aria-label="اختصارات" hidden>' + Object.keys(SHORT).map(function (k) { return '<button type="button" data-s="' + k + '">' + ICO[k] + esc(SHORT[k].label) + "</button>"; }).join("") + "</div>" +
       '<form id="zas-f" autocomplete="off" novalidate><label class="zas-vh" for="zas-i">اكتب سؤالك</label><input id="zas-i" type="text" maxlength="200" inputmode="text" enterkeyhint="send" placeholder="اكتب سؤالك هنا…"><button type="submit" aria-label="إرسال" title="إرسال" aria-disabled="true">' + ICO.send + "</button></form>" +
       '<div id="zas-note">لا تكتب اسمك أو رقمك أو عنوانك. المحادثة لا تُحفظ ولا تُرسل لأي جهة.</div>' +
@@ -475,7 +481,7 @@
   function clearChat() {
     UI.panel.querySelector("#zas-cf").hidden = true;
     UI.talked = false; UI.btn.classList.remove("has-chat");
-    UI.log.innerHTML = '<div class="zas-hi"><img src="' + esc(IMG_OWL) + '" alt="" width="52" height="52"><p>تم مسح المحادثة. كيف أساعدك؟</p></div>' + shortcutsGrid();
+    UI.log.innerHTML = '<div class="zas-hi"><img src="' + esc(ASSET.hello) + '" alt="" width="52" height="52"><p>تم مسح المحادثة. كيف أساعدك؟</p></div>' + shortcutsGrid();
     UI.panel.querySelector("#zas-ch").hidden = true;
     UI.log.scrollTop = 0;
     if (UI.inp) UI.inp.focus();
