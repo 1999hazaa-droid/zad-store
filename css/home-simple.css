@@ -561,3 +561,12 @@ body:has(.zm-hero) main#view{margin-top:0!important;padding:0!important;border-r
 .zf{padding-bottom:84px}
 .zf-cols a{min-height:38px;font-size:14.5px}
 }
+
+/* قسم خاص مغلق (تعلّم والعب مع بومة زاد) */
+.zm-lk .zm-ic{position:relative}
+.zm-lk .zm-ic img{filter:saturate(.8)}
+.zm-lki{position:absolute;bottom:-5px;left:-5px;width:22px;height:22px;border-radius:50%;background:var(--ink);display:grid;place-items:center;box-shadow:0 0 0 2px var(--bg)}
+.zm-lki svg{width:12px!important;height:12px!important;stroke:#fff}
+.zm-lk .zm-tag{background:var(--ink);color:#fff}
+.zm-lk .zm-go{opacity:.8}
+.zk-toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;background:#1B1430;color:#fff;font:700 14px Cairo,system-ui,sans-serif;padding:10px 16px;border-radius:12px;box-shadow:0 10px 24px #0004;max-width:90vw;text-align:center;line-height:1.6}

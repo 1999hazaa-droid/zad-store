@@ -248,6 +248,8 @@ X=x=>T(N(x)),
 CH=`<svg class="zm-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>`,
 K=(ic,t1,d,tag,href,bg,ink)=>`<a class="zm-card" href="${A(href)}" style="--bg:${bg};--ink:${ink}"><span class="zm-ic" aria-hidden="true">${I(ic)}</span><span class="zm-tag">${X(tag)}</span><b>${X(t1)}</b><small>${X(d)}</small><span class="zm-go">${X("ادخل")}${CH}</span></a>`,
 S2=(ic,t1,d,href,bg,ink)=>`<a class="zm-card" href="${A(href)}" style="--bg:${bg};--ink:${ink}"><span class="zm-ic" aria-hidden="true">${I(ic)}</span><b>${X(t1)}</b><small>${X(d)}</small><span class="zm-go">${X("ادخل")}${CH}</span></a>`,
+LK=`<svg class="zm-ch" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`,
+S3=(ic,t1,d,href,bg,ink)=>`<a class="zm-card zm-lk" href="${A(href)}" data-zk="1" style="--bg:${bg};--ink:${ink}"><span class="zm-ic" aria-hidden="true">${I(ic)}<span class="zm-lki">${LK}</span></span><span class="zm-tag">${X("قسم خاص - مغلق")}</span><b>${X(t1)}</b><small>${X(d)}</small><span class="zm-go">${X("مغلق")}${LK}</span></a>`,
 H=(ic,big,sm,c)=>`<div class="zm-st" style="--bg:${c}"><span class="zm-sti" aria-hidden="true">${I(ic,48)}</span><b>${X(big)}</b><small>${X(sm)}</small></div>`;
 return`<section class="zm-hero" aria-labelledby="zm-h1"><div class="wrap zm-hg">
 <div class="zm-ht"><span class="zm-kick"><img src="${A("images/ill/sparkle.svg")}" alt="" width="16" height="16">${X("للأطفال من عمر سنة إلى الصف الرابع")}</span>
@@ -274,7 +276,7 @@ return`<section class="zm-hero" aria-labelledby="zm-h1"><div class="wrap zm-hg">
 ${S2("books","المكتبة التعليمية","قصص وبطاقات وأنشطة","library/","#FFF4D6","#8A5A00")}
 ${S2("notebook","الملفات التعليمية","أوراق عمل PDF، تطلبها على واتساب","learning-files/","#EFE8FC","#4B2A9A")}
 ${S2("target","الاختبارات والتقييمات","أسئلة قصيرة بالصور والصوت","tests/","#FFE9EF","#A3264B")}
-${S2("owl","تعلّم والعب مع بومة زاد","حروف وكلمات وأنشطة متدرّجة","learn/","#E4F6ED","#0B6B4A")}
+${S3("owl","تعلّم والعب مع بومة زاد","حروف وكلمات وأنشطة متدرّجة","learn/","#E4F6ED","#0B6B4A")}
 </div>
 <p class="zm-more"><a href="${A("recommend/")}">${X("مقترحات تعليمية لطفلك")}</a> · <a href="${A("about/")}">${X("لماذا زاد؟")}</a></p>
 </div></section>
@@ -584,3 +586,16 @@ a.heroHome=function(e){const s=e.cfg;if(!s.theme.hero_show)return`<h1 class="sr-
                 ${i.length?`<p class="cat-desc">${t(n("التصاميم التي أعجبتك محفوظة هنا على جهازك. ارجع لها متى ما تحب."))}</p><div id="gridBox">${a.grid(e,i)}</div>`:`<div class="empty"><span class="fav-empty" aria-hidden="true">${x.heart}</span><p>${t(n("لا توجد منتجات في المفضلة بعد. اضغط ♡ على أي تصميم يعجبك لتحفظه هنا."))}</p><a class="btn btn-primary" href="${c.url.home()}">${t(n("تصفّح المنتجات"))}</a></div>`}
             </div>
         </section>`},a.titles=function(e,s){const i=e.cfg,r=c.storeName(i)||n("المنصة");switch(s.name){case"product":{const o=s.product,l=o?a.colorOf(e,o):null;return o?`${a.pname(o)}${l?` ${w(l,"name")}`:""} | ${r}`:r}case"category":return s.cat?`${a.cname(s.cat)} | ${r}`:r;case"shipping":return`${y(e,"contact.policy_title")} | ${r}`;case"privacy":return`${n("سياسة الخصوصية")} | ${r}`;case"cart":return`${n("السلة")} | ${r}`;case"checkout":return`${n("إتمام الطلب")} | ${r}`;case"done":return`${n("تم استلام طلبك")} | ${r}`;case"review":return`${n("قيّم تجربتك")} | ${r}`;case"search":return`${n("بحث")} | ${r}`;case"fav":return`${n("المفضلة")} | ${r}`;case"points":return`${n("نقاطي")} | ${r}`;case"gift":return`${n("🎁 وصلتك هدية")} | ${r}`;default:return y(e,"seo.home_title")||`${r} | ${S(e,y(e,"texts.hero_title"))}`}}})(typeof window<"u"?window:globalThis);
+
+/* قسم تعلّم والعب مع بومة زاد خاص بمالك المنصة: البطاقة لا تفتح لغيره.
+   هذا للواجهة فقط؛ الحماية الفعلية في Supabase (مخزن zozo-private + is_admin). */
+;(function(){"use strict";if(typeof document==="undefined")return;
+var SB="https://zcnwzpevehudhnsuljdy.supabase.co",K="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpjbnd6cGV2ZWh1ZGhuc3VsamR5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIwNDc4MDIsImV4cCI6MjEwNzYyMzgwMn0.WNr3b4xybHT7bb7Z0lnDHJq3QimA5-Ds9x-Pwic5840";
+function toast(m){var o=document.querySelector(".zk-toast");if(o)o.remove();var d=document.createElement("div");d.className="zk-toast";d.setAttribute("role","status");d.textContent=m;document.body.appendChild(d);setTimeout(function(){d.remove()},3200)}
+async function owner(){var s=null;try{s=JSON.parse(localStorage.getItem("zad-sess"))}catch(e){}
+if(!s||!s.rt){try{var a=JSON.parse(localStorage.getItem("zad-admin-auth"));if(a&&a.refresh_token)s={at:a.access_token,rt:a.refresh_token,exp:(a.expires_at||0)*1e3}}catch(e){}}
+if(!s||!s.rt)return false;
+if(!s.exp||s.exp-6e4<Date.now()){var r=await fetch(SB+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{apikey:K,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:s.rt})});if(!r.ok)return false;var j=await r.json();s={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1e3,email:j.user&&j.user.email};try{localStorage.setItem("zad-sess",JSON.stringify(s))}catch(e){}}
+var q=await fetch(SB+"/rest/v1/rpc/is_admin",{method:"POST",headers:{apikey:K,Authorization:"Bearer "+s.at,"Content-Type":"application/json"},body:"{}"});return q.ok&&(await q.json())===true}
+document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a[data-zk]");if(!a)return;e.preventDefault();var h=a.href;
+owner().then(function(ok){if(ok)location.href=h;else toast("هذا القسم خاص بمالك المنصة")},function(){toast("هذا القسم خاص بمالك المنصة")})},true)})();
