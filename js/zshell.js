@@ -120,7 +120,7 @@
   function run() {
     try {
       if (FAM === "s") { tabBar(); searchToggle(); }
-      if (FAM === "z") { footer(); capAll(); new MutationObserver(capAll).observe(D.querySelector("main") || D.body, { childList: true }); }
+      if (FAM === "z") { footer(); if (!/(^|\/)(play|quiz|check|studio|read)\//.test(REL)) capAll(); new MutationObserver(function (m) { if (m.some(function (x) { for (var i = 0; i < x.addedNodes.length; i++) { var n = x.addedNodes[i]; if (n.nodeType === 1 && !(n.classList && n.classList.contains("zx-morewrap"))) return true; } return false; })) capAll(); }).observe(D.querySelector("main") || D.body, { childList: true, subtree: true }); }
       collapse();
     } catch (e) { /* لا نعطّل الصفحة أبدًا */ }
   }
