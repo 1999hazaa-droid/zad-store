@@ -1,0 +1,94 @@
+/* زاد التعليمية — الواجهة الترحيبية الموحّدة (js/zhero.js)
+   بطاقة قصيرة بخلفية بنفسجية فاتحة، عنوان ووصف قصيران، بومة زاد الرسمية صغيرة، وزر رئيسي واحد.
+   تعمل فقط عندما يضع المحمِّل data-zh على <html> (js/zskin.js و js/zad-theme.js). */
+:root[data-zh]{--zwh-bg1:#F8F5FF;--zwh-bg2:#EEE6FF;--zwh-line:#E3D8FF;--zwh-ink:#21104E;--zwh-sub:#5A4A86;--zwh-a:#6D3FE0;--zwh-chip:#fff}
+:root[data-zh] .zwh[data-tone=library]{--zwh-bg2:#E9EEFF;--zwh-a:#4F46E5}
+:root[data-zh] .zwh[data-tone=files]{--zwh-bg2:#EAF0FF;--zwh-a:#3B5BDB}
+:root[data-zh] .zwh[data-tone=tests]{--zwh-bg2:#F3E8FF;--zwh-a:#9333EA}
+:root[data-zh] .zwh[data-tone=subject]{--zwh-bg2:#E8EDFF;--zwh-a:#4338CA}
+:root[data-zh] .zwh[data-tone=grade]{--zwh-bg2:#ECE7FF;--zwh-a:#5B2FCC}
+:root[data-zh] .zwh[data-tone=games]{--zwh-bg2:#EFE5FF;--zwh-a:#7C3AED}
+:root[data-zh] .zwh[data-tone=help]{--zwh-bg2:#F1EAFF;--zwh-a:#7048E8}
+:root[data-zh] .zwh[data-tone=account]{--zwh-bg2:#F5E9FF;--zwh-a:#A21CAF}
+
+/* الحاوية: بلا خلفية داكنة، البطاقة داخلها */
+:root[data-zh][data-zh] .zwh.zwh,:root[data-zh][data-zh] .zwh.zwh:is(.zph,.gh,.zgh,.qz-hero,.zm-hero){background:none!important;color:var(--zwh-ink);padding:10px 0 4px!important;margin:0;min-height:0;border:0;box-shadow:none;overflow:visible}
+:root[data-zh][data-zh] .zwh.zwh::before,:root[data-zh][data-zh] .zwh.zwh::after{display:none}
+:root[data-zh] .zwh>.zw,:root[data-zh] .zwh>.wrap{display:block!important;padding-top:0;padding-bottom:0;min-height:0}
+:root[data-zh] .zwh .zwh-old,:root[data-zh] .zwh>.zw>img,:root[data-zh] .zwh .lpose,:root[data-zh] .zwh .gill,:root[data-zh] .zwh-old{display:none!important}
+
+.zwh-card{position:relative;display:flex;align-items:center;gap:12px;padding:14px 14px 14px 10px;border-radius:20px;background:linear-gradient(135deg,var(--zwh-bg1),var(--zwh-bg2));border:1px solid var(--zwh-line);box-shadow:0 6px 18px #3b1f8f14;overflow:hidden;isolation:isolate;color:var(--zwh-ink);text-align:start}
+.zwh-card::before{content:"";position:absolute;inset-inline-end:-30px;bottom:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#fff 0,#ffffff00 70%);opacity:.9;z-index:-1}
+.zwh-tx{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:0!important;margin:0!important;max-width:none!important}
+.zwh-owl{flex:none;width:78px;height:78px;object-fit:contain;align-self:flex-end;margin:-6px 0 -10px;filter:drop-shadow(0 4px 6px #3b1f8f26)}
+
+/* النصوص */
+:root[data-zh] .zwh .zwh-bc{order:-2;margin:0;padding:0!important;font-size:12px!important;font-weight:600;color:var(--zwh-sub)!important;opacity:1}
+:root[data-zh] .zwh .zwh-bc a{color:var(--zwh-a)!important;text-decoration:none}
+:root[data-zh] .zwh .zwh-bd{order:-1;display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 0!important;padding:0}
+:root[data-zh] .zwh .zwh-bd span{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border-radius:999px;background:var(--zwh-chip);border:1px solid var(--zwh-line);color:var(--zwh-a);font-size:12px;font-weight:800;line-height:1.2}
+:root[data-zh][data-zh] .zwh h1.zwh-t,:root[data-zh][data-zh] .zwh .zwh-tx>h1{margin:2px 0 0!important;padding:0;font-size:clamp(20px,5.4vw,28px)!important;line-height:1.28!important;font-weight:800;color:var(--zwh-ink)!important;text-wrap:balance;text-shadow:none;background:none;letter-spacing:0}
+:root[data-zh] .zwh h1 b,:root[data-zh] .zwh h1 .zhn{color:var(--zwh-a);font-size:1em;background:none;padding:0;-webkit-text-stroke:0}
+:root[data-zh] .zwh h1 em,:root[data-zh] .zwh h1 .zwh-em{font-style:normal;color:var(--zwh-a);background:none}
+:root[data-zh] .zwh h1 img{display:none}
+:root[data-zh][data-zh] .zwh .zwh-d{margin:0!important;padding:0;max-width:52ch!important;font-size:14px!important;line-height:1.6!important;font-weight:600!important;color:var(--zwh-sub)!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-wrap:pretty;opacity:1}
+:root[data-zh] .zwh .zwh-more{display:none!important}
+
+/* الشرائح الصغيرة الموجودة في الرأس (أعداد، أعمار) */
+:root[data-zh][data-zh] .zwh .zwh-chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0!important;padding:0;list-style:none}
+:root[data-zh][data-zh] .zwh .zwh-chips:empty{display:none}
+:root[data-zh][data-zh] .zwh .zwh-chips>*{display:inline-flex;align-items:center;min-height:24px;margin:0;padding:0 10px!important;border-radius:999px;background:#ffffffc7!important;border:1px solid var(--zwh-line)!important;color:var(--zwh-sub)!important;font-size:12px!important;font-weight:700;line-height:1.2;box-shadow:none}
+:root[data-zh][data-zh] .zwh .zwh-chips>* *{color:inherit!important}
+
+/* الزر الرئيسي الواحد */
+:root[data-zh][data-zh] .zwh .zwh-cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin:8px 0 0;padding:0 20px;border-radius:999px;border:0;background:linear-gradient(180deg,#FFD84D,#FFBE1A)!important;color:#3B1A00!important;font-size:15px;font-weight:800;line-height:1.2;text-decoration:none!important;box-shadow:0 3px 0 #E9A400,0 6px 14px #ffb40033;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;transition:transform .15s,box-shadow .15s}
+:root[data-zh] .zwh .zwh-cta:hover{transform:translateY(-1px);box-shadow:0 4px 0 #E9A400,0 8px 16px #ffb40040}
+:root[data-zh] .zwh .zwh-cta:active{transform:translateY(2px);box-shadow:0 1px 0 #E9A400}
+:root[data-zh] .zwh .zwh-cta:focus-visible{outline:3px solid var(--zwh-a);outline-offset:3px}
+:root[data-zh] .zwh .zwh-cta::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 0 2.5px 2.5px;transform:rotate(45deg);margin-inline-start:2px}
+:root[data-zh] .zwh .zwh-links{display:flex;flex-wrap:wrap;gap:4px 12px;margin:4px 0 0!important;padding:0;font-size:13px;font-weight:700}
+:root[data-zh][data-zh] .zwh .zwh-links a{display:inline-flex;align-items:center;min-height:32px;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;color:var(--zwh-a)!important;text-decoration:underline;text-underline-offset:3px;font-size:13px}
+@media (prefers-reduced-motion:reduce){:root[data-zh] .zwh .zwh-cta{transition:none}}
+
+/* أقسام المكتبة: الرأس داخل الصفحة يصبح البطاقة نفسها */
+:root[data-zh][data-zh] .zwh.zwh-inl{display:block!important;padding:0!important;margin:0 0 12px!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0}
+:root[data-zh] .zwh.zwh-inl>.zwh-card{margin:0}
+
+/* رأس تطبيق الألعاب: بلا مشهد القلعة أو المدرسة */
+:root[data-zh][data-zh] .zhd[data-zh]{background:none!important;padding:0 0 4px!important;margin-bottom:0;min-height:0;border-radius:0}
+:root[data-zh][data-zh] .zhd[data-zh]::before{display:none}
+:root[data-zh] .zhd[data-zh] .zwh-games{padding:10px 12px 2px!important}
+:root[data-zh] .zhd[data-zh] .zwh-games>.zw{padding:0;max-width:none}
+:root[data-zh] .zhd[data-zh]+.zhb,:root[data-zh] .zhub .zhd[data-zh]~.zhb{margin-top:0;padding-top:6px}
+:root[data-zh] .zhub .zhwl.zwh-old,:root[data-zh] .zhub .zqh.zwh-old{display:none!important}
+
+/* الرئيسية */
+:root[data-zh][data-zh] .zm-hero.zwh .zm-hg{display:block!important;grid-template-columns:none;min-height:0;padding-top:0;padding-bottom:0}
+:root[data-zh][data-zh] .zm-hero.zwh .zm-ht{text-align:start}
+
+/* قبل ترقية الرأس (أول لحظة تحميل): لا خلفية داكنة ولا صور كبيرة، كي لا يقفز الشكل */
+:root[data-zh][data-zh] :is(.zph,.gh,.zgh,.qz-hero):not(.zwh):has(h1){background:linear-gradient(135deg,var(--zwh-bg1),var(--zwh-bg2))!important;color:var(--zwh-ink)}
+:root[data-zh][data-zh] :is(.zph,.gh,.zgh,.qz-hero):not(.zwh):has(h1) :is(h1,p,.zbc,.zbc a){color:var(--zwh-ink)!important}
+:root[data-zh][data-zh] :is(.zph,.gh,.zgh):not(.zwh) :is(.lpose,.gill,.zw>img){display:none!important}
+:root[data-zh][data-zh] .zm-hero:not(.zwh) .zm-hv{display:none}
+
+/* الجوال الصغير جدًا */
+@media (max-width:380px){
+  .zwh-card{padding:12px 12px 12px 8px;gap:8px}
+  .zwh-owl{width:64px;height:64px}
+  :root[data-zh][data-zh] .zwh .zwh-cta{min-height:42px;padding:0 16px;font-size:14px}
+}
+/* التابلت والكمبيوتر */
+@media (min-width:768px){
+  :root[data-zh][data-zh] .zwh.zwh{padding:16px 0 6px!important}
+  .zwh-card{padding:20px 26px 20px 18px;gap:20px;border-radius:24px}
+  .zwh-owl{width:112px;height:112px;margin:-10px 0 -14px}
+  :root[data-zh][data-zh] .zwh h1.zwh-t,:root[data-zh][data-zh] .zwh .zwh-tx>h1{font-size:30px!important}
+  :root[data-zh][data-zh] .zwh .zwh-d{font-size:15px!important}
+  :root[data-zh] .zhd[data-zh] .zwh-games{padding:14px 16px 2px!important}
+}
+@media (min-width:1100px){.zwh-card{padding:22px 32px 22px 22px}.zwh-owl{width:124px;height:124px}}
+@media print{.zwh-owl,.zwh-cta{display:none!important}}
+/* رأس الألعاب قبل الترقية بلحظة: لا يظهر مشهد القلعة ثم يختفي؛ ويعود للظهور إن تعذّر تحميل المكوّن */
+:root[data-zh] .zhd:not([data-zh]) .zhero{visibility:hidden;animation:zwhshow 0s 2.5s forwards}
+@keyframes zwhshow{to{visibility:visible}}
