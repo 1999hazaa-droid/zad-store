@@ -72,8 +72,8 @@
 :root[data-zf=games] body .top #zo-pill img,:root[data-zf=games] body .top #zo-pill .zo-il{width:22px;height:22px}
 /* الشعار الرسمي في وسط الشريط (بدل الشعار البديل) */
 :root[data-zf=games] body .top::after,
-:root[data-zf=games] body .zv2 .zhd .top::after{content:"منصة زاد التعليمية";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);order:0;flex:none;margin:0;width:auto;height:34px;aspect-ratio:auto;min-width:0;display:flex;align-items:center;padding-inline-start:42px;background:var(--zf-logo);background-position:right center,right center;background-size:28px 28px,34px 34px;color:#fff;font:800 15px/34px var(--zf-font);white-space:nowrap;filter:none;pointer-events:none}
-:root[data-zf=games].zl-en body .top::after,:root[data-zf=games].zl-en body .zv2 .zhd .top::after{content:"Zad Learning";background-position:left center,left center}
+:root[data-zf=games] body .zv2 .zhd .top::after{content:"منصة زاد التعليمية";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);order:0;flex:none;margin:0;width:auto;height:34px;aspect-ratio:auto;min-width:0;display:flex;align-items:center;padding:0 42px 0 0;direction:rtl;background:var(--zf-logo);background-position:right center,right center;background-size:28px 28px,34px 34px;color:#fff;font:800 15px/34px var(--zf-font);white-space:nowrap;filter:none;pointer-events:none}
+:root[data-zf=games].zl-en body .top::after,:root[data-zf=games].zl-en body .zv2 .zhd .top::after{content:"Zad Learning";direction:ltr;padding:0 0 0 42px;background-position:left center,left center}
 :root[data-zf=games] body .top #zo-pill{margin-inline-start:auto!important;margin-inline-end:0!important}
 :root[data-zf=games] body .top .zdock{margin-inline:0!important}
 @media (max-width:440px){
