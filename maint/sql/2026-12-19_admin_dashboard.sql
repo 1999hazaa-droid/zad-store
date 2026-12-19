@@ -1,0 +1,4 @@
+-- 2026-12-19: دالتان للقراءة فقط للوحة التحكم الجديدة (طُبّقت عبر migration admin_dashboard_services)
+-- admin_dashboard(): أي دور إداري فعّال؛ أجزاء المالك (pending/recent/errors/backup/team) فقط مع is_admin()؛ الزيارات مع has_perm('stats','view').
+-- admin_services(): المالك فقط؛ حالة النسخ الاحتياطي، وجود مفاتيح الذكاء الاصطناعي (true/false فقط، بلا أي جزء من المفتاح)، الأخطاء، المخازن.
+-- التراجع: drop function public.admin_dashboard(); drop function public.admin_services();
