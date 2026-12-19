@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#5B34D6">
-<title>اختبار تصميم لوحة زاد</title>
+<title>لوحة تحكم زاد</title>
 <style>
 @font-face{font-family:Cairo;src:url(../fonts/cairo-regular.woff) format("woff");font-weight:400;font-display:swap}
 @font-face{font-family:Cairo;src:url(../fonts/cairo-bold.woff) format("woff");font-weight:700;font-display:swap}
@@ -109,87 +109,77 @@ nav button i{position:absolute;top:2px;right:calc(50% - 22px);background:var(--n
 .qz-bar{position:sticky;bottom:88px;z-index:4;display:none;align-items:center;gap:10px;background:#fff3c4;border-radius:18px;padding:8px 10px;margin:12px 0;box-shadow:0 4px 14px #5b34d633}
 .qz-bar.on{display:flex}.qz-bar span{font-weight:700;font-size:14px;color:#8a6500;flex:1}.qz-bar .btn{width:auto;padding:10px 16px}
 </style>
-<link rel="stylesheet" href="../manage/zadm.css?v=4">
-<link rel="icon" href="../images/logo-zad-s.png">
 </head>
-<body class="zx">
+<body>
 <div id="app"><div class="spin">جاري التحميل…</div></div>
-<script>
-/* صفحة اختبار تصميم فقط: عميل Supabase وهمي ببيانات لقطة من 2026-12-19، لا يتصل بالخادم ولا يكتب شيئًا. */
-(function(){var Q=new URLSearchParams(location.search),role=Q.get("role")||"owner";
-var ACC=role==="owner"?{role:"owner",name:"هزاع",perms:{}}:{role:role,name:"محرر تجريبي",perms:{library:["view","edit","submit"],files:["view","edit","submit"],games:["view","edit","submit"]}};
-var R={my_access:ACC,admin_dashboard:Object.assign({"ages": 3, "bank": 137, "role": "owner", "team": 1, "files": 144, "paths": 93, "grades": 4, "recent": [{"at": "2026-12-18T23:00:00.20868+00:00", "act": "create_auto", "item": "ok", "what": "نسخة احتياطية"}, {"at": "2026-11-28T04:52:07.995048+00:00", "act": "update", "item": "شهادات تقدير", "what": "ملف"}, {"at": "2026-11-28T04:52:07.995048+00:00", "act": "update", "item": "عيّنة مجانية: رياضيات الصف الأول", "what": "ملف"}], "visits": [{"d": "2026-11-28", "n": 6}, {"d": "2026-12-01", "n": 3}, {"d": "2026-12-09", "n": 2}, {"d": "2026-12-18", "n": 22}, {"d": "2026-12-19", "n": 19}], "pending": {"drafts": 7, "orders": 5, "gallery": 0, "reviews": 0, "feedback": 0, "versions": 0}, "quizzes": 201, "stories": 25, "subjects": 8, "denied_7d": 0, "errors_7d": {"top": [{"n": 29, "msg": "rest 401", "kind": "badges"}], "pages": 30, "quizzes": 0}, "files_off": 0, "activities": 37, "last_backup": "2026-12-18T23:00:00.20868+00:00", "games_hidden": [], "game_plays_30": 110},role==="owner"?{}:{role:role,team:undefined,pending:undefined,recent:undefined,errors_7d:undefined,last_backup:undefined}),admin_services:{"ai": {"gemini": false, "openai": true}, "tts": {"queue": 956, "last_24h": 1}, "backups": {"count": 57, "last_ok": "2026-12-18T23:00:00.20868+00:00", "failed_7d": 0}, "storage": [{"id": "library", "public": true}, {"id": "zozo-private", "public": false}], "errors_24h": 27, "events_24h": {"games": 77, "visits": 19}, "last_admin_change": "2026-11-28T04:52:07.995048+00:00"},access_log_list:[{at:"2026-12-18T10:00:00Z",actor_name:"مالك الموقع",section:"users",action:"perms_change",result:"ok",detail:"مثال"}],backup_log_list:[{at:"2026-12-18T23:00:00Z",op:"create_auto",result:"ok"}]};
-function chain(){var p={data:[],error:null,count:0};var h={get:function(t,k){if(k==="then")return function(r){return Promise.resolve(p).then(r)};return function(){return new Proxy({},h)}}};return new Proxy({},h)}
-window.supabase={createClient:function(){return{auth:{getSession:async function(){return{data:{session:{user:{}}}}},getUser:async function(){return{data:{user:{email:"owner@example.com"}}}},signOut:async function(){}},rpc:async function(n){return{data:R[n]!==undefined?R[n]:null,error:null}},from:function(){return chain()},storage:{from:function(){return chain()}}}}};
-document.addEventListener("DOMContentLoaded",function(){var b=document.createElement("div");b.textContent="صفحة اختبار تصميم ببيانات لقطة · الدور: "+role;b.style.cssText="position:fixed;bottom:0;right:0;left:0;z-index:99;background:#1d1633;color:#fff;font:12px Cairo,sans-serif;text-align:center;padding:2px";document.body.appendChild(b)});})();
-</script>
-<script src="../manage/core.js?v=4"></script>
-<script src="../manage/libadm.js?v=3"></script>
-<script src="../manage/storiesadm.js?v=2"></script>
-<script src="../manage/cardsadm.js?v=2"></script>
-<script src="../manage/activitiesadm.js?v=2"></script>
-<script src="../manage/summariesadm.js?v=2"></script>
-<script src="../manage/mediaadm.js?v=2"></script>
-<script src="../manage/guidesadm.js?v=1"></script>
-<script src="../manage/wikiadm.js?v=1"></script>
-<script src="../manage/expadm.js?v=1"></script>
-<script src="../manage/songadm.js?v=1"></script>
-<script src="../manage/artsadm.js?v=1"></script>
-<script src="../manage/langadm.js?v=2"></script>
-<script src="../manage/lifeadm.js?v=1"></script>
-<script src="../manage/digadm.js?v=1"></script>
-<script src="../manage/readyadm.js?v=1"></script>
-<script src="../manage/valadm.js?v=1"></script>
-<script src="../manage/expadm.js?v=1"></script>
-<script src="../manage/songadm.js?v=1"></script>
-<script src="../manage/videoadm.js?v=1"></script>
-<script src="../manage/bankadm.js?v=1"></script>
-<script src="../manage/projadm.js?v=2"></script>
-<script src="../manage/dictadm.js?v=1"></script>
-<script src="../manage/quizadm.js?v=2"></script>
-<script src="../manage/pfadm.js?v=1"></script>
-<script src="../manage/rpadm.js?v=1"></script>
-<script src="../manage/recadm.js?v=1"></script>
+<script src="../js/vendor/supabase.js"></script>
+<script src="panel.js?v=361"></script>
+<script src="libadm.js?v=3"></script>
+<script src="storiesadm.js?v=2"></script>
+<script src="cardsadm.js?v=2"></script>
+<script src="activitiesadm.js?v=2"></script>
+<script src="summariesadm.js?v=2"></script>
+<script src="mediaadm.js?v=2"></script>
+<script src="guidesadm.js?v=1"></script>
+<script src="wikiadm.js?v=1"></script>
+<script src="expadm.js?v=1"></script>
+<script src="songadm.js?v=1"></script>
+<script src="artsadm.js?v=1"></script>
+<script src="langadm.js?v=2"></script>
+<script src="lifeadm.js?v=1"></script>
+<script src="digadm.js?v=1"></script>
+<script src="readyadm.js?v=1"></script>
+<script src="valadm.js?v=1"></script>
+<script src="expadm.js?v=1"></script>
+<script src="songadm.js?v=1"></script>
+<script src="videoadm.js?v=1"></script>
+<script src="bankadm.js?v=1"></script>
+<script src="projadm.js?v=2"></script>
+<script src="dictadm.js?v=1"></script>
+<script src="quizadm.js?v=2"></script>
+<script src="pfadm.js?v=1"></script>
+<script src="rpadm.js?v=1"></script>
+<script src="recadm.js?v=1"></script>
 <script src="../recommend/rec-engine.js?v=1"></script>
-<script src="../manage/recsmart.js?v=1"></script>
-<script src="../manage/badgesadm.js?v=1"></script>
-<script src="../manage/siteadm.js?v=2"></script>
-<script src="../manage/planadm.js?v=1"></script>
-<script src="../manage/caladm.js?v=1"></script>
+<script src="recsmart.js?v=1"></script>
+<script src="badgesadm.js?v=1"></script>
+<script src="siteadm.js?v=2"></script>
+<script src="planadm.js?v=1"></script>
+<script src="caladm.js?v=1"></script>
 <script src="../find/zfind.js?v=12"></script>
-<script src="../manage/searchadm.js?v=1"></script>
-<script src="../manage/savedadm.js?v=2"></script>
-<script src="../manage/recentadm.js?v=1"></script>
-<script src="../manage/packsadm.js?v=1"></script>
-<script src="../manage/qualityadm.js?v=7"></script>
-<script src="../manage/sourcesadm.js?v=1"></script>
-<script src="../manage/feedbackadm.js?v=2"></script>
-<script src="../manage/versionsadm.js?v=1"></script>
-<script src="../manage/skillsadm.js?v=1"></script>
-<script src="../manage/goalsadm.js?v=1"></script>
-<script src="../manage/pathsadm.js?v=3"></script>
-<script src="../manage/libreviewadm.js?v=1"></script>
-<script src="../manage/libtestadm.js?v=1"></script>
-<script src="../manage/supportadm.js?v=2"></script>
-<script src="../manage/seriesadm.js?v=1"></script>
-<script src="../manage/reviewadm.js?v=1"></script>
-<script src="../manage/relsadm.js?v=1"></script>
-<script src="../manage/integadm.js?v=1"></script>
-<script src="../manage/dailyadm.js?v=1"></script>
-<script src="../manage/dtasksadm.js?v=1"></script>
-<script src="../manage/evaladm.js?v=1"></script>
-<script src="../manage/skpadm.js?v=1"></script>
-<script src="../manage/galleryadm.js?v=1"></script>
-<script src="../manage/wplansadm.js?v=1"></script>
-<script src="../manage/qbankadm.js?v=2"></script>
-<script src="../manage/overviewadm.js?v=2"></script>
-<script src="../manage/gamesadm.js?v=1"></script>
-<script src="../manage/logadm.js?v=1"></script>
-<script src="../manage/backupadm.js?v=1"></script>
-<script src="../manage/statsadm.js?v=2"></script>
-<script src="../manage/noticesadm.js?v=1"></script>
-<script src="../manage/taxadm.js?v=1"></script>
-<script src="../manage/usersadm.js?v=1"></script>
-<script src="../manage/contentreviewadm.js?v=1"></script>
+<script src="searchadm.js?v=1"></script>
+<script src="savedadm.js?v=2"></script>
+<script src="recentadm.js?v=1"></script>
+<script src="packsadm.js?v=1"></script>
+<script src="qualityadm.js?v=7"></script>
+<script src="sourcesadm.js?v=1"></script>
+<script src="feedbackadm.js?v=2"></script>
+<script src="versionsadm.js?v=1"></script>
+<script src="skillsadm.js?v=1"></script>
+<script src="goalsadm.js?v=1"></script>
+<script src="pathsadm.js?v=3"></script>
+<script src="libreviewadm.js?v=1"></script>
+<script src="libtestadm.js?v=1"></script>
+<script src="supportadm.js?v=2"></script>
+<script src="seriesadm.js?v=1"></script>
+<script src="reviewadm.js?v=1"></script>
+<script src="relsadm.js?v=1"></script>
+<script src="integadm.js?v=1"></script>
+<script src="dailyadm.js?v=1"></script>
+<script src="dtasksadm.js?v=1"></script>
+<script src="evaladm.js?v=1"></script>
+<script src="skpadm.js?v=1"></script>
+<script src="galleryadm.js?v=1"></script>
+<script src="wplansadm.js?v=1"></script>
+<script src="qbankadm.js?v=2"></script>
+<script src="overviewadm.js?v=2"></script>
+<script src="gamesadm.js?v=1"></script>
+<script src="logadm.js?v=1"></script>
+<script src="backupadm.js?v=1"></script>
+<script src="statsadm.js?v=2"></script>
+<script src="noticesadm.js?v=1"></script>
+<script src="taxadm.js?v=1"></script>
+<script src="usersadm.js?v=1"></script>
+<script src="contentreviewadm.js?v=1"></script>
 </body>
 </html>
