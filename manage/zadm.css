@@ -136,3 +136,5 @@ body.zx:not(:has(.sb)) #app{padding:0 14px}
   .tbl{font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){.sb,.kpi,.ld{transition:none;animation:none}}
+body.zx .login label.f,body.zx .login .sw{text-align:right}
+@media (max-width:1023px){.sb:not(.open){box-shadow:none;visibility:hidden}.sb{visibility:visible}}

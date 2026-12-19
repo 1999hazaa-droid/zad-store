@@ -207,7 +207,7 @@ function shell() {
   $("#nq").onkeydown = (e) => { if (e.key === "Enter") { const a = $("#sbn .ni"); a && a.click(); } };
   $("#sbn").onclick = (e) => {
     const h = e.target.closest(".ngh"); if (h) { const l = h.nextElementSibling; l.hidden = !l.hidden; h.setAttribute("aria-expanded", String(!l.hidden)); return; }
-    const a = e.target.closest(".ni"); if (a) { e.preventDefault(); drawer(false); go(a.dataset.t); }
+    const a = e.target.closest(".ni"); if (a) { e.preventDefault(); drawer(false); if ($("#nq").value) { $("#nq").value = ""; drawNav(); } go(a.dataset.t); }
   };
   const drawer = (o) => { $("#sb").classList.toggle("open", o); $("#scrim").hidden = !o; if (o) $("#nq").focus({ preventScroll: true }); };
   $("#mb").onclick = () => drawer(true); $("#sbx").onclick = () => drawer(false); $("#scrim").onclick = () => drawer(false);
