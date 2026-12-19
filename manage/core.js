@@ -212,8 +212,9 @@ function shell() {
   $("#mb").onclick = () => drawer(true); $("#sbx").onclick = () => drawer(false); $("#scrim").onclick = () => drawer(false);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("#sb.open")) drawer(false); });
   $("#lo").onclick = async () => { if (!(await ask("تسجيل الخروج من لوحة التحكم؟", "خروج"))) return; await sb.auth.signOut(); location.reload(); };
-  drawNav(); loadTax();
-  go(location.hash.slice(1) || "home");
+  const start = () => { drawNav(); loadTax(); go(location.hash.slice(1) || "home"); };
+  /* الوحدات تُسجَّل في SUB بعد هذا الملف؛ ننتظر اكتمال تحميلها قبل بناء القائمة */
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", start, { once: true }) : start();
 }
 function markNav() {
   $$("#sbn .ni").forEach((a) => { const on = a.dataset.t === tab; a.classList.toggle("on", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
