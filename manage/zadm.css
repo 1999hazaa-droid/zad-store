@@ -190,3 +190,4 @@ body.zx .empty{padding:20px 0;font-size:14px}
 @media (max-width:1023px){.mn{margin-right:0}.tb{padding:8px 12px}#main{padding:12px 10px 80px}}
 @media (max-width:760px){.strip{grid-template-columns:repeat(3,1fr);gap:6px}.st2{padding:7px 8px}.st2 b{font-size:17px}.st2 span{font-size:11.5px}}
 @media (max-width:560px){.cols{grid-template-columns:1fr}.tt h1{font-size:16px}}
+.cols .pn+.pn{margin-top:0}
