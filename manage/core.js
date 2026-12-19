@@ -183,7 +183,7 @@ const navHTML = (q = "") => {
     if (g.owner && !isOwner()) return "";
     const its = g.items.filter(([k, , l]) => allowed(k) && (!qq || l.includes(qq) || (SUB[k]?.title || "").includes(qq)));
     if (!its.length) return "";
-    const open = qq || g.k !== "extra" || (NAVI[tab] && NAVI[tab].g === g);
+    const open = qq || (NAVI[tab] && NAVI[tab].g === g);
     return `<div class="ng${g.owner ? " own" : ""}">${g.t ? `<button class="ngh" data-ng="${g.k}" aria-expanded="${open}">${esc(g.t)}${g.owner ? ic("lock", "sm") : ""}<span class="cv"></span></button>` : ""}
     <div class="ngl"${open ? "" : " hidden"}>${its.map(([k, i, l]) => `<a href="#${k}" class="ni" data-t="${k}">${ic(i)}<span>${esc(l)}</span><i hidden></i></a>`).join("")}</div></div>`;
   }).join("") || `<p class="mut" style="padding:8px 14px">لا قسم بهذا الاسم</p>`;
@@ -231,7 +231,7 @@ function go(t, force) {
   const name = t === "more" ? "كل الأقسام" : (n && n.it[2]) || (SUB[t] || {}).title || "لوحة المعلومات";
   $("#ttl").textContent = name; document.title = name + " · لوحة تحكم زاد";
   $("#crumb").innerHTML = t === "home" ? "زاد" : `<a href="#home" onclick="window.__go('home');return false">الرئيسية</a>${n && n.g.t ? ` › <a href="#more" onclick="window.__go('more');return false">${esc(n.g.t)}</a>` : ""}`;
-  if (n && n.g.k === "extra") { const h = $(`#sbn .ngh[data-ng="extra"]`); if (h && h.nextElementSibling.hidden) h.click(); }
+  if (n && n.g.t) { const h = $(`#sbn .ngh[data-ng="${n.g.k}"]`); if (h && h.nextElementSibling.hidden) h.click(); }
   markNav();
   const m = $("#main"); m.className = "v-" + t; m.innerHTML = `<div class="spin"><span class="ld"></span>جاري التحميل…</div>`; window.scrollTo(0, 0);
   const f = VIEWS[t] || (SUB[t] && SUB[t].fn);
@@ -257,38 +257,29 @@ function bars(vs) {
 async function home(m) {
   const { data: D, error } = await sb.rpc("admin_dashboard"); if (error) throw error;
   const own = isOwner(), games = await gamesCount(D.games_hidden);
-  const P = D.pending || {}, pend = [["orders", "طلبات جديدة", "orders"], ["reviews", "تقييمات تنتظر الموافقة", "reviews"], ["gallery", "مشاركات في معرض المشاريع", "galleryadm"], ["feedback", "ملاحظات أولياء الأمور الجديدة", "feedbackadm"], ["versions", "تحديثات محتوى تنتظر المراجعة", "versionsadm"], ["drafts", "مسودات في مركز الجودة", "qualityadm"]].filter(([k]) => P[k] > 0);
+  const P = D.pending || {}, pend = [["orders", "طلبات جديدة", "orders"], ["reviews", "تقييمات جديدة", "reviews"], ["gallery", "مشاركات في المعرض", "galleryadm"], ["feedback", "ملاحظات جديدة", "feedbackadm"], ["versions", "تحديثات للمراجعة", "versionsadm"], ["drafts", "مسودات للمراجعة", "qualityadm"]].filter(([k]) => P[k] > 0);
   if (own) { pendingCount = P.orders || 0; badge(); }
   const v = D.visits ? bars(D.visits) : null;
   const E = D.errors_7d || {}, bkAge = D.last_backup ? (Date.now() - Date.parse(D.last_backup)) / 36e5 : null;
   const alerts = [];
   if (own) {
-    if (bkAge == null || bkAge > 48) alerts.push(["bad", "alert", "آخر نسخة احتياطية ناجحة " + (bkAge == null ? "غير موجودة" : ago(D.last_backup)), "backupadm"]);
-    if (E.pages > 0) alerts.push(["warn", "alert", `${nf(E.pages)} خطأ سجّلته صفحات الموقع في آخر 7 أيام${E.top && E.top[0] ? ` (أكثرها: ${E.top[0].kind} — ${E.top[0].msg})` : ""}`, "services"]);
-    if (E.quizzes > 0) alerts.push(["warn", "alert", `${nf(E.quizzes)} خطأ في الاختبارات خلال 7 أيام`, "services"]);
-    if (D.denied_7d > 0) alerts.push(["warn", "shield", `${nf(D.denied_7d)} محاولة وصول مرفوضة خلال 7 أيام`, "accesslog"]);
+    if (bkAge == null || bkAge > 48) alerts.push(["bad", "alert", "النسخة الاحتياطية متأخرة", "backupadm"]);
+    if (E.pages > 0) alerts.push(["warn", "alert", `${nf(E.pages)} خطأ في صفحات الموقع هذا الأسبوع`, "services"]);
+    if (E.quizzes > 0) alerts.push(["warn", "alert", `${nf(E.quizzes)} خطأ في الاختبارات هذا الأسبوع`, "services"]);
+    if (D.denied_7d > 0) alerts.push(["warn", "shield", `${nf(D.denied_7d)} محاولة دخول مرفوضة`, "accesslog"]);
   }
-  const hello = new Date().getHours() < 12 ? "صباح الخير" : "مساء الخير";
-  m.innerHTML = `<div class="hero"><img src="../images/owl/sm/owl-welcome.webp" alt="" width="72" height="72"><div><h2>${hello}${ACCESS.name ? "، " + esc(ACCESS.name) : ""}</h2><p>${own ? "هذه صورة سريعة لحالة زاد اليوم. كل الأرقام من بيانات الموقع الفعلية." : "هذه الأقسام المتاحة لدورك، وكل الأرقام من بيانات الموقع الفعلية."}</p></div></div>
-  <div class="kpis">
-    ${kpi("game", games, "لعبة منشورة", "gamesadm", D.games_hidden && D.games_hidden.length ? `${D.games_hidden.length} مخفية` : "")}
-    ${kpi("file", D.files, "ملف تعليمي منشور", "products", D.files_off ? `${nf(D.files_off)} غير منشور` : "")}
-    ${kpi("story", (D.stories || 0) + (D.activities || 0) + (D.bank || 0), "قصة ونشاط", "storiesadm", `${nf(D.stories)} قصة · ${nf((D.activities || 0) + (D.bank || 0))} نشاط`)}
-    ${kpi("quiz", D.quizzes, "اختبار منشور", "quizadm")}
-    ${kpi("tag", (D.subjects || 0) + (D.grades || 0), "مادة وصف", "taxadm", `${nf(D.subjects)} مواد · ${nf(D.grades)} صفوف · ${nf(D.ages)} أعمار`)}
-    ${kpi("route", D.paths, "مسار تعليمي نشط", "pathsadm")}
-    ${own ? kpi("users", D.team, "عضو في فريق الإدارة", "usersadm", "لا توجد حسابات زوار في المنصة") : ""}
-    ${v ? kpi("chart", v.w7, "زيارة في آخر 7 أيام", "statsadm", `${nf(v.w30)} في 30 يومًا`) : ""}
+  const att = [...pend.map(([k, l, to]) => ["n", P[k], l, to]), ...alerts.map(([c, , t, to]) => [c, "!", t, to])];
+  const st = (n, l, to) => `<a class="st2" href="#${to}" onclick="window.__go('${to}');return false"><b>${nf(n)}</b><span>${esc(l)}</span></a>`;
+  m.innerHTML = `<div class="strip">
+    ${st(games, "لعبة", "gamesadm")}${st(D.files, "ملف", "products")}${st(D.stories, "قصة", "storiesadm")}
+    ${st((D.activities || 0) + (D.bank || 0), "نشاط", "activitiesadm")}${st(D.quizzes, "اختبار", "quizadm")}
+    ${v ? st(v.w7, "زيارة/أسبوع", "statsadm") : st(D.paths, "مسار", "pathsadm")}
   </div>
   <div class="cols">
-    ${own ? panel("ينتظر المراجعة", "check", pend.length ? `<ul class="lst">${pend.map(([k, l, to]) => `<li><a href="#${to}" onclick="window.__go('${to}');return false"><b>${nf(P[k])}</b><span>${esc(l)}</span>${ic("chev", "sm")}</a></li>`).join("")}</ul>` : `<p class="ok">${ic("check")} لا شيء ينتظر المراجعة الآن.</p>`) : ""}
-    ${own ? panel("التنبيهات وحالة الخدمات", "pulse", alerts.length ? `<ul class="lst al">${alerts.map(([c, i, t, to]) => `<li class="${c}"><a href="#${to}" onclick="window.__go('${to}');return false">${ic(i)}<span>${esc(t)}</span></a></li>`).join("")}</ul>` : `<p class="ok">${ic("check")} الخدمات تعمل، وآخر نسخة احتياطية ${esc(ago(D.last_backup))}.</p>`, `<a class="lk" href="#services" onclick="window.__go('services');return false">التفاصيل</a>`) : ""}
-    ${v ? panel("الزيارات اليومية", "chart", v.html + `<p class="mut sm">عدد مرات فتح الموقع (لا يُجمع أي بيان عن الأطفال). الألعاب: ${nf(D.game_plays_30)} حدث لعب في 30 يومًا.</p>`, `<a class="lk" href="#statsadm" onclick="window.__go('statsadm');return false">التقارير</a>`) : ""}
-    ${own ? panel("آخر العمليات الإدارية", "clock", (D.recent || []).length ? `<ul class="lst lg">${D.recent.slice(0, 8).map((x) => `<li><span class="tg">${esc(x.what)}</span><span>${esc(ACT_AR[x.act] || x.act)}${x.item && x.item !== "ok" ? " · " + esc(x.item === "error" ? "فشلت" : x.item) : ""}</span><small>${esc(ago(x.at))}</small></li>`).join("")}</ul>` : `<p class="mut">لا توجد عمليات مسجلة بعد.</p>`, `<a class="lk" href="#accesslog" onclick="window.__go('accesslog');return false">السجل الكامل</a>`) : ""}
+    ${own ? panel("يحتاج انتباهك", "check", att.length ? `<ul class="lst sm">${att.map(([c, n, l, to]) => `<li class="${c}"><a href="#${to}" onclick="window.__go('${to}');return false"><b>${c === "n" ? nf(n) : "!"}</b><span>${esc(l)}</span>${ic("chev", "sm")}</a></li>`).join("")}</ul>` : `<p class="ok">${ic("check")} كل شي تمام، ما في شي ينتظرك.</p>`) : homeLimitedHTML()}
+    ${own ? panel("آخر العمليات", "clock", (D.recent || []).length ? `<ul class="lst lg">${D.recent.slice(0, 5).map((x) => `<li><span>${esc(ACT_AR[x.act] || x.act)}${x.item && x.item !== "ok" ? " · " + esc(x.item === "error" ? "فشلت" : x.item) : ""}</span><small>${esc(ago(x.at))}</small></li>`).join("")}</ul>` : `<p class="mut">لا توجد عمليات بعد.</p>`, `<a class="lk" href="#accesslog" onclick="window.__go('accesslog');return false">الكل</a>`) : ""}
   </div>
-  ${own ? "" : homeLimitedHTML()}
-  <h2 class="sec">اختصارات</h2>
-  <div class="qk">${[["products", "file", "ملف جديد"], ["gamesadm", "game", "إدارة الألعاب"], ["siteadm", "layout", "تعديل الصفحة الرئيسية"], ["storiesadm", "story", "القصص"], ["quizadm", "quiz", "الاختبارات"], ["backupadm", "cloud", "نسخة احتياطية"]].filter(([k]) => allowed(k)).map(([k, i, l]) => `<a class="qb" href="#${k}" onclick="window.__go('${k}');return false">${ic(i)}<span>${esc(l)}</span></a>`).join("")}</div>`;
+  <div class="qk">${[["products", "file", "ملف جديد"], ["gamesadm", "game", "الألعاب"], ["siteadm", "layout", "الصفحة الرئيسية"], ["backupadm", "cloud", "نسخة احتياطية"]].filter(([k]) => allowed(k)).map(([k, i, l]) => `<a class="qb" href="#${k}" onclick="window.__go('${k}');return false">${ic(i)}<span>${esc(l)}</span></a>`).join("")}</div>`;
 }
 
 /* ---------- الطلبات ---------- */
