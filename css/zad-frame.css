@@ -441,3 +441,26 @@
 :root[data-zf=z][data-zx] .ab-back,:root[data-zf=z][data-zx] .hp-cta a[href="../"],:root[data-zf=z][data-zx] .hp-end{display:none}
 /* 4.13 بطاقات القوائم المقسّمة (بنك الأنشطة، المشاريع، القاموس) على الجوال: صورة أصغر، والزرّان في سطر واحد تحت النص */
 @media(max-width:720px){:root[data-zx] .dg .bkc{gap:6px 10px;padding:8px 10px}:root[data-zx] .dg .bkc>img{width:44px;height:44px}:root[data-zx] .dg .bkb{flex:1 1 calc(100% - 64px)}:root[data-zx] .dg .bkgo,:root[data-zx] .dg .bkfav{min-height:40px;font-size:13px;padding:4px 12px}:root[data-zx] .dg .bkgo{margin-inline-start:54px}}
+
+/* ---------- 4.7ب التذييل المختصر (zfo): شعار + «نتعلّم ونكتشف ونستمتع» + ست روابط + الحقوق ----------
+   يبنيه js/zshell.js (صفحات zad-ui) و js/views.js (المتجر والرئيسية). */
+#footer.footer:has(>.zfo),.zsf:has(>.zfo){background:#27105F!important;color:#EDE6FF;margin-top:20px;padding:0!important;border:0;box-shadow:none}
+@media(max-width:899px){body.has-buybar #footer.footer:has(>.zfo){padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}}
+.zfo{box-sizing:border-box;width:100%;max-width:1120px;margin:0 auto;padding:16px 16px 12px;display:grid;justify-items:center;gap:10px;text-align:center;font-family:var(--zf-font,Cairo,Tajawal,system-ui,sans-serif);color:#EDE6FF;line-height:1.5}
+.zfo-b{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;border-radius:12px}
+.zfo-b img{width:40px;height:40px;border-radius:11px;background:#fff;flex:none;object-fit:contain}
+.zfo-b span{display:grid;text-align:start}
+.zfo-b b{font-size:16px;font-weight:800;color:#fff;line-height:1.35}
+.zfo-b small{font-size:12.5px;font-weight:600;color:#FFD34D;line-height:1.4}
+.zfo-n{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 4px;max-width:560px}
+.zfo-n a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:999px;color:#fff;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap;transition:background .15s,color .15s}
+.zfo-n a:hover{background:#ffffff1a;color:#FFD34D}
+.zfo-n a[aria-current]{color:#FFD34D}
+.zfo a:focus-visible{outline:2.5px solid #FFD34D;outline-offset:2px}
+.zfo-x{margin:0;width:100%;padding-top:10px;border-top:1px solid #ffffff26;font-size:12px;color:#CFC2FA;opacity:1}
+@media(min-width:768px){
+  .zfo{grid-template-columns:auto 1fr;justify-items:stretch;align-items:center;gap:10px 24px;padding:18px 24px 12px;text-align:start}
+  .zfo-b{justify-self:start}
+  .zfo-n{justify-content:flex-end;max-width:none}
+  .zfo-x{grid-column:1/-1;text-align:center}
+}

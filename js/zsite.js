@@ -82,7 +82,7 @@ function general(s) {
     if (title !== D.title) D.title = title;
   }
   if (sh) qa(".ztop .zlogo").forEach(function (a) { var t = a.querySelector("img") ? null : a; if (t) { var n = a.firstChild; while (n && n.nodeType !== 3) n = n.nextSibling; if (n) { if (n.nodeValue !== sh) n.nodeValue = sh; } else a.textContent = sh; } });
-  if (nm) { setText(q("#brandName"), nm); qa(".zf-brand b").forEach(function (e) { setText(e, nm); }); var br = q("#brand"); if (br) br.setAttribute("aria-label", nm + " — الرئيسية"); }
+  if (nm) { setText(q("#brandName"), nm); qa(".zf-brand b,.zfo-b b").forEach(function (e) { setText(e, nm); }); var br = q("#brand"); if (br) br.setAttribute("aria-label", nm + " — الرئيسية"); }
   var lg = img(g.logo);
   if (lg) qa('img[src*="logo-zad-s.png"],img[src*="logo-zad.png"]').forEach(function (i) { if (i.getAttribute("src") !== lg) i.setAttribute("src", lg); });
   var ic = img(g.icon);
@@ -91,7 +91,7 @@ function general(s) {
   var ds = str(g.desc, 300);
   if (ds && isHome) { var m = q('meta[name="description"]'); if (m && m.content !== ds) m.content = ds; var og = q('meta[property="og:description"]'); if (og && og.content !== ds) og.content = ds; }
   var cp = str(g.copy, 200).replace("{year}", String(new Date().getFullYear()));
-  if (cp) qa(".footer-bottom").forEach(function (e) { setText(e, cp); });
+  if (cp) qa(".footer-bottom,.zfo-x").forEach(function (e) { setText(e, cp); });
   var soc = Array.isArray(g.social) ? g.social : [];
   qa(".zf-cols > div:last-child ul").forEach(function (ul) {
     qa("li[data-zs]", ul).forEach(function (x) { x.remove(); });

@@ -51,8 +51,27 @@
     row.appendChild(b);
   }
 
+  /* التذييل المختصر (zfo): FOOT_LIVE يفعّله للجميع؛ ?zfo=1 يفعّله في هذا المتصفح للمعاينة و?zfo=0 يوقفه.
+     نفس التذييل يبنيه js/views.js (a.footer) في صفحات المتجر والرئيسية. */
+  var FOOT_LIVE = false, FOOT_NEW = FOOT_LIVE;
+  try { if (/[?&]zfo=1\b/.test(location.search)) localStorage.setItem("zad-zfo", "1"); if (/[?&]zfo=0\b/.test(location.search)) localStorage.removeItem("zad-zfo"); FOOT_NEW = FOOT_LIVE || localStorage.getItem("zad-zfo") === "1"; } catch (x) { /* */ }
+  var FL = [["", "الرئيسية", /^$/], ["games/", "الألعاب", /^(games|free)\//], ["library/", "المكتبة", /^library\//], ["tests/", "الاختبارات", /^tests\//], ["about/", "عن زاد", /^about\//]];
+  function footerNew() {
+    var nav = FL.map(function (x) { return '<a href="' + BASE + x[0] + '"' + (x[2].test(REL) ? ' aria-current="page"' : "") + ">" + x[1] + "</a>"; }).join("") +
+      '<a href="https://wa.me/96877058066" target="_blank" rel="noopener">تواصل معنا</a>';
+    return '<div class="zfo"><a class="zfo-b" href="' + BASE + '"><img src="' + BASE + 'images/logo-zad-s.png" alt="" width="40" height="40" loading="lazy" decoding="async"><span><b>منصة زاد التعليمية</b><small>نتعلّم ونكتشف ونستمتع</small></span></a>' +
+      '<nav class="zfo-n" aria-label="روابط المنصة">' + nav + "</nav>" +
+      '<p class="zfo-x">© ' + new Date().getFullYear() + " منصة زاد التعليمية – جميع الحقوق محفوظة.</p></div>";
+  }
+
   function footer() {
     if (D.querySelector("footer,.zfoot,#footer,.zsf")) return;
+    if (FOOT_NEW) {
+      var fn = el("footer", { "class": "zsf", id: "zsf" }, footerNew());
+      var tb = D.querySelector(".ztab");
+      if (tb && tb.parentNode === D.body) D.body.insertBefore(fn, tb); else D.body.appendChild(fn);
+      return;
+    }
     var L1 = [["free/", "الألعاب المجانية"], ["grades/", "اختر صفك"], ["library/", "المكتبة التعليمية"], ["learning-files/", "الملفات التعليمية"], ["tests/", "الاختبارات والتقييمات"], ["learn/", "تعلّم والعب مع بومة زاد"]];
     var L2 = [["about/", "عن زاد التعليمية"], ["help/", "المساعدة والملاحظات"], ["updates/", "تحديثات زاد"], ["privacy/", "سياسة الخصوصية"], ["terms/", "شروط الاستخدام"]];
     function ul(a) { return "<ul>" + a.map(function (x) { return '<li><a href="' + BASE + x[0] + '">' + x[1] + "</a></li>"; }).join("") + "</ul>"; }
