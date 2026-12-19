@@ -127,6 +127,7 @@ const IC = {
   alert: '<path d="M12 3 2 20h20z"/><path d="M12 10v4"/><circle cx="12" cy="17" r=".6"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   lock: '<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+  chev: '<path d="m14 6-6 6 6 6"/>',
   dot: '<circle cx="12" cy="12" r="3"/>'
 };
 const ic = (k, c = "") => `<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${IC[k] || IC.dot}</svg>`;
@@ -194,7 +195,7 @@ function shell() {
   app.innerHTML = `<aside class="sb" id="sb" aria-label="أقسام لوحة التحكم">
     <div class="sbh"><img src="../images/logo-zad-s.png" alt="" width="36" height="36"><div><b>زاد</b><small>لوحة التحكم</small></div><button class="ibx only-m" id="sbx" aria-label="إغلاق القائمة">${ic("x")}</button></div>
     <label class="sbs">${ic("search")}<input type="search" id="nq" placeholder="ابحث عن قسم…" aria-label="ابحث عن قسم في لوحة التحكم"></label>
-    <nav class="sbn" id="sbn"></nav>
+    <div class="sbn" id="sbn" role="navigation" aria-label="الأقسام"></div>
     <div class="sbf"><span class="who">${ic("user")}<span><b>${esc(ACCESS.name || "")}</b><small>${esc(me)}</small></span></span><button class="ibx" id="lo" title="تسجيل الخروج" aria-label="تسجيل الخروج">${ic("out")}</button></div>
   </aside><div class="scrim" id="scrim" hidden></div>
   <div class="mn"><header class="tb"><button class="ibx only-m" id="mb" aria-label="فتح القائمة">${ic("menu")}</button>
@@ -280,10 +281,10 @@ async function home(m) {
     ${v ? kpi("chart", v.w7, "زيارة في آخر 7 أيام", "statsadm", `${nf(v.w30)} في 30 يومًا`) : ""}
   </div>
   <div class="cols">
-    ${own ? panel("ينتظر المراجعة", "check", pend.length ? `<ul class="lst">${pend.map(([k, l, to]) => `<li><a href="#${to}" onclick="window.__go('${to}');return false"><b>${nf(P[k])}</b><span>${esc(l)}</span>${ic("ext", "sm flip")}</a></li>`).join("")}</ul>` : `<p class="ok">${ic("check")} لا شيء ينتظر المراجعة الآن.</p>`) : ""}
+    ${own ? panel("ينتظر المراجعة", "check", pend.length ? `<ul class="lst">${pend.map(([k, l, to]) => `<li><a href="#${to}" onclick="window.__go('${to}');return false"><b>${nf(P[k])}</b><span>${esc(l)}</span>${ic("chev", "sm")}</a></li>`).join("")}</ul>` : `<p class="ok">${ic("check")} لا شيء ينتظر المراجعة الآن.</p>`) : ""}
     ${own ? panel("التنبيهات وحالة الخدمات", "pulse", alerts.length ? `<ul class="lst al">${alerts.map(([c, i, t, to]) => `<li class="${c}"><a href="#${to}" onclick="window.__go('${to}');return false">${ic(i)}<span>${esc(t)}</span></a></li>`).join("")}</ul>` : `<p class="ok">${ic("check")} الخدمات تعمل، وآخر نسخة احتياطية ${esc(ago(D.last_backup))}.</p>`, `<a class="lk" href="#services" onclick="window.__go('services');return false">التفاصيل</a>`) : ""}
     ${v ? panel("الزيارات اليومية", "chart", v.html + `<p class="mut sm">عدد مرات فتح الموقع (لا يُجمع أي بيان عن الأطفال). الألعاب: ${nf(D.game_plays_30)} حدث لعب في 30 يومًا.</p>`, `<a class="lk" href="#statsadm" onclick="window.__go('statsadm');return false">التقارير</a>`) : ""}
-    ${own ? panel("آخر العمليات الإدارية", "clock", (D.recent || []).length ? `<ul class="lst lg">${D.recent.slice(0, 8).map((x) => `<li><span class="tg">${esc(x.what)}</span><span>${esc(ACT_AR[x.act] || x.act)}${x.item ? " · " + esc(x.item) : ""}</span><small>${esc(ago(x.at))}</small></li>`).join("")}</ul>` : `<p class="mut">لا توجد عمليات مسجلة بعد.</p>`, `<a class="lk" href="#accesslog" onclick="window.__go('accesslog');return false">السجل الكامل</a>`) : ""}
+    ${own ? panel("آخر العمليات الإدارية", "clock", (D.recent || []).length ? `<ul class="lst lg">${D.recent.slice(0, 8).map((x) => `<li><span class="tg">${esc(x.what)}</span><span>${esc(ACT_AR[x.act] || x.act)}${x.item && x.item !== "ok" ? " · " + esc(x.item === "error" ? "فشلت" : x.item) : ""}</span><small>${esc(ago(x.at))}</small></li>`).join("")}</ul>` : `<p class="mut">لا توجد عمليات مسجلة بعد.</p>`, `<a class="lk" href="#accesslog" onclick="window.__go('accesslog');return false">السجل الكامل</a>`) : ""}
   </div>
   ${own ? "" : homeLimitedHTML()}
   <h2 class="sec">اختصارات</h2>

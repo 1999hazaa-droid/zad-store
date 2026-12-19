@@ -123,7 +123,7 @@ function chain(){var p={data:[],error:null,count:0};var h={get:function(t,k){if(
 window.supabase={createClient:function(){return{auth:{getSession:async function(){return{data:{session:{user:{}}}}},getUser:async function(){return{data:{user:{email:"owner@example.com"}}}},signOut:async function(){}},rpc:async function(n){return{data:R[n]!==undefined?R[n]:null,error:null}},from:function(){return chain()},storage:{from:function(){return chain()}}}}};
 document.addEventListener("DOMContentLoaded",function(){var b=document.createElement("div");b.textContent="صفحة اختبار تصميم ببيانات لقطة · الدور: "+role;b.style.cssText="position:fixed;bottom:0;right:0;left:0;z-index:99;background:#1d1633;color:#fff;font:12px Cairo,sans-serif;text-align:center;padding:2px";document.body.appendChild(b)});})();
 </script>
-<script src="../manage/core.js?v=1"></script>
+<script src="../manage/core.js?v=2"></script>
 <script src="../manage/libadm.js?v=3"></script>
 <script src="../manage/storiesadm.js?v=2"></script>
 <script src="../manage/cardsadm.js?v=2"></script>
