@@ -1,0 +1,9 @@
+-- 2026-12-19 إعدادات بومة زاد من لوحة التحكم
+-- الجدول public.assist_settings (صف واحد id=1، cfg jsonb). لا وصول مباشر للزوار أو المستخدمين.
+-- assist_settings_public()  : قراءة الإعدادات فقط (anon, authenticated)
+-- assist_settings_get()     : للمالك فقط (is_admin) مع وقت آخر تعديل
+-- assist_settings_save(p)   : للمالك فقط، يتحقق من القيم: enabled، welcome ≤220 بلا وسوم، shortcuts من 6 مفاتيح (واحد على الأقل)، hide من 10 أقسام
+-- js/zassist.js يقرأ الإعدادات (تخزين مؤقت 5 دقائق في الجلسة)، وإن تعذّر الجلب يعمل بالإعدادات الافتراضية.
+-- التراجع:
+-- drop function public.assist_settings_save(jsonb); drop function public.assist_settings_get(); drop function public.assist_settings_public(); drop table public.assist_settings;
+-- ثم إرجاع js/zassist.js من الفرع backup/2026-12-19-before-assist-settings

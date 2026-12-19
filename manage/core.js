@@ -653,14 +653,34 @@ SUB.services = { title: "حالة الخدمات", fn: async (m) => {
   <p class="mut sm">آخر تعديل إداري مسجل: ${esc(ago(S.last_admin_change))}. حدود استهلاك الذكاء الاصطناعي لا تظهر هنا لأن مزوّد الخدمة لا يرسلها للخادم.</p>`;
 } };
 SUB.assist = { title: "بومة زاد والمساعد", fn: async (m) => {
-  const { data: S } = await sb.rpc("admin_services");
+  const [{ data: S }, { data: AS }] = await Promise.all([sb.rpc("admin_services"), sb.rpc("assist_settings_get")]);
+  const C = (AS && AS.cfg) || {}, ON = C.enabled !== false;
+  const SC = [["game", "العب لعبة"], ["file", "ابحث عن ملف"], ["learn", "اشرح لي"], ["prac", "تدرّب معي"], ["word", "معنى كلمة"], ["act", "نشاط اليوم"]];
+  const HD = [["home", "الرئيسية"], ["free", "الألعاب"], ["library", "المكتبة"], ["learning-files", "الملفات"], ["tests", "الاختبارات"], ["stories", "القصص"], ["grades", "الصفوف"], ["learn", "تعلّم والعب"], ["paths", "المسارات"], ["dict", "المعجم المصوّر"]];
+  const scOn = Array.isArray(C.shortcuts) && C.shortcuts.length ? C.shortcuts : SC.map((x) => x[0]), hdOn = Array.isArray(C.hide) ? C.hide : [];
+  const DEFW = "أهلًا بك! أنا بومة زاد 🦉 ألعب معك، وأبحث لك عن الملفات، وأشرح لك الدروس خطوة خطوة.";
+  const form = `<div class="asf">
+    <label class="sw"><span><b>إظهار بومة زاد في الموقع</b></span><input type="checkbox" id="as-on" ${ON ? "checked" : ""}></label>
+    <label class="f"><span>رسالة الترحيب <small class="mut" id="as-n"></small></span><textarea id="as-w" maxlength="220" rows="3" placeholder="${esc(DEFW)}">${esc(C.welcome || "")}</textarea><small class="mut">اتركها فارغة لتظهر الرسالة الافتراضية.</small></label>
+    <fieldset class="chk"><legend>الاقتراحات السريعة (اختر واحدًا على الأقل)</legend>${SC.map(([k, n]) => `<label><input type="checkbox" name="as-sc" value="${k}" ${scOn.includes(k) ? "checked" : ""}><span>${n}</span></label>`).join("")}</fieldset>
+    <fieldset class="chk"><legend>إخفاء البومة في هذه الأقسام</legend>${HD.map(([k, n]) => `<label><input type="checkbox" name="as-hd" value="${k}" ${hdOn.includes(k) ? "checked" : ""}><span>${n}</span></label>`).join("")}</fieldset>
+    <div class="asb"><button class="btn" id="as-sv">حفظ الإعدادات</button><small class="mut">${AS && AS.updated_at ? "آخر تعديل: " + esc(ago(AS.updated_at)) : ""}</small></div>
+    <p class="mut sm">التغيير يظهر للزوار الجدد فورًا، ولمن فتح الموقع قبل الحفظ خلال 5 دقائق تقريبًا.</p></div>`;
   const MOODS = [["welcome", "الترحيب", "أول فتح للمساعد والتحية"], ["thinking", "التفكير", "أثناء البحث عن جواب"], ["explaining", "الشرح", "شرح درس أو معنى كلمة"], ["learning", "التعلّم", "مراجعة الإجابات"], ["success", "النجاح", "إجابة صحيحة وإنجاز"], ["encouraging", "التشجيع", "محاولة غير صحيحة"], ["waiting", "الانتظار", "تحميل المحتوى"], ["apology", "الاعتذار", "سؤال خارج المحتوى أو خطأ"]];
   m.innerHTML = `<div class="hero"><img src="../images/owl/sm/owl-explaining.webp" alt="" width="72" height="72"><div><h2>مساعد زاد</h2><p>المساعد الحالي يعمل داخل المتصفح ويبحث في محتوى زاد نفسه (الألعاب والملفات والدروس المكتوبة والمعجم). لا يرسل أسئلة الأطفال لأي خدمة ذكاء اصطناعي.</p></div></div>
+  ${panel("إعدادات المساعد", "owl", form)}
   ${panel("حالة الخدمة", "pulse", `<ul class="svc">
-    <li class="good">${ic("check")}<span><b>المساعد في الموقع</b><small>يعمل في كل الصفحات (ملف js/zassist.js)</small></span></li>
+    <li class="${ON ? "good" : "warn"}">${ic(ON ? "check" : "alert")}<span><b>المساعد في الموقع</b><small>${ON ? (hdOn.length ? "ظاهر، ومخفي في " + hdOn.length + " من الأقسام" : "ظاهر في كل الصفحات") : "مخفي من كل الصفحات"}</small></span></li>
     <li class="${S && (S.ai.openai || S.ai.gemini) ? "good" : "warn"}">${ic(S && (S.ai.openai || S.ai.gemini) ? "check" : "alert")}<span><b>خدمة الذكاء الاصطناعي</b><small>${S && S.ai.openai ? "مفتاح OpenAI محفوظ في الخادم، ويُستخدم لأدوات الإدارة فقط. غير مربوط بمساعد الأطفال." : "لا يوجد مفتاح محفوظ"}</small></span></li></ul>`)}
   ${panel("تعبيرات بومة زاد المعتمدة", "owl", `<div class="moods">${MOODS.map(([k, n, d]) => `<figure><img src="../images/owl/sm/owl-${k}.webp" alt="بومة زاد: ${n}" width="96" height="96" loading="lazy"><figcaption><b>${n}</b><small>${d}</small></figcaption></figure>`).join("")}</div>`)}
-  ${panel("ما يحتاج بنية إضافية", "alert", `<ul class="todo"><li>تشغيل المساعد وإيقافه، وتعديل رسالة الترحيب والاقتراحات السريعة من هنا: يحتاج ربط ملف المساعد بإعدادات الموقع في Supabase (مرحلة قادمة).</li><li>ربط المساعد بنموذج ذكاء اصطناعي فعلي مع حدود يومية: يحتاج دالة خادمية وموافقتك على التكلفة.</li><li>عرض الاستهلاك والأخطاء من مزوّد الذكاء الاصطناعي: غير متاح لأن المساعد الحالي لا يستخدمه.</li></ul>`)}`;
+  ${panel("ما يحتاج بنية إضافية", "alert", `<ul class="todo"><li>ربط المساعد بنموذج ذكاء اصطناعي فعلي مع حدود يومية: يحتاج دالة خادمية وموافقتك على التكلفة.</li><li>عرض الاستهلاك والأخطاء من مزوّد الذكاء الاصطناعي: غير متاح لأن المساعد الحالي لا يستخدمه.</li></ul>`)}`;
+  const w = $("#as-w", m), n = $("#as-n", m), cnt = () => n.textContent = `(${w.value.length} / 220)`; w.oninput = cnt; cnt();
+  $("#as-sv", m).onclick = async (e) => {
+    const sc = $$("[name=as-sc]:checked", m).map((x) => x.value); if (!sc.length) return toast("اختر اقتراحًا واحدًا على الأقل");
+    const b = e.currentTarget; b.disabled = true;
+    const { error } = await sb.rpc("assist_settings_save", { p: { enabled: $("#as-on", m).checked, welcome: w.value.trim(), shortcuts: sc, hide: $$("[name=as-hd]:checked", m).map((x) => x.value) } });
+    b.disabled = false; if (error) return fail(error); toast("حُفظت إعدادات المساعد ✓"); SUB.assist.fn(m);
+  };
 } };
 function homeLimitedHTML() {
   const P = ACCESS.perms || {}, AC = { view: "عرض", edit: "إضافة وتعديل", submit: "إرسال للمراجعة", publish: "نشر وإخفاء", delete: "حذف", review: "مراجعة", archive: "أرشفة" };

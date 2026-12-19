@@ -724,7 +724,7 @@
   }
   function welcomeHtml(again) {
     var lv = getLv();
-    var hi = again ? "بدأنا محادثة جديدة! 🌟 ماذا تحب أن نتعلّم؟" : "أهلًا بك! أنا بومة زاد 🦉 ألعب معك، وأبحث لك عن الملفات، وأشرح لك الدروس خطوة خطوة.";
+    var hi = again ? "بدأنا محادثة جديدة! 🌟 ماذا تحب أن نتعلّم؟" : (CFG.welcome || "أهلًا بك! أنا بومة زاد 🦉 ألعب معك، وأبحث لك عن الملفات، وأشرح لك الدروس خطوة خطوة.");
     return '<div class="zas-hi"><p>' + esc(hi) + "</p></div>" + shortcutsGrid();
   }
   function build2() {
@@ -803,6 +803,7 @@
     requestAnimationFrame(function () { requestAnimationFrame(function () { p.classList.remove("zas-in"); }); });
   }
   function open() {
+    if (UI.off) return;
     if (!UI.btn) build();
     UI.last = D.activeElement && D.activeElement !== D.body ? D.activeElement : UI.btn;
     bottomOffset(); vv();
@@ -841,6 +842,32 @@
     simulateOffline: function (on) { UI.sim = on !== false; }
   };
   var idle = window.requestIdleCallback ? function (f) { window.requestIdleCallback(f, { timeout: 1500 }); } : function (f) { setTimeout(f, 300); };
-  function later() { idle(build); }
+  /* إعدادات المساعد من لوحة التحكم (assist_settings_public). إن تعذّر جلبها يعمل المساعد بإعداداته الافتراضية. */
+  var CFG = { enabled: true, welcome: null, shortcuts: null, hide: [] };
+  function applyCfg(c) {
+    if (!c || typeof c !== "object") return;
+    CFG.enabled = c.enabled !== false;
+    CFG.welcome = typeof c.welcome === "string" && c.welcome.trim() ? c.welcome.trim().slice(0, 220) : null;
+    CFG.hide = Array.isArray(c.hide) ? c.hide : [];
+    if (Array.isArray(c.shortcuts)) {
+      var keep = c.shortcuts.filter(function (k) { return SHORT[k]; });
+      if (keep.length) { Object.keys(SHORT).forEach(function (k) { if (keep.indexOf(k) < 0) delete SHORT[k]; }); CFG.shortcuts = keep; }
+    }
+  }
+  function hiddenHere() {
+    var rel = location.pathname; if (rel.indexOf(BASE) === 0) rel = rel.slice(BASE.length);
+    rel = rel.replace(/^\/+/, "");
+    return CFG.hide.some(function (k) { return k === "home" ? (rel === "" || rel === "index.html") : (rel === k + "/" || rel.indexOf(k + "/") === 0); });
+  }
+  function getCfg() {
+    var CK = "zas_cfg_v1";
+    try { var c = JSON.parse(sessionStorage.getItem(CK) || "null"); if (c && Date.now() - c.t < 300000) return Promise.resolve(c.v); } catch (e) { /* */ }
+    var ctl = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ctl) ctl.abort(); }, 3000);
+    return fetch(SBURL + "/rest/v1/rpc/assist_settings_public", { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" }, body: "{}", signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (v) { clearTimeout(tm); if (v) { try { sessionStorage.setItem(CK, JSON.stringify({ t: Date.now(), v: v })); } catch (e) { /* */ } } return v; })
+      .catch(function () { clearTimeout(tm); return null; });
+  }
+  function later() { getCfg().then(function (c) { applyCfg(c); if (!CFG.enabled || hiddenHere()) { UI.off = true; return; } idle(build); }); }
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", later); else later();
 })();

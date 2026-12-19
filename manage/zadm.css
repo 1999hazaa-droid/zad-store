@@ -191,3 +191,12 @@ body.zx .empty{padding:20px 0;font-size:14px}
 @media (max-width:760px){.strip{grid-template-columns:repeat(3,1fr);gap:6px}.st2{padding:7px 8px}.st2 b{font-size:17px}.st2 span{font-size:11.5px}}
 @media (max-width:560px){.cols{grid-template-columns:1fr}.tt h1{font-size:16px}}
 .cols .pn+.pn{margin-top:0}
+
+/* إعدادات المساعد */
+body.zx .asf{display:grid;gap:12px}
+body.zx .asf textarea{width:100%;resize:vertical}
+body.zx .asf .chk{border:1px solid #E6DCFF;border-radius:12px;padding:8px 12px 10px;margin:0;display:flex;flex-wrap:wrap;gap:6px 14px}
+body.zx .asf .chk legend{font-weight:700;font-size:13px;padding:0 4px;color:#3b1a8f}
+body.zx .asf .chk label{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;min-height:32px;cursor:pointer}
+body.zx .asf .chk input{width:18px;height:18px;accent-color:#5B34D6}
+body.zx .asf .asb{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
