@@ -15,9 +15,9 @@
   if (!d.getAttribute("data-zf")) d.setAttribute("data-zf", "z");
   d.setAttribute("data-zx", "");
   if (!document.querySelector('link[href*="zad-frame.css"]')) {
-    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = base + "css/zad-frame.css?v=23"; l.setAttribute("blocking", "render"); document.head.appendChild(l);
+    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = base + "css/zad-frame.css?v=24"; l.setAttribute("blocking", "render"); document.head.appendChild(l);
   }
-  var s = document.createElement("script"); s.src = base + "js/zshell.js?v=10"; s.defer = true; document.head.appendChild(s);
+  var s = document.createElement("script"); s.src = base + "js/zshell.js?v=11"; s.defer = true; document.head.appendChild(s);
 })();
 /* الواجهة الترحيبية الموحّدة (css/zhero.css + js/zhero.js). ZH_LIVE يفعّلها للجميع؛ ?zh=1 يفعّلها في هذا المتصفح للمعاينة و?zh=0 يوقفها. */
 (function(){var d=document.documentElement,ZH_LIVE=true,on=ZH_LIVE;try{var q=location.search,L=localStorage;if(/[?&]zh=1\b/.test(q)){L.setItem("zad-zh","1");L.removeItem("zad-zh-off")}if(/[?&]zh=0\b/.test(q)){L.removeItem("zad-zh");L.setItem("zad-zh-off","1")}on=ZH_LIVE?L.getItem("zad-zh-off")!=="1":L.getItem("zad-zh")==="1"}catch(e){}if(!on||d.hasAttribute("data-zh"))return;var b="/zad-store/";try{var c=document.currentScript;if(c&&c.src)b=new URL(c.src).pathname.replace(/js\/[^\/]+$/,"")}catch(e){}d.setAttribute("data-zh","0");var l=document.createElement("link");l.rel="stylesheet";l.href=b+"css/zhero.css?v=4";l.setAttribute("blocking","render");document.head.appendChild(l);var s=document.createElement("script");s.src=b+"js/zhero.js?v=2";document.head.appendChild(s)})();

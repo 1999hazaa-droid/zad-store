@@ -53,7 +53,7 @@
 
   /* التذييل المختصر (zfo): FOOT_LIVE يفعّله للجميع؛ ?zfo=1 يفعّله في هذا المتصفح للمعاينة و?zfo=0 يوقفه.
      نفس التذييل يبنيه js/views.js (a.footer) في صفحات المتجر والرئيسية. */
-  var FOOT_LIVE = false, FOOT_NEW = FOOT_LIVE;
+  var FOOT_LIVE = true, FOOT_NEW = FOOT_LIVE;
   try { if (/[?&]zfo=1\b/.test(location.search)) localStorage.setItem("zad-zfo", "1"); if (/[?&]zfo=0\b/.test(location.search)) localStorage.removeItem("zad-zfo"); FOOT_NEW = FOOT_LIVE || localStorage.getItem("zad-zfo") === "1"; } catch (x) { /* */ }
   var FL = [["", "الرئيسية", /^$/], ["games/", "الألعاب", /^(games|free)\//], ["library/", "المكتبة", /^library\//], ["tests/", "الاختبارات", /^tests\//], ["about/", "عن زاد", /^about\//]];
   function footerNew() {
