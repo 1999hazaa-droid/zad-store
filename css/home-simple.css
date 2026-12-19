@@ -657,3 +657,44 @@ body:has(.zm-hero,.zm-top) main#view{margin-top:0!important;padding:0!important;
  .zm-hero .zm-chip.c2{top:14px;inset-inline-end:0}
  .zm-hero .zm-chip.c3{display:none}
 }
+
+/* ===== بانر الألعاب التعليمية المجانية: تصميم بسيط حديث (Modern Minimal) ===== */
+.zm-sec.zm-top{padding:14px 0 4px}
+.zm-top .zgc{display:grid;grid-template-columns:minmax(0,1fr) 70px;grid-template-areas:"tx v" "b b";align-items:center;gap:14px 6px;padding:18px 18px 16px 10px;border-radius:22px;background:linear-gradient(135deg,#3B1FAE 0,#5231CF 58%,#6646DC 100%);box-shadow:0 14px 30px -14px #2a175c80;border:0}
+.zm-top .zgc:before{content:"";position:absolute;width:132px;height:132px;border-radius:50%;inset-inline-end:-22px;top:2px;bottom:auto;background:radial-gradient(circle,#ffffff1f 0,#ffffff0d 55%,transparent 72%);pointer-events:none}
+.zm-top .zgc-tx{gap:6px}
+.zm-top .zgc-tag{padding:2px 10px;border:0;background:#ffffff1f;color:#EEE9FF;font-size:11px;font-weight:700;line-height:1.75}
+.zm-top .zgc-t{margin:0;font-size:19px;line-height:1.3;font-weight:800;color:#fff}
+.zm-top .zgc-d{margin:0;font-size:13px;line-height:1.6;font-weight:500;color:#DCD3FF}
+.zm-top .zgc-v{width:70px;height:96px;align-self:center;justify-content:center}
+.zm-top .zgc-kid{height:112px;margin-bottom:-8px;filter:drop-shadow(0 10px 12px #120a4a4d)}
+.zm-top .zgc-bl,.zm-top .zgc-owl{display:none}
+.zm-top .zgc-b{gap:16px}
+.zm-top .zgc-b a{flex:1 1 0;min-height:40px;padding:0 8px;border:0;border-radius:12px;background:#ffffff1f;font-size:13px;font-weight:700;box-shadow:none}
+.zm-top .zgc-b a:hover{background:#ffffff2e}
+.zm-top .zgc-b .zgc-play{flex:0 0 auto;padding:0 28px;min-height:42px;background:#FFC83A;color:#22104F;font-size:14px;font-weight:800;box-shadow:0 8px 18px -8px #FFC83Aa6}
+.zm-top .zgc-b .zgc-play:hover{background:#FFD25A}
+.zm-top .zgc-b .zgc-more{flex:0 0 auto;padding:0 2px;background:none;color:#E6DFFF;font-weight:700;text-decoration:underline;text-decoration-color:#ffffff66;text-underline-offset:6px;box-shadow:none}
+.zm-top .zgc-b .zgc-more:hover{background:none;color:#fff;text-decoration-color:#fff}
+@media(max-width:374px){
+ .zm-top .zgc{grid-template-columns:minmax(0,1fr) 62px;padding:16px 14px 14px 8px;gap:12px 6px}
+ .zm-top .zgc-t{font-size:17.5px}.zm-top .zgc-d{font-size:12px}
+ .zm-top .zgc-v{width:62px;height:88px}.zm-top .zgc-kid{height:100px}
+ .zm-top .zgc-b{gap:6px}.zm-top .zgc-b a{font-size:12.5px;padding:0 5px}.zm-top .zgc-b .zgc-play{font-size:13.5px}
+}
+@media(min-width:768px){
+ .zm-sec.zm-top{padding:24px 0 8px}
+ .zm-top .zgc{grid-template-columns:minmax(0,1fr) 230px;grid-template-areas:"tx v" "b v";gap:22px 24px;padding:36px 44px;border-radius:28px}
+ .zm-top .zgc:before{width:250px;height:250px;inset-inline-end:-4px;top:auto;bottom:-70px}
+ .zm-top .zgc-tx{gap:8px}
+ .zm-top .zgc-tag{font-size:12.5px;padding:3px 12px}
+ .zm-top .zgc-t{font-size:32px}
+ .zm-top .zgc-d{font-size:16px}
+ .zm-top .zgc-v{width:230px;height:100%;align-self:stretch;align-items:flex-end}
+ .zm-top .zgc-kid{height:196px;margin-bottom:-36px}
+ .zm-top .zgc-b{justify-content:flex-start;align-self:start;gap:10px}
+ .zm-top .zgc-b a{flex:0 0 auto;min-height:46px;padding:0 20px;font-size:14.5px}
+ .zm-top .zgc-b .zgc-play{flex:0 0 auto;padding:0 34px;font-size:15.5px}
+ .zm-top .zgc-b .zgc-more{padding:0 6px}
+}
+@media(min-width:1100px){.zm-top .zgc{padding:40px 56px}.zm-top .zgc-t{font-size:34px}}
