@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://unpkg.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script src="../js/zguard.js?v=1"></script>
-<script>/* رسومات زاد الموحّدة داخل لوحة التحكم (js/zicons.js). ZIA_LIVE=false: معاينة فقط؛ ?zia=1 يفعّلها في هذا المتصفح و?zia=0 يوقفها. */(function(){var ZIA_LIVE=false,on=ZIA_LIVE;try{var q=location.search,L=localStorage;if(/[?&]zia=1\b/.test(q))L.setItem("zad-zia","1");if(/[?&]zia=0\b/.test(q))L.setItem("zad-zia","0");var v=L.getItem("zad-zia");on=v?v==="1":ZIA_LIVE}catch(e){}if(!on)return;var s=document.createElement("script");s.src="../js/zicons.js?v=9";s.defer=true;document.head.appendChild(s)})();</script>
+<script>/* رسومات زاد الموحّدة داخل لوحة التحكم (js/zicons.js). ZIA_LIVE=true: مفعّلة؛ ?zia=0 يوقفها في هذا المتصفح و?zia=1 يعيدها. */(function(){var ZIA_LIVE=true,on=ZIA_LIVE;try{var q=location.search,L=localStorage;if(/[?&]zia=1\b/.test(q))L.setItem("zad-zia","1");if(/[?&]zia=0\b/.test(q))L.setItem("zad-zia","0");var v=L.getItem("zad-zia");on=v?v==="1":ZIA_LIVE}catch(e){}if(!on)return;var s=document.createElement("script");s.src="../js/zicons.js?v=9";s.defer=true;document.head.appendChild(s)})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#5B34D6">
