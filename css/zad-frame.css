@@ -471,3 +471,5 @@
   :root[data-zf=z] body:has(.ztab) .zsf:has(>.zfo){padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important;margin-bottom:calc(-84px - env(safe-area-inset-bottom,0px))}
   :root[data-zf=s][data-zx] body:not(.has-buybar):has(.ztab) #footer.footer:has(>.zfo){padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))!important;margin-bottom:calc(-62px - env(safe-area-inset-bottom,0px))}
 }
+/* الحاسوب والتابلت: الشريط السفلي مخفي، فلا مسافة بنفسجية تحت التذييل */
+@media(min-width:721px){:root[data-zf=z] body:has(.ztab):has(.zsf>.zfo){padding-bottom:0}}
