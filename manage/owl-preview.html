@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>معاينة مساعد بومة زاد</title>
+<style>
+@font-face{font-family:Cairo;src:url(../fonts/cairo-regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:Cairo;src:url(../fonts/cairo-bold.woff) format("woff");font-weight:700;font-display:swap}
+html,body{margin:0;background:#f6f3ff;font-family:Cairo,system-ui,sans-serif;color:#1b1038}
+.tb{background:linear-gradient(135deg,#5B2FCC,#351078);color:#fff;padding:14px 16px;font-weight:800}
+main{padding:14px 14px 90px;display:grid;gap:10px}
+.c{background:#fff;border-radius:16px;padding:14px;box-shadow:0 2px 0 #e6e0f8}.c b{display:block;margin-bottom:4px}.c span{color:#6d6684;font-size:13px}
+nav{position:fixed;bottom:0;left:0;right:0;height:64px;background:#fff;border-top:1px solid #e6e0f8;display:flex;justify-content:space-around;align-items:center;font-size:12px;font-weight:700;color:#5d527c;padding-bottom:env(safe-area-inset-bottom,0)}
+nav span:first-child{color:#5B2FCC}
+</style>
+</head>
+<body>
+<div class="tb">منصة زاد التعليمية (صفحة معاينة)</div>
+<main>
+<div class="c"><b>ألعاب تعليمية</b><span>محتوى تجريبي لرؤية حجم نافذة المساعد فوق الصفحة.</span></div>
+<div class="c"><b>المكتبة</b><span>قصص وملفات وأنشطة للصفوف من الأول إلى الرابع.</span></div>
+<div class="c"><b>الاختبارات</b><span>اختبارات قصيرة لكل صف.</span></div>
+<div class="c"><b>تعلّم والعب</b><span>دروس مبسّطة مع بومة زاد.</span></div>
+</main>
+<nav aria-label="شريط تجريبي"><span>الرئيسية</span><span>ألعاب</span><span>المكتبة</span><span>الملفات</span><span>اختبارات</span><span>تعلّم</span></nav>
+<script>
+/* لا يحفظ شيئًا: يستقبل الإعدادات غير المحفوظة من لوحة التحكم (نفس النطاق فقط) ويعرض المساعد الحقيقي بها */
+window.ZAS_PREVIEW = true; window.ZAS_PREVIEW_CFG = null;
+addEventListener("message", function (e) {
+  if (e.origin !== location.origin || !e.data || e.data.t !== "zas-preview" || !window.ZASSIST) return;
+  var c = JSON.parse(JSON.stringify(e.data.cfg || {})); c.v = 2;
+  window.ZASSIST.preview(c);
+});
+</script>
+<script>
+/* المعاينة المرحلية (قبل النشر) تستعمل النسخة التجريبية ?next=1، وبعد النشر الملف الحقيقي */
+(function () { var s = document.createElement("script"); s.src = /[?&]next=1/.test(location.search) ? "../js/zassist-next.js?v=7" : "../js/zassist.js?v=6"; document.body.appendChild(s); })();
+</script>
+<script>
+(function w() { if (window.ZASSIST && document.getElementById("zas-btn")) { try { parent.postMessage({ t: "zas-preview-ready" }, location.origin); } catch (e) {} } else setTimeout(w, 150); })();
+</script>
+</body>
+</html>
