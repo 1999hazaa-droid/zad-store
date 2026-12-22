@@ -41,7 +41,7 @@
     printer: ["images/zad/printer.svg", "طباعة"], save: ["images/zad/save.svg", "حفظ"], trash: ["images/zad/trash.svg", "حذف"],
     refresh: ["images/zad/refresh.svg", "تحديث"], repeat: ["images/zad/repeat.svg", "إعادة"], down: ["images/zad/down.svg", "تنزيل"],
     up: ["images/zad/up.svg", "رفع"], person: ["images/zad/person.svg", "الحساب"], letters: ["images/zad/letters.svg", "حروف"],
-    abc: ["images/zad/abc.svg", "حروف"], check: ["images/zad/check.svg", "صحيح"], cross: ["images/zad/cross.svg", "خطأ"],
+    abc: ["images/zad/abc.svg", "حروف"], abcen: ["images/zad/u_abc.webp", "الحروف الإنجليزية"], check: ["images/zad/check.svg", "صحيح"], cross: ["images/zad/cross.svg", "خطأ"],
     inbox: ["images/zad/inbox.svg", "الوارد"], glowstar: ["images/zad/glowstar.svg", "مميّز"], times: ["images/zad/times.svg", "ضرب"],
     divide: ["images/zad/divide.svg", "قسمة"], n10: ["images/zad/n10.svg", "١٠"]
   };
@@ -65,7 +65,7 @@
     "🔊": "sound", "🔉": "sound", "🔈": "sound", "🎧": "sound", "🗣": "sound", "📢": "sound", "📣": "sound", "🦉": "owl",
     "➕": "plus", "➖": "minus", "❓": "question", "❔": "question", "❗": "exclaim", "⚠": "exclaim", "ℹ": "info", "🔗": "link",
     "🖨": "printer", "💾": "save", "🗑": "trash", "🔄": "refresh", "🔃": "refresh", "🔁": "repeat", "⬇": "down", "📥": "inbox", "⬆": "up",
-    "👤": "person", "🔤": "letters", "🔠": "abc", "✅": "check", "❌": "cross", "✖": "cross", "🏫": "board"
+    "👤": "person", "🔤": "letters", "🔠": "abcen", "🔡": "abcen", "✅": "check", "❌": "cross", "✖": "cross", "🏫": "board"
   };
 
   /* مناطق المحتوى التي لا تُلمس: أسئلة وإجابات اللعب، القصص، القاموس، المحرر، حقول الإدخال، ورسائل الدردشة. */
@@ -87,7 +87,7 @@
   var css = D.createElement("style");
   css.textContent = "img.zic3{display:inline-block;width:1.3em;height:1.3em;vertical-align:-.3em;object-fit:contain;flex:none;margin:0 .05em}" +
     "button img.zic3:only-child,a img.zic3:only-child{width:1.5em;height:1.5em;vertical-align:middle}" +
-    "h1 img.zic3,h2 img.zic3{width:1.15em;height:1.15em}" +
+    "h1 img.zic3,h2 img.zic3,h3 img.zic3{width:1.25em;height:1.25em;min-width:22px;min-height:22px}" +
     "[class*=ico]>img.zic3:only-child,[class*=emo]>img.zic3:only-child,.wi>img.zic3:only-child{width:100%;height:100%;max-width:56px;max-height:56px}";
   (D.head || D.documentElement).appendChild(css);
 
