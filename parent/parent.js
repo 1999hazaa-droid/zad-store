@@ -38,6 +38,24 @@ function gate(note) {
   $("#psu").onclick = () => busy(async () => { if (pw().length < 8) throw new Error("كلمة المرور قصيرة (٨ أحرف على الأقل)"); const j = await sb("/auth/v1/signup", { method: "POST", body: { email: em(), password: pw() } }); if (j.access_token) { setSess(mkSess(j)); location.reload(); } else say("أرسلنا رسالة تأكيد إلى بريدك. افتح الرابط ثم ارجع وسجّل الدخول."); });
   $("#pfg").onclick = () => busy(async () => { if (!em()) throw new Error("اكتب بريدك أولًا"); await sb("/auth/v1/recover?redirect_to=" + encodeURIComponent(ROOT + "parent/"), { method: "POST", body: { email: em() } }); say("أرسلنا رابط استعادة كلمة المرور إلى بريدك."); });
 }
+/* ---------- تعيين كلمة مرور جديدة من رابط الاستعادة ---------- */
+function recovery(h) {
+  const at = h.get("access_token");
+  const back = '<div class="btns"><a class="abtn go" href="./">صفحة تسجيل الدخول</a></div>';
+  if (!at) { skel('<section class="art pgate"><h2>الرابط لم يعد صالحًا</h2><p>انتهت صلاحية رابط الاستعادة أو استُخدم من قبل. اطلب رابطًا جديدًا من «نسيت كلمة المرور».</p>' + back + '</section>'); return; }
+  skel('<section class="art pgate"><h2>كلمة مرور جديدة</h2><input class="nm" id="pnp" type="password" autocomplete="new-password" placeholder="٨ أحرف على الأقل" dir="ltr"><div class="btns"><button class="abtn go" type="button" id="pns">حفظ</button></div><p id="pm" role="status"></p></section>');
+  $("#pns").onclick = async () => {
+    const v = $("#pnp").value, m = $("#pm");
+    if (v.length < 8) { m.textContent = "كلمة المرور قصيرة (٨ أحرف على الأقل)"; return; }
+    m.textContent = "...";
+    try {
+      await sb("/auth/v1/user", { method: "PUT", tok: at, body: { password: v } });
+      setSess(null);
+      skel('<section class="art pgate"><h2>تم تغيير كلمة المرور</h2><p>سجّل الدخول بكلمتك الجديدة.</p>' + back + '</section>');
+    } catch (e) { m.textContent = e.message || "تعذر الحفظ. اطلب رابطًا جديدًا."; }
+  };
+}
+
 /* ---------- بيانات الحساب ---------- */
 async function pull() {
   const t = await tok(); if (!t) return false;
@@ -171,6 +189,11 @@ function bind(id) {
   };
 }
 async function init() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.get("type") === "recovery" || h.get("error_code")) {
+    history.replaceState(null, "", location.pathname + location.search);
+    return recovery(h);
+  }
   try { const z = Z(); await Promise.all([z.load(), fetch(SB + "/rest/v1/rpc/paths_public", { method: "POST", headers: { apikey: ANON, Authorization: "Bearer " + ANON, "Content-Type": "application/json" }, body: "{}" }).then((r) => r.json()).then((j) => { APATHS = (j && j.paths) || []; }).catch(() => {}), fetch(SB + "/rest/v1/pf_badges?status=eq.active&order=sort_order.asc&select=slug,title,art", { headers: { apikey: ANON, Authorization: "Bearer " + ANON } }).then((r) => r.json()).then((j) => { BADGES = Array.isArray(j) ? j : []; }).catch(() => {})]); TERMS = (z.X.tax && z.X.tax.terms) || []; await R().init(); } catch (e) { /* */ }
   if (!SESS || !(await tok())) return gate();
   try { await pull(); } catch (e) { if (e.status === 401 || e.status === 403) { setSess(null); return gate("انتهت الجلسة، سجّل الدخول من جديد."); } skel('<section class="art pgate"><h2>تعذر التحميل</h2><p>تعذر الوصول إلى حسابك الآن. حاول لاحقًا.</p></section>'); return; }
