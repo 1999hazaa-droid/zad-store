@@ -1,0 +1,181 @@
+/* زاد التعليمية — التصميم المصغّر الموحّد لكل الصفحات (عدا تطبيق الألعاب: games/compact.css).
+   أحجام ومسافات فقط: لا يُحذف محتوى ولا وظيفة. نفس مقاسات صفحات الألعاب.
+   يحمّله js/zskin.js و js/zad-theme.js، و?zc=0 يوقفه في المتصفح. */
+
+/* ---------- الشريط العلوي وزر الرجوع ---------- */
+:root[data-zc][data-zc] header.ztop .zw{min-height:50px}
+:root[data-zc][data-zc] header#top .top-row{min-height:50px;padding-block:4px}
+:root[data-zc][data-zc] :is(.ztop .zn-search,#top .icon-btn){width:40px;height:40px;min-width:40px;min-height:40px}
+:root[data-zc][data-zc] #zbk.zbk-bar{min-height:34px;height:34px}
+:root[data-zc][data-zc] #zbk .zbk{min-height:30px;height:30px;font-size:12.5px;padding-inline:10px}
+
+/* ---------- رأس كل صفحة ---------- */
+:root[data-zc][data-zc] .zwh.zwh{padding:6px 0 2px!important}
+:root[data-zc][data-zc] .zwh .zwh-card{padding:9px 12px 9px 8px;gap:8px;border-radius:16px}
+:root[data-zc][data-zc] .zwh .zwh-tx{gap:2px}
+:root[data-zc][data-zc] .zwh .zwh-bc{font-size:11px!important;line-height:1.4!important}
+:root[data-zc][data-zc] .zwh .zwh-bc a{min-height:24px!important}
+:root[data-zc][data-zc] .zwh h1.zwh-t,:root[data-zc][data-zc] .zwh .zwh-tx>h1{font-size:clamp(17px,4.8vw,22px)!important;line-height:1.35!important;margin:0!important}
+:root[data-zc][data-zc] .zwh .zwh-d{font-size:12.5px!important;line-height:1.55!important;-webkit-line-clamp:1}
+:root[data-zc][data-zc] .zwh .zwh-bd span,:root[data-zc][data-zc] .zwh .zwh-chips>*{min-height:20px;font-size:11px!important}
+:root[data-zc][data-zc] .zwh .zwh-cta{min-height:40px;margin-top:4px;padding:0 14px;font-size:13.5px}
+:root[data-zc][data-zc] .zwh .zwh-links{margin:0!important;gap:0 10px}
+:root[data-zc][data-zc] .zwh .zwh-links a{font-size:12px;min-height:30px}
+:root[data-zc][data-zc] .zwh .zwh-owl{width:56px;height:56px;margin:0;align-self:center}
+@media(min-width:768px){:root[data-zc][data-zc] .zwh .zwh-owl{width:80px;height:80px}
+:root[data-zc][data-zc] .zwh .zwh-card{padding:14px 20px}
+:root[data-zc][data-zc] .zwh h1.zwh-t{font-size:24px!important}}
+
+/* ---------- العناوين والمسافات العامة ---------- */
+:root[data-zc][data-zc] main :is(h2,.zhead h2){font-size:15.5px;line-height:1.4;margin-block:10px 4px}
+:root[data-zc][data-zc] main :is(.zsec,.gsec,.lh-sec,.hp-sec,.qz-sec){padding-block:4px;margin-block:8px}
+:root[data-zc][data-zc] main :is(.lh-sec>p,.qz-sec>p,.hp-sub,.p.hint){font-size:12.5px;line-height:1.55;margin:0 0 6px}
+:root[data-zc][data-zc] :is(.zsrch,.fzs) :is(.zw>div,.zfbox){min-height:46px}
+:root[data-zc][data-zc] .zfbox input{min-height:40px}
+:root[data-zc][data-zc] .zfbox button[type=submit]{min-height:38px;padding-inline:16px}
+:root[data-zc][data-zc] .zfmore{margin-block:2px}
+:root[data-zc][data-zc] .zfmore a{min-height:34px;font-size:13px}
+
+/* ---------- المكتبة ومراكز الأقسام ---------- */
+:root[data-zc][data-zc] .lh-files{padding:8px 10px;gap:8px;margin-block:6px;border-radius:14px}
+:root[data-zc][data-zc] .lh-files img{width:30px;height:30px}
+:root[data-zc][data-zc] .lh-files b{font-size:13.5px}
+:root[data-zc][data-zc] .lh-files small{font-size:11.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+:root[data-zc][data-zc] .lh-files>span{font-size:12px}
+:root[data-zc][data-zc] .lh-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+@media(min-width:700px){:root[data-zc][data-zc] .lh-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+:root[data-zc][data-zc] .lh-grid .lh-card{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:flex-start;gap:2px;padding:8px 6px;min-height:0;border-radius:14px}
+:root[data-zc][data-zc] .lh-grid .lh-card>*{margin:0}
+:root[data-zc][data-zc] .lh-grid .lh-card img{width:34px;height:34px}
+:root[data-zc][data-zc] .lh-grid .lh-card b{font-size:12.5px;line-height:1.4}
+:root[data-zc][data-zc] .lh-grid .lh-card small{font-size:11px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+:root[data-zc][data-zc] .lh-tools{display:flex;flex-wrap:wrap;gap:6px}
+:root[data-zc][data-zc] .lh-tools a{min-height:36px;font-size:12.5px;padding:4px 10px;margin:0}
+
+/* ---------- البحث وبطاقات النتائج ---------- */
+:root[data-zc][data-zc] .fzgrid{gap:8px}
+:root[data-zc][data-zc] .fzcard{border-radius:14px}
+:root[data-zc][data-zc] .fzcard .th{aspect-ratio:auto;height:72px}
+:root[data-zc][data-zc] .fzcard .th img{height:72px}
+:root[data-zc][data-zc] .fz .fzs,:root[data-zc][data-zc] :is(.zwh+.zsrch,.fzs){margin-top:6px}
+:root[data-zc][data-zc] .fzcard .th.ic img{padding:6px}
+:root[data-zc][data-zc] .fzcard .bd{padding:6px 8px;gap:3px}
+:root[data-zc][data-zc] .fzcard h3{font-size:13px;line-height:1.4}
+:root[data-zc][data-zc] .fzcard .ds{font-size:11.5px;-webkit-line-clamp:1}
+:root[data-zc][data-zc] .fzcard .mt{gap:3px}
+:root[data-zc][data-zc] .fzcard .mt span{font-size:11px;padding:0 7px;line-height:1.8}
+/* الزرّان فوق بعض بزوايا عادية بدل الدوائر الكبيرة */
+:root[data-zc][data-zc] .fzcard .ac{flex-direction:column;flex-wrap:nowrap;gap:4px;padding:0 8px 8px}
+:root[data-zc][data-zc] .fzcard .ac :is(a,button,span.dis){flex:none;width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:34px;height:auto;padding:4px 6px;border-radius:10px;font-size:12px;line-height:1.3}
+/* «حفظ»: قلب صغير لا يغطي الرسمة */
+:root[data-zc][data-zc] .fzcard .fv.zsb{top:5px;inset-inline-start:5px;width:34px;height:34px;min-width:34px;min-height:34px;padding:0;justify-content:center;border-radius:50%}
+:root[data-zc][data-zc] .fzcard .fv.zsb .zst{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0;padding:0;background:none;display:block}
+:root[data-zc][data-zc] .fzcard .fv.zsb svg{width:17px;height:17px}
+:root[data-zc][data-zc] .fzchip,:root[data-zc][data-zc] .fzt{min-height:36px;padding:4px 12px;font-size:12.5px}
+:root[data-zc][data-zc] .fzsort select{min-height:36px}
+
+/* ---------- الصفوف والمواد ---------- */
+:root[data-zc][data-zc] .gnav{gap:6px;margin-block:6px}
+:root[data-zc][data-zc] .gnav a{min-height:36px;padding:4px 12px;font-size:12.5px}
+:root[data-zc][data-zc] :is(.gsubj,.gbody) .gnone,:root[data-zc][data-zc] .gnone{padding:8px;margin:0;font-size:12.5px}
+:root[data-zc][data-zc] .rcta{padding:10px;gap:4px}
+:root[data-zc][data-zc] .sf-q input{min-height:40px;height:40px}
+
+/* ---------- الاختبارات ---------- */
+:root[data-zc][data-zc] .qz-kids{padding:8px 10px;font-size:12px}
+:root[data-zc][data-zc] .qz-lvs{gap:6px}
+:root[data-zc][data-zc] .qz-lv{padding:5px;min-height:0;gap:0;border-radius:14px}
+:root[data-zc][data-zc] .qz-lv img{width:32px;height:32px}
+:root[data-zc][data-zc] .qz-lv b{font-size:12.5px}
+:root[data-zc][data-zc] .qz-lv small{font-size:11px}
+:root[data-zc][data-zc] .qz-note{font-size:11.5px;padding:8px 10px}
+
+/* ---------- صفحات الأقسام (بنك الأنشطة، المشاريع...) ---------- */
+:root[data-zc][data-zc] .stg{padding:8px 10px;margin-block:6px}
+:root[data-zc][data-zc] .dtabs{gap:5px}
+:root[data-zc][data-zc] .zpill{min-height:36px;padding:3px 12px;font-size:12.5px}
+:root[data-zc][data-zc] .bkcats{gap:6px}
+:root[data-zc][data-zc] .bkct{padding:6px;min-height:0;gap:0;border-radius:14px}
+:root[data-zc][data-zc] .bkct img{width:30px;height:30px}
+:root[data-zc][data-zc] .vfil{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+:root[data-zc][data-zc] .vfil select,:root[data-zc][data-zc] input.vsearch{min-height:38px;height:38px;margin:0;font-size:12.5px;width:100%}
+:root[data-zc][data-zc] .art{padding:10px;margin-block:8px}
+:root[data-zc][data-zc] .zbc{min-height:0;padding-block:2px}
+:root[data-zc][data-zc] .sempty{padding:12px}
+
+/* ---------- البطاقات التعليمية ---------- */
+:root[data-zc][data-zc] .cmodes{gap:6px}
+:root[data-zc][data-zc] .cmodes button{min-height:0;padding:8px}
+:root[data-zc][data-zc] .cmodes b{font-size:13px}
+:root[data-zc][data-zc] .cmodes small{font-size:11px}
+
+/* ---------- بطاقات عامة (ألعابي، المقترحات، القصص) ---------- */
+:root[data-zc][data-zc] .zgm{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+@media(min-width:700px){:root[data-zc][data-zc] .zgm{grid-template-columns:repeat(5,minmax(0,1fr))}}
+:root[data-zc][data-zc] .zg .zim{height:56px;font-size:30px}
+:root[data-zc][data-zc] .zg .zbd{padding:5px;gap:2px;text-align:center}
+:root[data-zc][data-zc] .zg b{font-size:12px}
+:root[data-zc][data-zc] .zg .zbd small{font-size:11px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+:root[data-zc][data-zc] .zg .zgo{min-height:32px;font-size:11.5px;padding:0 4px;margin-top:2px}
+:root[data-zc][data-zc] .slink{padding:8px 10px;gap:8px}
+:root[data-zc][data-zc] .slink img{width:34px;height:34px}
+
+/* ---------- المساعدة ---------- */
+:root[data-zc][data-zc] .hg-toc{gap:5px}
+:root[data-zc][data-zc] .hg-toc a{min-height:36px;font-size:12.5px;padding:3px 10px}
+:root[data-zc][data-zc] .hg-part{padding:10px;font-size:13px;line-height:1.6}
+:root[data-zc][data-zc] .hp-q summary{min-height:44px;padding-block:6px;font-size:13px}
+:root[data-zc][data-zc] .hp-form{padding:10px;gap:6px}
+:root[data-zc][data-zc] .hp-form :is(select,input){min-height:42px;padding-block:6px}
+:root[data-zc][data-zc] .hp-form textarea{height:80px;min-height:80px}
+:root[data-zc][data-zc] figure.hg-fig img{max-height:320px;width:auto;margin-inline:auto;display:block}
+
+/* ---------- الملفات ---------- */
+:root[data-zc][data-zc] .ltabs button{min-height:38px;font-size:13px}
+:root[data-zc][data-zc] .lfl{padding:8px}
+:root[data-zc][data-zc] .lsel{gap:6px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+:root[data-zc][data-zc] .lsel label{margin:0;font-size:11.5px}
+:root[data-zc][data-zc] .lsel select{min-height:38px;height:38px}
+:root[data-zc][data-zc] .lempty{padding:10px}
+:root[data-zc][data-zc] .lempty img{width:56px;height:56px}
+:root[data-zc][data-zc] .lempty h3{font-size:14px;margin:4px 0}
+:root[data-zc][data-zc] p.lmorel a{min-height:36px;font-size:12.5px}
+
+/* ---------- المقترحات ---------- */
+:root[data-zc][data-zc] .rec-mount .rask{padding:8px}
+:root[data-zc][data-zc] .rec-mount .rbtns{gap:5px}
+:root[data-zc][data-zc] .rec-mount button.rlv{min-height:36px;font-size:12px;padding:3px 10px}
+
+/* ---------- الرئيسية ---------- */
+:root[data-zc][data-zc] .zm-hero .zm-hg{min-height:0;padding-block:8px}
+:root[data-zc][data-zc] .zm-hero h1{font-size:21px;margin-block:2px}
+:root[data-zc][data-zc] .zm-hero .zm-lead{font-size:12px;margin:0}
+:root[data-zc][data-zc] .zm-hero .zm-hv{height:92px}
+:root[data-zc][data-zc] .zm-hero img.zm-kid{height:88px;width:auto}
+:root[data-zc][data-zc] .zm-hero .zm-circ{width:80px;height:80px}
+:root[data-zc][data-zc] .zgc{padding-block:9px;border-radius:18px}
+:root[data-zc][data-zc] .zgc .zgc-t{font-size:17px;margin:2px 0}
+:root[data-zc][data-zc] .zgc .zgc-d{font-size:12px;margin:0}
+:root[data-zc][data-zc] .zgc .zgc-play{min-height:40px}
+:root[data-zc][data-zc] .zgc img.zgc-kid{height:88px;width:auto}
+:root[data-zc][data-zc] .zm-sec{padding-block:6px;margin-block:0}
+:root[data-zc][data-zc] .zm-sec h2{font-size:17px;margin:4px 0 8px}
+
+/* ---------- ألعابي: الصف والمادة ---------- */
+:root[data-zc][data-zc] #za-main .zsec>.zgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px}
+:root[data-zc][data-zc] #za-main .zsec>.zgrid .zgr{padding:8px 3px;gap:3px;font-size:11.5px;line-height:1.4;text-align:center}
+:root[data-zc][data-zc] #za-main .zsec>.zgrid .zgr b{font-size:22px}
+:root[data-zc][data-zc] #za-main .zsec>.zgrid .zgr b img{width:26px;height:26px}
+:root[data-zc][data-zc] #za-main #sug{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:370px){:root[data-zc][data-zc] #za-main #sug{grid-template-columns:repeat(2,minmax(0,1fr))}}
+:root[data-zc][data-zc] #za-main #sug .zgo{font-size:11px;white-space:nowrap}
+:root[data-zc][data-zc] .zfpg .zfmore a{color:#fff}
+
+/* ---------- صفحة المنتج (المتجر) ---------- */
+:root[data-zc][data-zc] .pdp .gallery .stage{aspect-ratio:auto;height:300px;min-height:0}
+:root[data-zc][data-zc] .pdp .gallery .stage img{height:100%;width:100%;object-fit:contain}
+@media(min-width:700px){:root[data-zc][data-zc] .pdp .gallery .stage{height:420px}}
+:root[data-zc][data-zc] .pdp .thumbs{padding-block:4px}
+:root[data-zc][data-zc] .pdp .thumbs button{width:52px;height:52px;border-radius:10px}
+:root[data-zc][data-zc] .pdp .pdp-title{font-size:19px;margin-block:4px}
+:root[data-zc][data-zc] .pdp :is(.pdp-desc,.pdp-inc){font-size:13px;line-height:1.6;margin-block:4px}
