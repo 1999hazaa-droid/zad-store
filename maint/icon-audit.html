@@ -6,7 +6,7 @@
 <body><!-- أداة صيانة (غير مربوطة من الموقع): تفتح كل صفحة من maint/pages.json داخل إطار وتحصر:
  - الرموز التعبيرية الظاهرة في الصفحة (واجهة ui أو محتوى content) مع مكانها (أقرب عنصر وصنفه).
  - الصور الصغيرة (≤72px) من مجموعات غير مجموعة الهوية (images/ill، images/zad/*.svg، images/owl).
- apply=1 يحقن js/zicons.js في كل صفحة ثم يحصر ما بقي (لاختبار الاستبدال قبل نشره).
+ apply=1 يفتح كل صفحة مع ?zi=1 (مفتاح معاينة js/zicons.js) ثم يحصر ما بقي (لاختبار الاستبدال قبل نشره).
  الاستخدام: icon-audit.html?w=390&wait=3500&par=4&f=library&apply=1&detail=1 -->
 <div id="st">…</div><div id="out"></div><div id="frames" inert aria-hidden="true"></div>
 <script>
@@ -40,10 +40,10 @@ function next(slot){var pg=queue.shift();if(!pg)return;var f=document.createElem
  function finish(){if(fin)return;fin=1;clearInterval(iv);res.push(measure(f,pg));done++;render();f.remove();next(slot)}
  var iv=setInterval(function(){var d;try{d=f.contentDocument}catch(e){return finish()}
   var have="";try{have=decodeURI(d.location.pathname)}catch(e){}if(d&&d.body&&have===decodeURI(new URL("../"+pg.url.split("?")[0],location.href).pathname)){if(!inj){inj=t0=Date.now();try{f.contentWindow.addEventListener("error",function(){f._err++})}catch(e){}
-    if(APPLY){var s=d.createElement("script");s.src="../js/zicons.js?v="+Date.now();d.head.appendChild(s)}}
+}
    if(Date.now()-inj>WAIT&&(!APPLY||f.contentWindow.ZI))finish()}
   if(Date.now()-t0>WAIT+15000)finish()},300);
- slot.appendChild(f);try{d0=f.contentDocument}catch(e){}f.src="../"+pg.url+(pg.url.indexOf("?")<0?"?":"&")+"zaudit=1"}
+ slot.appendChild(f);try{d0=f.contentDocument}catch(e){}f.src="../"+pg.url+(pg.url.indexOf("?")<0?"?":"&")+"zaudit=1&zi="+(APPLY?"1":"0")}
 fetch("pages.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(list){
  queue=list.filter(function(p){return !SKIP.test(p.path)&&(!F||p.path.indexOf(F)>=0)});total=queue.length;render();
  var fr=document.getElementById("frames");for(var i=0;i<PAR;i++){var s=document.createElement("div");fr.appendChild(s);next(s)}});
