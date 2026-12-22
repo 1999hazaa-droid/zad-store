@@ -136,3 +136,16 @@
 :root[data-zf=games][data-zf] body .zv2 .zkc .zkact{min-height:40px;font-size:12.5px;padding:4px 8px}
 :root[data-zf=games][data-zf] body .zv2 .zkbt .zkbi img{aspect-ratio:3/1}
 :root[data-zf=games][data-zf] body .zv2 .zkbt .zkb{font-size:13px}
+
+/* تحديات الأسبوع (الصفوف): ثلاثة مربعات صغيرة */
+:root[data-zf=games][data-zf] body .zv2 .zchal{padding:6px 8px;margin:0 0 8px;border-radius:14px}
+:root[data-zf=games][data-zf] body .zv2 .zchal .zht{font-size:13px;margin:0 0 4px}
+:root[data-zf=games][data-zf] body .zv2 .zchal .zht .zem{width:16px;height:16px}
+:root[data-zf=games][data-zf] body .zv2 .zchal .zhs{display:none}
+:root[data-zf=games][data-zf] body .zv2 .zchal-l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+:root[data-zf=games][data-zf] body .zv2 .zchal-l>div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px;text-align:center;border-radius:10px}
+:root[data-zf=games][data-zf] body .zv2 .zchal-l>div>span .zem{width:16px;height:16px}
+:root[data-zf=games][data-zf] body .zv2 .zchal-l b{display:block;font-size:11px;line-height:1.35}
+:root[data-zf=games][data-zf] body .zv2 .zchal-l small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:9.5px;line-height:1.4}
+:root[data-zf=games][data-zf] body .zv2 .zchal-l .zpbar{display:block;height:3px;margin:3px 0 0}
+:root[data-zf=games][data-zf] body .zv2 .zchal-l>div>div{width:100%;padding:0}
