@@ -12,7 +12,7 @@ function run(long){const out=[];document.querySelectorAll("iframe").forEach(f=>{
 const cards=[...s.querySelectorAll(".zgw")];if(long){cards[0].querySelector("b").textContent="لعبة اختبار بعنوان طويل جدًا لا ينتهي بسرعة أبدًا";cards[0].querySelector("small").textContent="وصف طويل أيضًا للتأكد من التفاف النص داخل البطاقة دون خروج"}
 if(!cards[1].querySelector(".zplc")){const i=d.createElement("i");i.className="zplc";cards[1].appendChild(i)}
 const hit=(a,b)=>a&&b&&a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1;let bad=0;
-cards.forEach(c=>{const R=q=>{const e=c.querySelector(q);return e&&e.getBoundingClientRect()},card=c.getBoundingClientRect(),p=[".ic",".gcard b",".gcard small",".zfv",".zplc"].map(R);
+cards.forEach(c=>{const R=q=>{const e=c.querySelector(q);return e&&e.getBoundingClientRect()},card=c.getBoundingClientRect(),p=[".ic",".gcard b",".gcard small",".zfv",".zplc"].map(R).map(r=>r&&r.width?r:null);
 for(let i=0;i<p.length;i++)for(let j=i+1;j<p.length;j++)if(hit(p[i],p[j]))bad++;
 if(p[2]&&p[2].bottom>card.bottom-30)bad++;p.forEach(r=>{if(r&&(r.left<card.left-1||r.right>card.right+1))bad++})});
 cards.forEach((c,i)=>cards.slice(i+1).forEach(o=>{if(hit(c.getBoundingClientRect(),o.getBoundingClientRect()))bad++}));
