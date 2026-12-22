@@ -3,7 +3,7 @@
    - ZI.MAP: كل رمز تعبيري (Emoji) يُستخدم أيقونةً ← الرسمة المعتمدة التي تحل محله.
    - يستبدل الرموز في عناصر الواجهة فقط (عناوين، أزرار، روابط، بطاقات، قوائم)، ولا يلمس محتوى الأسئلة والقصص والألعاب
      ولا حقول الإدخال ولا نصوص رسائل واتساب. النص الأصلي يبقى للقارئ الصوتي عبر alt عند الحاجة.
-   - رموز التقييم والعلامات النصية (★ ☆ ♥ ✓ ✔ ✕ ← →) تبقى نصًا لأنها جزء من الكتابة وليست أيقونات.
+   - العلامات النصية (♥ ♡ ✓ ✔ ✕ ← →) تبقى نصًا لأنها جزء من الكتابة وليست أيقونات.
    - مرحلة المعاينة: لا تحمّله أي صفحة حية؛ تحقنه أدوات maint/icons-preview.html و maint/icon-audit.html فقط.
    - إعدادات لوحة التحكم (لاحقًا): window.ZI_OVERRIDE = {"🎮":"blocks"} يغيّر رسمة رمز دون تعديل الملف. */
 (function () {
@@ -51,7 +51,7 @@
     "🏠": "home", "🏡": "home", "🎮": "blocks", "🕹": "blocks", "🎲": "blocks", "🧱": "blocks",
     "📚": "books", "📖": "book", "📘": "book", "📗": "book", "📕": "book", "📙": "book",
     "📝": "notebook", "📒": "notebook", "📓": "notebook", "📔": "notebook", "🗒": "notebook", "📄": "notebook", "📃": "notebook", "📑": "notebook", "📋": "notebook", "🗂": "notebook", "📁": "notebook", "📂": "notebook",
-    "🎯": "target", "⭐": "star", "🌟": "star", "🎒": "bag", "🎈": "balloon", "🔔": "bell",
+    "🎯": "target", "⭐": "star", "🌟": "star", "★": "star", "☆": "star0", "🎒": "bag", "🎈": "balloon", "🔔": "bell",
     "🍼": "bottle", "🧠": "brain", "🖌": "brush", "💡": "bulb", "🎓": "cap", "🛒": "cart", "🛍": "cart", "🏰": "castle", "🏯": "castle",
     "🪑": "chair", "📊": "chart", "📈": "chart", "⏰": "clock", "⏱": "clock", "⏳": "clock", "⌛": "clock", "🕐": "clock", "☁": "cloud",
     "🌍": "globe", "🌎": "globe", "🌏": "globe", "🌐": "globe", "❤": "heart", "💛": "heart", "💜": "heart", "💙": "heart", "🧡": "heart", "💚": "heart",
@@ -76,8 +76,13 @@
     ".ztab,#zshell-tab,.zsf,.zfo,footer,#footer,#zas-p,#zas-btn";
   var RE = /(?:[0-9]\uFE0F?\u20E3|[\u2139\u2190-\u21FF\u2300-\u23FF\u2600-\u27BF\u2B50\u2605\u2606\u2665]\uFE0F?|[\uD83C-\uD83E][\uDC00-\uDFFF]\uFE0F?)/g;
   var OVR = {};
+
+  /* احتياط: إن لم تكن للرمز رسمة واجهة، تُستخدم رسمته ثلاثية الأبعاد من مكتبة زاد (images/zad/<رمز>.webp) إن وُجدت. */
+  var CP = "1f0cf 1f308 1f310 1f319 1f31b 1f327 1f331 1f333 1f334 1f337 1f338 1f339 1f33b 1f33c 1f33e 1f33f 1f346 1f347 1f349 1f34a 1f34b 1f34c 1f34e 1f34f 1f352 1f353 1f355 1f35e 1f36a 1f36b 1f36c 1f36f 1f37c 1f37d 1f382 1f383 1f388 1f389 1f392 1f3a8 1f3ad 1f3ae 1f3af 1f3b5 1f3ba 1f3c3 1f3c5 1f3c6 1f3d9 1f3dd 1f3e0 1f3e1 1f404 1f40a 1f40b 1f40d 1f411 1f413 1f414 1f418 1f419 1f41d 1f41f 1f422 1f423 1f425 1f426 1f427 1f428 1f42a 1f42c 1f42d 1f42f 1f430 1f431 1f432 1f434 1f435 1f436 1f437 1f438 1f439 1f43a 1f43b 1f43c 1f43e 1f43f 1f440 1f441 1f446 1f44f 1f451 1f455 1f463 1f464 1f468-1f469-1f467 1f469 1f4a1 1f4a7 1f4a8 1f4aa 1f4c5 1f4c6 1f4cb 1f4cf 1f4d6 1f4da 1f4ff 1f50d 1f511 1f525 1f52c 1f52d 1f54b 1f54c 1f552 1f55e 1f570 1f577 1f58c 1f590 1f5d3 1f5dd 1f5e3 1f5fa 1f604 1f60a 1f620 1f622 1f628 1f634 1f64f 1f680 1f681 1f682 1f68c 1f697 1f69c 1f6a2 1f6aa 1f6b2 1f6b6 1f6d2 1f914 1f927 1f932 1f941 1f952 1f955 1f95b 1f980 1f981 1f984 1f985 1f986 1f989 1f98a 1f98b 1f992 1f993 1f995 1f998 1f99a 1f9a0 1f9b4 1f9b7 1f9c0 1f9d2 1f9e0 1f9e9 1f9ed 1f9f0 1f9f8 1f9fa 1f9fc 1fa81 1faa5 1fabb 1fad0 1fae7 23f0 23f3 2600 2601 2696 26bd 26c8 2708 2709 270d 270f 2b50".split(" "), CPS = {};
+  CP.forEach(function (c) { CPS[c] = 1; });
+  function cp(e) { var a = [], s = k(e); for (var i = 0; i < s.length; i++) { var c = s.codePointAt(i); if (c > 0xffff) i++; if (c !== 0x200d) a.push(c.toString(16)); } return a.join("-"); }
   function k(s) { return s.replace(/\uFE0F/g, ""); }
-  function pick(e) { var key = OVR[k(e)] || MAP[k(e)]; return key && LIB[key] ? key : null; }
+  function pick(e) { var key = OVR[k(e)] || MAP[k(e)]; if (key && LIB[key]) return key; var c = cp(e); if (CPS[c]) { LIB["cp:" + c] = ["images/zad/" + c + ".webp", ""]; return "cp:" + c; } return null; }
 
   var css = D.createElement("style");
   css.textContent = "img.zic3{display:inline-block;width:1.3em;height:1.3em;vertical-align:-.3em;object-fit:contain;flex:none;margin:0 .05em}" +
