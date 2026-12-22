@@ -116,18 +116,25 @@ function card(r, Z, full) {
 <div class="zr-bd"><h3>${esc(it ? it.title : r.st === "gone" ? "محتوى لم يعد متاحًا" : "محتوى سبق أن فتحته")}</h3><div class="zr-mt">${meta}</div><p class="zr-d">${stc} · آخر استخدام: ${esc(fdate(r.at))}</p>${rs ? `<p class="zr-rs">${esc(rs)}</p>` : ""}${!it && r.st === "gone" ? `<p class="zr-bad">لم يعد هذا المحتوى متاحًا. يمكنك إزالته من السجل.</p>` : ""}</div>
 <div class="zr-ac">${go}${full && it ? full(r) : ""}<button type="button" class="zr-rm" data-zr="rm" aria-label="إزالة من السجل${it ? ": " + esc(it.title) : ""}">إزالة من السجل</button></div></article>`;
 }
-const MAXS = { home: 4, lib: 4, kid: 4, pf: 3 };
+const MAXS = 2; /* القسم المصغّر في الصفحات يعرض آخر نشاطين فقط؛ الباقي في «السجل الكامل» */
+/** سطر مختصر للقسم المصغّر: صورة صغيرة + اسم النشاط + زر بسيط. بطاقة card() الكاملة تبقى لصفحة السجل. */
+function row(r, Z) {
+  const it = r.it, rs = r.resume, title = it ? it.title : "محتوى سبق أن فتحته";
+  const img = it ? Z.imgOf(it) : ROOT + "images/zad/i_puzzle.webp";
+  const go = it ? `<a class="zr-btn" href="${esc(ROOT + it.url)}" aria-label="${rs ? "متابعة" : "إعادة فتح"}: ${esc(title)}">${rs ? "متابعة" : "إعادة فتح"}</a>` : `<span class="zr-btn dis" aria-disabled="true">تعذّر التحقق</span>`;
+  return `<li class="zr-row" data-k="${esc(r.key)}"><img src="${esc(img)}" alt="" width="40" height="40" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${ROOT}images/zad/i_puzzle.webp'"><h3 title="${esc(title)}">${esc(title)}</h3>${go}</li>`;
+}
 async function mount(el) {
   if (el.dataset.zr === "1") return; el.dataset.zr = "1"; await loadCfg();
-  const kind = el.dataset.zrecent || "home", max = MAXS[kind] || 4, m = me(), rows = list();
+  const m = me(), rows = list();
   const head = `<div class="zr-hd"><h2>تابع من حيث توقفت</h2>${rows.length ? `<a class="zr-all" href="${ROOT}recent/">عرض السجل الكامل</a>` : ""}</div>`;
   if (m.hide) { el.innerHTML = ""; el.hidden = true; return; } el.hidden = false;
   if (!rows.length) { el.innerHTML = `<section class="zr-sec zr-empty" aria-label="تابع من حيث توقفت">${head}<p>ابدأ باستكشاف المكتبة التعليمية، وستجد هنا المحتوى الذي استخدمته مؤخرًا.</p><a class="zr-go" href="${ROOT}library/">استكشف المكتبة</a></section>`; return; }
   el.innerHTML = `<section class="zr-sec" aria-label="تابع من حيث توقفت">${head}<div class="zr-sk"></div></section>`;
   const Z = await needZ(); if (!Z || !Z.X || !Z.X.all) { el.innerHTML = ""; return; }
-  const sh = resolve(Z, rows).filter((r) => r.st !== "gone").slice(0, max);
+  const sh = resolve(Z, rows).filter((r) => r.st !== "gone").slice(0, MAXS);
   if (!sh.length) { el.innerHTML = `<section class="zr-sec zr-empty" aria-label="تابع من حيث توقفت">${head}<p>ابدأ باستكشاف المكتبة التعليمية، وستجد هنا المحتوى الذي استخدمته مؤخرًا.</p><a class="zr-go" href="${ROOT}library/">استكشف المكتبة</a></section>`; return; }
-  el.innerHTML = `<section class="zr-sec" aria-label="تابع من حيث توقفت">${head}<div class="zr-grid">${sh.map((r) => card(r, Z)).join("")}</div></section>`;
+  el.innerHTML = `<section class="zr-sec" aria-label="تابع من حيث توقفت">${head}<ul class="zr-list">${sh.map((r) => row(r, Z)).join("")}</ul></section>`;
 }
 function scan() { document.querySelectorAll("[data-zrecent]").forEach((e) => { if (e.dataset.zr !== "1") mount(e); }); }
 function remountAll() { document.querySelectorAll("[data-zrecent]").forEach((e) => { e.dataset.zr = ""; }); scan(); }
