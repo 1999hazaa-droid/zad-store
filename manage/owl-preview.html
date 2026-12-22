@@ -27,7 +27,7 @@ nav span:first-child{color:#5B2FCC}
 <nav aria-label="شريط تجريبي"><span>الرئيسية</span><span>ألعاب</span><span>المكتبة</span><span>الملفات</span><span>اختبارات</span><span>تعلّم</span></nav>
 <script>
 /* لا يحفظ شيئًا: يستقبل الإعدادات غير المحفوظة من لوحة التحكم (نفس النطاق فقط) ويعرض المساعد الحقيقي بها */
-window.ZAS_PREVIEW = true; window.ZAS_PREVIEW_CFG = null;
+window.ZAS_PREVIEW = true; window.ZAS_PREVIEW_CFG = null; window.ZAS_MOUNT = "body";
 addEventListener("message", function (e) {
   if (e.origin !== location.origin || !e.data || e.data.t !== "zas-preview" || !window.ZASSIST) return;
   var c = JSON.parse(JSON.stringify(e.data.cfg || {})); c.v = 2;
