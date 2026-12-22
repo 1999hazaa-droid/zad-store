@@ -100,6 +100,9 @@ Object.keys(ZI.LIB).forEach(function(k){var L=ZI.LIB[k];
 var A=["home","blocks","books","notebook","target","star","trophy","rocket","puzzle","palette","microscope","lock"];
 var ab=document.getElementById("abA"),bb=document.getElementById("abB");
 A.forEach(function(k){ab.insertAdjacentHTML("beforeend",'<img src="'+B+ZI.LIB[k][0]+'" alt="'+ZI.LIB[k][1]+'">');bb.insertAdjacentHTML("beforeend",'<img src="'+B+"images/zad/i_"+k+'.webp" alt="'+ZI.LIB[k][1]+'">')});
+var Q=new URLSearchParams(location.search);if(Q.has("u")){var u=Q.get("u");if(![].some.call(sel.options,function(o){return o.value===u}))opt(u,u);sel.value=u}
+if(Q.get("w")){W=+Q.get("w");document.querySelectorAll("[data-w]").forEach(function(x){x.classList.toggle("on",+x.dataset.w===W)})}
+if(Q.get("v")==="before"){V="before";document.querySelectorAll("[data-v]").forEach(function(x){x.classList.toggle("on",x.dataset.v==="before")})}
 load();
 })();
 </script>
