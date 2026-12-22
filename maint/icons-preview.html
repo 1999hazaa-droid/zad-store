@@ -68,7 +68,7 @@ h2{font-size:17px;margin:14px 0 6px}.note{color:var(--m);font-size:13px;margin:0
  </div>
 </section>
 
-<script src="../js/zicons.js?v=1" id="zi"></script>
+<script src="../js/zicons.js?v=3" id="zi"></script>
 <script>
 (function(){
 var B="../",ZI=window.ZI,W=360,V="after";
@@ -80,10 +80,12 @@ fetch("pages.json").then(function(r){return r.json()}).then(function(L){var g=do
  L.forEach(function(p){if(/^(maint\/|manage\/|admin|upload|learn\/admin)/.test(p.path))return;var o=document.createElement("option");o.value=p.url;o.textContent=p.title+" ("+(p.url||"/")+")";g.appendChild(o)});sel.appendChild(g)});
 var fr=document.getElementById("fr"),fw=document.getElementById("fw"),stat=document.getElementById("stat");
 function fit(){var avail=fw.clientWidth-16,s=Math.min(1,avail/W);fr.style.width=W+"px";fr.style.height=Math.round(Math.max(560,innerHeight*1.1)/s)+"px";fr.style.transform="scale("+s+")";fw.style.height=Math.round(Math.max(560,innerHeight*1.1)+16)+"px"}
-function load(){stat.textContent="يتم التحميل…";fit();fr.src=B+sel.value+(sel.value.indexOf("?")<0?"?":"&")+"zprev="+Date.now()}
-fr.onload=function(){setTimeout(function(){try{var d=fr.contentDocument;
-  if(V==="after"){var s=d.createElement("script");s.src=B+"js/zicons.js?v=1";s.onload=function(){setTimeout(function(){var w=fr.contentWindow,n=w.ZI?w.ZI.stat.done:0,miss=w.ZI?Object.keys(w.ZI.stat.miss):[];stat.textContent="بعد: استُبدل "+n+" رمزًا برسومات زاد."+(miss.length?" بقي بلا رسمة معتمدة: "+miss.join(" "):"")},900)};d.head.appendChild(s)}
-  else stat.textContent="قبل: الصفحة كما هي الآن على الموقع."}catch(e){stat.textContent="تعذّر تطبيق المعاينة على هذه الصفحة."}},1500)};
+function load(){stat.textContent="يتم التحميل…";fit();fr.src=B+sel.value+(sel.value.indexOf("?")<0?"?":"&")+"zprev="+Date.now();inject()}
+var tmr;function inject(){clearInterval(tmr);var t0=Date.now();tmr=setInterval(function(){var d;try{d=fr.contentDocument}catch(e){clearInterval(tmr);stat.textContent="تعذّر تطبيق المعاينة على هذه الصفحة.";return}
+ if(!d||!d.body||d.readyState==="loading"||d.URL==="about:blank"||d.URL.indexOf("zprev=")<0){if(Date.now()-t0>20000)clearInterval(tmr);return}clearInterval(tmr);
+ if(V==="after"){if(!d.getElementById("zi-prev")){var s=d.createElement("script");s.id="zi-prev";s.src=B+"js/zicons.js?v=3";d.head.appendChild(s)}
+  setTimeout(function rep(){var w=fr.contentWindow;if(!w||!w.ZI){return setTimeout(rep,400)}var n=w.ZI.stat.done,miss=Object.keys(w.ZI.stat.miss);stat.textContent="بعد: استُبدل "+n+" رمزًا برسومات زاد."+(miss.length?" بلا رسمة معتمدة: "+miss.join(" "):"");setTimeout(rep,2500)},600)}
+ else stat.textContent="قبل: الصفحة كما هي الآن على الموقع."},300)}
 sel.onchange=load;
 document.querySelectorAll("[data-w]").forEach(function(b){b.onclick=function(){W=+b.dataset.w;document.querySelectorAll("[data-w]").forEach(function(x){x.classList.toggle("on",x===b)});load()}});
 document.querySelectorAll("[data-v]").forEach(function(b){b.onclick=function(){V=b.dataset.v;document.querySelectorAll("[data-v]").forEach(function(x){x.classList.toggle("on",x===b)});load()}});
