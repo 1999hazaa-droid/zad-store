@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /backup/
-
-Sitemap: https://a3r-om.github.io/huroof/sitemap.xml

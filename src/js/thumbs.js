@@ -1,1 +1,0 @@
-window.ATHR_THUMBS={};
