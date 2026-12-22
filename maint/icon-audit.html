@@ -36,14 +36,14 @@ function render(){st.textContent="تم "+done+" من "+total+" (عرض "+W+"px"+
  var tot={ui:0,ct:0,ot:0,img:0,rep:0};res.forEach(function(r){tot.ui+=r.ui;tot.ct+=r.ct;tot.ot+=r.ot;tot.img+=r.img;tot.rep+=r.rep});
  out.textContent="TOTAL ui="+tot.ui+" content="+tot.ct+" other-threads="+tot.ot+" smallimg="+tot.img+" replaced="+tot.rep+"\n\nUI EMOJI: "+agg(AGG.ui)+"\n\nCONTENT EMOJI: "+agg(AGG.content)+"\n\nOTHER (nav/footer/assistant): "+agg(AGG.other)+"\n\nSMALL IMGS (non-identity): "+agg(AGG.img)+"\n\nPAGES:\n"+
  res.filter(function(r){return r.ui||r.img||r.err||DET}).sort(function(a,b){return b.ui-a.ui}).map(function(r){return pad(r.u,32)+" ui="+pad(r.ui,3)+" ct="+pad(r.ct,3)+" img="+pad(r.img,3)+" rep="+pad(r.rep,3)+" err="+r.err+(r.list.length?"\n   "+r.list.slice(0,40).join("\n   "):"")}).join("\n")}
-function next(slot){var pg=queue.shift();if(!pg)return;var f=document.createElement("iframe");f.width=W;f.height=H;f._err=0;f.inert=true;var t0=Date.now(),inj=0,fin=0;
+function next(slot){var pg=queue.shift();if(!pg)return;var f=document.createElement("iframe");f.width=W;f.height=H;f._err=0;f.inert=true;var t0=Date.now(),inj=0,fin=0,d0=null;
  function finish(){if(fin)return;fin=1;clearInterval(iv);res.push(measure(f,pg));done++;render();f.remove();next(slot)}
  var iv=setInterval(function(){var d;try{d=f.contentDocument}catch(e){return finish()}
-  if(d&&d.body&&d.readyState!=="loading"&&d.URL.indexOf("zaudit=1")>=0){if(!inj){inj=t0=Date.now();try{f.contentWindow.addEventListener("error",function(){f._err++})}catch(e){}
+  if(d&&d!==d0&&d.body&&d.readyState!=="loading"&&d.URL!=="about:blank"){if(!inj){inj=t0=Date.now();try{f.contentWindow.addEventListener("error",function(){f._err++})}catch(e){}
     if(APPLY){var s=d.createElement("script");s.src="../js/zicons.js?v="+Date.now();d.head.appendChild(s)}}
    if(Date.now()-inj>WAIT&&(!APPLY||f.contentWindow.ZI))finish()}
   if(Date.now()-t0>WAIT+15000)finish()},300);
- f.src="../"+pg.url+(pg.url.indexOf("?")<0?"?":"&")+"zaudit=1";slot.appendChild(f)}
+ slot.appendChild(f);try{d0=f.contentDocument}catch(e){}f.src="../"+pg.url+(pg.url.indexOf("?")<0?"?":"&")+"zaudit=1"}
 fetch("pages.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(list){
  queue=list.filter(function(p){return !SKIP.test(p.path)&&(!F||p.path.indexOf(F)>=0)});total=queue.length;render();
  var fr=document.getElementById("frames");for(var i=0;i<PAR;i++){var s=document.createElement("div");fr.appendChild(s);next(s)}});

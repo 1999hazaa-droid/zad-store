@@ -38,7 +38,7 @@ h2{font-size:17px;margin:14px 0 6px}.note{color:var(--m);font-size:13px;margin:0
 <section id="pg" class="on">
  <p class="note">اختر الصفحة وحجم الشاشة، ثم بدّل بين «قبل» و«بعد». «بعد» هي نفس الصفحة الحية مع الرسومات الجديدة مطبّقة عليها هنا فقط.</p>
  <div class="bar">
-  <select id="page" aria-label="الصفحة"></select>
+  <select id="page" aria-label="الصفحة"></select> <button type="button" id="allp">كل صفحات الموقع</button>
  </div>
  <div class="bar" role="group" aria-label="حجم الشاشة">
   <button data-w="360" class="on">جوال 360</button><button data-w="768">تابلت 768</button><button data-w="1280">حاسوب 1280</button>
@@ -76,13 +76,14 @@ var MAIN=[["","الرئيسية"],["free/","الألعاب المجانية"],["
 var sel=document.getElementById("page");
 function opt(u,t){var o=document.createElement("option");o.value=u;o.textContent=t+" ("+(u||"/")+")";sel.appendChild(o)}
 MAIN.forEach(function(x){opt(x[0],x[1])});
-fetch("pages.json").then(function(r){return r.json()}).then(function(L){var g=document.createElement("optgroup");g.label="كل الصفحات";
- L.forEach(function(p){if(/^(maint\/|manage\/|admin|upload|learn\/admin)/.test(p.path))return;var o=document.createElement("option");o.value=p.url;o.textContent=p.title+" ("+(p.url||"/")+")";g.appendChild(o)});sel.appendChild(g)});
+function allPages(){if(sel.querySelector("optgroup"))return;fetch("pages.json").then(function(r){return r.json()}).then(function(L){var g=document.createElement("optgroup");g.label="كل الصفحات";
+ L.forEach(function(p){if(/^(maint\/|manage\/|admin|upload|learn\/admin)/.test(p.path))return;var o=document.createElement("option");o.value=p.url;o.textContent=p.title+" ("+(p.url||"/")+")";g.appendChild(o)});sel.appendChild(g)})}
+document.getElementById("allp").onclick=function(){allPages();this.remove()};
 var fr=document.getElementById("fr"),fw=document.getElementById("fw"),stat=document.getElementById("stat");
 function fit(){var avail=fw.clientWidth-16,s=Math.min(1,avail/W);fr.style.width=W+"px";fr.style.height=Math.round(Math.max(560,innerHeight*1.1)/s)+"px";fr.style.transform="scale("+s+")";fw.style.height=Math.round(Math.max(560,innerHeight*1.1)+16)+"px"}
-function load(){stat.textContent="يتم التحميل…";fit();fr.src=B+sel.value+(sel.value.indexOf("?")<0?"?":"&")+"zprev="+Date.now();inject()}
+var d0;function load(){stat.textContent="يتم التحميل…";fit();try{d0=fr.contentDocument}catch(e){d0=null}fr.src=B+sel.value+(sel.value.indexOf("?")<0?"?":"&")+"zprev="+Date.now();inject()}
 var tmr;function inject(){clearInterval(tmr);var t0=Date.now();tmr=setInterval(function(){var d;try{d=fr.contentDocument}catch(e){clearInterval(tmr);stat.textContent="تعذّر تطبيق المعاينة على هذه الصفحة.";return}
- if(!d||!d.body||d.readyState==="loading"||d.URL==="about:blank"||d.URL.indexOf("zprev=")<0){if(Date.now()-t0>20000)clearInterval(tmr);return}clearInterval(tmr);
+ if(!d||d===d0||!d.body||d.readyState==="loading"||d.URL==="about:blank"){if(Date.now()-t0>20000)clearInterval(tmr);return}clearInterval(tmr);
  if(V==="after"){if(!d.getElementById("zi-prev")){var s=d.createElement("script");s.id="zi-prev";s.src=B+"js/zicons.js?v=5";d.head.appendChild(s)}
   setTimeout(function rep(){var w=fr.contentWindow;if(!w||!w.ZI){return setTimeout(rep,400)}var n=w.ZI.stat.done,miss=Object.keys(w.ZI.stat.miss);stat.textContent="بعد: استُبدل "+n+" رمزًا برسومات زاد."+(miss.length?" بلا رسمة معتمدة: "+miss.join(" "):"");setTimeout(rep,2500)},600)}
  else stat.textContent="قبل: الصفحة كما هي الآن على الموقع."},300)}
