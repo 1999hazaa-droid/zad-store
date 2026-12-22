@@ -65,7 +65,8 @@
     "🔊": "sound", "🔉": "sound", "🔈": "sound", "🎧": "sound", "🗣": "sound", "📢": "sound", "📣": "sound", "🦉": "owl",
     "➕": "plus", "➖": "minus", "❓": "question", "❔": "question", "❗": "exclaim", "⚠": "exclaim", "ℹ": "info", "🔗": "link",
     "🖨": "printer", "💾": "save", "🗑": "trash", "🔄": "refresh", "🔃": "refresh", "🔁": "repeat", "⬇": "down", "📥": "inbox", "⬆": "up",
-    "👤": "person", "🔤": "letters", "🔠": "abcen", "🔡": "abcen", "✅": "check", "❌": "cross", "✖": "cross", "🏫": "board"
+    "👤": "person", "🔤": "letters", "🔠": "abcen", "🔡": "abcen", "✅": "check", "❌": "cross", "✖": "cross", "🏫": "board",
+    "🆕": "sparkle", "📍": "map", "🏪": "cart", "👥": "person", "🛡": "lock", "🧾": "notebook", "📜": "notebook", "🕘": "clock"
   };
 
   /* أقسام لها رسمة خاصة (مربعات أقسام المتجر). المفتاح sec:<id> في لوحة التحكم يغيّر رسمتها. */

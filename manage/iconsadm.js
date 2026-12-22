@@ -34,7 +34,7 @@ function loadData() {
   if (window.ZI_DATA) return Promise.resolve(window.ZI_DATA);
   /* إن كانت الرسومات الموحّدة تعمل في اللوحة نفسها فالبيانات جاهزة */
   if (window.ZI && window.ZI.ready) { const L = {}; Object.keys(window.ZI.LIB).forEach((k) => { if (k.indexOf("cp:") !== 0) L[k] = window.ZI.LIB[k]; }); return Promise.resolve(window.ZI_DATA = { LIB: L, MAP: window.ZI.MAP, SEC: window.ZI.SEC.map((x) => [x[0], x[2], x[3]]), BASE: window.ZI.BASE }); }
-  return new Promise((res, rej) => { window.ZI_DATA_ONLY = 1; const s = document.createElement("script"); s.src = "../js/zicons.js?v=8"; s.onload = () => { window.ZI_DATA_ONLY = 0; window.ZI_DATA ? res(window.ZI_DATA) : rej(new Error("zicons")); }; s.onerror = rej; document.head.appendChild(s); });
+  return new Promise((res, rej) => { window.ZI_DATA_ONLY = 1; const s = document.createElement("script"); s.src = "../js/zicons.js?v=9"; s.onload = () => { window.ZI_DATA_ONLY = 0; window.ZI_DATA ? res(window.ZI_DATA) : rej(new Error("zicons")); }; s.onerror = rej; document.head.appendChild(s); });
 }
 /* كل خانة: [المعرّف، الرمز أو اسم القسم، المفتاح الافتراضي، الوصف] */
 function slots() {
