@@ -25,14 +25,28 @@
     ["learn/", "star.svg", "تعلّم", /^learn\//]
   ];
 
-  function tabBar() {
-    if (D.querySelector(".ztab")) return;
-    var hit = -1;
-    TABS.forEach(function (t, i) { if (hit < 0 && t[3].test(REL)) hit = i; });
-    var n = el("nav", { "class": "ztab", id: "zshell-tab", "aria-label": "التنقل السفلي" });
-    n.innerHTML = TABS.map(function (t, i) {
+  function tabLinks(hit) {
+    return TABS.map(function (t, i) {
       return '<a href="' + BASE + t[0] + '"' + (i === hit ? ' class="on" aria-current="page"' : "") + '><b><img src="' + BASE + "images/ill/" + t[1] + '" alt="" width="26" height="26"></b>' + t[2] + "</a>";
     }).join("");
+  }
+
+  /* الشريط السفلي: نبنيه إن لم يكن في الصفحة. وإن كان مكتوبًا في الصفحة نفسها نتركه كما هو إذا كان بالأقسام الستة
+     ورسوماتها، وإلا (نسخ قديمة بالرموز أو بأقسام ناقصة) نستبدل محتواه بالأقسام الستة نفسها وروابطها. */
+  function tabBar() {
+    var hit = -1;
+    TABS.forEach(function (t, i) { if (hit < 0 && t[3].test(REL)) hit = i; });
+    var n = D.querySelector(".ztab");
+    if (n) {
+      var a = n.querySelectorAll("a"), ok = a.length === TABS.length;
+      for (var i = 0; ok && i < a.length; i++) if (!a[i].querySelector("img") || a[i].textContent.trim() !== TABS[i][2]) ok = false;
+      if (!ok) n.innerHTML = tabLinks(hit);
+      else if (hit >= 0 && !n.querySelector("a.on,a[aria-current=page]")) { a[hit].classList.add("on"); a[hit].setAttribute("aria-current", "page"); }
+      if (!n.getAttribute("aria-label")) n.setAttribute("aria-label", "التنقل السفلي");
+      return;
+    }
+    n = el("nav", { "class": "ztab", id: "zshell-tab", "aria-label": "التنقل السفلي" });
+    n.innerHTML = tabLinks(hit);
     D.body.appendChild(n);
   }
 
