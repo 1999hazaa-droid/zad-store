@@ -140,7 +140,7 @@
     walk(D.body); swapImgs(D.body);
     var q = 0, mo = new MutationObserver(function () {
       if (q) return; q = 1;
-      requestAnimationFrame(function () { q = 0; mo.disconnect(); walk(D.body); swapImgs(D.body); mo.observe(D.body, { childList: true, subtree: true, characterData: true }); });
+      setTimeout(function () { q = 0; mo.disconnect(); walk(D.body); swapImgs(D.body); mo.observe(D.body, { childList: true, subtree: true, characterData: true }); }, 30);
     });
     mo.observe(D.body, { childList: true, subtree: true, characterData: true });
   }
