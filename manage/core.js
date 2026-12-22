@@ -157,6 +157,7 @@ const NAV = [
   ] },
   { k: "site", t: "الموقع والتصميم", items: [
     ["siteadm", "layout", "الصفحة الرئيسية والتصميم", "العناوين والأقسام والهوية مع معاينة ونسخ سابقة"],
+    ["iconsadm", "spark", "مكتبة الرسومات", "الرسومات ثلاثية الأبعاد المعتمدة وربطها بالرموز والأقسام مع معاينة"],
     ["noticesadm", "bell", "الإعلانات والتنبيهات"], ["searchadm", "search", "البحث في المكتبة"],
     ["savedadm", "layers", "محتواي المحفوظ"], ["recentadm", "clock", "تابع من حيث توقفت"]
   ] },
@@ -175,7 +176,7 @@ const NAV = [
   { k: "acct", t: "الحساب", items: [["account", "user", "حسابي"]] }
 ];
 const NAVI = {}; NAV.forEach((g) => g.items.forEach((it) => { NAVI[it[0]] = { g, it }; }));
-const OWNER_ONLY = new Set(["assist", "accesslog", "services", "settings", "learn", "orders", "cats", "coupons", "customers", "reviews", "usersadm", "logadm", "backupadm", "siteadm", "taxadm"]);
+const OWNER_ONLY = new Set(["iconsadm", "assist", "accesslog", "services", "settings", "learn", "orders", "cats", "coupons", "customers", "reviews", "usersadm", "logadm", "backupadm", "siteadm", "taxadm"]);
 const allowed = (k) => (OWNER_ONLY.has(k) ? isOwner() : canView(k)) && (VIEWS[k] || SUB[k]);
 const navHTML = (q = "") => {
   const qq = q.trim();
