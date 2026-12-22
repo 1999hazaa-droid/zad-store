@@ -453,9 +453,10 @@
 .zfo-b b{font-size:16px;font-weight:800;color:#fff;line-height:1.35}
 .zfo-b small{font-size:12.5px;font-weight:600;color:#FFD34D;line-height:1.4}
 .zfo-n{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 4px;max-width:560px}
-.zfo-n a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:999px;color:#fff;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap;transition:background .15s,color .15s}
-.zfo-n a:hover{background:#ffffff1a;color:#FFD34D}
-.zfo-n a[aria-current]{color:#FFD34D}
+/* :root يرفع الأولوية فوق قواعد .zsf a القديمة */
+:root .zfo .zfo-n a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:999px;color:#fff;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap;transition:background .15s,color .15s}
+:root .zfo .zfo-n a:hover{background:#ffffff1a;color:#FFD34D}
+:root .zfo .zfo-n a[aria-current]{color:#FFD34D}
 .zfo a:focus-visible{outline:2.5px solid #FFD34D;outline-offset:2px}
 .zfo-x{margin:0;width:100%;padding-top:10px;border-top:1px solid #ffffff26;font-size:12px;color:#CFC2FA;opacity:1}
 @media(min-width:768px){
@@ -463,4 +464,10 @@
   .zfo-b{justify-self:start}
   .zfo-n{justify-content:flex-end;max-width:none}
   .zfo-x{grid-column:1/-1;text-align:center}
+}
+@media(max-width:520px){.zfo-n{display:grid;grid-template-columns:repeat(3,auto);justify-content:center}}
+/* الجوال مع الشريط السفلي: لون التذييل يمتد تحت الشريط بدل شريط بنفسجي/أبيض فارغ */
+@media(max-width:720px){
+  :root[data-zf=z] body:has(.ztab) .zsf:has(>.zfo){padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important;margin-bottom:calc(-84px - env(safe-area-inset-bottom,0px))}
+  :root[data-zf=s][data-zx] body:not(.has-buybar):has(.ztab) #footer.footer:has(>.zfo){padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))!important;margin-bottom:calc(-62px - env(safe-area-inset-bottom,0px))}
 }
