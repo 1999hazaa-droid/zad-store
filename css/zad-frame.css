@@ -466,10 +466,9 @@
   .zfo-x{grid-column:1/-1;text-align:center}
 }
 @media(max-width:520px){.zfo-n{display:grid;grid-template-columns:repeat(3,auto);justify-content:center}}
-/* الجوال مع الشريط السفلي: لون التذييل يمتد تحت الشريط بدل شريط بنفسجي/أبيض فارغ */
+/* التذييل آخر الصفحة: مسافة أسفل الصفحة تنتقل من body إلى التذييل نفسه، فلا يظهر شريط ملوّن تحته */
+:root[data-zf][data-zx] body:has(.zfo){padding-bottom:0}
 @media(max-width:720px){
-  :root[data-zf=z] body:has(.ztab) .zsf:has(>.zfo){padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important;margin-bottom:calc(-84px - env(safe-area-inset-bottom,0px))}
-  :root[data-zf=s][data-zx] body:not(.has-buybar):has(.ztab) #footer.footer:has(>.zfo){padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))!important;margin-bottom:calc(-62px - env(safe-area-inset-bottom,0px))}
+  :root[data-zf=z] body:has(.ztab) .zsf:has(>.zfo){padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+  :root[data-zf=s][data-zx] body:not(.has-buybar):has(.ztab) #footer.footer:has(>.zfo){padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))!important}
 }
-/* الحاسوب والتابلت: الشريط السفلي مخفي، فلا مسافة بنفسجية تحت التذييل */
-@media(min-width:721px){:root[data-zf=z] body:has(.ztab):has(.zsf>.zfo){padding-bottom:0}}
