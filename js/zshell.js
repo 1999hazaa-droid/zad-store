@@ -40,7 +40,11 @@
     if (n) {
       var a = n.querySelectorAll("a"), ok = a.length === TABS.length;
       for (var i = 0; ok && i < a.length; i++) if (!a[i].querySelector("img") || a[i].textContent.trim() !== TABS[i][2]) ok = false;
-      if (!ok) n.innerHTML = tabLinks(hit);
+      if (!ok) {
+        var was = n.querySelector("a.on,a[aria-current=page]"), wl = was ? was.textContent.trim() : "";
+        TABS.forEach(function (t, j) { if (t[2] === wl) hit = j; });
+        n.innerHTML = tabLinks(hit);
+      }
       else if (hit >= 0 && !n.querySelector("a.on,a[aria-current=page]")) { a[hit].classList.add("on"); a[hit].setAttribute("aria-current", "page"); }
       if (!n.getAttribute("aria-label")) n.setAttribute("aria-label", "التنقل السفلي");
       return;
