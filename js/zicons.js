@@ -58,7 +58,7 @@
     "🏝": "island", "🌴": "island", "💻": "laptop", "🖥": "laptop", "🔒": "lock", "🔐": "lock", "🗺": "map", "🧭": "map",
     "🔬": "microscope", "🧪": "microscope", "⚗": "microscope", "🎵": "music", "🎶": "music", "🎼": "music",
     "1⃣": "n1", "2⃣": "n2", "3⃣": "n3", "4⃣": "n4", "🔢": "numbers", "🔟": "n10", "🎨": "palette", "✍": "pen", "🖊": "pen", "🖋": "pen",
-    "✏": "pencil", "✎": "pencil", "🖍": "pencils", "🧩": "puzzle", "🚀": "rocket", "📏": "ruler", "📐": "ruler", "✂": "scissors",
+    "✏": "pencil", "✎": "pencil", "🖍": "pencils", "🧽": "eraser", "🧩": "puzzle", "🚀": "rocket", "📏": "ruler", "📐": "ruler", "✂": "scissors",
     "🔍": "search", "🔎": "search", "😊": "smile", "🙂": "smile", "😀": "smile", "😃": "smile", "😄": "smile",
     "✨": "sparkle", "💫": "sparkle", "🌱": "sprout", "🌿": "sprout", "📱": "tablet", "📲": "tablet", "🧸": "teddy",
     "🛠": "tools", "🔧": "tools", "🔨": "tools", "⚙": "tools", "🌳": "tree", "🌲": "tree", "🏆": "trophy", "🏅": "trophy", "🥇": "trophy", "🎖": "trophy",

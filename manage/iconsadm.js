@@ -32,7 +32,7 @@ const src = (k) => LIB[k] ? "../" + LIB[k].path : "";
 const nm = (k) => (LIB[k] && LIB[k].name) || k;
 function loadData() {
   if (window.ZI_DATA) return Promise.resolve(window.ZI_DATA);
-  return new Promise((res, rej) => { window.ZI_DATA_ONLY = 1; const s = document.createElement("script"); s.src = "../js/zicons.js?v=7"; s.onload = () => { window.ZI_DATA_ONLY = 0; window.ZI_DATA ? res(window.ZI_DATA) : rej(new Error("zicons")); }; s.onerror = rej; document.head.appendChild(s); });
+  return new Promise((res, rej) => { window.ZI_DATA_ONLY = 1; const s = document.createElement("script"); s.src = "../js/zicons.js?v=8"; s.onload = () => { window.ZI_DATA_ONLY = 0; window.ZI_DATA ? res(window.ZI_DATA) : rej(new Error("zicons")); }; s.onerror = rej; document.head.appendChild(s); });
 }
 /* كل خانة: [المعرّف، الرمز أو اسم القسم، المفتاح الافتراضي، الوصف] */
 function slots() {
