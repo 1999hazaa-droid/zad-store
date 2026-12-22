@@ -39,7 +39,7 @@ function render(){st.textContent="تم "+done+" من "+total+" (عرض "+W+"px"+
 function next(slot){var pg=queue.shift();if(!pg)return;var f=document.createElement("iframe");f.width=W;f.height=H;f._err=0;f.inert=true;var t0=Date.now(),inj=0,fin=0,d0=null;
  function finish(){if(fin)return;fin=1;clearInterval(iv);res.push(measure(f,pg));done++;render();f.remove();next(slot)}
  var iv=setInterval(function(){var d;try{d=f.contentDocument}catch(e){return finish()}
-  if(d&&d!==d0&&d.body&&d.readyState!=="loading"&&d.URL!=="about:blank"){if(!inj){inj=t0=Date.now();try{f.contentWindow.addEventListener("error",function(){f._err++})}catch(e){}
+  var have="";try{have=decodeURI(d.location.pathname)}catch(e){}if(d&&d.body&&have===decodeURI(new URL("../"+pg.url.split("?")[0],location.href).pathname)){if(!inj){inj=t0=Date.now();try{f.contentWindow.addEventListener("error",function(){f._err++})}catch(e){}
     if(APPLY){var s=d.createElement("script");s.src="../js/zicons.js?v="+Date.now();d.head.appendChild(s)}}
    if(Date.now()-inj>WAIT&&(!APPLY||f.contentWindow.ZI))finish()}
   if(Date.now()-t0>WAIT+15000)finish()},300);
