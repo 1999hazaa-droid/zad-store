@@ -43,7 +43,7 @@
     up: ["images/zad/up.svg", "رفع"], person: ["images/zad/person.svg", "الحساب"], letters: ["images/zad/letters.svg", "حروف"],
     abc: ["images/zad/abc.svg", "حروف"], check: ["images/zad/check.svg", "صحيح"], cross: ["images/zad/cross.svg", "خطأ"],
     inbox: ["images/zad/inbox.svg", "الوارد"], glowstar: ["images/zad/glowstar.svg", "مميّز"], times: ["images/zad/times.svg", "ضرب"],
-    divide: ["images/zad/divide.svg", "قسمة"]
+    divide: ["images/zad/divide.svg", "قسمة"], n10: ["images/zad/n10.svg", "١٠"]
   };
 
   /* الرمز ← المفتاح. مفاتيح بلا محدد التنويع (FE0F). */
@@ -57,7 +57,7 @@
     "🌍": "globe", "🌎": "globe", "🌏": "globe", "🌐": "globe", "❤": "heart", "💛": "heart", "💜": "heart", "💙": "heart", "🧡": "heart", "💚": "heart",
     "🏝": "island", "🌴": "island", "💻": "laptop", "🖥": "laptop", "🔒": "lock", "🔐": "lock", "🗺": "map", "🧭": "map",
     "🔬": "microscope", "🧪": "microscope", "⚗": "microscope", "🎵": "music", "🎶": "music", "🎼": "music",
-    "1⃣": "n1", "2⃣": "n2", "3⃣": "n3", "4⃣": "n4", "🔢": "numbers", "🎨": "palette", "✍": "pen", "🖊": "pen", "🖋": "pen",
+    "1⃣": "n1", "2⃣": "n2", "3⃣": "n3", "4⃣": "n4", "🔢": "numbers", "🔟": "n10", "🎨": "palette", "✍": "pen", "🖊": "pen", "🖋": "pen",
     "✏": "pencil", "✎": "pencil", "🖍": "pencils", "🧩": "puzzle", "🚀": "rocket", "📏": "ruler", "📐": "ruler", "✂": "scissors",
     "🔍": "search", "🔎": "search", "😊": "smile", "🙂": "smile", "😀": "smile", "😃": "smile", "😄": "smile",
     "✨": "sparkle", "💫": "sparkle", "🌱": "sprout", "🌿": "sprout", "📱": "tablet", "📲": "tablet", "🧸": "teddy",
