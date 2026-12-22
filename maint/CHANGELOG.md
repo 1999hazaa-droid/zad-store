@@ -70,3 +70,7 @@
 ## 2026-12-22 — معاينة: إصلاح تداخل «ألعاب مقترحة لك»
 - games/suggest.css يظهر فقط مع games/?zsg=1 (الزوار بلا تغيير). offline.json أعيد بناؤه.
 - نسخة احتياطية: backup/2026-12-22-before-suggest-cards.
+
+## 2026-12-22 — نشر: بطاقات «ألعاب مقترحة لك» الصغيرة
+- بطلب Hazaa («انشره»): games/suggest.css?v=3 مرتبط للجميع (عمودان، عمود تحت 340px، ثلاثة من 700px، بدون سطر الوصف).
+- التراجع: احذف رابط suggest.css من games/index.html. نسخة احتياطية: backup/2026-12-22-before-suggest-publish.
