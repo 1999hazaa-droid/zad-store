@@ -244,7 +244,7 @@ function loadPdfjs() {
 /* يقرأ ملف PDF من الجهاز ويحوّل أول (max) صفحات إلى صور للمعاينة */
 async function pdfPages(file, max, onStep) {
   const lib = await loadPdfjs();
-  const doc = await lib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+  const doc = await lib.getDocument({ data: new Uint8Array(await file.arrayBuffer()), isEvalSupported: false }).promise;
   const n = Math.min(doc.numPages, max), out = [];
   for (let i = 1; i <= n; i++) {
     onStep && onStep(i, n);
