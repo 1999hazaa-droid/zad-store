@@ -32,6 +32,8 @@ const src = (k) => LIB[k] ? "../" + LIB[k].path : "";
 const nm = (k) => (LIB[k] && LIB[k].name) || k;
 function loadData() {
   if (window.ZI_DATA) return Promise.resolve(window.ZI_DATA);
+  /* إن كانت الرسومات الموحّدة تعمل في اللوحة نفسها فالبيانات جاهزة */
+  if (window.ZI && window.ZI.ready) { const L = {}; Object.keys(window.ZI.LIB).forEach((k) => { if (k.indexOf("cp:") !== 0) L[k] = window.ZI.LIB[k]; }); return Promise.resolve(window.ZI_DATA = { LIB: L, MAP: window.ZI.MAP, SEC: window.ZI.SEC.map((x) => [x[0], x[2], x[3]]), BASE: window.ZI.BASE }); }
   return new Promise((res, rej) => { window.ZI_DATA_ONLY = 1; const s = document.createElement("script"); s.src = "../js/zicons.js?v=8"; s.onload = () => { window.ZI_DATA_ONLY = 0; window.ZI_DATA ? res(window.ZI_DATA) : rej(new Error("zicons")); }; s.onerror = rej; document.head.appendChild(s); });
 }
 /* كل خانة: [المعرّف، الرمز أو اسم القسم، المفتاح الافتراضي، الوصف] */
@@ -83,7 +85,7 @@ function listHTML(off) {
   const all = slots().filter((s) => !q || s[1].includes(q) || s[3].includes(q) || nm(cur(s)).includes(q) || nm(s[2]).includes(q));
   if (!all.length) return `<p class="mut">لا نتائج.</p>`;
   const row = (s) => { const k = cur(s), ed = !!OVR.m[s[0]], dis = off.has(k);
-    return `<div class="si"><span class="em" aria-hidden="true">${s[1] ? esc(s[1]) : "▦"}</span><span class="ar" aria-hidden="true">←</span>${dis ? `<span class="em" title="غير معتمدة">${esc(s[1])}</span>` : `<img src="${esc(src(k))}" alt="" width="40" height="40" loading="lazy">`}
+    return `<div class="si"><span class="em" data-zi-skip aria-hidden="true">${s[1] ? esc(s[1]) : "▦"}</span><span class="ar" aria-hidden="true">←</span>${dis ? `<span class="em" data-zi-skip title="غير معتمدة">${esc(s[1])}</span>` : `<img src="${esc(src(k))}" alt="" width="40" height="40" loading="lazy">`}
     <div class="tx"><b>${esc(s[3] || nm(k))}</b><small>${dis ? "الرسمة غير معتمدة، فيبقى الرمز" : esc(nm(k))}${ed ? ` · <span class="tag new">معدّل</span>` : ""}</small></div>
     <button class="btn sm g" data-s="${esc(s[0])}">تغيير</button></div>`; };
   const secs = all.filter((s) => s[0].startsWith("sec:")), ems = all.filter((s) => !s[0].startsWith("sec:"));
@@ -101,7 +103,7 @@ function pickSheet(m, s) {
   if (!s) return;
   const was = cur(s), ed = !!OVR.m[s[0]];
   let sel = was;
-  const sh = sheet(`<div class="ip"><h2>${s[1] ? `رسمة الرمز ${esc(s[1])}` : esc(s[3])}</h2>
+  const sh = sheet(`<div class="ip"><h2 data-zi-skip>${s[1] ? `رسمة الرمز ${esc(s[1])}` : esc(s[3])}</h2>
     <p class="mut" style="margin:0 0 6px;font-size:13px">الحالية: ${esc(nm(was))}${ed ? ` (الأصل: ${esc(nm(s[2]))})` : ""}. اختر رسمة معتمدة ثم عاين قبل الاعتماد.</p>
     <div class="grid" role="listbox" aria-label="الرسومات المعتمدة">${ROWS.filter((x) => x.approved).map((x) => `<button type="button" role="option" data-k="${esc(x.key)}" class="${x.key === sel ? "on" : ""}" aria-selected="${x.key === sel}"><img src="${esc(src(x.key))}" alt="" width="40" height="40" loading="lazy">${esc(x.name)}</button>`).join("")}</div>
     <div class="pv" id="ip-pv"></div>
@@ -117,7 +119,7 @@ function pickSheet(m, s) {
   $("#ip-x", sh).onclick = done;
   $("#ip-try", sh).onclick = () => {
     try { sessionStorage.setItem("zad-zi-try", JSON.stringify({ m: { ...(OVR.m || {}), [s[0]]: sel }, off: OVR.off || [] })); localStorage.removeItem("zad-zi-ovr"); } catch (e) { /* */ }
-    $("#ip-fr", sh).innerHTML = `<div class="fr"><iframe title="معاينة الصفحة" src="../${$("#ip-pg", sh).value}?zprev=${Date.now()}"></iframe></div><p class="mut" style="font-size:12px">المعاينة لك وحدك ولم يُحفظ شيء بعد. ${s[1] ? `ابحث في الصفحة عن الرمز ${esc(s[1])}.` : ""}</p>`;
+    $("#ip-fr", sh).innerHTML = `<div class="fr"><iframe title="معاينة الصفحة" src="../${$("#ip-pg", sh).value}?zprev=${Date.now()}"></iframe></div><p class="mut" data-zi-skip style="font-size:12px">المعاينة لك وحدك ولم يُحفظ شيء بعد. ${s[1] ? `ابحث في الصفحة عن الرمز ${esc(s[1])}.` : ""}</p>`;
   };
   $("#ip-ok", sh).onclick = async (e) => {
     if (sel === was) { done(); return; }
