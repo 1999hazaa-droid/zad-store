@@ -160,7 +160,7 @@ const NAV = [
     ["noticesadm", "bell", "الإعلانات والتنبيهات"], ["searchadm", "search", "البحث في المكتبة"],
     ["savedadm", "layers", "محتواي المحفوظ"], ["recentadm", "clock", "تابع من حيث توقفت"]
   ] },
-  { k: "assist", t: "المساعد", items: [["assist", "owl", "بومة زاد والمساعد", "حالة المساعد وتعبيرات البومة وخدمة الذكاء الاصطناعي"]] },
+  { k: "assist", t: "المساعد", items: [["assist", "owl", "إدارة مساعد بومة زاد", "الظهور والشخصية والاختصارات والمحادثة والخدمة مع معاينة مباشرة"]] },
   { k: "quality", t: "الجودة والمراجعة", items: [
     ["contentreviewadm", "check", "مراجعة المحتوى"], ["qualityadm", "check", "مركز جودة المحتوى"], ["libreviewadm", "check", "مراجعة المكتبة"],
     ["libtestadm", "check", "الاختبار النهائي للمكتبة"], ["versionsadm", "check", "تحديث المحتوى"], ["sourcesadm", "check", "المصادر والمراجع"],

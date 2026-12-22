@@ -279,7 +279,7 @@
 
   /* معنى كلمة من معجم زاد المصوّر فقط */
   async function meaningReply(word, cid) {
-    if (!word) return { mood: "explaining", text: "اكتب الكلمة التي تريد معناها، مثل: ما معنى سحابة؟" };
+    if (!word) return { mood: "explaining", text: "اكتب الكلمة التي تريد معناها، مثل: ما معنى قمر؟" };
     await loadDict();
     if (!DICT.list) return { mood: "apology", text: "تعذّر فتح معجم زاد الآن. تأكد من الإنترنت ثم جرّب مرة أخرى.", links: ["dict"] };
     var w = Z.norm(word).replace(/^(?:كلمه\s+)/, "").split(" ")[0], w2 = w.replace(/^ال/, "");
@@ -324,7 +324,7 @@
     var lv = getLv(), list = O.forLevel(lv || "g2");
     var bySub = { math: "🔢 رياضيات", arabic: "📖 لغة عربية", science: "🔬 علوم", english: "🔤 إنجليزي" };
     var chips = O.shuf(list).slice(0, 6).map(function (c) { return { l: c.t, a: "con", v: c.id }; });
-    return { mood: "explaining", text: "ماذا تحب أن أشرح لك؟ اختر درسًا، أو اكتب سؤالك مثل: «اشرح الكسور» أو «ما معنى سحابة؟»", chips: chips, chips2: Object.keys(bySub).map(function (k) { return { l: bySub[k], a: "lsub", v: k }; }) };
+    return { mood: "explaining", text: "ماذا تحب أن أشرح لك؟ اختر درسًا، أو اكتب سؤالك مثل: «اشرح الكسور» أو «ما معنى قمر؟»", chips: chips, chips2: Object.keys(bySub).map(function (k) { return { l: bySub[k], a: "lsub", v: k }; }) };
   }
   function learnSub(dom) {
     var list = O.forLevel(getLv() || "g2", dom);
@@ -665,7 +665,7 @@
           if (v === "file") return needLv({ a: "s", v: "file" }) || filesReply(lv, null);
           if (v === "learn") return learnMenu();
           if (v === "prac") { r = needLv({ a: "s", v: "prac" }); if (r) return r; return startPractice(O.problem(lv), null); }
-          if (v === "word") { UI.wordMode = true; setTimeout(function () { if (UI.inp) { UI.inp.placeholder = "اكتب الكلمة هنا…"; UI.inp.focus(); } }, 60); return { mood: "explaining", text: "اكتب الكلمة التي تريد معناها، مثل: سحابة. أبحث عنها في معجم زاد المصوّر 📖" }; }
+          if (v === "word") { UI.wordMode = true; setTimeout(function () { if (UI.inp) { UI.inp.placeholder = "اكتب الكلمة هنا…"; UI.inp.focus(); } }, 60); return { mood: "explaining", text: "اكتب الكلمة التي تريد معناها، مثل: قمر. أبحث عنها في معجم زاد المصوّر 📖" }; }
           if (v === "act") return needLv({ a: "s", v: "act" }) || actReply(lv);
           return null;
         case "lv": setLv(v); var nx = UI.pending; UI.pending = null; if (nx) { return Promise.resolve(act2(nx)); } return { mood: "explaining", text: "تمام! اخترت " + LVA[v] + ". ماذا تحب أن نفعل؟", chips: homeChips() };

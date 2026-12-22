@@ -26,7 +26,9 @@
     paths: { ar: "المسارات التعليمية", en: "Learning paths", href: "paths/" },
     grades: { ar: "الصفوف الدراسية", en: "Grades", href: "grades/" },
     help: { ar: "المساعدة والإبلاغ", en: "Help and reporting", href: "help/" },
-    dict: { ar: "المعجم المصوّر", en: "Picture dictionary", href: "dict/" }
+    dict: { ar: "المعجم المصوّر", en: "Picture dictionary", href: "dict/" },
+    learn: { ar: "تعلّم والعب", en: "Learn and play", href: "learn/" },
+    tests: { ar: "الاختبارات", en: "Tests", href: "tests/" }
   };
   var SUBJ = { arabic: ["subject/ar/", "اللغة العربية"], math: ["subject/math/", "الرياضيات"], english: ["subject/en/", "اللغة الإنجليزية"], science: ["subject/sci/", "العلوم"], arts: ["subject/art/", "الفنون والإبداع"], life: ["subject/life/", "المهارات الحياتية"] };
 
@@ -229,7 +231,7 @@
   function rateOk() {
     var now = Date.now();
     RATE.times = RATE.times.filter(function (x) { return now - x < 10 * 60 * 1000; });
-    if (now - RATE.last < 900 || RATE.times.length >= 60) return false;
+    if (now - RATE.last < 900 || RATE.times.length >= (CFG.rate || 60)) return false;
     RATE.last = now; RATE.times.push(now); return true;
   }
 
@@ -277,7 +279,7 @@
 
   /* معنى كلمة من معجم زاد المصوّر فقط */
   async function meaningReply(word, cid) {
-    if (!word) return { mood: "explaining", text: "اكتب الكلمة التي تريد معناها، مثل: ما معنى سحابة؟" };
+    if (!word) return { mood: "explaining", text: "اكتب الكلمة التي تريد معناها، مثل: ما معنى قمر؟" };
     await loadDict();
     if (!DICT.list) return { mood: "apology", text: "تعذّر فتح معجم زاد الآن. تأكد من الإنترنت ثم جرّب مرة أخرى.", links: ["dict"] };
     var w = Z.norm(word).replace(/^(?:كلمه\s+)/, "").split(" ")[0], w2 = w.replace(/^ال/, "");
@@ -322,7 +324,7 @@
     var lv = getLv(), list = O.forLevel(lv || "g2");
     var bySub = { math: "🔢 رياضيات", arabic: "📖 لغة عربية", science: "🔬 علوم", english: "🔤 إنجليزي" };
     var chips = O.shuf(list).slice(0, 6).map(function (c) { return { l: c.t, a: "con", v: c.id }; });
-    return { mood: "explaining", text: "ماذا تحب أن أشرح لك؟ اختر درسًا، أو اكتب سؤالك مثل: «اشرح الكسور» أو «ما معنى سحابة؟»", chips: chips, chips2: Object.keys(bySub).map(function (k) { return { l: bySub[k], a: "lsub", v: k }; }) };
+    return { mood: "explaining", text: "ماذا تحب أن أشرح لك؟ اختر درسًا، أو اكتب سؤالك مثل: «اشرح الكسور» أو «ما معنى قمر؟»", chips: chips, chips2: Object.keys(bySub).map(function (k) { return { l: bySub[k], a: "lsub", v: k }; }) };
   }
   function learnSub(dom) {
     var list = O.forLevel(getLv() || "g2", dom);
@@ -402,14 +404,17 @@
   var ASSET = { fab: OWL + "owl-face.webp", avatar: OWL + "owl-face.webp" };
   var MOODNAME = { welcome: "ترحيب", thinking: "تفكير", explaining: "شرح", learning: "بحث", encouraging: "تشجيع", success: "نجاح", waiting: "انتظار", apology: "اعتذار" };
   var LEVELS = [["سنة إلى سنتين", "a2"], ["3 سنوات", "a3"], ["4 سنوات", "a4"], ["5 سنوات", "a5"], ["6 سنوات", "a6"], ["الصف الأول", "g1"], ["الصف الثاني", "g2"], ["الصف الثالث", "g3"], ["الصف الرابع", "g4"]];
-  var SHORT = {
-    game: { label: "العب لعبة", ico: "game" },
-    file: { label: "ابحث عن ملف", ico: "file" },
-    learn: { label: "اشرح لي", ico: "learn" },
-    prac: { label: "تدرّب معي", ico: "prac" },
-    word: { label: "معنى كلمة", ico: "word" },
-    act: { label: "نشاط اليوم", ico: "act" }
-  };
+  /* الاختصارات تأتي من إعدادات لوحة التحكم (CFG.shortcuts). كل اختصار مربوط بوظيفة حقيقية: game/file/learn/word/prac/act أو سؤال جاهز (ask) أو فتح قسم (link) */
+  var BUILTIN = { game: "ابحث عن لعبة", file: "ابحث عن ملف", learn: "اشرح لي", word: "معنى كلمة", prac: "تدرّب معي", act: "نشاط اليوم" };
+  function scAll() { return CFG.shortcuts; }
+  function scShown() { return CFG.shortcuts.filter(function (s) { return s.on !== false; }).slice(0, CFG.sc_max); }
+  function scById(id) { var r = null; CFG.shortcuts.some(function (s) { if (s.id === id) { r = s; return true; } return false; }); return r; }
+  function runShortcut(sc) {
+    if (!sc) return;
+    if (sc.action === "link") { var n = NAV[sc.link]; if (n) location.href = BASE + n.href; return; }
+    if (sc.action === "ask") return ask(sc.q);
+    return act("s", sc.action, sc.label);
+  }
   var ICO = {
     game: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h10a5 5 0 0 1 4.9 6l-.6 3a2.5 2.5 0 0 1-4.3 1.2L15 15H9l-2 2.2A2.5 2.5 0 0 1 2.7 16l-.6-3A5 5 0 0 1 7 7z"/><path d="M8 10v4M6 12h4"/><circle cx="16" cy="11" r=".6"/><circle cx="18" cy="13" r=".6"/></svg>',
     file: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
@@ -424,6 +429,12 @@
     more: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="5.5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="18.5" r="1.6"/></svg>',
     trash: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"/></svg>',
     plus: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>',
+    search: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>',
+    book: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4.5h10.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10.5"/></svg>',
+    star: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/></svg>',
+    puzzle: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4h3a2 2 0 1 1 4 0h3v5a2 2 0 1 0 0 4v6h-5a2 2 0 1 0-4 0H5v-5a2 2 0 1 1 0-4V4z"/></svg>',
+    music: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>',
+    chat: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z"/></svg>',
     play: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5l11 7-11 7z"/></svg>'
   };
   function css() {
@@ -431,65 +442,61 @@
     var z = D.createElement("style"); z.id = "zas-css";
     var P = "#5B2FCC", PD = "#351078", Y = "#FFD34D", F = "Cairo,system-ui,sans-serif";
     z.textContent =
-      /* زر الفتح العائم: وجه البومة */
-      "html #zas-btn{position:fixed;bottom:calc(var(--zas-b,12px) + env(safe-area-inset-bottom,0px));inset-inline-end:12px;z-index:9996;width:56px!important;height:56px!important;border-radius:50%;border:2px solid " + P + ";background:#fff;padding:3px!important;cursor:pointer;box-shadow:0 4px 14px rgba(53,16,120,.28)!important;-webkit-tap-highlight-color:transparent;transition:transform .18s ease,box-shadow .18s ease}" +
-      "html #zas-btn:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(53,16,120,.34)!important}html #zas-btn img{width:100%;height:100%;display:block;pointer-events:none;object-fit:contain}" +
-      "html #zas-btn .zas-dot{position:absolute;top:-2px;inset-inline-end:-2px;width:14px;height:14px;border-radius:50%;background:" + Y + ";border:2px solid #fff;display:none}html #zas-btn.has-chat .zas-dot{display:block}" +
+      /* زر الفتح العائم: وجه البومة. الموضع (يسار/يمين) والحجم من إعدادات لوحة التحكم */
+      "html #zas-btn{position:fixed;bottom:calc(var(--zas-b,12px) + env(safe-area-inset-bottom,0px));left:12px;right:auto;z-index:9996;width:var(--zas-fab,52px)!important;height:var(--zas-fab,52px)!important;border-radius:50%;border:2px solid " + P + ";background:#fff;padding:3px!important;cursor:pointer;box-shadow:0 4px 12px rgba(53,16,120,.24)!important;-webkit-tap-highlight-color:transparent;transition:transform .18s ease,box-shadow .18s ease}" +
+      "html.zas-r #zas-btn{left:auto;right:12px}html.zas-nofab:not(.zas-has) #zas-btn{display:none}" +
+      "html #zas-btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(53,16,120,.3)!important}html #zas-btn img{width:100%;height:100%;display:block;pointer-events:none;object-fit:contain;border-radius:50%}" +
+      "html #zas-btn .zas-dot{position:absolute;top:-1px;right:-1px;width:13px;height:13px;border-radius:50%;background:" + Y + ";border:2px solid #fff;display:none}html #zas-btn.has-chat .zas-dot{display:block}" +
       "html #zas-btn[aria-expanded=true]{display:none}html:has(body[data-gm=\"1\"]) #zas-btn,html:has(body[data-gm=\"1\"]) #zas-p{display:none}" +
-      /* النافذة */
-      "#zas-p{position:fixed;inset-inline-end:12px;bottom:calc(var(--zas-b,12px) + env(safe-area-inset-bottom,0px));z-index:9998;width:min(390px,calc(100vw - 24px));height:min(620px,calc(var(--zas-vh,100vh) - var(--zas-b,12px) - 84px));display:flex;flex-direction:column;background:#fff;color:#1b1038;border-radius:22px;box-shadow:0 18px 48px rgba(53,16,120,.28),0 2px 6px rgba(53,16,120,.12);overflow:hidden;font:500 15px/1.65 " + F + ";direction:rtl;text-align:right;opacity:1;transform:none;transition:opacity .18s ease,transform .18s ease}" +
-      "#zas-p[hidden]{display:none}#zas-p.zas-in{opacity:0;transform:translateY(12px) scale(.98)}" +
+      "html #zas-btn:focus-visible{outline:3px solid " + Y + "!important;outline-offset:2px!important}" +
+      /* النافذة: صغيرة في زاوية الشاشة على الحاسوب، وعلى الجوال بعرض ~92% وارتفاع أقصى ~68%. ارتفاعها يتبع المحتوى فلا تبقى مساحة فارغة كبيرة */
+      "#zas-p{position:fixed;left:12px;right:auto;bottom:calc(var(--zas-b,12px) + env(safe-area-inset-bottom,0px));z-index:9998;width:min(var(--zas-dw,360px),calc(100vw - 24px));max-height:min(var(--zas-dh,520px),calc(var(--zas-vh,100vh) - var(--zas-b,12px) - 24px));display:flex;flex-direction:column;background:#fff;color:#1b1038;border-radius:18px;box-shadow:0 12px 32px rgba(53,16,120,.22),0 1px 4px rgba(53,16,120,.1);overflow:hidden;font:500 14px/1.6 " + F + ";direction:rtl;text-align:right;opacity:1;transform:none;transition:opacity .16s ease,transform .16s ease}" +
+      "html.zas-r #zas-p{left:auto;right:12px}" +
+      "#zas-p[hidden]{display:none}#zas-p.zas-in{opacity:0;transform:translateY(10px) scale(.98)}" +
       "#zas-p *{box-sizing:border-box}#zas-p button{font-family:" + F + "}" +
-      "#zas-p svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}" +
-      /* الرأس: البومة بحجم واضح وتعبيرها يتغير حسب الموقف */
-      "#zas-h{position:relative;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 8px;background:linear-gradient(135deg," + P + "," + PD + ");color:#fff;flex:none;min-height:76px}" +
-      "#zas-h .zas-owl{width:62px;height:62px;flex:none;background:#fff;border-radius:50%;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.18);overflow:hidden}#zas-h .zas-owl img{width:58px;height:58px;display:block;object-fit:contain;transition:opacity .15s ease}" +
+      "#zas-p svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}" +
+      /* الرأس: صورة صغيرة + الاسم + تصغير وإغلاق فقط */
+      "#zas-h{display:flex;align-items:center;gap:8px;padding:7px 8px 7px 10px;background:linear-gradient(135deg," + P + "," + PD + ");color:#fff;flex:none}" +
+      "#zas-h .zas-owl{width:var(--zas-owl,40px);height:var(--zas-owl,40px);flex:none;background:#fff;border-radius:50%;display:grid;place-items:center;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.16)}#zas-h .zas-owl img{width:92%;height:92%;display:block;object-fit:contain;transition:opacity .15s ease}" +
       "#zas-h .zas-owl img.zas-fade{opacity:.35}" +
-      "#zas-h .zas-tt{flex:1;min-width:0}#zas-h h2{margin:0;font:800 17px/1.3 " + F + ";color:#fff}#zas-h .zas-sub{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font:600 12px/1.5 " + F + ";color:#EFE8FF}" +
-      "#zas-st{display:inline-flex;align-items:center;gap:4px;padding:0 8px;border-radius:999px;background:rgba(255,255,255,.16);font-size:11px;color:#fff}#zas-st[hidden]{display:none}#zas-st i{width:7px;height:7px;border-radius:50%;background:" + Y + "}#zas-st.err i{background:#FF8A80}#zas-st.wait i{background:#D7CCF5}" +
-      "#zas-h .zas-hbs{display:flex;gap:4px;flex:none}#zas-h .zas-hb{width:36px;height:36px;flex:none;display:grid;place-items:center;border:0;border-radius:11px;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;padding:0}#zas-h .zas-hb:hover{background:rgba(255,255,255,.26)}" +
+      "#zas-h .zas-tt{flex:1;min-width:0}#zas-h h2{margin:0;font:800 15px/1.3 " + F + ";color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#zas-h .zas-sub{font:600 11px/1.4 " + F + ";color:#EFE8FF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#zas-h .zas-sub:empty{display:none}" +
+      "#zas-st{display:inline-flex;align-items:center;gap:4px;margin-top:2px;padding:0 7px;border-radius:999px;background:rgba(255,255,255,.18);font:600 10.5px/1.6 " + F + ";color:#fff}#zas-st[hidden],#zas-st.ok,#zas-st:not(.err){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}#zas-st i{width:6px;height:6px;border-radius:50%;background:#FF8A80}" +
+      "#zas-h .zas-hbs{display:flex;gap:4px;flex:none}#zas-h .zas-hb{width:32px;height:32px;flex:none;display:grid;place-items:center;border:0;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;padding:0}#zas-h .zas-hb:hover{background:rgba(255,255,255,.26)}" +
       "#zas-h .zas-hb:focus-visible{outline:3px solid " + Y + "!important;outline-offset:1px!important;box-shadow:none!important}" +
-      /* شريط المستوى */
-      "#zas-lvb{display:flex;align-items:center;gap:6px;padding:6px 12px;background:#F3EEFF;border-bottom:1px solid #E6DCFF;font:700 12.5px/1.4 " + F + ";color:#3b1a8f;flex:none}#zas-lvb[hidden]{display:none}#zas-lvb button{margin-inline-start:auto;min-height:30px;padding:0 10px;border-radius:999px;border:1px solid #CDBDF5;background:#fff;color:#4a22a8;font:700 12px " + F + ";cursor:pointer}" +
-      /* قائمة الخيارات */
-      "#zas-menu{position:absolute;top:62px;inset-inline-end:48px;z-index:3;min-width:180px;background:#fff;color:#1b1038;border-radius:14px;box-shadow:0 10px 28px rgba(53,16,120,.25);padding:6px;border:1px solid #E6DCFF}#zas-menu[hidden]{display:none}" +
-      "#zas-menu button{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:#fff;color:#1b1038;font:700 14px " + F + ";cursor:pointer;text-align:start}#zas-menu button:hover,#zas-menu button:focus-visible{background:#F3EEFF}#zas-menu button[aria-disabled=true]{color:#9a90b8;cursor:not-allowed}" +
-      /* المحادثة */
-      "#zas-log{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12px 12px 10px;display:flex;flex-direction:column;gap:10px;background:#FAF7FF}" +
-      ".zas-m{max-width:88%;padding:9px 13px;border-radius:16px;overflow-wrap:anywhere;font-size:14.5px}.zas-m.u{align-self:flex-end;background:" + P + ";color:#fff;border-end-end-radius:4px}.zas-m.a{background:#fff;color:#1b1038;border:1px solid #E6DCFF;border-end-start-radius:4px;box-shadow:0 1px 2px rgba(53,16,120,.06)}" +
-      ".zas-row{display:flex;align-items:flex-end;gap:8px;align-self:flex-start;max-width:96%}.zas-row .zas-m{max-width:none;flex:1;min-width:0}.zas-row .zas-av{width:30px;height:30px;flex:none;border-radius:50%;background:#fff;border:1px solid #E6DCFF;padding:2px;object-fit:contain}" +
-      ".zas-m b.q{display:block;color:#4a22a8;margin-bottom:2px;font-size:15px}.zas-src{display:block;margin-top:6px;font-size:11px;color:#5d527c}" +
-      ".zas-m p{margin:0}.zm{direction:ltr!important;unicode-bidi:isolate!important;display:inline-block;white-space:nowrap;font-weight:800}.zas-st2{margin:6px 0 0;padding-inline-start:20px}.zas-st2 li{margin:2px 0}" +
-      ".zas-ex{margin-top:7px;padding:7px 10px;border-radius:12px;background:#F3EEFF;color:#2a1260;font-weight:700}.zas-tip{margin-top:7px;padding:7px 10px;border-radius:12px;background:#FFF6D6;color:#5b4300}.zas-tip:before{content:\"💡 \"}" +
-      ".zas-ask{margin-top:8px;font-weight:800;color:#3b1a8f}.zas-nt{display:block;margin-top:6px;font-size:12px;color:#5d527c}" +
-      ".zas-g{margin:8px 0 2px;font-weight:800;font-size:12.5px;color:#4a22a8}.zas-c{display:flex;align-items:center;gap:8px;margin:5px 0;padding:8px 10px;border:1px solid #E0D4FB;border-radius:12px;text-decoration:none;color:#1b1038;background:#F7F3FF;min-height:48px}.zas-c:hover{background:#EEE6FF}.zas-c .ct{flex:1;min-width:0}.zas-c b{display:block;color:#3b1a8f;font-size:13.5px;line-height:1.45}.zas-c span{font-size:11.5px;color:#5d527c}" +
-      ".zas-c .pl{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:0 10px;border-radius:999px;background:" + P + ";color:#fff;font:800 12px " + F + "}.zas-c .pl svg{width:14px;height:14px;fill:#fff;stroke:none}" +
-      ".zas-l{display:inline-flex;align-items:center;margin:6px 0 0 4px;padding:0 12px;min-height:36px;border-radius:999px;border:1.5px solid " + P + ";color:" + P + ";background:#fff;text-decoration:none;font-weight:700;font-size:12.5px}.zas-l:hover{background:#F3EEFF}" +
-      /* شاشة البداية */
-      ".zas-hi p{margin:0;padding:10px 13px;background:#fff;border:1px solid #E6DCFF;border-radius:16px;font:700 14.5px/1.6 " + F + ";color:#1b1038}" +
-      ".zas-sc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}.zas-sc button{display:flex;align-items:center;gap:8px;min-height:50px;padding:7px 10px;border:1px solid #E0D4FB;border-radius:14px;background:#fff;color:#2a1260;font:700 13.5px/1.35 " + F + ";cursor:pointer;text-align:start;box-shadow:0 1px 2px rgba(53,16,120,.06);transition:background .15s,border-color .15s}" +
-      ".zas-sc button:hover{background:#F6F1FF;border-color:" + P + "}.zas-sc .zi{width:32px;height:32px;flex:none;display:grid;place-items:center;border-radius:10px;background:#F1EBFF;color:" + P + "}.zas-sc .zi svg{width:18px;height:18px}.zas-sc button:nth-child(4n+2) .zi,.zas-sc button:nth-child(4n+3) .zi{background:#FFF6D6;color:#9A6A00}" +
-      /* اختيارات سريعة داخل الرد */
-      ".zas-q{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.zas-q button{min-height:38px;padding:0 13px;border-radius:999px;border:1.5px solid " + P + ";background:#fff;color:#4a22a8;font:700 13px " + F + ";cursor:pointer}.zas-q button:hover{background:#F3EEFF}.zas-q button[disabled]{opacity:.5;cursor:default}" +
-      ".zas-q.ans button{min-width:56px;font-size:16px;font-weight:800}.zas-q.sec button{border-color:#D9CCF7;background:#FAF7FF;font-size:12.5px;min-height:34px}" +
-      /* مؤشر التفكير */
-      ".zas-ty{display:inline-flex;gap:4px;align-items:center;height:18px}.zas-ty i{width:7px;height:7px;border-radius:50%;background:#9B84E0;animation:zasb 1s infinite ease-in-out}.zas-ty i:nth-child(2){animation-delay:.15s}.zas-ty i:nth-child(3){animation-delay:.3s}@keyframes zasb{0%,80%,100%{opacity:.35;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}" +
-      /* شريط الاختصارات بعد بدء المحادثة */
-      "#zas-ch{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 12px 0;background:#fff;flex:none}#zas-ch::-webkit-scrollbar{display:none}#zas-ch[hidden]{display:none}#zas-ch button{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 10px;border-radius:999px;border:1px solid #E0D4FB;background:#F7F3FF;color:#4a22a8;font:700 12px " + F + ";cursor:pointer;white-space:nowrap}#zas-ch button svg{width:15px;height:15px}#zas-ch button:hover{border-color:" + P + "}" +
+      /* شريط المستوى (يظهر فقط بعد اختيار العمر أو الصف) */
+      "#zas-lvb{display:flex;align-items:center;gap:6px;padding:3px 10px;background:#F3EEFF;border-bottom:1px solid #EDE5FF;font:700 11.5px/1.5 " + F + ";color:#3b1a8f;flex:none}#zas-lvb[hidden]{display:none}#zas-lvb button{margin-inline-start:auto;min-height:26px;padding:0 9px;border-radius:999px;border:1px solid #CDBDF5;background:#fff;color:#4a22a8;font:700 11px " + F + ";cursor:pointer}" +
+      /* المحادثة: التمرير هنا فقط */
+      "#zas-log{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:10px 10px 8px;display:flex;flex-direction:column;gap:8px;background:#FAF7FF}" +
+      ".zas-m{max-width:88%;padding:7px 11px;border-radius:14px;overflow-wrap:anywhere;font-size:14px}.zas-m.u{align-self:flex-end;background:" + P + ";color:#fff;border-end-end-radius:4px}.zas-m.a{background:#fff;color:#1b1038;border:1px solid #EDE5FF;border-end-start-radius:4px;box-shadow:0 1px 2px rgba(53,16,120,.05)}" +
+      ".zas-row{display:flex;align-items:flex-end;gap:6px;align-self:flex-start;max-width:96%}.zas-row .zas-m{max-width:none;flex:1;min-width:0}.zas-row .zas-av{width:26px;height:26px;flex:none;border-radius:50%;background:#fff;border:1px solid #EDE5FF;padding:2px;object-fit:contain}" +
+      ".zas-m b.q{display:block;color:#4a22a8;margin-bottom:2px;font-size:14.5px}.zas-src{display:block;margin-top:5px;font-size:10.5px;color:#5d527c}" +
+      ".zas-m p{margin:0}.zm{direction:ltr!important;unicode-bidi:isolate!important;display:inline-block;white-space:nowrap;font-weight:800}.zas-st2{margin:5px 0 0;padding-inline-start:18px}.zas-st2 li{margin:2px 0}" +
+      ".zas-ex{margin-top:6px;padding:6px 9px;border-radius:10px;background:#F3EEFF;color:#2a1260;font-weight:700}.zas-tip{margin-top:6px;padding:6px 9px;border-radius:10px;background:#FFF6D6;color:#5b4300}.zas-tip:before{content:\"💡 \"}" +
+      ".zas-ask{margin-top:6px;font-weight:800;color:#3b1a8f}.zas-nt{display:block;margin-top:5px;font-size:11.5px;color:#5d527c}" +
+      ".zas-g{margin:6px 0 2px;font-weight:800;font-size:12px;color:#4a22a8}.zas-c{display:flex;align-items:center;gap:8px;margin:4px 0;padding:6px 9px;border:1px solid #E6DCFF;border-radius:11px;text-decoration:none;color:#1b1038;background:#F8F5FF;min-height:44px}.zas-c:hover{background:#EEE6FF}.zas-c .ct{flex:1;min-width:0}.zas-c b{display:block;color:#3b1a8f;font-size:13px;line-height:1.4}.zas-c span{font-size:11px;color:#5d527c}" +
+      ".zas-c .pl{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:30px;padding:0 9px;border-radius:999px;background:" + P + ";color:#fff;font:800 11.5px " + F + "}.zas-c .pl svg{width:13px;height:13px;fill:#fff;stroke:none}" +
+      ".zas-l{display:inline-flex;align-items:center;margin:5px 0 0 4px;padding:0 11px;min-height:32px;border-radius:999px;border:1.5px solid " + P + ";color:" + P + ";background:#fff;text-decoration:none;font-weight:700;font-size:12px}.zas-l:hover{background:#F3EEFF}" +
+      /* الترحيب والاختصارات: مختصرة */
+      ".zas-hi p{margin:0;padding:8px 11px;background:#fff;border:1px solid #EDE5FF;border-radius:14px;font:700 14px/1.55 " + F + ";color:#1b1038}" +
+      ".zas-sc{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0}.zas-sc button{display:flex;align-items:center;gap:7px;min-height:42px;padding:5px 8px;border:1px solid #E6DCFF;border-radius:12px;background:#fff;color:#2a1260;font:700 13px/1.3 " + F + ";cursor:pointer;text-align:start;transition:background .15s,border-color .15s}" +
+      ".zas-sc button:hover{background:#F6F1FF;border-color:" + P + "}.zas-sc .zi{width:28px;height:28px;flex:none;display:grid;place-items:center;border-radius:9px;background:#F1EBFF;color:" + P + "}.zas-sc .zi svg{width:16px;height:16px}.zas-sc button:nth-child(4n+2) .zi,.zas-sc button:nth-child(4n+3) .zi{background:#FFF6D6;color:#9A6A00}" +
+      ".zas-sc.one{grid-template-columns:1fr}" +
+      ".zas-q{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.zas-q button{min-height:34px;padding:0 11px;border-radius:999px;border:1.5px solid " + P + ";background:#fff;color:#4a22a8;font:700 12.5px " + F + ";cursor:pointer}.zas-q button:hover{background:#F3EEFF}.zas-q button[disabled]{opacity:.5;cursor:default}" +
+      ".zas-q.ans button{min-width:52px;font-size:15px;font-weight:800}.zas-q.sec button{border-color:#D9CCF7;background:#FAF7FF;font-size:12px;min-height:32px}.zas-q.sug{margin-top:2px}.zas-q.sug button{border:1px solid #E6DCFF;background:#fff;font-weight:600}" +
+      ".zas-ty{display:inline-flex;gap:4px;align-items:center;height:16px}.zas-ty i{width:6px;height:6px;border-radius:50%;background:#9B84E0;animation:zasb 1s infinite ease-in-out}.zas-ty i:nth-child(2){animation-delay:.15s}.zas-ty i:nth-child(3){animation-delay:.3s}@keyframes zasb{0%,80%,100%{opacity:.35;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}" +
+      /* شريط الاختصارات بعد بدء المحادثة (سطر واحد قابل للتمرير) */
+      "#zas-ch{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;padding:6px 10px 0;background:#fff;flex:none}#zas-ch::-webkit-scrollbar{display:none}#zas-ch[hidden]{display:none}#zas-ch button{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:30px;padding:0 9px;border-radius:999px;border:1px solid #E6DCFF;background:#F8F5FF;color:#4a22a8;font:700 11.5px " + F + ";cursor:pointer;white-space:nowrap}#zas-ch button svg{width:14px;height:14px}#zas-ch button:hover{border-color:" + P + "}#zas-ch button.clr{color:#6b5f8c;background:#fff}" +
       /* مربع الكتابة */
-      "#zas-f{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#fff;flex:none;border-top:1px solid #F0EAFF}#zas-f input{flex:1;min-width:0;height:48px;border:1.5px solid #D9CCF7;border-radius:14px;padding:0 14px;font:500 16px " + F + ";color:#1b1038;background:#FBF9FF;outline:none}#zas-f input:focus{border-color:" + P + ";background:#fff;box-shadow:0 0 0 3px rgba(91,47,204,.15)}" +
-      "#zas-f input::placeholder{color:#7d72a0}#zas-f button{width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:14px;border:0;background:" + P + ";color:#fff;cursor:pointer;padding:0}#zas-f button svg{width:20px;height:20px;transform:scaleX(-1)}#zas-f button[aria-disabled=true]{background:#CFC3EE;cursor:default}" +
-      "#zas-note{font-size:11px;line-height:1.5;color:#5d527c;padding:0 14px 8px;background:#fff;flex:none}" +
-      /* نافذة التأكيد */
-      "#zas-cf{position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:rgba(27,16,56,.42);padding:16px}#zas-cf[hidden]{display:none}#zas-cf .bx{width:100%;max-width:300px;background:#fff;border-radius:18px;padding:16px;text-align:center;box-shadow:0 12px 32px rgba(0,0,0,.25)}#zas-cf h3{margin:0 0 4px;font:800 16px " + F + ";color:" + PD + "}#zas-cf p{margin:0 0 12px;font-size:13px;color:#4a3f6b}" +
-      "#zas-cf .bt{display:flex;gap:8px}#zas-cf .bt button{flex:1;min-height:44px;border-radius:12px;font:700 14px " + F + ";cursor:pointer}#zas-cf .ok{background:" + P + ";color:#fff;border:0}#zas-cf .no{background:#fff;color:" + P + ";border:1.5px solid " + P + "}" +
-      /* التصغير: يبقى الرأس فقط، والمحادثة محفوظة */
-      "#zas-p.zas-min{height:auto;width:min(300px,calc(100vw - 24px))}#zas-p.zas-min [data-a=menu],#zas-p.zas-min [data-a=new],#zas-p.zas-min .zas-sub>span:first-child,#zas-p.zas-min #zas-menu{display:none}#zas-p.zas-min #zas-log,#zas-p.zas-min #zas-lvb,#zas-p.zas-min #zas-ch,#zas-p.zas-min #zas-f,#zas-p.zas-min #zas-note{display:none}#zas-p.zas-min #zas-h{cursor:pointer;min-height:0}#zas-p.zas-min .zas-owl{width:44px;height:44px}#zas-p.zas-min .zas-owl img{width:40px;height:40px}" +
+      "#zas-f{display:flex;align-items:center;gap:6px;padding:7px 10px 4px;background:#fff;flex:none;border-top:1px solid #F2ECFF}#zas-f input{flex:1;min-width:0;height:40px;border:1.5px solid #DCD0F8;border-radius:12px;padding:0 12px;font:500 16px " + F + ";color:#1b1038;background:#FBF9FF;outline:none}#zas-f input:focus{border-color:" + P + ";background:#fff;box-shadow:0 0 0 3px rgba(91,47,204,.13)}" +
+      "#zas-f input::placeholder{color:#7d72a0}#zas-f button{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:12px;border:0;background:" + P + ";color:#fff;cursor:pointer;padding:0}#zas-f button svg{width:18px;height:18px;transform:scaleX(-1)}#zas-f button[aria-disabled=true]{background:#CFC3EE;cursor:default}" +
+      "#zas-note{font-size:10.5px;line-height:1.45;color:#6b6189;padding:0 12px 7px;background:#fff;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+      /* تأكيد مسح المحادثة */
+      "#zas-cf{position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:rgba(27,16,56,.42);padding:16px}#zas-cf[hidden]{display:none}#zas-cf .bx{width:100%;max-width:280px;background:#fff;border-radius:16px;padding:14px;text-align:center;box-shadow:0 10px 28px rgba(0,0,0,.22)}#zas-cf h3{margin:0 0 4px;font:800 15px " + F + ";color:" + PD + "}#zas-cf p{margin:0 0 10px;font-size:12.5px;color:#4a3f6b}" +
+      "#zas-cf .bt{display:flex;gap:8px}#zas-cf .bt button{flex:1;min-height:40px;border-radius:11px;font:700 13.5px " + F + ";cursor:pointer}#zas-cf .ok{background:" + P + ";color:#fff;border:0}#zas-cf .no{background:#fff;color:" + P + ";border:1.5px solid " + P + "}" +
       ".zas-vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;padding:0}" +
-      /* الجوال: النافذة بعرض الشاشة تقريبًا وفوق الشريط السفلي؛ ومع لوحة المفاتيح ترتفع فوقها */
-      "@media(max-width:560px){#zas-p:not(.zas-min){inset-inline:8px;width:auto;border-radius:20px;height:calc(var(--zas-vh,100vh) - var(--zas-b,12px) - 72px)}#zas-h .zas-owl{width:54px;height:54px}#zas-h .zas-owl img{width:50px;height:50px}#zas-h h2{font-size:16px}}" +
-      "@media(max-width:360px){#zas-h .zas-sub>span:first-child{display:none}}" +
-      "html.zas-kb #zas-p:not(.zas-min){bottom:calc(var(--zas-kb,0px) + 8px);height:calc(var(--zas-vh,100vh) - 16px)}html.zas-kb #zas-h{min-height:0}html.zas-kb #zas-h .zas-owl{width:40px;height:40px}html.zas-kb #zas-h .zas-owl img{width:36px;height:36px}html.zas-kb #zas-ch,html.zas-kb #zas-note{display:none}" +
+      /* الجوال: عرض نسبي في الوسط، وارتفاع أقصى نسبي، فوق شريط التنقل السفلي */
+      "@media(max-width:560px){#zas-p,html.zas-r #zas-p{left:calc((100vw - var(--zas-mw,92vw)) / 2);right:auto;width:var(--zas-mw,92vw);max-height:min(calc(var(--zas-vh,100vh) * var(--zas-mh,.68)),calc(var(--zas-vh,100vh) - var(--zas-b,12px) - 16px))}}" +
+      "html.zas-kb #zas-p{bottom:calc(var(--zas-kb,0px) + 6px);max-height:calc(var(--zas-vh,100vh) - 12px)}html.zas-kb #zas-ch,html.zas-kb #zas-lvb{display:none}" +
       "@media(prefers-reduced-motion:reduce){#zas-p,html #zas-btn,#zas-h .zas-owl img{transition:none}.zas-ty i{animation:none}}@media print{#zas-btn,#zas-p{display:none!important}}";
     (D.head || H).appendChild(z);
   }
@@ -600,6 +607,7 @@
     if (UI.talked) return;
     UI.talked = true;
     var sc = UI.log.querySelector(".zas-sc"); if (sc) sc.remove();
+    var sg = UI.log.querySelector(".zas-q.sug"); if (sg) sg.remove();
     UI.panel.querySelector("#zas-ch").hidden = false;
     UI.btn.classList.add("has-chat");
   }
@@ -609,7 +617,7 @@
     setMood("thinking");
     await startLoad();
     var r;
-    if (S.loadErr || !Z || !O || UI.sim) r = offline();
+    if (!CFG.svc_on || S.loadErr || !Z || !O || UI.sim) r = offline();
     else { try { r = await fn(); } catch (e) { r = { mood: "apology", text: "عذرًا، حدث خطأ صغير عندي. جرّب مرة أخرى أو اختر أحد الاختصارات.", chips: homeChips() }; } }
     var dt = Date.now() - t0; if (dt < 450) await wait(450 - dt);
     if (!r) r = notFound();
@@ -622,7 +630,7 @@
     return r;
   }
   function offline() {
-    return { mood: "apology", text: "عذرًا، لا أستطيع الوصول إلى بيانات زاد الآن، فلا أقدر أن أجيب بدقة. تأكد من الإنترنت ثم حدّث الصفحة، أو جرّب بعد قليل.", links: ["find"], src: "none" };
+    return { mood: "apology", text: CFG.fallback, links: ["find"], src: "none" };
   }
   async function ask(text, shown) {
     text = String(text || "").trim(); if (!text) return;
@@ -657,7 +665,7 @@
           if (v === "file") return needLv({ a: "s", v: "file" }) || filesReply(lv, null);
           if (v === "learn") return learnMenu();
           if (v === "prac") { r = needLv({ a: "s", v: "prac" }); if (r) return r; return startPractice(O.problem(lv), null); }
-          if (v === "word") { UI.wordMode = true; setTimeout(function () { if (UI.inp) { UI.inp.placeholder = "اكتب الكلمة هنا…"; UI.inp.focus(); } }, 60); return { mood: "explaining", text: "اكتب الكلمة التي تريد معناها، مثل: سحابة. أبحث عنها في معجم زاد المصوّر 📖" }; }
+          if (v === "word") { UI.wordMode = true; setTimeout(function () { if (UI.inp) { UI.inp.placeholder = "اكتب الكلمة هنا…"; UI.inp.focus(); } }, 60); return { mood: "explaining", text: "اكتب الكلمة التي تريد معناها، مثل: قمر. أبحث عنها في معجم زاد المصوّر 📖" }; }
           if (v === "act") return needLv({ a: "s", v: "act" }) || actReply(lv);
           return null;
         case "lv": setLv(v); var nx = UI.pending; UI.pending = null; if (nx) { return Promise.resolve(act2(nx)); } return { mood: "explaining", text: "تمام! اخترت " + LVA[v] + ". ماذا تحب أن نفعل؟", chips: homeChips() };
@@ -691,23 +699,34 @@
     var lv = getLv(); b.hidden = !lv;
     if (lv) b.querySelector("span").textContent = "أختار لك ما يناسب: " + LVA[lv];
   }
+  function applyLook() {
+    /* المقاسات والموضع من الإعدادات (القيم محدودة في الخادم وهنا أيضًا) */
+    var z = CFG.size;
+    H.style.setProperty("--zas-dw", z.dw + "px"); H.style.setProperty("--zas-dh", z.dh + "px");
+    H.style.setProperty("--zas-mw", z.mw + "vw"); H.style.setProperty("--zas-mh", String(z.mh / 100));
+    H.style.setProperty("--zas-owl", CFG.owl_px + "px"); H.style.setProperty("--zas-fab", CFG.fab_px + "px");
+    H.classList.toggle("zas-r", CFG.pos === "right");
+    H.classList.toggle("zas-nofab", !CFG.fab);
+  }
   function build() {
     if (UI.btn || !D.body) return;
-    css();
+    css(); applyLook();
     var b = D.createElement("button"); b.type = "button"; b.id = "zas-btn"; b.setAttribute("aria-haspopup", "dialog"); b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", "zas-p"); b.setAttribute("data-zl-skip", ""); b.setAttribute("data-za-skip", "");
     b.innerHTML = '<img src="' + esc(ASSET.fab) + '" alt="" width="48" height="48" decoding="async"><span class="zas-dot" aria-hidden="true"></span>';
-    b.setAttribute("aria-label", "افتح بومة زاد، مساعدك في التعلّم"); b.title = "بومة زاد";
+    b.setAttribute("aria-label", "افتح " + CFG.name + "، مساعدك في التعلّم"); b.title = CFG.name;
     var p = D.createElement("section"); p.id = "zas-p"; p.hidden = true; p.setAttribute("role", "dialog"); p.setAttribute("aria-labelledby", "zas-t"); p.setAttribute("lang", "ar"); p.setAttribute("dir", "rtl"); p.setAttribute("data-zl-skip", ""); p.setAttribute("data-za-skip", "");
     UI.btn = b; UI.panel = p;
     var M = window.ZAS_MOUNT === "body" ? D.body : H; /* صفحة الاختبار تضعه داخل body كي تراه أدوات الفحص */
     M.appendChild(b); M.appendChild(p);
     b.addEventListener("click", function () { open(); });
+    if (UI.wired) return;
+    UI.wired = true;
     D.addEventListener("keydown", function (e) {
-      if (!UI.open) return;
+      if (!UI.open || !UI.panel) return;
+      var p = UI.panel;
       if (e.key === "Escape") {
         e.preventDefault();
         if (!p.querySelector("#zas-cf").hidden) return confirmBox(null);
-        if (UI.menuOpen) return menu(false, true);
         return close(true);
       }
       if (e.key === "Tab" && p.contains(D.activeElement)) {
@@ -717,31 +736,38 @@
         if (e.shiftKey && D.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && D.activeElement === z) { e.preventDefault(); a.focus(); }
       }
     });
-    D.addEventListener("pointerdown", function (e) { if (UI.menuOpen && !e.target.closest("#zas-menu,[data-a=menu]")) menu(false); });
+    /* روابط داخل الصفحات تفتح المساعد: data-zas-open أو href="#owl" (مفيدة إذا أُخفيت الأيقونة العائمة) */
+    D.addEventListener("click", function (e) {
+      var l = e.target.closest && e.target.closest("[data-zas-open],a[href='#owl']"); if (!l) return;
+      e.preventDefault(); open();
+    });
     bottomOffset(); addEventListener("resize", function () { bottomOffset(); vv(); }); try { new MutationObserver(function () { clearTimeout(UI.bt); UI.bt = setTimeout(bottomOffset, 120); }).observe(D.body, { childList: true }); } catch (e) { /* */ } setTimeout(bottomOffset, 800); setTimeout(bottomOffset, 2500);
     if (window.visualViewport) { visualViewport.addEventListener("resize", vv); visualViewport.addEventListener("scroll", vv); }
     vv();
+    if (location.hash === "#owl") setTimeout(open, 300);
+  }
+  function welcomeText() {
+    var w = CFG.welcomes;
+    if (UI.wmsg == null) UI.wmsg = CFG.wrand && w.length > 1 ? w[Math.floor(Math.random() * w.length)] : w[0];
+    return UI.wmsg;
   }
   function welcomeHtml(again) {
-    var lv = getLv();
-    var hi = again ? "بدأنا محادثة جديدة! 🌟 ماذا تحب أن نتعلّم؟" : (CFG.welcome || "أهلًا بك! أنا بومة زاد 🦉 ألعب معك، وأبحث لك عن الملفات، وأشرح لك الدروس خطوة خطوة.");
-    return '<div class="zas-hi"><p>' + esc(hi) + "</p></div>" + shortcutsGrid();
+    var hi = again || welcomeText();
+    var qs = CFG.qs && CFG.qs.length ? '<div class="zas-q sug" role="group" aria-label="أسئلة مقترحة">' + CFG.qs.map(function (q) { return '<button type="button" data-q="' + esc(q) + '">' + esc(q) + "</button>"; }).join("") + "</div>" : "";
+    return '<div class="zas-hi"><p>' + esc(hi) + "</p></div>" + shortcutsGrid() + qs;
   }
   function build2() {
     var p = UI.panel;
     p.innerHTML =
-      '<div id="zas-h"><span class="zas-owl"><img src="' + esc(OWL + MOOD.welcome[0]) + '" data-mood="welcome" data-i="0" alt="" width="58" height="58" decoding="async"></span>' +
-      '<div class="zas-tt"><h2 id="zas-t">بومة زاد</h2><div class="zas-sub"><span>رفيقك في التعلّم</span><span id="zas-st" role="status" hidden></span></div></div>' +
-      '<div class="zas-hbs"><button type="button" class="zas-hb" data-a="new" aria-label="محادثة جديدة" title="محادثة جديدة">' + ICO.plus + "</button>" +
-      '<button type="button" class="zas-hb" data-a="menu" aria-haspopup="menu" aria-expanded="false" aria-controls="zas-menu" aria-label="خيارات" title="خيارات">' + ICO.more + "</button>" +
-      '<button type="button" class="zas-hb" data-a="min" aria-label="تصغير المساعد" title="تصغير">' + ICO.min + "</button>" +
-      '<button type="button" class="zas-hb" data-a="close" aria-label="إغلاق المساعد" title="إغلاق">' + ICO.x + "</button></div>" +
-      '<div id="zas-menu" role="menu" hidden><button type="button" role="menuitem" data-a="new">' + ICO.plus + 'محادثة جديدة</button><button type="button" role="menuitem" data-a="lvc">✎ تغيير العمر أو الصف</button><button type="button" role="menuitem" data-a="clear">' + ICO.trash + "مسح المحادثة</button></div></div>" +
+      '<div id="zas-h"><span class="zas-owl"><img src="' + esc(OWL + MOOD.welcome[0]) + '" data-mood="welcome" data-i="0" alt="" width="40" height="40" decoding="async"></span>' +
+      '<div class="zas-tt"><h2 id="zas-t">' + esc(CFG.name) + '</h2><div class="zas-sub">' + esc(CFG.tagline || "") + '</div><span id="zas-st" role="status" hidden></span></div>' +
+      '<div class="zas-hbs"><button type="button" class="zas-hb" data-a="min" aria-label="تصغير المساعد" title="تصغير">' + ICO.min + "</button>" +
+      '<button type="button" class="zas-hb" data-a="close" aria-label="إغلاق المساعد" title="إغلاق">' + ICO.x + "</button></div></div>" +
       '<div id="zas-lvb" hidden><span></span><button type="button" data-a="lvc">تغيير</button></div>' +
       '<div id="zas-log" role="log" aria-live="polite" aria-label="المحادثة">' + welcomeHtml(false) + "</div>" +
-      '<div id="zas-ch" role="group" aria-label="اختصارات" hidden>' + Object.keys(SHORT).map(function (k) { return '<button type="button" data-s="' + k + '">' + ICO[SHORT[k].ico] + esc(SHORT[k].label) + "</button>"; }).join("") + "</div>" +
-      '<form id="zas-f" autocomplete="off" novalidate><label class="zas-vh" for="zas-i">اكتب سؤالك لبومة زاد</label><input id="zas-i" type="text" maxlength="200" inputmode="text" enterkeyhint="send" placeholder="اكتب سؤالك هنا…"><button type="submit" aria-label="إرسال" title="إرسال" aria-disabled="true">' + ICO.send + "</button></form>" +
-      '<div id="zas-note">لا تكتب اسمك أو رقمك أو عنوانك. المحادثة لا تُحفظ ولا تُرسل لأي جهة.</div>' +
+      '<div id="zas-ch" role="group" aria-label="اختصارات" hidden>' + (CFG.suggest ? scShown().map(function (s) { return '<button type="button" data-s="' + esc(s.id) + '">' + (ICO[s.icon] || ICO.chat) + esc(s.label) + "</button>"; }).join("") : "") + '<button type="button" class="clr" data-a="clear">' + ICO.trash + "مسح المحادثة</button></div>" +
+      '<form id="zas-f" autocomplete="off" novalidate><label class="zas-vh" for="zas-i">اكتب سؤالك لـ' + esc(CFG.name) + '</label><input id="zas-i" type="text" maxlength="200" inputmode="text" enterkeyhint="send" placeholder="' + esc(CFG.placeholder) + '"><button type="submit" aria-label="إرسال" title="إرسال" aria-disabled="true">' + ICO.send + "</button></form>" +
+      '<div id="zas-note" title="' + esc(CFG.privacy) + '">' + esc(CFG.privacy) + "</div>" +
       '<div id="zas-cf" role="alertdialog" aria-modal="true" aria-labelledby="zas-cft" aria-describedby="zas-cfd" hidden><div class="bx"><h3 id="zas-cft"></h3><p id="zas-cfd"></p><div class="bt"><button type="button" class="ok" data-a="cf-ok"></button><button type="button" class="no" data-a="cf-no">إلغاء</button></div></div></div>';
     UI.log = p.querySelector("#zas-log"); UI.inp = p.querySelector("#zas-i"); UI.send = p.querySelector("#zas-f button");
     var oimg = p.querySelector(".zas-owl img");
@@ -753,50 +779,46 @@
     p.querySelector("#zas-f").addEventListener("submit", function (e) {
       e.preventDefault(); var v = UI.inp.value.trim(); if (!v) { UI.inp.focus(); return; }
       UI.inp.value = ""; sync();
-      if (UI.wordMode) { UI.wordMode = false; UI.inp.placeholder = "اكتب سؤالك هنا…"; if (!/معن|يعني/.test(v) && v.split(/\s+/).length <= 3) { ask("ما معنى " + v, v); return; } }
+      if (UI.wordMode) { UI.wordMode = false; UI.inp.placeholder = CFG.placeholder; if (!/معن|يعني/.test(v) && v.split(/\s+/).length <= 3) { ask("ما معنى " + v, v); return; } }
       ask(v);
     });
     p.addEventListener("click", function (e) {
       var c = e.target.closest && e.target.closest("button");
-      if (!c) { if (UI.min && e.target.closest("#zas-h")) restore(); return; }
+      if (!c) return;
       var a = c.getAttribute("data-a");
-      if (c.hasAttribute("data-s")) { var k = c.getAttribute("data-s"); return act("s", k, SHORT[k].label); }
+      if (c.hasAttribute("data-s")) return runShortcut(scById(c.getAttribute("data-s")));
+      if (c.hasAttribute("data-q")) return ask(c.getAttribute("data-q"));
       if (c.hasAttribute("data-x")) {
         var g = c.parentNode; if (/^(?:pg|cq|lv)$/.test(c.getAttribute("data-x"))) [].forEach.call(g.querySelectorAll("button"), function (x) { x.disabled = true; });
         return act(c.getAttribute("data-x"), c.getAttribute("data-v"), c.textContent);
       }
       if (a === "close") return close(true);
-      if (a === "min") return UI.min ? restore() : minimize();
-      if (a === "menu") return menu(!UI.menuOpen, true);
-      if (a === "new") { menu(false); return UI.talked ? confirmBox("new") : newChat(); }
-      if (a === "lvc") { menu(false); begin(); msg("u", "تغيير العمر أو الصف"); msg("a", render({ text: "اختر العمر أو الصف:", lvpick: true })); setMood("explaining"); return; }
-      if (a === "clear") { if (c.getAttribute("aria-disabled") === "true") return; menu(false); return confirmBox("clear"); }
-      if (a === "cf-ok") { var k2 = UI.cfk; confirmBox(null); return k2 === "new" ? newChat() : clearChat(); }
+      if (a === "min") return minimize();
+      if (a === "lvc") { begin(); msg("u", "تغيير العمر أو الصف"); msg("a", render({ text: "اختر العمر أو الصف:", lvpick: true })); setMood("explaining"); return; }
+      if (a === "clear") return UI.talked ? confirmBox("clear") : null;
+      if (a === "cf-ok") { confirmBox(null); return clearChat(); }
       if (a === "cf-no") return confirmBox(null);
     });
     paintLv();
   }
-  function shortcutsGrid() { return '<div class="zas-sc" role="group" aria-label="اختصارات">' + Object.keys(SHORT).map(function (k) { return '<button type="button" data-s="' + k + '"><span class="zi">' + ICO[SHORT[k].ico] + "</span>" + esc(SHORT[k].label) + "</button>"; }).join("") + "</div>"; }
-  function menu(on, focus) {
-    var m = UI.panel.querySelector("#zas-menu"), mb = UI.panel.querySelector("[data-a=menu]"), cb = m.querySelector("[data-a=clear]");
-    UI.menuOpen = !!on; m.hidden = !on; mb.setAttribute("aria-expanded", on ? "true" : "false");
-    cb.setAttribute("aria-disabled", UI.talked ? "false" : "true");
-    if (on && focus) m.querySelector("button").focus(); else if (!on && focus) mb.focus();
+  function shortcutsGrid() {
+    var l = scShown();
+    return '<div class="zas-sc' + (l.length === 1 ? " one" : "") + '" role="group" aria-label="اختصارات">' + l.map(function (s) { return '<button type="button" data-s="' + esc(s.id) + '"><span class="zi">' + (ICO[s.icon] || ICO.chat) + "</span>" + esc(s.label) + "</button>"; }).join("") + "</div>";
   }
-  var CF = { clear: ["مسح المحادثة؟", "ستُحذف كل الرسائل من هذه النافذة.", "مسح"], "new": ["نبدأ محادثة جديدة؟", "ستختفي الرسائل الحالية ونبدأ من جديد.", "ابدأ"] };
+  function menu() { /* لم تعد هناك قائمة خيارات في الرأس؛ المسح صار في شريط الاختصارات */ }
+  var CF = { clear: ["مسح المحادثة؟", "ستُحذف كل الرسائل من هذه النافذة.", "مسح"] };
   function confirmBox(k) {
     var cf = UI.panel.querySelector("#zas-cf"); UI.cfk = k; cf.hidden = !k;
     if (k) { cf.querySelector("h3").textContent = CF[k][0]; cf.querySelector("p").textContent = CF[k][1]; cf.querySelector(".ok").textContent = CF[k][2]; cf.querySelector(".no").focus(); }
-    else { var mb = UI.panel.querySelector("[data-a=menu]"); if (mb) mb.focus(); }
+    else if (UI.inp) UI.inp.focus();
   }
   function reset(again) {
-    UI.talked = false; UI.btn.classList.remove("has-chat"); UI.prac = null; UI.cq = null; UI.pending = null; UI.score = 0; UI.wordMode = false;
+    UI.talked = false; UI.btn.classList.remove("has-chat"); H.classList.remove("zas-has"); UI.prac = null; UI.cq = null; UI.pending = null; UI.score = 0; UI.wordMode = false;
     UI.log.innerHTML = welcomeHtml(again);
     UI.panel.querySelector("#zas-ch").hidden = true;
     UI.log.scrollTop = 0; setMood("welcome");
   }
-  function clearChat() { reset(false); UI.log.querySelector(".zas-hi p").textContent = "تم مسح المحادثة 🧹 كيف أساعدك؟"; if (UI.inp) UI.inp.focus(); }
-  function newChat() { reset(true); if (UI.inp && !matchMedia("(pointer:coarse)").matches) UI.inp.focus(); }
+  function clearChat() { reset("تم مسح المحادثة 🧹 كيف أساعدك؟"); if (UI.inp && !matchMedia("(pointer:coarse)").matches) UI.inp.focus(); }
   function show() {
     var p = UI.panel;
     p.hidden = false; p.classList.add("zas-in");
@@ -808,59 +830,119 @@
     UI.last = D.activeElement && D.activeElement !== D.body ? D.activeElement : UI.btn;
     bottomOffset(); vv();
     if (!UI.started) { UI.started = true; build2(); startLoad(); setTimeout(preload, 600); }
-    if (UI.min) { restore(); return; }
-    UI.open = true; show(); UI.btn.setAttribute("aria-expanded", "true");
+    UI.open = true; UI.min = false; show(); UI.btn.setAttribute("aria-expanded", "true");
     if (!UI.talked) setMood("welcome");
     setTimeout(function () { var f = !UI.talked && matchMedia("(pointer:coarse)").matches ? UI.panel.querySelector(".zas-sc button") : UI.inp; if (f) f.focus(); if (UI.talked) scrollEnd(); }, 40);
   }
+  /* التصغير: تختفي النافذة وتبقى أيقونة البومة (حتى لو كانت مخفية في الإعدادات) والمحادثة كما هي */
   function minimize() {
-    UI.min = true; menu(false); UI.panel.classList.add("zas-min");
-    var mb = UI.panel.querySelector("[data-a=min]"); mb.innerHTML = ICO.max; mb.setAttribute("aria-label", "تكبير المساعد"); mb.title = "تكبير"; mb.focus();
-    H.classList.remove("zas-kb");
+    if (!UI.panel) return;
+    UI.min = true; UI.open = false; UI.panel.hidden = true; H.classList.remove("zas-kb");
+    H.classList.add("zas-has"); UI.btn.classList.add("has-chat"); UI.btn.setAttribute("aria-expanded", "false");
+    UI.btn.focus();
   }
-  function restore() {
-    UI.min = false; UI.open = true; UI.panel.classList.remove("zas-min"); UI.panel.hidden = false; UI.btn.setAttribute("aria-expanded", "true");
-    var mb = UI.panel.querySelector("[data-a=min]"); mb.innerHTML = ICO.min; mb.setAttribute("aria-label", "تصغير المساعد"); mb.title = "تصغير";
-    scrollEnd(); setTimeout(function () { if (UI.inp) UI.inp.focus(); }, 40);
-  }
+  function restore() { open(); }
+  /* الإغلاق: تختفي النافذة ولا تُفقد المحادثة؛ تعود كما هي عند فتحها من الأيقونة */
   function close(ret) {
     if (!UI.panel) return;
-    UI.open = false; UI.min = false; UI.menuOpen = false;
-    UI.panel.classList.remove("zas-min"); UI.panel.hidden = true; UI.btn.setAttribute("aria-expanded", "false"); H.classList.remove("zas-kb");
-    var m = UI.panel.querySelector("#zas-menu"); if (m) m.hidden = true;
-    var mb = UI.panel.querySelector("[data-a=min]"); if (mb) { mb.innerHTML = ICO.min; mb.setAttribute("aria-label", "تصغير المساعد"); mb.title = "تصغير"; }
-    if (ret) UI.btn.focus();
+    UI.open = false; UI.min = false;
+    UI.panel.hidden = true; UI.btn.setAttribute("aria-expanded", "false"); H.classList.remove("zas-kb");
+    if (UI.talked) H.classList.add("zas-has");
+    if (ret && UI.btn.offsetParent !== null) UI.btn.focus();
   }
 
   window.ZASSIST = {
     ask: function (q) { return ask(q); }, open: open, close: close,
     answer: function (q) { return startLoad().then(function () { var r = tutorAnswer(q); if (r && r.meaning != null) return meaningReply(r.meaning, r.concept); return r || answer(q); }); },
     minimize: function () { if (UI.open) minimize(); },
-    shortcut: function (k) { if (!UI.open) open(); if (SHORT[k]) act("s", k, SHORT[k].label); },
+    shortcut: function (k) { if (!UI.open) open(); var s = scById(k); if (!s) CFG.shortcuts.some(function (x) { if (x.action === k) { s = x; return true; } return false; }); runShortcut(s); },
+    shortcuts: function () { return scShown().map(function (s) { return s.label; }); },
     mood: function () { return UI.mood; },
+    cfg: function () { return JSON.parse(JSON.stringify(CFG)); },
     /* للاختبار فقط: محاكاة انقطاع بيانات الموقع في هذه الصفحة */
-    simulateOffline: function (on) { UI.sim = on !== false; }
+    simulateOffline: function (on) { UI.sim = on !== false; },
+    /* للمعاينة في لوحة التحكم فقط: يطبّق إعدادات غير محفوظة ويعيد بناء النافذة */
+    preview: function (c) {
+      if (!window.ZAS_PREVIEW) return;
+      CFG = norm2(c); applyMoods();
+      if (UI.btn) { UI.btn.remove(); UI.panel.remove(); }
+      UI.btn = UI.panel = UI.log = UI.inp = null; UI.started = false; UI.talked = false; UI.open = false; UI.min = false; UI.wmsg = null; UI.off = false;
+      H.classList.remove("zas-has");
+      build(); if (c && c.__open !== false) open();
+    }
   };
   var idle = window.requestIdleCallback ? function (f) { window.requestIdleCallback(f, { timeout: 1500 }); } : function (f) { setTimeout(f, 300); };
-  /* إعدادات المساعد من لوحة التحكم (assist_settings_public). إن تعذّر جلبها يعمل المساعد بإعداداته الافتراضية. */
-  var CFG = { enabled: true, welcome: null, shortcuts: null, hide: [] };
-  function applyCfg(c) {
-    if (!c || typeof c !== "object") return;
-    CFG.enabled = c.enabled !== false;
-    CFG.welcome = typeof c.welcome === "string" && c.welcome.trim() ? c.welcome.trim().slice(0, 220) : null;
-    CFG.hide = Array.isArray(c.hide) ? c.hide : [];
-    if (Array.isArray(c.shortcuts)) {
-      var keep = c.shortcuts.filter(function (k) { return SHORT[k]; });
-      if (keep.length) { Object.keys(SHORT).forEach(function (k) { if (keep.indexOf(k) < 0) delete SHORT[k]; }); CFG.shortcuts = keep; }
+  /* ---------- إعدادات المساعد من لوحة التحكم (assist_settings_public) ----------
+     الحفظ للمالك فقط ويتحقق منه الخادم (assist_settings_save). هنا نقرأ فقط ونطبّق حدودًا آمنة مرة ثانية.
+     إن تعذّر الجلب يعمل المساعد بالإعدادات الافتراضية. */
+  var IMGS = ["welcome", "thinking", "explaining", "learning", "encouraging", "success", "waiting", "apology", "face"];
+  var ICONS = ["game", "file", "learn", "word", "prac", "act", "search", "book", "star", "puzzle", "music", "chat"];
+  var PAGES = ["home", "games", "free", "library", "learning-files", "tests", "quizzes", "stories", "adventures", "grades", "grade", "subject", "learn", "paths", "dict", "find", "recommend", "about", "my"];
+  var DEF = {
+    enabled: true, fab: true, pos: "left", pmode: "all", pages: [],
+    size: { dw: 360, dh: 520, mw: 92, mh: 68 }, owl: "face", owl_px: 40, fab_px: 52,
+    name: "بومة زاد", tagline: "", welcomes: ["أهلًا بك! كيف أساعدك اليوم؟"], wrand: false, moods: {},
+    shortcuts: [
+      { id: "game", label: "ابحث عن لعبة", icon: "game", action: "game", on: true },
+      { id: "file", label: "ابحث عن ملف", icon: "file", action: "file", on: true },
+      { id: "learn", label: "اشرح لي", icon: "learn", action: "learn", on: true },
+      { id: "word", label: "معنى كلمة", icon: "word", action: "word", on: true },
+      { id: "prac", label: "تدرّب معي", icon: "prac", action: "prac", on: false },
+      { id: "act", label: "نشاط اليوم", icon: "act", action: "act", on: false }
+    ],
+    sc_max: 4, placeholder: "اكتب سؤالك…", privacy: "لا تكتب اسمك أو رقمك. المحادثة لا تُحفظ ولا تُرسل لأي جهة.",
+    suggest: true, qs: [], svc_on: true, rate: 60, fallback: "عذرًا، المساعد غير متاح الآن. جرّب بعد قليل، أو ابحث في المكتبة."
+  };
+  function cl(v, lo, hi, d) { v = +v; return isFinite(v) ? Math.max(lo, Math.min(hi, Math.round(v))) : d; }
+  function tx(v, mx, d) { return typeof v === "string" && v.trim() ? v.replace(/[<>]/g, "").trim().slice(0, mx) : d; }
+  function norm2(c) {
+    var o = JSON.parse(JSON.stringify(DEF));
+    if (!c || typeof c !== "object") return o;
+    o.enabled = c.enabled !== false;
+    if (c.v === 2) {
+      o.fab = c.fab !== false; o.pos = c.pos === "right" ? "right" : "left";
+      o.pmode = /^(all|except|only)$/.test(c.pmode) ? c.pmode : "all";
+      o.pages = Array.isArray(c.pages) ? c.pages.filter(function (k) { return PAGES.indexOf(k) >= 0; }) : [];
+      var z = c.size || {}; o.size = { dw: cl(z.dw, 300, 420, 360), dh: cl(z.dh, 400, 600, 520), mw: cl(z.mw, 85, 96, 92), mh: cl(z.mh, 55, 75, 68) };
+      o.owl = IMGS.indexOf(c.owl) >= 0 ? c.owl : "face"; o.owl_px = cl(c.owl_px, 28, 48, 40); o.fab_px = cl(c.fab_px, 44, 64, 52);
+      o.name = tx(c.name, 30, DEF.name); o.tagline = tx(c.tagline, 60, "");
+      var ws = (Array.isArray(c.welcomes) ? c.welcomes : [c.welcome]).map(function (w) { return tx(w, 220, ""); }).filter(Boolean).slice(0, 5);
+      if (ws.length) o.welcomes = ws; o.wrand = !!c.wrand;
+      o.moods = {}; if (c.moods && typeof c.moods === "object") Object.keys(c.moods).forEach(function (k) { if (/^(welcome|thinking|waiting|success|error)$/.test(k) && IMGS.indexOf(c.moods[k]) >= 0) o.moods[k] = c.moods[k]; });
+      if (Array.isArray(c.shortcuts)) {
+        var sc = c.shortcuts.filter(function (s) { return s && /^(game|file|learn|word|prac|act|ask|link)$/.test(s.action) && (s.action !== "ask" || s.q) && (s.action !== "link" || NAV[s.link]); }).slice(0, 8).map(function (s, i) {
+          return { id: String(s.id || s.action + "-" + i).replace(/[^a-z0-9-]/gi, "").slice(0, 20) || "s" + i, label: tx(s.label, 24, BUILTIN[s.action] || "اختصار"), icon: ICONS.indexOf(s.icon) >= 0 ? s.icon : "chat", action: s.action, q: s.q ? tx(s.q, 80, "") : undefined, link: s.link, on: s.on !== false };
+        });
+        if (sc.some(function (s) { return s.on; })) o.shortcuts = sc;
+      }
+      o.sc_max = cl(c.sc_max, 2, 6, 4);
+      o.placeholder = tx(c.placeholder, 40, DEF.placeholder); o.privacy = tx(c.privacy, 140, DEF.privacy);
+      o.suggest = c.suggest !== false; o.qs = Array.isArray(c.qs) ? c.qs.map(function (q) { return tx(q, 60, ""); }).filter(Boolean).slice(0, 4) : [];
+      o.svc_on = c.svc_on !== false; o.rate = cl(c.rate, 10, 120, 60); o.fallback = tx(c.fallback, 200, DEF.fallback);
+    } else {
+      /* الإصدار 1: نأخذ الإظهار والصفحات المخفية فقط، ويبقى الشكل الجديد الافتراضي */
+      if (Array.isArray(c.hide) && c.hide.length) { o.pmode = "except"; o.pages = c.hide.filter(function (k) { return PAGES.indexOf(k) >= 0; }); }
     }
+    return o;
+  }
+  var CFG = norm2(null);
+  function imgList(k) { return k === "face" ? ["owl-face.webp"] : ["sm/owl-" + k + ".webp", "owl-" + k + ".webp", "owl-face.webp"]; }
+  var MOOD0 = JSON.parse(JSON.stringify(MOOD));
+  function applyMoods() {
+    Object.keys(MOOD0).forEach(function (k) { MOOD[k] = MOOD0[k].slice(); });
+    var map = { welcome: "welcome", thinking: "thinking", waiting: "waiting", success: "success", error: "apology" };
+    Object.keys(CFG.moods).forEach(function (k) { MOOD[map[k]] = imgList(CFG.moods[k]); });
+    ASSET.fab = ASSET.avatar = OWL + (CFG.owl === "face" ? "owl-face.webp" : "sm/owl-" + CFG.owl + ".webp");
   }
   function hiddenHere() {
+    if (CFG.pmode === "all") return false;
     var rel = location.pathname; if (rel.indexOf(BASE) === 0) rel = rel.slice(BASE.length);
     rel = rel.replace(/^\/+/, "");
-    return CFG.hide.some(function (k) { return k === "home" ? (rel === "" || rel === "index.html") : (rel === k + "/" || rel.indexOf(k + "/") === 0); });
+    var hit = CFG.pages.some(function (k) { return k === "home" ? (rel === "" || rel === "index.html") : (rel === k + "/" || rel.indexOf(k + "/") === 0); });
+    return CFG.pmode === "except" ? hit : !hit;
   }
   function getCfg() {
-    var CK = "zas_cfg_v1";
+    var CK = "zas_cfg_v2";
     try { var c = JSON.parse(sessionStorage.getItem(CK) || "null"); if (c && Date.now() - c.t < 300000) return Promise.resolve(c.v); } catch (e) { /* */ }
     var ctl = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ctl) ctl.abort(); }, 3000);
     return fetch(SBURL + "/rest/v1/rpc/assist_settings_public", { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" }, body: "{}", signal: ctl ? ctl.signal : undefined })
@@ -868,6 +950,9 @@
       .then(function (v) { clearTimeout(tm); if (v) { try { sessionStorage.setItem(CK, JSON.stringify({ t: Date.now(), v: v })); } catch (e) { /* */ } } return v; })
       .catch(function () { clearTimeout(tm); return null; });
   }
-  function later() { getCfg().then(function (c) { applyCfg(c); if (!CFG.enabled || hiddenHere()) { UI.off = true; return; } idle(build); }); }
+  function later() {
+    if (window.ZAS_PREVIEW) { CFG = norm2(window.ZAS_PREVIEW_CFG || null); applyMoods(); idle(build); return; }
+    getCfg().then(function (c) { CFG = norm2(c); applyMoods(); if (!CFG.enabled || hiddenHere()) { UI.off = true; return; } idle(build); });
+  }
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", later); else later();
 })();

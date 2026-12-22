@@ -44,7 +44,7 @@ function fromServer(c) {
 }
 const opt = (list, v) => list.map(([k, n]) => `<option value="${k}" ${k === v ? "selected" : ""}>${esc(n)}</option>`).join("");
 const CSS = `
-.oa{display:grid;gap:14px}@media(min-width:980px){.oa{grid-template-columns:minmax(0,1fr) 400px;align-items:start}.oa-pv{position:sticky;top:70px}}
+.oa{display:grid;gap:14px}.oa [hidden]{display:none!important}@media(min-width:980px){.oa{grid-template-columns:minmax(0,1fr) 400px;align-items:start}.oa-pv{position:sticky;top:70px}}
 .oa details{background:#fff;border:1px solid #E6DCFF;border-radius:14px;margin:0 0 10px}.oa summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:11px 14px;font-weight:800;color:#3b1a8f}.oa summary::-webkit-details-marker{display:none}.oa summary::after{content:"▾";margin-inline-start:auto;color:#8a7fb0}.oa details[open] summary::after{content:"▴"}
 .oa .bd{padding:2px 14px 14px;display:grid;gap:10px}.oa .f{display:grid;gap:4px}.oa .f>span{font-weight:700;font-size:13.5px}.oa .f small,.oa .hint{color:#6d6684;font-size:12px}
 .oa input[type=text],.oa textarea,.oa select{width:100%;border:1.5px solid #DCD0F8;border-radius:10px;padding:7px 10px;background:#FBF9FF;font-size:14px}.oa textarea{resize:vertical}
@@ -60,7 +60,7 @@ const CSS = `
 .oa .svc2{list-style:none;margin:0;padding:0;display:grid;gap:6px}.oa .svc2 li{display:flex;gap:8px;align-items:flex-start;background:#FAF8FF;border-radius:10px;padding:8px 10px;font-size:13px}.oa .svc2 li b{display:block}.oa .svc2 li small{color:#6d6684}.oa .svc2 .d{width:10px;height:10px;border-radius:50%;margin-top:6px;flex:none;background:#1fb57a}.oa .svc2 .warn .d{background:#f0a500}.oa .svc2 .bad .d{background:#e5484d}
 .oa .bar{position:sticky;bottom:0;z-index:3;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#f6f3ff;padding:10px 0}.oa .bar .btn{width:auto}.oa .msg{flex-basis:100%;font-weight:700;font-size:13.5px}.oa .msg.ok{color:#11845a}.oa .msg.er{color:#c0353a}.oa .msg:empty{display:none}
 .oa-pv{background:#fff;border:1px solid #E6DCFF;border-radius:16px;padding:10px}.oa-pv .pvh{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-weight:800;color:#3b1a8f}.oa-pv .pvh .rg{margin-inline-start:auto}
-.oa-pv .fr{margin:0 auto;border:8px solid #2a1a52;border-radius:26px;overflow:hidden;background:#f6f3ff;transition:width .2s}.oa-pv iframe{display:block;width:100%;height:100%;border:0}.oa-pv .fr.ph{width:300px;height:600px}.oa-pv .fr.dt{width:100%;height:560px;border-width:6px;border-radius:14px}
+.oa-pv .fr{margin:0 auto;border:8px solid #2a1a52;border-radius:26px;overflow:hidden;background:#f6f3ff;transition:width .2s}.oa-pv iframe{display:block;width:100%;height:100%;border:0}.oa-pv .fr.ph{width:300px;height:600px}.oa-pv .fr.dt{width:100%;height:var(--oa-h,300px);border-width:6px;border-radius:14px;position:relative}.oa-pv .fr.dt iframe{position:absolute;top:0;right:0;width:1280px;height:800px;transform:scale(var(--oa-s,.3));transform-origin:top right}
 .oa-pv .note{margin:8px 0 0;font-size:12px;color:#6d6684}.oa-pv .off{background:#FFF3C4;border-radius:10px;padding:6px 10px;font-size:12.5px;font-weight:700;margin-bottom:8px}`;
 
 SUB.assist = { title: "إدارة مساعد بومة زاد", fn: async (m) => {
@@ -113,7 +113,7 @@ SUB.assist = { title: "إدارة مساعد بومة زاد", fn: async (m) => 
     <label class="f"><span>النص الإرشادي داخل مربع الكتابة</span><input type="text" data-k="placeholder" maxlength="40" value="${esc(st.placeholder)}"></label>
     <label class="f"><span>تنبيه الخصوصية (سطر صغير أسفل مربع الكتابة)</span><input type="text" data-k="privacy" maxlength="140" value="${esc(st.privacy)}"></label>
     ${tog("suggest", "إظهار شريط الاختصارات أعلى مربع الكتابة بعد بدء المحادثة")}
-    <div class="f"><span>أسئلة مقترحة تحت الاختصارات (اختيارية)</span>${lst("qs", 4, 60, "مثل: ما معنى سحابة؟")}</div>
+    <div class="f"><span>أسئلة مقترحة تحت الاختصارات (اختيارية)</span>${lst("qs", 4, 60, "مثل: ما معنى قمر؟")}</div>
   </div></details>
   <details><summary>🛠️ إعدادات الخدمة</summary><div class="bd">
     ${tog("svc_on", "تشغيل خدمة الإجابة")}
@@ -180,7 +180,10 @@ SUB.assist = { title: "إدارة مساعد بومة زاد", fn: async (m) => 
     if (l && b.dataset.ld != null) { const key = l.dataset.l; if (key === "welcomes" && st.welcomes.length <= 1) return toast("تبقى رسالة ترحيب واحدة على الأقل"); st[key].splice(+b.dataset.ld, 1); render(); return push(); }
     if (l && b.hasAttribute("data-la")) { const key = l.dataset.l, max = key === "welcomes" ? 5 : 4; if (st[key].length >= max) return; st[key].push(""); render(); const ins = $$(`[data-l="${key}"] [data-li]`, m); ins[ins.length - 1]?.focus(); return push(); }
   });
-  $$("[name=oa-dev]", m).forEach((r) => r.onchange = () => { dev = r.value; $("#oa-fr", m).className = "fr " + dev; push(); });
+  /* معاينة الحاسوب: الإطار بعرض 1280 ثم يُصغَّر ليتسع في العمود */
+  const fit = () => { const fr = $("#oa-fr", m); if (!fr) return; const s = Math.min(1, (fr.clientWidth || 380) / 1280); fr.style.setProperty("--oa-s", s); fr.style.setProperty("--oa-h", Math.round(800 * s) + "px"); };
+  $$("[name=oa-dev]", m).forEach((r) => r.onchange = () => { dev = r.value; $("#oa-fr", m).className = "fr " + dev; fit(); push(); });
+  fit(); addEventListener("resize", fit);
 
   /* تحقق سريع في المتصفح لرسائل أوضح؛ الحماية الحقيقية في الخادم */
   const check = () => {
