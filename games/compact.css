@@ -1,0 +1,108 @@
+/* تصغير صفحات الألعاب: تصميم واحد مختصر لكل الأعمار والصفوف. أحجام فقط، بلا تغيير في الوظائف. */
+
+/* شريط التحديثات: لا يخرج عن الشاشة */
+:root[data-zf=games] body .zv2 #zo-strip{width:calc(100% - 20px);box-sizing:border-box;margin:6px 10px;min-height:34px}
+
+/* 1) الواجهة الترحيبية: بومة | عنوان ووصف | زر */
+:root[data-zf=games][data-zf] body .zhd[data-zh] .zwh-games.zwh-games{padding:6px 10px 0!important}
+:root[data-zf=games][data-zf] body .zhd[data-zh] .zwh-card{display:grid;grid-template-columns:46px minmax(0,1fr) auto;grid-template-areas:"owl t cta" "owl d cta";align-items:center;column-gap:8px;row-gap:0;padding:7px 10px;border-radius:16px}
+:root[data-zf=games][data-zf] body .zhd[data-zh] .zwh-tx{display:contents}
+:root[data-zf=games][data-zf] body .zhd[data-zh] .zwh-card .zwh-owl{grid-area:owl;width:46px;height:46px;margin:0;align-self:center}
+:root[data-zf=games][data-zf] body .zhd[data-zh] .zwh h1.zwh-t{grid-area:t;font-size:clamp(15px,4.4vw,20px)!important;line-height:1.3!important;margin:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:root[data-zf=games][data-zf] body .zhd[data-zh] .zwh .zwh-d{grid-area:d;font-size:11.5px!important;line-height:1.5!important;-webkit-line-clamp:1}
+:root[data-zf=games][data-zf] body .zhd[data-zh] .zwh .zwh-cta{grid-area:cta;min-height:40px;margin:0;padding:0 12px;font-size:13px}
+
+/* 2) «ماذا ألعب الآن؟»: سطر واحد */
+:root[data-zf=games][data-zf] body .zrec{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 10px;margin:0 0 8px;border-radius:16px}
+:root[data-zf=games][data-zf] body .zrec .zrec-z{width:40px;height:40px;margin:0}
+:root[data-zf=games][data-zf] body .zrec .zrec-b{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0;margin:0;text-align:start}
+:root[data-zf=games][data-zf] body .zrec .zrec-b small{font-size:10.5px;line-height:1.4;margin:0}
+:root[data-zf=games][data-zf] body .zrec .zrec-g{order:1;display:flex;align-items:center;gap:4px;margin:0;padding:0;background:none;max-width:100%}
+:root[data-zf=games][data-zf] body .zrec .zrec-g .zrec-ic,:root[data-zf=games][data-zf] body .zrec .zrec-g .zrec-ic img{width:20px;height:20px}
+:root[data-zf=games][data-zf] body .zrec .zrec-g b{font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:start}
+:root[data-zf=games][data-zf] body .zrec .zrec-b h2{order:2;font-size:11px;font-weight:600;line-height:1.45;margin:0;opacity:.92}
+:root[data-zf=games][data-zf] body .zrec .zrec-b p,:root[data-zf=games][data-zf] body .zrec .zrec-tg{display:none}
+:root[data-zf=games][data-zf] body .zrec .zrec-go{width:auto;min-height:40px;margin:0;padding:0 12px;font-size:13px;white-space:nowrap}
+:root[data-zf=games][data-zf] body .zrec .zrec-go .zem{width:16px;height:16px}
+
+/* 3) إنجازاتي: سطران وشريط نحيف */
+:root[data-zf=games][data-zf] body .zprog{min-height:0;gap:8px;padding:5px 10px;margin:0 0 8px;border-radius:14px}
+:root[data-zf=games][data-zf] body .zprog .zpgz{width:auto;height:32px}
+:root[data-zf=games][data-zf] body .zprog .zpgi{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:2px}
+:root[data-zf=games][data-zf] body .zprog .zpgi>b{font-size:12.5px}
+:root[data-zf=games][data-zf] body .zprog .zpgc{gap:2px 8px;font-size:11px;margin:0}
+:root[data-zf=games][data-zf] body .zprog .zpgc img{width:13px;height:13px}
+:root[data-zf=games][data-zf] body .zprog .zpbar{flex:0 0 100%;height:4px;margin:0}
+
+/* عناوين الأقسام */
+:root[data-zf=games][data-zf] body .zv2 .zgh{margin:8px 2px 5px;padding:0}
+:root[data-zf=games][data-zf] body .zv2 .zgh .zht{font-size:15px}
+:root[data-zf=games][data-zf] body .zv2 .zgh .zhs{font-size:11px;margin:0}
+
+/* 4) مسارات التعلّم: أيقونة + اسم + مستوى وعدد + تقدّم */
+:root[data-zf=games][data-zf] body .zpth{gap:6px;margin:0 0 8px}
+:root[data-zf=games][data-zf] body .zpt{display:grid;grid-template-columns:26px minmax(0,1fr) auto;grid-template-areas:"ic n n" "ic lv c" "b b b";align-content:center;align-items:center;column-gap:6px;row-gap:1px;min-height:0;padding:6px 8px;border-radius:14px;text-align:start}
+:root[data-zf=games][data-zf] body .zpt>.zem{grid-area:ic;width:26px;height:26px;margin:0}
+:root[data-zf=games][data-zf] body .zpt b{grid-area:n;font-size:12px;line-height:1.35;text-align:start;margin:0}
+:root[data-zf=games][data-zf] body .zpt .zpt-s{display:none}
+:root[data-zf=games][data-zf] body .zpt em{grid-area:lv;font-size:10.5px;text-align:start;margin:0}
+:root[data-zf=games][data-zf] body .zpt small{grid-area:c;font-size:10px;margin:0;white-space:nowrap}
+:root[data-zf=games][data-zf] body .zpt .zpbar{grid-area:b;width:100%;height:4px;margin:2px 0 0}
+
+/* 5) بطاقات الفئات */
+:root[data-zf=games][data-zf] body .zv2 .zcats{gap:7px}
+:root[data-zf=games][data-zf] body .zv2 .zcat{padding:0 0 5px;border-radius:14px;gap:0;min-height:0}
+:root[data-zf=games][data-zf] body .zv2 .zcat .zca img,:root[data-zf=games][data-zf] body .zv2 .zcat .zca.zcf{aspect-ratio:3/1;-webkit-mask-image:none;mask-image:none}
+:root[data-zf=games][data-zf] body .zv2 .zcat b{margin:3px 0 0;font-size:13px;-webkit-line-clamp:1}
+:root[data-zf=games][data-zf] body .zv2 .zcat small{font-size:10.5px;min-height:0}
+:root[data-zf=games][data-zf] body .zv2 .zcat .zcbadge{top:4px;left:4px;padding:1px 6px;font-size:10px}
+:root[data-zf=games][data-zf] body .zv2 .zcmore{min-height:40px;margin:8px auto 4px;font-size:14px}
+
+/* رأس القسم المفتوح */
+:root[data-zf=games][data-zf] body .zv2 .zcathd{margin:0 0 7px}
+:root[data-zf=games][data-zf] body .zv2 .zcback{min-height:34px;font-size:13px}
+:root[data-zf=games][data-zf] body .zv2 .zcht{margin-top:5px;border-radius:14px;min-height:0}
+:root[data-zf=games][data-zf] body .zv2 .zcht .zca{flex:0 0 26%;max-width:110px}
+:root[data-zf=games][data-zf] body .zv2 .zcht .zca.zcf{height:52px}
+:root[data-zf=games][data-zf] body .zv2 .zcht .zctx{padding:4px}
+:root[data-zf=games][data-zf] body .zv2 .zcht .zht{font-size:14px}
+:root[data-zf=games][data-zf] body .zv2 .zcht .zhs{font-size:11px}
+
+/* بطاقات الألعاب: ثلاث في الصف على الهاتف */
+:root[data-zf=games][data-zf] body .zv2 .grid.zkg{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+:root[data-zf=games][data-zf] body .zv2 .zkg .gcard{min-height:0;gap:2px;padding:6px 4px 36px;border-radius:14px}
+:root[data-zf=games][data-zf] body .zv2 .zkg .gcard .ic.zgi{width:46px!important;height:46px!important;border-radius:13px!important;margin:0!important}
+:root[data-zf=games][data-zf] body .zv2 .zkg .gcard b{font-size:12px;line-height:1.35;-webkit-line-clamp:2}
+:root[data-zf=games][data-zf] body .zv2 .zkg:not(.zsugg) .gcard small,:root[data-zf=games][data-zf] body .zv2 .zkg:not(.zsugg) .gcard .zgtg{display:none}
+:root[data-zf=games][data-zf] body .zv2 .zkg .gcard::after{inset:auto 5px 5px 5px;min-height:28px;font-size:11.5px}
+:root[data-zf=games][data-zf] body .zv2 .zkg .zfv{width:28px;height:28px;padding:6px;top:3px;inset-inline-start:3px}
+:root[data-zf=games][data-zf] body .zv2 .zkg .zplc{width:18px;height:18px;top:5px;inset-inline-end:5px}
+@media(min-width:600px){:root[data-zf=games][data-zf] body .zv2 .grid.zkg{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* مقترحات وروابط أسفل الصفحة */
+:root[data-zf=games][data-zf] body .zv2 .zhh{margin:8px 2px 5px;font-size:14px}
+:root[data-zf=games][data-zf] body .zv2 .zsg{padding:6px 8px}
+:root[data-zf=games][data-zf] body .zv2 .zkact{min-height:44px;padding:4px}
+
+/* اختيار المستوى (كل لعبة) */
+:root[data-zf=games] body #stage .lvpick{padding-top:8px;gap:6px}
+:root[data-zf=games] body #stage .lvpick .lvhero{gap:1px;margin:0}
+:root[data-zf=games] body #stage .lvpick .lvart,:root[data-zf=games] body #stage .lvpick .lvart>*{width:56px!important;height:56px!important;border-radius:16px!important}
+:root[data-zf=games] body #stage .lvpick .lvhero b{font-size:16px}
+:root[data-zf=games] body #stage .lvpick .lvhero small{font-size:12px;margin:0}
+:root[data-zf=games] body #stage .lvpick h2{font-size:15px;margin:2px 0 0}
+:root[data-zf=games] body #stage .lvpick .lvsub{display:none}
+:root[data-zf=games] body #stage .lvpick .lvcard{min-height:54px;padding:5px 10px;margin:0;border-radius:14px}
+:root[data-zf=games] body #stage .lvpick .lve{width:36px;height:36px}
+:root[data-zf=games] body #stage .lvpick .lve img{width:22px;height:22px}
+:root[data-zf=games] body #stage .lvpick .lvt b{font-size:14px}
+:root[data-zf=games] body #stage .lvpick .lvt small{font-size:11px}
+
+/* النتائج، إنجازاتي، الأسبوع */
+:root[data-zf=games] body .ach-hero,:root[data-zf=games] body .wk-hero{padding:8px 12px;margin:0 0 8px;border-radius:16px}
+:root[data-zf=games] body .ach-hero .zahz{height:60px}
+:root[data-zf=games] body .ach-hero h1,:root[data-zf=games] body .wk-hero h1{font-size:16px}
+:root[data-zf=games] body .ach-hero p,:root[data-zf=games] body .wk-hero p{font-size:12px}
+:root[data-zf=games] body .win>.zp.winc{--zh:76px;height:76px}
+:root[data-zf=games] body .win h2{font-size:19px}
+:root[data-zf=games] body .win button,:root[data-zf=games] body .win .btn-big{min-height:44px}
