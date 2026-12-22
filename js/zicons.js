@@ -87,6 +87,25 @@
   (D.head || D.documentElement).appendChild(css);
 
   var stat = { done: 0, keys: {}, miss: {} };
+  /* أيقونات قديمة مسطّحة (خطية) لها مقابل معتمد بنفس المعنى. ما ليس له مقابل دقيق يبقى كما هو ويُذكر في الحصر. */
+  var IMGSWAP = { "dig/dg_tablet.svg": "tablet", "dig/dg_phone.svg": "tablet", "dig/dg_laptop.svg": "laptop", "dig/dg_desktop.svg": "laptop",
+    "dig/dg_screen.svg": "laptop", "dig/dg_pencil.svg": "pencil", "dig/dg_printer.svg": "printer", "dig/dg_pw.svg": "lock",
+    "dig/dg_goal.svg": "target", "dig/dg_repeat.svg": "repeat", "dig/dg_up.svg": "up" };
+  /* مربعات أقسام المتجر: رسم خطي داخل .tile-img ← رسمة معتمدة (البصمة = بداية أول مسار). */
+  var TILE = [["M12 3a9 9", "palette"], ["M3 5.5c3", "book"], ["M2.5 9.5", "cap"], ["M7 9h6", "board"], ["M6.5 3.5", "notebook"]];
+  function img(key, cls) { var i = D.createElement("img"); i.className = cls; i.src = BASE + LIB[key][0]; i.alt = ""; i.setAttribute("aria-hidden", "true"); i.decoding = "async"; i.setAttribute("data-zi", key); stat.done++; stat.keys[key] = (stat.keys[key] || 0) + 1; return i; }
+  function swapImgs(r) {
+    if (!r.querySelectorAll) return;
+    r.querySelectorAll('img[src*="images/dig/"]').forEach(function (e) {
+      var m = (e.getAttribute("src") || "").match(/dig\/dg_[a-z]+\.svg/); var key = m && IMGSWAP[m[0]]; if (!key) return;
+      e.src = BASE + LIB[key][0]; e.setAttribute("data-zi", key); stat.done++; stat.keys[key] = (stat.keys[key] || 0) + 1;
+    });
+    r.querySelectorAll(".tile-img > svg").forEach(function (s) {
+      var h = s.innerHTML, key = null; TILE.forEach(function (x) { if (!key && h.indexOf(x[0]) >= 0) key = x[1]; }); if (!key) return;
+      s.parentNode.classList.add("zt3"); s.parentNode.replaceChild(img(key, "zic3t"), s);
+    });
+  }
+
   function fix(n) {
     var t = n.nodeValue; if (!t) return; RE.lastIndex = 0; if (!RE.test(t)) return; RE.lastIndex = 0;
     var p = n.parentNode; if (!p || p.nodeType !== 1 || (p.closest && p.closest(SKIP))) return;
@@ -113,10 +132,10 @@
   }
   function go() {
     OVR = window.ZI_OVERRIDE || {};
-    walk(D.body);
+    walk(D.body); swapImgs(D.body);
     var q = 0, mo = new MutationObserver(function () {
       if (q) return; q = 1;
-      requestAnimationFrame(function () { q = 0; mo.disconnect(); walk(D.body); mo.observe(D.body, { childList: true, subtree: true, characterData: true }); });
+      requestAnimationFrame(function () { q = 0; mo.disconnect(); walk(D.body); swapImgs(D.body); mo.observe(D.body, { childList: true, subtree: true, characterData: true }); });
     });
     mo.observe(D.body, { childList: true, subtree: true, characterData: true });
   }
