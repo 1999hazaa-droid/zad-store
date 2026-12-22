@@ -106,7 +106,10 @@
       e.src = BASE + LIB[key][0]; e.setAttribute("data-zi", key); stat.done++; stat.keys[key] = (stat.keys[key] || 0) + 1;
     });
     r.querySelectorAll(".tile-img > svg").forEach(function (s) {
-      var h = s.innerHTML, key = null; TILE.forEach(function (x) { if (!key && h.indexOf(x[0]) >= 0) key = x[1]; }); if (!key) return;
+      var h = s.innerHTML, key = null, a = s.closest("a,button"), lb = a ? a.textContent : "";
+      /* اسم القسم أولًا كي لا تتكرر رسمة واحدة لقسمين */
+      [[/تلوين/, "pencils"], [/أنشطة|انشطة/, "book"], [/أطفال|اطفال/, "blocks"], [/صف|طلاب/, "cap"], [/معلم/, "board"], [/حزم|توفير/, "bag"]].forEach(function (x) { if (!key && x[0].test(lb)) key = x[1]; });
+      TILE.forEach(function (x) { if (!key && h.indexOf(x[0]) >= 0) key = x[1]; }); if (!key) return;
       s.parentNode.classList.add("zt3"); s.parentNode.replaceChild(img(key, "zic3t"), s);
     });
   }
