@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>معاينة توحيد الرسومات | زاد</title>
+<style>
+:root{--p:#5B2DD6;--p2:#EFE9FF;--y:#FFC83D;--t:#2B2350;--m:#6B6490}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 "Tajawal",system-ui,sans-serif;background:#F7F5FF;color:var(--t)}
+header{background:linear-gradient(135deg,#6C3CF0,#4A22C4);color:#fff;padding:14px 16px}header h1{margin:0;font-size:19px}header p{margin:2px 0 0;opacity:.9;font-size:13px}
+nav.tabs{display:flex;gap:6px;padding:10px 12px;position:sticky;top:0;background:#F7F5FF;z-index:5;overflow-x:auto}
+nav.tabs button{border:0;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;background:#fff;color:var(--t);box-shadow:0 1px 3px #0001;white-space:nowrap;cursor:pointer}
+nav.tabs button.on{background:var(--p);color:#fff}
+section{display:none;padding:4px 12px 40px}section.on{display:block}
+h2{font-size:17px;margin:14px 0 6px}.note{color:var(--m);font-size:13px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.it{background:#fff;border-radius:14px;padding:10px 4px 8px;text-align:center;box-shadow:0 1px 3px #0001}
+.it img{width:48px;height:48px;object-fit:contain;display:block;margin:0 auto 4px}.it b{display:block;font-size:12px;font-weight:600}.it small{display:block;color:var(--m);font-size:11px;direction:ltr}
+.it .em{font-size:20px;line-height:1;display:block;margin-bottom:2px;letter-spacing:2px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cmp>div{background:#fff;border-radius:16px;padding:10px}
+.cmp h3{margin:0 0 8px;font-size:15px}.row{display:flex;flex-wrap:wrap;gap:8px}.row img{width:44px;height:44px;object-fit:contain}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.bar select,.bar button{font:inherit;font-size:14px;border:1px solid #D9D2F5;border-radius:10px;padding:7px 10px;background:#fff;color:var(--t)}
+.bar button.on{background:var(--p);color:#fff;border-color:var(--p)}
+.fwrap{background:#fff;border-radius:16px;padding:8px;overflow:hidden}
+.fwrap iframe{border:0;display:block;transform-origin:top right;background:#fff}
+.lbl{font-size:13px;color:var(--m);margin:4px 2px}
+.stat{font-size:13px;background:var(--p2);border-radius:10px;padding:6px 10px;margin:6px 0}
+@media(max-width:640px){.cmp{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>معاينة توحيد رسومات زاد</h1><p>صفحة معاينة فقط. لا يغيّر شيئًا في الموقع حتى توافق.</p></header>
+<nav class="tabs" role="tablist">
+ <button class="on" data-t="pg">قبل وبعد في الصفحات</button>
+ <button data-t="map">الرمز القديم ← الرسمة</button>
+ <button data-t="lib">مكتبة الرسومات المعتمدة</button>
+ <button data-t="ab">نمطان موجودان</button>
+</nav>
+
+<section id="pg" class="on">
+ <p class="note">اختر الصفحة وحجم الشاشة، ثم بدّل بين «قبل» و«بعد». «بعد» هي نفس الصفحة الحية مع الرسومات الجديدة مطبّقة عليها هنا فقط.</p>
+ <div class="bar">
+  <select id="page" aria-label="الصفحة"></select>
+ </div>
+ <div class="bar" role="group" aria-label="حجم الشاشة">
+  <button data-w="360" class="on">جوال 360</button><button data-w="768">تابلت 768</button><button data-w="1280">حاسوب 1280</button>
+ </div>
+ <div class="bar" role="group" aria-label="العرض">
+  <button data-v="after" class="on">بعد</button><button data-v="before">قبل</button>
+ </div>
+ <div class="stat" id="stat">…</div>
+ <div class="fwrap" id="fw"><iframe id="fr" title="معاينة الصفحة"></iframe></div>
+</section>
+
+<section id="map">
+ <p class="note">كل رمز تعبيري يُستخدم كأيقونة في الواجهة، والرسمة المعتمدة التي ستحل محله. المحتوى التعليمي (الأسئلة والقصص والألعاب) لا يتغيّر.</p>
+ <div class="grid" id="mapg"></div>
+</section>
+
+<section id="lib">
+ <p class="note">هذه الرسومات موجودة أصلًا في ملفات زاد (نمط الشريط السفلي)، ومنها فقط يأتي الاستبدال.</p>
+ <div class="grid" id="libg"></div>
+</section>
+
+<section id="ab">
+ <p class="note">في زاد اليوم نمطان ثلاثيا الأبعاد. المعاينة تستخدم النمط الأول لأنه نمط الشريط السفلي وألوانه بنفسجي وأصفر.</p>
+ <div class="cmp">
+  <div><h3>النمط الأول: رسومات الواجهة (الشريط السفلي)</h3><div class="row" id="abA"></div></div>
+  <div><h3>النمط الثاني: رسومات الألعاب الواقعية</h3><div class="row" id="abB"></div></div>
+ </div>
+</section>
+
+<script src="../js/zicons.js?v=1" id="zi"></script>
+<script>
+(function(){
+var B="../",ZI=window.ZI,W=360,V="after";
+var MAIN=[["","الرئيسية"],["free/","الألعاب المجانية"],["games/","الألعاب"],["library/","المكتبة"],["learning-files/","الملفات التعليمية"],["tests/","الاختبارات"],["quizzes/","الاختبارات القصيرة"],["grades/","الصفوف"],["plans/","الخطط"],["my/","صفحتي"],["achievements/","إنجازاتي"],["adventures/","المغامرات"],["paths/","المسارات"],["recommend/","المقترحات"],["about/","عن زاد"],["help/","المساعدة"],["cards/","البطاقات"],["projects/","المشاريع"],["videos/","الفيديوهات"],["songs/","الأناشيد"],["bank/","بنك الأسئلة"],["dict/","القاموس"],["arts/","الفنون"],["stories/","القصص"],["games/characters.html","شخصيات زاد"],["cart/","السلة"]];
+var sel=document.getElementById("page");
+function opt(u,t){var o=document.createElement("option");o.value=u;o.textContent=t+" ("+(u||"/")+")";sel.appendChild(o)}
+MAIN.forEach(function(x){opt(x[0],x[1])});
+fetch("pages.json").then(function(r){return r.json()}).then(function(L){var g=document.createElement("optgroup");g.label="كل الصفحات";
+ L.forEach(function(p){if(/^(maint\/|manage\/|admin|upload|learn\/admin)/.test(p.path))return;var o=document.createElement("option");o.value=p.url;o.textContent=p.title+" ("+(p.url||"/")+")";g.appendChild(o)});sel.appendChild(g)});
+var fr=document.getElementById("fr"),fw=document.getElementById("fw"),stat=document.getElementById("stat");
+function fit(){var avail=fw.clientWidth-16,s=Math.min(1,avail/W);fr.style.width=W+"px";fr.style.height=Math.round(Math.max(560,innerHeight*1.1)/s)+"px";fr.style.transform="scale("+s+")";fw.style.height=Math.round(Math.max(560,innerHeight*1.1)+16)+"px"}
+function load(){stat.textContent="يتم التحميل…";fit();fr.src=B+sel.value+(sel.value.indexOf("?")<0?"?":"&")+"zprev="+Date.now()}
+fr.onload=function(){setTimeout(function(){try{var d=fr.contentDocument;
+  if(V==="after"){var s=d.createElement("script");s.src=B+"js/zicons.js?v=1";s.onload=function(){setTimeout(function(){var w=fr.contentWindow,n=w.ZI?w.ZI.stat.done:0,miss=w.ZI?Object.keys(w.ZI.stat.miss):[];stat.textContent="بعد: استُبدل "+n+" رمزًا برسومات زاد."+(miss.length?" بقي بلا رسمة معتمدة: "+miss.join(" "):"")},900)};d.head.appendChild(s)}
+  else stat.textContent="قبل: الصفحة كما هي الآن على الموقع."}catch(e){stat.textContent="تعذّر تطبيق المعاينة على هذه الصفحة."}},1500)};
+sel.onchange=load;
+document.querySelectorAll("[data-w]").forEach(function(b){b.onclick=function(){W=+b.dataset.w;document.querySelectorAll("[data-w]").forEach(function(x){x.classList.toggle("on",x===b)});load()}});
+document.querySelectorAll("[data-v]").forEach(function(b){b.onclick=function(){V=b.dataset.v;document.querySelectorAll("[data-v]").forEach(function(x){x.classList.toggle("on",x===b)});load()}});
+addEventListener("resize",fit);
+document.querySelectorAll("nav.tabs button").forEach(function(b){b.onclick=function(){document.querySelectorAll("nav.tabs button").forEach(function(x){x.classList.toggle("on",x===b)});document.querySelectorAll("section").forEach(function(s){s.classList.toggle("on",s.id===b.dataset.t)})}});
+/* الجدول والمكتبة */
+var by={};Object.keys(ZI.MAP).forEach(function(e){var k=ZI.MAP[e];(by[k]=by[k]||[]).push(e)});
+var mg=document.getElementById("mapg"),lg=document.getElementById("libg");
+Object.keys(ZI.LIB).forEach(function(k){var L=ZI.LIB[k];
+ lg.insertAdjacentHTML("beforeend",'<div class="it"><img src="'+B+L[0]+'" alt="'+L[1]+'" loading="lazy"><b>'+L[1]+'</b><small>'+L[0].replace("images/","")+'</small></div>');
+ if(by[k])mg.insertAdjacentHTML("beforeend",'<div class="it"><span class="em" data-zi-skip>'+by[k].slice(0,6).join("")+'</span><img src="'+B+L[0]+'" alt="'+L[1]+'" loading="lazy"><b>'+L[1]+'</b></div>')});
+var A=["home","blocks","books","notebook","target","star","trophy","rocket","puzzle","palette","microscope","lock"];
+var ab=document.getElementById("abA"),bb=document.getElementById("abB");
+A.forEach(function(k){ab.insertAdjacentHTML("beforeend",'<img src="'+B+ZI.LIB[k][0]+'" alt="'+ZI.LIB[k][1]+'">');bb.insertAdjacentHTML("beforeend",'<img src="'+B+"images/zad/i_"+k+'.webp" alt="'+ZI.LIB[k][1]+'">')});
+load();
+})();
+</script>
+</body></html>
