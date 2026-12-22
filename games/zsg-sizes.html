@@ -1,0 +1,23 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>فحص مقاسات البطاقات</title>
+<style>body{margin:0;font:12px system-ui;background:#222;color:#fff}.row{display:flex;gap:8px;direction:ltr;align-items:flex-start;padding:4px}figure{margin:0}figcaption{text-align:center;padding:2px}iframe{display:block;border:0;background:#fff;height:760px}pre{direction:ltr;margin:4px;white-space:pre-wrap}</style></head><body>
+<div class="row">
+<figure><figcaption>قبل 390</figcaption><iframe data-l="before390" width="390" src="./?t=b"></iframe></figure>
+<figure><figcaption>بعد 390</figcaption><iframe data-l="after390" width="390" src="./?zsg=1"></iframe></figure>
+<figure><figcaption>بعد 360</figcaption><iframe data-l="after360" width="360" src="./?zsg=1&t=2"></iframe></figure>
+<figure><figcaption>بعد 320</figcaption><iframe data-l="after320" width="320" src="./?zsg=1&t=3"></iframe></figure>
+<figure><figcaption>بعد 430</figcaption><iframe data-l="after430" width="430" src="./?zsg=1&t=4"></iframe></figure>
+</div><pre id="out">...</pre>
+<script>
+function run(long){const out=[];document.querySelectorAll("iframe").forEach(f=>{const d=f.contentDocument,s=d&&d.querySelector(".zsugg");if(!s){out.push(f.dataset.l+": no section");return}
+const cards=[...s.querySelectorAll(".zgw")];if(long){cards[0].querySelector("b").textContent="لعبة اختبار بعنوان طويل جدًا لا ينتهي بسرعة أبدًا";cards[0].querySelector("small").textContent="وصف طويل أيضًا للتأكد من التفاف النص داخل البطاقة دون خروج"}
+if(!cards[1].querySelector(".zplc")){const i=d.createElement("i");i.className="zplc";cards[1].appendChild(i)}
+const hit=(a,b)=>a&&b&&a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1;let bad=0;
+cards.forEach(c=>{const R=q=>{const e=c.querySelector(q);return e&&e.getBoundingClientRect()},card=c.getBoundingClientRect(),p=[".ic",".gcard b",".gcard small",".zfv",".zplc"].map(R);
+for(let i=0;i<p.length;i++)for(let j=i+1;j<p.length;j++)if(hit(p[i],p[j]))bad++;
+if(p[2]&&p[2].bottom>card.bottom-30)bad++;p.forEach(r=>{if(r&&(r.left<card.left-1||r.right>card.right+1))bad++})});
+cards.forEach((c,i)=>cards.slice(i+1).forEach(o=>{if(hit(c.getBoundingClientRect(),o.getBoundingClientRect()))bad++}));
+const h=s.previousElementSibling||s;h.scrollIntoView();
+out.push(f.dataset.l+": columns="+f.contentWindow.getComputedStyle(s).gridTemplateColumns+" | overlaps="+bad+" | sideScroll="+(d.documentElement.scrollWidth>d.documentElement.clientWidth)+" | sizes="+cards.map(c=>Math.round(c.offsetWidth)+"x"+Math.round(c.offsetHeight)).join(","))});
+document.getElementById("out").textContent=(long?"LONG\n":"")+out.join("\n")}
+addEventListener("load",()=>setTimeout(()=>run(location.hash==="#long"),2500));
+</script></body></html>
