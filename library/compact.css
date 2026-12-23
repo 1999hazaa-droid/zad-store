@@ -1,0 +1,46 @@
+/* تصميم مصغّر لبوابة المكتبة التعليمية. يُفعَّل بالصنف zlb على وسم html */
+:root.zlb.zlb.zlb .zwh.zwh.zwh{padding:4px 0 0!important}
+:root.zlb.zlb.zlb .zwh .zwh-card{padding:6px 12px;gap:8px;border-radius:14px}
+:root.zlb.zlb.zlb .zwh .zwh-card::before{display:none}
+/* مسار التنقل والوصف وزر «اقرأ القصص» مكررة: زر الرجوع وبطاقة القصص تكفي */
+:root.zlb.zlb.zlb .zwh :is(.zwh-bc,.zwh-d,.zwh-cta,.zwh-links){display:none!important}
+:root.zlb.zlb.zlb .zwh .zwh-tx>h1{font-size:18px!important;margin:0!important;line-height:1.5!important}
+:root.zlb.zlb.zlb .zwh .zwh-owl{width:42px;height:42px;margin:0;align-self:center}
+
+.lh-q{margin-top:6px}
+.lh-q form{display:flex;align-items:center;gap:8px;min-height:42px;padding:0 6px 0 12px;border-radius:14px;background:#fff;border:1px solid #E6DCFF}
+.lh-q img{width:20px;height:20px;flex:none}
+.lh-q input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:16px;min-height:40px;color:var(--z-ink);outline:0}
+.lh-q input::placeholder{font-size:13px}
+.lh-q form:focus-within{outline:3px solid var(--z-pri);outline-offset:1px}
+.lh-q button{flex:none;min-height:32px;padding:0 14px;border:0;border-radius:10px;background:var(--z-pri);color:#fff;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+
+:root.zlb.zlb.zlb main#lmain{padding-top:6px}
+:root.zlb.zlb.zlb .lh-files{display:flex;align-items:center;gap:8px;margin:0;padding:5px 10px;min-height:40px;border-radius:12px}
+:root.zlb.zlb.zlb .lh-files img{width:26px;height:26px;flex:none}
+:root.zlb.zlb.zlb .lh-files>div{flex:1;min-width:0}
+:root.zlb.zlb.zlb .lh-files b{font-size:12.5px;line-height:1.5}
+:root.zlb.zlb.zlb .lh-files small{display:none}
+:root.zlb.zlb.zlb .lh-files>span{font-size:12px;white-space:nowrap}
+
+:root.zlb.zlb.zlb main .lh-sec{margin:10px 0 0;padding:0}
+:root.zlb.zlb.zlb .lh-sec h2{font-size:15px;margin:0 0 5px;line-height:1.5}
+:root.zlb.zlb.zlb .lh-sec>p{display:none}
+:root.zlb.zlb.zlb .lh-sec .lh-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+:root.zlb.zlb.zlb .lh-grid .lh-card{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;min-height:0;padding:7px 4px;border-radius:13px;text-align:center}
+:root.zlb.zlb.zlb .lh-grid .lh-card img{width:40px;height:40px;margin:0}
+:root.zlb.zlb.zlb .lh-grid .lh-card b{font-size:11.5px;line-height:1.45;margin:0;text-wrap:balance}
+:root.zlb.zlb.zlb .lh-grid .lh-card small{display:none}
+@media(min-width:600px){
+  :root.zlb.zlb.zlb .lh-sec .lh-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  :root.zlb.zlb.zlb .lh-grid .lh-card b{font-size:12.5px}
+  :root.zlb.zlb.zlb .lh-grid .lh-card img{width:44px;height:44px}
+}
+@media(min-width:900px){:root.zlb.zlb.zlb .lh-sec .lh-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+/* أدوات المكتبة: زر مطويّ واضح */
+:root.zlb.zlb.zlb details.zx-more{margin:10px 0 0;padding:0 10px;border:1px solid #E6DCFF;border-radius:12px;background:#fff}
+:root.zlb.zlb.zlb details.zx-more>summary{display:flex!important;align-items:center;justify-content:space-between;min-height:40px;font-size:13px;font-weight:800;color:var(--z-pri);cursor:pointer}
+:root.zlb.zlb.zlb .lh-tools{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px;font-size:0}
+:root.zlb.zlb.zlb .lh-tools a{min-height:34px;font-size:12px;padding:0 10px;margin:0;border-radius:99px;background:#F5F0FF}
+:root.zlb.zlb.zlb .zrwrap{margin-top:10px!important}
