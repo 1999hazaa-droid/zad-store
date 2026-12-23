@@ -1,0 +1,79 @@
+/* ألعاب عمر ٣ الجديدة (z3.js): بنفسجي وأبيض وذهبي */
+body:has(.z3) .buddy{display:none}
+.z3{width:100%;max-width:620px;margin:0 auto;direction:rtl}
+.z3 .tg-opt{background:linear-gradient(180deg,#fff,#F3EEFF);box-shadow:0 0 0 4px #fff,0 8px 0 #CDBBF5}
+.z3 .tg-opt.ok{box-shadow:0 0 0 4px #fff,0 0 0 9px #FFD84D,0 8px 0 #E9C24A}
+.z3 .tg-opt.hint{box-shadow:0 0 0 4px #fff,0 0 0 9px #FFD84D,0 8px 0 #E9C24A}
+.z3 .tg-opt img{width:100%;height:100%;object-fit:contain}
+.z3 .tg-ch{margin-top:18px}
+.z3-owl{pointer-events:none;width:84px;height:84px;object-fit:contain}
+/* القطار */
+.z3-sky{position:relative;border-radius:28px;background:linear-gradient(180deg,#E9E0FF,#fff 62%,#DDF3CF 62%,#C9E9B4);box-shadow:0 0 0 4px #fff,0 8px 0 #CDBBF5;height:220px;overflow:hidden}
+.z3-owl.tr{position:absolute;top:6px;right:8px}
+.z3-rail{position:absolute;left:0;right:0;bottom:30px;border-bottom:7px solid #8D7BB8}
+.z3-train{display:flex;direction:ltr;align-items:flex-end;padding:0 6px;gap:3px}
+.z3-loco{width:27%;max-width:130px;height:auto}
+.z3-train .z3-wg,.z3-slot,.z3-in{width:22%;max-width:112px;height:auto;flex:none}
+.z3-slot{aspect-ratio:120/70;align-self:flex-end;margin-bottom:8px;border:4px dashed var(--c);border-radius:14px;background:#ffffffaa;box-sizing:border-box}
+.z3-in{animation:z3in .6s ease-out}.z3-in .z3-wg{width:100%;max-width:none;display:block}
+@keyframes z3in{from{transform:translateX(90px);opacity:0}}
+.z3-train.drive{animation:z3drive 2.1s ease-in forwards}
+@keyframes z3drive{15%{transform:translateX(14px)}to{transform:translateX(-120%)}}
+.z3 .tg-opt.z3-car{aspect-ratio:120/100;padding:6px}
+.z3 .tg-opt.z3-car svg{width:100%;height:100%}
+.z3-yard{margin-top:18px}
+.z3-go{display:block;margin:0 auto;width:150px;height:150px;border-radius:50%;border:6px solid #fff;background:radial-gradient(circle at 35% 30%,#FFE79A,#FFC93C);box-shadow:0 10px 0 #D99E12;cursor:pointer;animation:z3pulse 1.3s ease-in-out infinite}
+.z3-go img{width:76%;height:76%}
+@keyframes z3pulse{50%{transform:scale(1.07)}}
+/* الآثار */
+.z3-sand{position:relative;height:220px;border-radius:28px;background:radial-gradient(circle at 30% 20%,#FFF1CF,#F3D79A);box-shadow:0 0 0 4px #fff,0 8px 0 #E3C27A;overflow:hidden}
+.z3-step{position:absolute;width:23%;max-width:104px}
+.z3-step svg{width:100%;fill:#7A4E22;stroke:#7A4E22;stroke-width:0;filter:drop-shadow(0 3px 0 #fff8)}
+.z3-step .ln{stroke-width:9}
+.z3-step.s0{right:3%;bottom:6%;transform:rotate(-78deg)}.z3-step.s1{right:27%;bottom:40%;transform:rotate(-98deg)}.z3-step.s2{right:51%;bottom:12%;transform:rotate(-80deg)}.z3-step.s3{right:74%;bottom:46%;transform:rotate(-96deg)}
+.z3-who{position:absolute;inset:0;display:grid;place-items:center;animation:z3pop .5s ease-out}
+.z3-who[hidden]{display:none}
+.z3-who img{width:180px;height:180px;background:#fff;border-radius:50%;padding:12px;box-sizing:border-box}
+@keyframes z3pop{from{transform:scale(.3);opacity:0}}
+/* النمط */
+.z3-river{position:relative;border-radius:28px;background:repeating-linear-gradient(175deg,#7FD0F2 0 26px,#8FD9F7 26px 52px);box-shadow:0 0 0 4px #fff,0 8px 0 #5FB3DA;padding:96px 8px 22px}
+.z3-pads{display:flex;gap:5px;justify-content:center}
+.z3-pad{flex:1;max-width:88px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#B9EE8E,#57B24A);display:grid;place-items:center}
+.z3-pad img{width:76%;height:76%}
+.z3-pad.q{background:#fff;border:4px dashed #7C4DE0;box-sizing:border-box}
+.z3-pad.q b{font-size:32px;color:#5B2FC9}
+.z3-owl.hop{position:absolute;top:10px;right:6px;transition:left .28s ease,top .28s cubic-bezier(.3,-.8,.6,1)}
+/* الحديقة */
+.z3-yardbg{position:relative;height:300px;border-radius:28px;background:linear-gradient(180deg,#D9EEFF 0 45%,#BFE7A4 45%,#A6DA87);box-shadow:0 0 0 4px #fff,0 8px 0 #8CC56F;overflow:hidden}
+.z3-sun{position:absolute;top:8px;left:12px;width:72px}
+.z3-spot{position:absolute;border:0;background:none;padding:0;bottom:12px}
+.z3-spot .z3-base{width:100%;display:block}
+.z3-spot.tree{right:0;width:36%;max-width:190px;bottom:52px}
+.z3-spot.soil{right:36%;width:28%;max-width:150px}
+.z3-spot.pond{left:2%;width:32%;max-width:180px;height:92px}
+.z3-water{position:absolute;inset:18px 0 0;border-radius:50%;background:radial-gradient(circle,#A9E4FF,#4FB6E8);border:5px solid #fff}
+.z3-plant{position:absolute;width:56%;left:22%;bottom:48%}.z3-plant.grown{width:104%;left:-2%;animation:z3grow .8s ease-out}
+.z3-seed{position:absolute;width:40%;left:30%;bottom:36%}
+@keyframes z3grow{from{transform:scale(.2);transform-origin:bottom}}
+.z3-on{position:absolute;width:46%;animation:z3pop .5s ease-out}
+.z3-on.bird{top:2%;left:8%}.z3-on.fly{top:40%;right:4%}.z3-on.bee{top:-30%;left:-14%}.z3-on.rose{bottom:6%;right:-18%}
+.z3-on.frog{left:6%;top:0}.z3-on.duck{right:2%;top:-6%;width:52%}
+.z3-owl.gd{position:absolute;top:8px;right:40%}
+.z3-yardbg.pick .z3-spot{cursor:pointer;filter:drop-shadow(0 0 8px #FFD84D)}
+.z3-yardbg.pick .z3-spot.hint{animation:z3pulse 1s ease-in-out infinite;filter:drop-shadow(0 0 14px #FFB700)}
+.z3-hold{width:130px;margin:20px auto 0;padding:14px;background:#fff;border-radius:30px;box-shadow:0 0 0 4px #FFD84D,0 8px 0 #E9C24A;animation:z3pulse 1.6s ease-in-out infinite}
+.z3-hold img{width:100%;display:block}
+/* الأرقام */
+.z3-road{display:flex;justify-content:space-between;align-items:center;gap:4px;margin:46px 8px 16px;position:relative;border-top:8px dotted #B59BF0;height:0}
+.z3-stn{position:relative;width:26px;height:26px;margin-top:-8px;border-radius:50%;background:#fff;border:5px solid #B59BF0;box-sizing:border-box;flex:none}
+.z3-stn.done{background:#FFD84D;border-color:#E9B21E}.z3-stn.now{background:#7C4DE0;border-color:#FFD84D}
+.z3-owl.st{position:absolute;width:56px;height:56px;bottom:16px;left:-20px}
+.z3-meadow{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-content:center;min-height:210px;padding:14px;border-radius:28px;background:linear-gradient(180deg,#F4EFFF,#fff);box-shadow:0 0 0 4px #fff,0 8px 0 #CDBBF5;box-sizing:border-box}
+.z3-it{position:relative;width:92px;height:92px;border:0;border-radius:24px;background:#fff;box-shadow:0 5px 0 #D9CCF5;padding:8px;cursor:pointer}
+.z3-it img{width:100%;height:100%}
+.z3-it.cnt{background:#FFF3C4;box-shadow:0 0 0 4px #FFD84D}
+.z3-it b{position:absolute;top:-10px;right:-8px;min-width:30px;height:30px;border-radius:15px;background:#5B2FC9;color:#fff;font-size:20px;line-height:30px;display:none}
+.z3-it.cnt b{display:block}
+.z3-signs.wait{visibility:hidden}
+@media(max-width:380px){.z3-it{width:78px;height:78px}.z3-sky,.z3-sand{height:190px}.z3-yardbg{height:260px}}
+@media(prefers-reduced-motion:reduce){.z3 *{animation:none!important;transition:none!important}.z3-train.drive{visibility:hidden}}

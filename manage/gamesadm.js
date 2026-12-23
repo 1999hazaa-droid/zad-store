@@ -8,6 +8,12 @@ const LV = [["a2", "1–2 سنة"], ["a3", "3 سنوات"], ["a4", "4 سنوات
 const lvName = Object.fromEntries(LV);
 const CSS = `.gm *{box-sizing:border-box}.gm .rs{background:#fff;border:1px solid #e4d9ff;border-radius:12px;padding:10px;margin:6px 0;display:flex;gap:8px;align-items:center;justify-content:space-between}.gm .tg{display:inline-block;border-radius:8px;padding:1px 8px;font-size:12px;margin-inline-end:6px;color:#fff;background:#5B2FC9}.gm .tg.off{background:#888}.gm input,.gm select{padding:9px;border:1px solid #cdbdf5;border-radius:10px;font:inherit;min-width:0}.gm .row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.gm .mut{color:#666}`;
 let G = [], O = {}, M = null;
+/* الإدارة الموسّعة (الاسم/الوصف/الصورة/المراحل/الصعوبة/أرقام اللعب) — معاينة قبل النشر: ?z3=1 */
+const EXT_LIVE = false;
+const EXT = (() => { try { const q = new URLSearchParams(location.search).get("z3"); if (q !== null) sessionStorage.setItem("z3", q); const v = sessionStorage.getItem("z3"); return EXT_LIVE ? v !== "0" : v === "1"; } catch (e) { return EXT_LIVE; } })();
+let MT = {}, ST = {}, NEEDSQL = false;
+const PICS = [["", "الصورة الأصلية"], ["1f682", "قطار"], ["1f43e", "آثار أقدام"], ["1f338", "زهرة"], ["1f33b", "دوّار الشمس"], ["i_numbers", "أرقام"], ["1f3a8", "ألوان"], ["1f9e9", "تركيب"], ["1f404", "بقرة"], ["1f981", "أسد"], ["1f986", "بطة"], ["1f431", "قطة"], ["1f34e", "تفاحة"], ["1f353", "فراولة"], ["1f697", "سيارة"], ["1f680", "صاروخ"], ["1f333", "شجرة"], ["1f388", "بالون"], ["2b50", "نجمة"], ["1f9f8", "دبدوب"], ["26bd", "كرة"], ["1f4d6", "كتاب"]];
+const titleTaken = (t, id) => G.some((g) => g.id !== id && norm(g.t) === norm(t));
 /* النسخ المدموجة: نقرأ جدول ZMRG من games.js نفسه حتى يبقى المصدر واحدًا */
 const merged = (t) => { try { return JSON.parse(t.match(/const ZMRG=(\[\[.*\]\]);/)[1]); } catch (e) { return []; } };
 function unify(list, rules) {
@@ -29,6 +35,39 @@ async function load() {
   Object.values((r && r.games) || {}).forEach((x) => { if (seen.has(x.id) || x.status !== "approved") return; G.push({ id: x.id, t: x.title, lv: [...(x.ages || []), ...(x.grades || [])], sec: x.section || "", src: "السجل" }); });
   const skills = (r && r.games) || {}; G.forEach((g) => { const x = skills[g.id]; g.sk = (x && x.skills) || []; /* المربعات تبدأ من المراحل الفعلية في السجل، لا من نص العمر في الكتالوج */ const real = x ? [...(x.ages || []), ...(x.grades || [])] : []; if (real.length) g.lv = real; });
   G = unify(G, merged(js));
+  if (!EXT) return;
+  const [z, mt, rp] = await Promise.all([fetch("../games/z3.json").then((x) => x.json()).catch(() => []), sb.from("game_meta").select("*").limit(2000), sb.rpc("game_report", { p_days: 30 })]);
+  z.forEach((x) => { if (!G.some((g) => g.id === x.id)) G.unshift({ id: x.id, t: x.t, s: x.s, lv: ["a3"], sec: "", sk: [], stages: x.stages }); });
+  NEEDSQL = !!(mt.error || rp.error);
+  MT = {}; (mt.data || []).forEach((x) => (MT[x.game_id] = x));
+  ST = {}; (rp.data || []).forEach((x) => (ST[x.game] = x));
+  G.forEach((g) => { g.t0 = g.t; if (MT[g.id] && MT[g.id].title) g.t = MT[g.id].title; });
+}
+const stat = (id) => { const x = ST[id]; return x ? `لُعبت ${x.plays} · أُكملت ${x.finishes}${x.avg_stars != null ? " · متوسط النجوم " + x.avg_stars : ""}` : "لم تُلعب خلال ٣٠ يومًا"; };
+function extForm(g) {
+  if (!EXT) return "";
+  const m = MT[g.id] || {}, opt = (list, v) => list.map(([k, l]) => `<option value="${k}"${String(v ?? "") === String(k) ? " selected" : ""}>${l}</option>`).join("");
+  return `<hr><p class="mut">${NEEDSQL ? "يلزم تشغيل سكربت قاعدة البيانات أولًا ليُحفظ ما يلي." : esc(stat(g.id))}</p>
+<label class="f"><span>اسم اللعبة (فارغ = الأصلي)</span><input type="text" id="gtt" maxlength="40" value="${esc(m.title || "")}" placeholder="${esc(g.t0 || g.t)}"></label>
+<label class="f"><span>الوصف (فارغ = الأصلي)</span><input type="text" id="gds" maxlength="80" value="${esc(m.descr || "")}" placeholder="${esc(g.s || "")}"></label>
+<label class="f"><span>صورة اللعبة</span><select id="gim">${opt(PICS.map(([k, l]) => [k ? "zad/" + k + ".webp" : "", l]), m.img || "")}</select></label>
+<img id="gpv" alt="" width="72" height="72" style="display:${m.img ? "block" : "none"}" src="${m.img ? "../images/" + esc(m.img) : ""}">
+${g.stages ? `<label class="f"><span>عدد المراحل</span><select id="gsg">${opt([[3, "٣ مراحل"], [2, "مرحلتان"], [1, "مرحلة واحدة"]], m.stages || 3)}</select></label>
+<label class="f"><span>مستوى الصعوبة</span><select id="gdf">${opt([[1, "سهل"], [2, "عادي"], [3, "متقدّم"]], m.diff || 2)}</select></label>` : ""}
+<button class="btn" id="gmv" style="margin-top:10px">حفظ البيانات</button>`;
+}
+function extWire(g, s) {
+  if (!EXT) return;
+  $("#gim", s).onchange = (e) => { const v = e.target.value, im = $("#gpv", s); im.style.display = v ? "block" : "none"; if (v) im.src = "../images/" + v; };
+  $("#gmv", s).onclick = async () => {
+    const t = $("#gtt", s).value.trim().replace(/\s+/g, " "), d = $("#gds", s).value.trim();
+    if (t && (t.length < 2 || titleTaken(t, g.id))) return toast(t.length < 2 ? "الاسم قصير جدًا" : "توجد لعبة بهذا الاسم — اختر اسمًا مختلفًا");
+    if (d && d.length < 2) return toast("الوصف قصير جدًا");
+    const p = { game_id: g.id, title: t, descr: d, img: $("#gim", s).value, stages: g.stages ? +$("#gsg", s).value : null, diff: g.stages ? +$("#gdf", s).value : null };
+    const r = await sb.rpc("game_meta_save", { p });
+    if (r.error) return toast("تعذّر الحفظ: " + (r.error.message || "").replace(/^.*?:\s*/, ""));
+    MT[g.id] = r.data; g.t = r.data.title || g.t0; closeSheet(); toast("تم الحفظ ✓"); paint();
+  };
 }
 const eff = (g) => { const o = O[g.id]; const lv = o && ((o.ages || []).length || (o.grades || []).length) ? [...(o.ages || []), ...(o.grades || [])] : g.lv; return { hidden: !!(o && o.hidden), lv, sec: (o && o.section) || g.sec }; };
 const save = async (g, patch) => {
@@ -45,7 +84,8 @@ function edit(g) {
 <label class="f"><span>القسم / المادة</span><input type="text" id="gsec" value="${esc(e.sec)}"></label>
 <a class="chip" href="../games/#g=${encodeURIComponent(g.id)}" target="_blank" rel="noopener">معاينة رابط اللعبة</a>
 <button class="btn" id="gsv" style="margin-top:10px">حفظ التصنيف</button>
-<button class="btn ${e.hidden ? "" : "red"}" id="ghd" style="margin-top:10px">${e.hidden ? "إظهار اللعبة للزوار" : "إخفاء اللعبة عن الزوار"}</button>`);
+<button class="btn ${e.hidden ? "" : "red"}" id="ghd" style="margin-top:10px">${e.hidden ? "إظهار اللعبة للزوار" : "إخفاء اللعبة عن الزوار"}</button>${extForm(g)}`);
+  extWire(g, s);
   $("#gsv", s).onclick = async () => {
     const v = $$("#glv input:checked", s).map((i) => i.value);
     if (!v.length) return toast("اختر عمرًا أو صفًّا واحدًا على الأقل");
@@ -61,7 +101,7 @@ function edit(g) {
 function paint() {
   const q = norm($("#gq", M)?.value), st = $("#gs", M)?.value || "", lv = $("#gl", M)?.value || "";
   const list = G.filter((g) => { const e = eff(g); return (!q || norm(g.t).includes(q) || norm(g.id).includes(q)) && (!st || (st === "hidden") === e.hidden) && (!lv || e.lv.includes(lv)); });
-  $("#gr", M).innerHTML = `<p class="mut">${list.length} من ${G.length} لعبة${list.length > 100 ? " (أول 100)" : ""}</p>` + list.slice(0, 100).map((g) => { const e = eff(g); return `<div class="rs"><span><span class="tg${e.hidden ? " off" : ""}">${e.hidden ? "مخفية" : "ظاهرة"}</span>${esc(g.t)}<br><small class="mut">${e.lv.length ? e.lv.map((k) => lvName[k] || k).join("، ") : "بلا عمر/صف"}${e.sec ? " · " + esc(e.sec) : ""}${g.sk.length ? "<br>المهارات: " + esc(g.sk.join("، ")) : ""}${g.has ? "<br>تشمل: " + esc([...new Set(g.has)].join("، ")) : ""}</small></span><button class="chip" data-g="${esc(g.id)}">تعديل</button></div>`; }).join("");
+  $("#gr", M).innerHTML = `<p class="mut">${list.length} من ${G.length} لعبة${list.length > 100 ? " (أول 100)" : ""}</p>` + list.slice(0, 100).map((g) => { const e = eff(g); return `<div class="rs"><span><span class="tg${e.hidden ? " off" : ""}">${e.hidden ? "مخفية" : "ظاهرة"}</span>${esc(g.t)}<br><small class="mut">${e.lv.length ? e.lv.map((k) => lvName[k] || k).join("، ") : "بلا عمر/صف"}${e.sec ? " · " + esc(e.sec) : ""}${g.sk.length ? "<br>المهارات: " + esc(g.sk.join("، ")) : ""}${g.has ? "<br>تشمل: " + esc([...new Set(g.has)].join("، ")) : ""}${EXT && !NEEDSQL ? "<br>" + esc(stat(g.id)) : ""}</small></span><button class="chip" data-g="${esc(g.id)}">تعديل</button></div>`; }).join("");
   $$("[data-g]", M).forEach((b) => (b.onclick = () => edit(G.find((x) => x.id === b.dataset.g))));
 }
 SUB.gamesadm = { title: "إدارة الألعاب المجانية", fn: async function (m) {
