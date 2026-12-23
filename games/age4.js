@@ -1,15 +1,15 @@
 /* ألعاب زاد لعمر ٤ سنوات: محقق زاد، مدينة الحروف، مهندس البناء، مطبخ زاد، تحدي الكنز.
    تُحمَّل قبل games.js وتسجّل نفسها عبر window.ZEXT. المحتوى كله في DATA ليسهل تعديله.
-   معاينة فقط: لا تظهر إلا مع ‎?za4=1‎ (وتُطفأ بـ ‎?za4=0‎). */
+   منشورة للزوار؛ ‎?za4=0‎ يخفيها في متصفح واحد. */
 (() => {
 "use strict";
-let on = false;
+let on = true;
 try {
   const q = location.search;
-  /[?&]za4=1/.test(q) && sessionStorage.setItem("za4", "1");
-  /[?&]za4=0/.test(q) && sessionStorage.removeItem("za4");
-  on = sessionStorage.getItem("za4") === "1";
-} catch { on = /[?&]za4=1/.test(location.search); }
+  /[?&]za4=0/.test(q) && sessionStorage.setItem("za4", "0");
+  /[?&]za4=1/.test(q) && sessionStorage.removeItem("za4");
+  on = sessionStorage.getItem("za4") !== "0";
+} catch { on = !/[?&]za4=0/.test(location.search); }
 
 const DATA = {
   /* اسم كل صورة كما يُنطق */
