@@ -9,3 +9,7 @@
 .pf .pfrm label{display:block;margin:8px 0}.pf .pfrm input[type=text],.pf .pfrm select{width:100%;min-height:44px}.pf .pchk{display:flex;gap:6px;flex-wrap:wrap}.pf .pchk label{display:inline-flex;align-items:center;gap:4px;margin:0;padding:6px 10px;border:1px solid #d9c8fb;border-radius:999px;min-height:40px}
 .pf .pdanger{border:1px solid #f2b8b5;background:#fff7f6;border-radius:14px;padding:12px;margin-top:10px}
 @media print{.pf .pnav,.pf .nopr{display:none!important}}
+/* معاينة ?zpf=1: حقول الدخول بتنسيق الموقع */
+body[data-zpf] .pf .pgate input.nm,body[data-zpf].pf .pgate input.nm,body[data-zpf] .pfrm input.nm[type=password]{display:block;width:100%;box-sizing:border-box;min-height:48px;margin:0 0 10px;padding:10px 14px;border:2px solid #d9cdf2;border-radius:14px;background:#fff;color:#2e1065;font:inherit;font-size:16px;text-align:right}
+body[data-zpf].pf input.nm:focus{outline:3px solid #8b5cf6;outline-offset:1px;border-color:#8b5cf6}
+body[data-zpf].pf input.nm:not(:placeholder-shown){text-align:left}
