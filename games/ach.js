@@ -14,8 +14,8 @@
     if (v !== null) on = v === "1";
   } catch (e) { /* */ }
 
-  /* التصميم المبسّط: معاينة حتى يطلب نشره (games/?zach2=1 ، وإلغاؤها ?zach2=0) */
-  var SLIM = false;
+  /* التصميم المبسّط منشور للزوار. للتصميم السابق في متصفح واحد: games/?zach2=0 ، وإعادته: ?zach2=1 */
+  var SLIM = true;
   var slim = SLIM;
   try {
     var q2 = location.search.match(/[?&]zach2=([01])/);
