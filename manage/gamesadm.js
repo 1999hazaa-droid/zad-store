@@ -40,6 +40,8 @@ async function load() {
   z.forEach((x) => { const h = G.find((g) => g.id === x.id); if (h) Object.assign(h, { stages: x.stages, s: x.s }); else G.unshift({ id: x.id, t: x.t, s: x.s, lv: ["a3"], sec: "", sk: [], stages: x.stages }); });
   (await fetch("../games/g5.json").then((x) => x.json()).catch(() => [])).forEach((x) => { const g = G.find((y) => y.id === x.id); if (g) g.stages = x.stages; else G.unshift({ id: x.id, t: x.t, s: x.s, lv: ["a5"], sec: "", sk: [], stages: x.stages }); });
   (await fetch("../games/age6.json").then((x) => x.json()).catch(() => [])).forEach((x) => { const g = G.find((y) => y.id === x.id); if (g) g.stages = x.stages; else G.unshift({ id: x.id, t: x.t, s: x.s, lv: ["a6"], sec: "", sk: [], stages: x.stages }); });
+  /* ألعاب الصف الثاني في المعاينة فقط (?zg2=1) إلى أن تُنشر */
+  if (sessionStorage.getItem("zg2") === "1") (await fetch("../games/g2.json").then((x) => x.json()).catch(() => [])).forEach((x) => { const g = G.find((y) => y.id === x.id); if (g) g.stages = x.stages; else G.unshift({ id: x.id, t: x.t, s: x.s, lv: ["g2"], sec: x.sec, sk: [], stages: x.stages }); });
   NEEDSQL = !!(mt.error || rp.error);
   MT = {}; (mt.data || []).forEach((x) => (MT[x.game_id] = x));
   ST = {}; (rp.data || []).forEach((x) => (ST[x.game] = x));
@@ -90,6 +92,7 @@ function edit(g) {
   extWire(g, s);
   if (EXT && window.ZG5ADM) window.ZG5ADM.button(g, s, { sb, $, $$, esc, toast, sheet, closeSheet });
   if (EXT && window.ZAD6ADM) window.ZAD6ADM.button(g, s, { sb, $, $$, esc, toast, sheet, closeSheet });
+  if (EXT && window.ZGR2ADM) window.ZGR2ADM.button(g, s, { sb, $, $$, esc, toast, sheet, closeSheet });
   $("#gsv", s).onclick = async () => {
     const v = $$("#glv input:checked", s).map((i) => i.value);
     if (!v.length) return toast("اختر عمرًا أو صفًّا واحدًا على الأقل");
