@@ -122,6 +122,23 @@ function edit(g) {
     if (await save(g, { hidden: h })) { closeSheet(); toast(h ? "أُخفيت اللعبة ✓" : "أُظهرت اللعبة ✓"); paint(); }
   };
 }
+/* معاينة مركز الألعاب (?zc=1): مراجعة الأسماء المتشابهة وملخص الاستخدام. عرض فقط، لا يغيّر شيئًا */
+const ZC = (() => { try { const q = new URLSearchParams(location.search).get("zc"); if (q !== null) sessionStorage.setItem("zc", q); return sessionStorage.getItem("zc") === "1"; } catch (e) { return false; } })();
+/* الاسم بلا لاحقة الصف أو العمر: «الحرف الأول – الصف الأول» = «الحرف الأول – ٥ سنوات» */
+const base = (t) => norm(String(t).split(/\s*[–—-]\s*(?=الصف|[0-9٠-٩]|سن)/)[0]);
+function similar() {
+  const by = new Map();
+  G.forEach((g) => { if (eff(g).hidden) return; const k = base(g.t); if (!by.has(k)) by.set(k, []); by.get(k).push(g); });
+  return [...by.values()].filter((l) => l.length > 1).map((l) => ({ list: l, same: l.some((a) => l.some((b) => a !== b && eff(a).lv.some((x) => eff(b).lv.includes(x)))) })).sort((a, b) => b.same - a.same);
+}
+function review(m) {
+  const sim = similar(), used = G.map((g) => ({ g, n: (ST[g.id] && +ST[g.id].plays) || 0 })).sort((a, b) => b.n - a.n);
+  const total = used.reduce((n, x) => n + x.n, 0), top = used.filter((x) => x.n).slice(0, 10);
+  const box = document.createElement("div");
+  box.innerHTML = `<details class="rs" style="display:block"><summary><b>إحصاءات الاستخدام (آخر ٣٠ يومًا)</b></summary>${NEEDSQL ? '<p class="mut">تعذّر تحميل الأرقام.</p>' : `<p>مرات اللعب: ${total} · ألعاب لم تُلعب: ${used.filter((x) => !x.n).length} من ${G.length}</p>${top.length ? "<ol>" + top.map((x) => `<li>${esc(x.g.t)} — ${x.n}</li>`).join("") + "</ol>" : ""}`}</details>
+<details class="rs" style="display:block"><summary><b>ألعاب متشابهة الاسم (${sim.length})</b></summary><p class="mut">للمراجعة فقط. لإخفاء واحدة استخدم «تعديل» في القائمة؛ لا يُحذف شيء.</p>${sim.map((s) => `<p>${s.same ? "⚠️ في العمر نفسه: " : "في أعمار مختلفة: "}${s.list.map((g) => `${esc(g.t)} <small class="mut">(${eff(g).lv.map((k) => lvName[k] || k).join("، ") || "بلا عمر"})</small>`).join(" · ")}</p>`).join("") || '<p class="mut">لا يوجد.</p>'}</details>`;
+  $("#gr", m).before(box);
+}
 function paint() {
   const q = norm($("#gq", M)?.value), st = $("#gs", M)?.value || "", lv = $("#gl", M)?.value || "";
   const list = G.filter((g) => { const e = eff(g); return (!q || norm(g.t).includes(q) || norm(g.id).includes(q)) && (!st || (st === "hidden") === e.hidden) && (!lv || e.lv.includes(lv)); });
@@ -136,6 +153,7 @@ SUB.gamesadm = { title: "إدارة الألعاب المجانية", fn: async 
   m.innerHTML = `<style>${CSS}</style><div class="gm"><button class="chip" onclick="window.__go('more')">→ رجوع</button><h3>إدارة الألعاب المجانية</h3><p class="mut">إظهار أو إخفاء اللعبة وتعديل عمرها وقسمها فقط. لا حذف ولا تعديل للكود.</p>
 <div class="row"><input id="gq" type="search" placeholder="ابحث باسم اللعبة" style="flex:1 1 200px"><select id="gs"><option value="">كل الحالات</option><option value="shown">ظاهرة</option><option value="hidden">مخفية</option></select><select id="gl"><option value="">كل الأعمار والصفوف</option>${LV.map(([k, l]) => `<option value="${k}">${l}</option>`).join("")}</select></div><div id="gr"></div></div>`;
   ["gq", "gs", "gl"].forEach((id) => $("#" + id, m).addEventListener("input", paint)); paint();
+  if (ZC) review(m);
 } };
 window.__gamesAdmTest = { eff, save, G: () => G };
 })();
