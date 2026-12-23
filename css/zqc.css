@@ -219,3 +219,7 @@
 :root.zqc.zqc.zqc.qz-on body{padding-bottom:0!important;margin-bottom:0!important}
 :root.zqc.zqc.zqc.qz-on #zas-btn{bottom:86px!important}
 :root.zqc.zqc.zqc .qz-filt select:only-of-type{grid-column:1/-1}
+:root.zqc.zqc.zqc #qlist .qzc[data-zxh]{display:none!important}
+:root.zqc.zqc.zqc .qzcats{scrollbar-width:none}
+:root.zqc.zqc.zqc .stg .dtabs .zpill{font-size:11px;line-height:1.3;white-space:normal}
+:root.zqc.zqc.zqc .qs-ring small{font-size:9.5px}
