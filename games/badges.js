@@ -1,4 +1,4 @@
-/* أوسمة زاد (الإصدار الثاني). معاينة: games/?zb=1 ، إيقافها: ?zb=0
+/* أوسمة زاد (الإصدار الثاني). منشورة للزوار. لإطفائها في متصفح واحد: games/?zb=0 ، وإعادتها: ?zb=1
    التعريفات الافتراضية هنا، وجدول game_badges (إن وُجد) يعدّلها. لا يُحذف أي وسام سابق:
    أول تشغيل على الجهاز يثبّت كل ما كان مكتسباً بالشروط القديمة، ثم تسري الشروط الجديدة فقط. */
 (function () {
@@ -48,12 +48,12 @@
   ];
   var DEFS = RAW.map(function (r, i) { return { key: r[0], title: r[1], descr: r[2], grp: r[3], level: r[4], art: r[5], rule: r[6], legacy: r[7], status: r[8] || "active", sort: (i + 1) * 10 }; });
 
-  var on = false;
+  var on = true;
   try {
     var q = location.search;
-    if (/[?&]zb=1/.test(q)) sessionStorage.setItem("zb", "1");
-    if (/[?&]zb=0/.test(q)) sessionStorage.removeItem("zb");
-    on = sessionStorage.getItem("zb") === "1";
+    if (/[?&]zb=1/.test(q)) sessionStorage.removeItem("zb");
+    if (/[?&]zb=0/.test(q)) sessionStorage.setItem("zb", "0");
+    on = sessionStorage.getItem("zb") !== "0";
   } catch (e) { /* */ }
 
   var BASE = (document.currentScript && document.currentScript.src || "").replace(/games\/badges\.js.*$/, "") || "../";
@@ -226,7 +226,7 @@
     api = a;
     var css = document.createElement("link");
     css.rel = "stylesheet"; css.href = BASE + "games/badges.css?v=1";
-    document.head.appendChild(css);
+    if (!document.querySelector('link[href*="badges.css"]')) document.head.appendChild(css);
     document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-zb]"); if (b) detail(b.getAttribute("data-zb")); });
     load();
     /* واجهة ثابتة لبقية المنصة (رفاق زاد): قراءة فقط */
