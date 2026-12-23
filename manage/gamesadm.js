@@ -12,6 +12,8 @@ let G = [], O = {}, M = null;
 const EXT_LIVE = true;
 const EXT = (() => { try { const q = new URLSearchParams(location.search).get("z3"); if (q !== null) sessionStorage.setItem("z3", q); const v = sessionStorage.getItem("z3"); return EXT_LIVE ? v !== "0" : v === "1"; } catch (e) { return EXT_LIVE; } })();
 let MT = {}, ST = {}, NEEDSQL = false;
+/* ألعاب الصف الثالث الجديدة: معاينة قبل النشر ?zg3=1 */
+const ZG3P = (() => { try { const q = new URLSearchParams(location.search).get("zg3"); if (q !== null) sessionStorage.setItem("zg3", q); return sessionStorage.getItem("zg3") === "1"; } catch (e) { return false; } })();
 const PICS = [["", "الصورة الأصلية"], ["1f682", "قطار"], ["1f43e", "آثار أقدام"], ["1f338", "زهرة"], ["1f33b", "دوّار الشمس"], ["i_numbers", "أرقام"], ["1f3a8", "ألوان"], ["1f9e9", "تركيب"], ["1f404", "بقرة"], ["1f981", "أسد"], ["1f986", "بطة"], ["1f431", "قطة"], ["1f34e", "تفاحة"], ["1f353", "فراولة"], ["1f697", "سيارة"], ["1f680", "صاروخ"], ["1f333", "شجرة"], ["1f388", "بالون"], ["2b50", "نجمة"], ["1f9f8", "دبدوب"], ["26bd", "كرة"], ["1f4d6", "كتاب"]];
 const titleTaken = (t, id) => G.some((g) => g.id !== id && norm(g.t) === norm(t));
 /* النسخ المدموجة: نقرأ جدول ZMRG من games.js نفسه حتى يبقى المصدر واحدًا */
@@ -40,6 +42,7 @@ async function load() {
   z.forEach((x) => { const h = G.find((g) => g.id === x.id); if (h) Object.assign(h, { stages: x.stages, s: x.s }); else G.unshift({ id: x.id, t: x.t, s: x.s, lv: ["a3"], sec: "", sk: [], stages: x.stages }); });
   (await fetch("../games/g5.json").then((x) => x.json()).catch(() => [])).forEach((x) => { const g = G.find((y) => y.id === x.id); if (g) g.stages = x.stages; else G.unshift({ id: x.id, t: x.t, s: x.s, lv: ["a5"], sec: "", sk: [], stages: x.stages }); });
   (await fetch("../games/age4.json").then((x) => x.json()).catch(() => [])).forEach((x) => { const g = G.find((y) => y.id === x.id); if (g) g.stages = x.stages; else G.unshift({ id: x.id, t: x.t, s: x.s, lv: ["a4"], sec: "", sk: [], stages: x.stages }); });
+  (await fetch("../games/grade3.json").then((x) => x.json()).catch(() => [])).forEach((x) => { const g = G.find((y) => y.id === x.id); if (g) g.stages = x.stages; else if (ZG3P) G.unshift({ id: x.id, t: x.t, s: x.s, lv: ["g3"], sec: "", sk: [], stages: x.stages }); });
   (await fetch("../games/age6.json").then((x) => x.json()).catch(() => [])).forEach((x) => { const g = G.find((y) => y.id === x.id); if (g) g.stages = x.stages; else G.unshift({ id: x.id, t: x.t, s: x.s, lv: ["a6"], sec: "", sk: [], stages: x.stages }); });
   /* ألعاب الصف الثاني في المعاينة فقط (?zg2=1) إلى أن تُنشر */
   if (sessionStorage.getItem("zg2") === "1") (await fetch("../games/g2.json").then((x) => x.json()).catch(() => [])).forEach((x) => { const g = G.find((y) => y.id === x.id); if (g) g.stages = x.stages; else G.unshift({ id: x.id, t: x.t, s: x.s, lv: ["g2"], sec: x.sec, sk: [], stages: x.stages }); });
@@ -95,6 +98,7 @@ function edit(g) {
   if (EXT && window.ZA4ADM) window.ZA4ADM.button(g, s, { sb, $, $$, esc, toast, sheet, closeSheet });
   if (EXT && window.ZAD6ADM) window.ZAD6ADM.button(g, s, { sb, $, $$, esc, toast, sheet, closeSheet });
   if (EXT && window.ZGR2ADM) window.ZGR2ADM.button(g, s, { sb, $, $$, esc, toast, sheet, closeSheet });
+  if (EXT && ZG3P && window.ZG3ADM) window.ZG3ADM.button(g, s, { sb, $, $$, esc, toast, sheet, closeSheet });
   $("#gsv", s).onclick = async () => {
     const v = $$("#glv input:checked", s).map((i) => i.value);
     if (!v.length) return toast("اختر عمرًا أو صفًّا واحدًا على الأقل");
