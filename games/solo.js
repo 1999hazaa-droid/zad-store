@@ -36,6 +36,9 @@
   };
   new MutationObserver(relabel).observe(document.documentElement, { childList: true, subtree: true });
 
+  /* منع التكبير بالإصبعين أو النقر المزدوج أثناء اللعب */
+  document.addEventListener("gesturestart", function (e) { if (active) e.preventDefault(); }, { passive: false });
+
   window.zadSolo = {
     game: function (id) {
       active = !!GAMES[id];
@@ -63,6 +66,8 @@
 
   var css = document.createElement("style");
   css.textContent =
+    "body[data-solo], body[data-solo] *{touch-action:manipulation}" +
+    "body[data-solo]{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}" +
     "html body[data-solo] #stage{--z-snd:76px;--z-snd-ic:42px}" +
     "html body[data-solo] #stage .rep{background:#FFC93C!important;color:#35107A!important;border:3px solid #fff!important;box-shadow:0 5px 0 #D89E00!important}" +
     "body[data-solo] .gshare{display:none!important}" +
