@@ -141,3 +141,5 @@
   .za2 .za-badges{grid-column:auto}
   .za2 .za-badges.z2-wide,.za2 .za-log{grid-column:1/-1}
 }
+
+.za2 .z2-next{display:block;width:100%;margin:8px 0 0;padding:6px;border:0;background:none;color:inherit;opacity:.65;font:inherit;font-size:13px;text-align:center}

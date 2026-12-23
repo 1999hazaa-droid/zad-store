@@ -182,6 +182,13 @@
         return '<button type="button" role="tab" aria-selected="' + (g[0] === tab) + '" data-tab="' + g[0] + '">' + esc(g[1].replace("التحديات والمغامرات", "إكمال التحديات").replace("أوسمة ", "")) + (n ? " <i>" + n + "</i>" : "") + "</button>";
       }).join("");
       var mine = got.filter(function (x) { return x.d.grp === tab; });
+      /* بعد الدمج: كل أوسمة التصنيف ببطاقات صغيرة، المكتسب واضح والقادم باهت (الضغط يشرح المطلوب) */
+      if (B.merge) {
+        var rest = L.filter(function (x) { return !x.got && x.d.grp === tab; }).sort(function (a, b) { return b.n / b.of - a.n / a.of || a.d.sort - b.d.sort; });
+        return head("رف الأوسمة", got.length || "") + '<div class="za-tabs" role="tablist">' + chips + "</div>" +
+          (mine.length ? '<div class="z2-bg">' + mine.map(medalBtn).join("") + "</div>" : "") +
+          (rest.length ? '<h3>القادمة · اضغط لتعرف المطلوب</h3><div class="z2-bg">' + rest.map(medalBtn).join("") + "</div>" : "");
+      }
       var next = L.filter(function (x) { return !x.got && x.d.grp === tab; }).sort(function (a, b) { return b.n / b.of - a.n / a.of || a.d.sort - b.d.sort; }).slice(0, 3);
       return head("رف الأوسمة", got.length || "") + '<div class="za-tabs" role="tablist">' + chips + "</div>" +
         (mine.length ? '<div class="zbgrid za-shelf">' + mine.map(card).join("") + "</div>" : '<p class="za-note">لا وسام هنا بعد، أقرب وسام لك في الأسفل 👇</p>') +
@@ -245,6 +252,7 @@
       if (!c.badges || !window.ZBADGE) return "";
       var B = window.ZBADGE, L = c.badges.list();
       var got = L.filter(function (x) { return x.got; }).sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")); });
+      if (B.merge) return merged(c, L, got);
       var head2 = hd("أوسمتي", got.length || "", toggle("badges", "عرض جميع الأوسمة"));
       if (open.badges) return head2 + R.badges(c).replace(/^<h2>.*?<\/h2>/, "");
       var near = L.filter(function (x) { return !x.got; }).sort(function (a, b) { return b.n / b.of - a.n / a.of || a.d.sort - b.d.sort; });
@@ -276,6 +284,20 @@
       }).join("") : '<p class="za-note">أكمل لعبة اليوم ليبدأ سجلك</p>');
     }
   };
+
+  /* بعد دمج الشارات: عدد صغير، أحدث 4 أوسمة فقط، ورابط لكل الأوسمة بتصنيفاتها الأربعة */
+  function medalBtn(x) {
+    return '<button type="button" class="zbc2' + (x.got ? " got" : " z2-off") + '" data-zb="' + esc(x.d.key) + '"><span class="zbm zbm-' + esc(x.d.level) + (x.got ? " got" : "") + '" style="--s:40px"><img src="' + window.ZBADGE.art(x.d.art) + '" alt="" loading="lazy"></span><b>' + esc(x.d.title) + "</b>" + (x.got ? "" : "<small>🔒 " + (x.ext ? "" : x.n + "/" + x.of) + "</small>") + "</button>";
+  }
+  function merged(c, L, got) {
+    var head2 = hd("أوسمتي", got.length ? (got.length === 1 ? "وسام واحد" : got.length === 2 ? "وسامان" : got.length <= 10 ? got.length + " أوسمة" : got.length + " وساماً") : "", toggle("badges", "عرض جميع الأوسمة"));
+    if (open.badges) return head2 + R.badges(c).replace(/^<h2>.*?<\/h2>/, "");
+    var near = L.filter(function (x) { return !x.got && !x.ext; }).sort(function (a, b) { return b.n / b.of - a.n / a.of || a.d.sort - b.d.sort; });
+    if (!got.length) return head2 + '<p class="za-note">أكمل لعبتك الأولى ليظهر أول وسام لك</p><div class="z2-bg">' + near.slice(0, 4).map(medalBtn).join("") + "</div>";
+    var nx = near[0];
+    return head2 + '<div class="z2-bg">' + got.slice(0, 4).map(medalBtn).join("") + "</div>" +
+      (nx ? '<button type="button" class="z2-next" data-zb="' + esc(nx.d.key) + '">القادم: ' + esc(nx.d.title) + " · " + nx.n + "/" + nx.of + "</button>" : "");
+  }
 
   /* يعيد ترتيب صفحة «إنجازاتي» القديمة: الأقسام الجديدة أولًا، وما بقي منها (بأزراره) تحت «المزيد من رحلتي» */
   var ctx = null, root = null;

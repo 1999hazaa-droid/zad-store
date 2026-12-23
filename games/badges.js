@@ -56,9 +56,69 @@
     on = sessionStorage.getItem("zb") !== "0";
   } catch (e) { /* */ }
 
+  /* دمج «شارات الأقسام» و«شارات الأنشطة» في «أوسمتي». معاينة خاصة: games/?zm=1 (وإلغاؤها ?zm=0). الزوار لا يتغير عندهم شيء حتى تصبح MERGE = true */
+  var MERGE = false;
+  var merge = MERGE;
+  try {
+    var qm = location.search.match(/[?&]zm=([01])/);
+    if (qm) sessionStorage.setItem("zm", qm[1]);
+    var vm = sessionStorage.getItem("zm");
+    if (vm !== null) merge = vm === "1";
+  } catch (e) { /* */ }
+  merge = merge && on;
+
+  /* أوسمة التحديات تتوزع على المجموعات الأربع (بلا تغيير في قاعدة البيانات) */
+  var REMAP = { daily: "streak", weekly: "streak", adventure: "explore", newsets: "explore", path: "excel", genius: "excel", halfway: "excel", champion: "excel" };
+  /* وسام واحد لكل اسم قسم مهما تعددت المراحل: [المعرّف، الاسم، المجموعة، الرسمة، أقسام "مرحلة:قسم"] */
+  var SECS = [
+    ["letters", "بطل الحروف والكلمات", "learn", "i_book", "a3:letters a4:letters a5:letters a6:letters"],
+    ["nums", "بطل الأعداد", "learn", "u_nums", "a3:nums a4:nums a5:nums a6:math g1:math g2:math g3:math g4:math"],
+    ["arabic", "بطل اللغة العربية", "learn", "u_abc", "g1:arabic g2:arabic g3:arabic g4:arabic"],
+    ["read", "بطل القراءة", "learn", "1f4d6", "a6:read"],
+    ["write", "بطل الكتابة", "learn", "270f", "a6:write"],
+    ["science", "بطل العلوم", "learn", "i_microscope", "a5:science a6:science g1:science g2:science g3:science g4:science"],
+    ["colors", "بطل الألوان", "learn", "1f58c", "a2:colors a3:colors a4:colors"],
+    ["shapes", "بطل الأشكال", "learn", "i_ruler", "a2:shapes a3:shapes a4:shapes a5:shapes a6:shapes g1:shapes g2:shapes g3:shapes g4:shapes"],
+    ["compare", "بطل المقارنة", "learn", "2696", "a4:compare"],
+    ["animals", "بطل الحيوانات", "learn", "1f98a", "a2:farm a2:sounds a3:animals a4:animals a5:animals a6:animals g1:animals g2:animals g3:animals g4:animals"],
+    ["fruits", "بطل الفواكه والخضروات", "learn", "1f34e", "a2:fruits a3:fruits a4:fruits"],
+    ["nature", "بطل البيئة", "learn", "1f33f", "a4:nature a5:env a6:env g1:env g2:env g3:env g4:env"],
+    ["weather", "بطل الطقس والفصول", "learn", "26c8", "a3:weather a4:weather a5:weather a6:weather g1:weather g2:weather g3:weather g4:weather"],
+    ["trans", "بطل وسائل النقل", "learn", "1f68c", "a3:trans a4:trans"],
+    ["home", "بطل الأشياء من حولي", "learn", "i_home", "a2:home a3:home a4:home a4:clothes"],
+    ["body", "بطل جسمي وحواسي", "learn", "1f590", "a3:body a4:body"],
+    ["jobs", "بطل المهن", "learn", "1f9f0", "a4:jobs a5:jobs a6:jobs"],
+    ["life", "بطل مهارات الحياة", "learn", "1f9fc", "a5:life a6:life g1:life g2:life g3:life g4:life"],
+    ["time", "بطل الوقت", "learn", "23f0", "g1:time g2:time g3:time g4:time"],
+    ["memory", "بطل الذاكرة", "excel", "i_puzzle", "a3:memory a4:memory a5:memory a6:memory g1:memory g2:memory g3:memory g4:memory"],
+    ["think", "بطل التفكير", "excel", "i_bulb", "a5:think a6:puzzles g1:think g2:think g3:think g4:think"],
+    ["order", "بطل الترتيب والمطابقة", "excel", "1f9fa", "a2:size a2:match a3:match a3:odd a3:order a4:class a4:order a6:match"],
+    ["art", "بطل الإبداع", "explore", "i_palette", "a4:art a5:art a6:art g1:art g2:art g3:art g4:art"],
+    ["maze", "بطل المتاهات", "explore", "i_map", "a4:maze a5:maze a6:maze g1:maze g2:maze g3:maze g4:maze"],
+    ["ready", "مستعد للمدرسة", "explore", "1f392", "a6:ready"],
+    ["fun", "بطل ألعاب الصغار", "explore", "1f388", "a2:balloons a2:bubbles a2:stack a2:light a2:puzzle a2:hide"],
+    ["newgames", "بطل الألعاب الجديدة", "explore", "i_sparkle", "a2:zadnew a3:z3new a4:zadnew a5:z5 a6:adv6 g1:zg1c g3:g3new g4:g4new"]
+  ];
+  /* شارات «ملف الإنجاز» (تُمنح هناك من أنشطة زاد الفعلية، وتظهر هنا بتاريخها): [المعرّف، الاسم، الوصف، المجموعة] */
+  var PF = [
+    ["explorer", "وسام المستكشف", "أكمل نشاطاً استكشافياً", "explore"],
+    ["reader", "وسام القارئ", "أكمل قصة أو نشاط قراءة", "learn"],
+    ["creator", "وسام المبدع", "أكمل نشاطاً إبداعياً أو فنياً", "learn"],
+    ["numbers", "وسام عالم الأرقام", "أكمل نشاطاً في الرياضيات أو الحساب", "learn"],
+    ["languages", "وسام اللغات", "أكمل نشاطاً لغوياً أو إنجليزياً", "learn"],
+    ["persevere", "وسام المثابر", "أكمل مساراً تعليمياً كاملاً", "streak"],
+    ["achiever", "وسام الإنجاز", "أكمل عشرة أنشطة مختلفة", "excel"]
+  ];
+  if (merge) {
+    GROUPS = GROUPS.slice(0, 4);
+    SECS.forEach(function (s) { RAW.push(["sec_" + s[0], s[1], "أكمل كل ألعاب قسم واحد من أقسامه في مرحلتك", s[2], "medium", s[3], { t: "sec", refs: s[4].split(" ") }, []]); });
+    PF.forEach(function (p) { RAW.push(["pf_" + p[0], p[1], p[2], p[3], "easy", "pf:" + p[0], { t: "pf", slug: p[0] }, []]); });
+    DEFS = RAW.map(function (r, i) { return { key: r[0], title: r[1], descr: r[2], grp: r[3] === "quest" ? REMAP[r[0]] || "streak" : r[3], level: r[4], art: r[5], rule: r[6], legacy: r[7], status: r[8] || "active", sort: (i + 1) * 10 }; });
+  }
+
   var BASE = (document.currentScript && document.currentScript.src || "").replace(/games\/badges\.js.*$/, "") || "../";
   var esc = function (t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
-  function artUrl(a) { a = /^[a-z0-9_-]+$/i.test(a || "") ? a : "i_star"; return BASE + "images/zad/" + a + ".webp"; }
+  function artUrl(a) { var m = /^pf:([a-z0-9_-]+)$/.exec(a || ""); if (m) return BASE + "images/badges/" + m[1] + ".svg"; a = /^[a-z0-9_-]+$/i.test(a || "") ? a : "i_star"; return BASE + "images/zad/" + a + ".webp"; }
   function medal(d, got, size) { return '<span class="zbm zbm-' + esc(d.level) + (got ? " got" : "") + '" style="--s:' + (size || 64) + 'px"><img src="' + artUrl(d.art) + '" alt="" loading="lazy" decoding="async"></span>'; }
 
   var api = null, defs = DEFS, remote = false, pending = [];
@@ -86,6 +146,7 @@
   function measure(r) {
     var n = r.n || 1, log, m;
     switch (r.t) {
+      case "sec": m = secNow(r)[0]; return m ? part(m.n, m.of) : part(0, 1);
       case "games": return part(gamesFor(r).length, n);
       case "stars": return part(api.stars(), n);
       case "tri": return yes(api.best().some(function (s) { return s >= 3; }) || api.levelsMap().some(function (v) { return v.some(function (s) { return s >= 3; }); }));
@@ -116,6 +177,30 @@
   /* ===== السجل (داخل hg_awd القديم بمفاتيح bd2: فيبقى القديم كما هو ويُزامَن مع حساب الأسرة) ===== */
   function store() { return api.get("hg_awd") || {}; }
   function markerKey() { return "zbm:" + api.kid(); }
+  /* أقسام مرحلة الطفل الحالية التي يغطيها وسام القسم */
+  function secNow(r) {
+    var sid = api.stage ? api.stage() : "", L = api.sections ? api.sections(sid) : [];
+    return L.filter(function (c) { return (r.refs || []).indexOf(sid + ":" + c[0]) >= 0; }).map(function (c) { return { title: c[1], n: c[2].filter(api.played).length, of: c[2].length }; })
+      .sort(function (a, b) { return b.n / b.of - a.n / a.of || a.of - b.of; });
+  }
+  /* ينقل شارة القسم المكتسبة سابقاً (cb:) إلى وسامها بأقدم تاريخ معروف، بلا إشعار وبلا حذف القديم */
+  function oldSec(a, r) {
+    var v = null;
+    (r.refs || []).forEach(function (ref) { var x = a["cb:" + ref]; if (x && (!v || (typeof x === "string" && (typeof v !== "string" || x < v)))) v = x; });
+    return v;
+  }
+  /* شارات ملف الإنجاز لهذا الطفل (قراءة فقط) */
+  function pfAwards() {
+    try {
+      var D = JSON.parse(localStorage.getItem("zad-learn-v3") || "null"), name = String(api.kid() || "");
+      if (!D || !D.kids) return {};
+      var ks = Object.keys(D.kids).map(function (k) { return D.kids[k]; }), prof = JSON.parse(localStorage.getItem("hg_profiles") || "[]");
+      var k = ks.filter(function (x) { return x.pf && x.pf.gp === name && name; })[0] || ks.filter(function (x) { return name && x.pf && x.pf.gp !== "-" && !x.pf.gp && (x.pf.nick === name || x.name === name); })[0];
+      if (!k && ks.length === 1 && prof.length <= 1 && !(ks[0].pf && ks[0].pf.gp === "-")) k = ks[0];
+      return (k && k.pf && k.pf.badges) || {};
+    } catch (e) { return {}; }
+  }
+  var ymd = function (t) { var d = new Date(t); return t && !isNaN(d) ? d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0") : ""; };
   /* مرة واحدة على الجهاز: ثبّت كل ما كان مكتسباً بالنظام السابق */
   function snapshot(a) {
     var done = false;
@@ -123,6 +208,11 @@
     var had = {};
     Object.keys(a).forEach(function (k) { var p = k.split(":"); if (p[0] === "bd") had[p[1]] = a[k]; if (p[0] === "tr") had[p[2]] = a[k]; });
     var ch = false;
+    defs.forEach(function (d) {
+      if (d.rule.t !== "sec" || a["bd2:" + d.key]) return;
+      var v = oldSec(a, d.rule);
+      if (v) { a["bd2:" + d.key] = v; ch = true; }
+    });
     DEFS.forEach(function (d) {
       if (a["bd2:" + d.key]) return;
       var v = null;
@@ -136,23 +226,31 @@
   function record() {
     var a = Object.assign({}, store()), s = snapshot(a), fresh = [];
     defs.forEach(function (d) {
-      if (d.status !== "active" || a["bd2:" + d.key]) return;
+      if (d.status !== "active" || a["bd2:" + d.key] || d.rule.t === "pf") return;
       var p = safe(d.rule);
       if (p.n >= p.of) { a["bd2:" + d.key] = api.today(); s.ch = true; fresh.push(d); }
     });
     if (s.ch) api.put("hg_awd", a);
     if (s.ch) claim();
-    if (!s.first) pending = pending.concat(fresh.map(function (d) { return { ty: "bd2", k: "bd2:" + d.key, t: d.title, d: d.descr, def: d }; }));
+    if (!s.first) pending = pending.concat(fresh.map(function (d) { var c = d.rule.t === "sec" && secNow(d.rule)[0]; return { ty: "bd2", k: "bd2:" + d.key, t: d.title, d: c ? "أكملت كل ألعاب قسم «" + c.title + "»" : d.descr, def: d }; }));
   }
   /* للإشعار: يعيد ما استجدّ ولم يُعرض بعد (عرض الصفحات لا يستهلكه) */
   function earn() { record(); var f = pending; pending = []; return f; }
   function list() {
     record();
-    var a = store();
+    var a = store(), P = merge ? pfAwards() : {};
     return defs.map(function (d) {
-      var date = a["bd2:" + d.key], p = date ? null : safe(d.rule);
-      return { d: d, got: !!date, date: typeof date === "string" ? date : "", n: date ? 1 : p.n, of: date ? 1 : p.of };
-    }).filter(function (x) { return x.got || x.d.status === "active"; });
+      if (d.rule.t === "pf") {
+        var g = P[d.rule.slug];
+        return { d: d, got: !!g, date: g ? ymd(g.t) : "", n: g ? 1 : 0, of: 1, ext: true };
+      }
+      var date = a["bd2:" + d.key], p = date ? null : safe(d.rule), def = d, hide = false;
+      if (!date && d.rule.t === "sec") {
+        var s = secNow(d.rule)[0];
+        if (s) def = Object.assign({}, d, { descr: "أكمل كل ألعاب قسم «" + s.title + "»" }); else hide = true;
+      }
+      return { d: def, got: !!date, date: typeof date === "string" ? date : "", n: date ? 1 : p.n, of: date ? 1 : p.of, hide: hide };
+    }).filter(function (x) { return x.got || (x.d.status === "active" && !x.hide); });
   }
 
   /* ===== قاعدة البيانات (إن طُبّق سكربتها) ===== */
@@ -166,7 +264,12 @@
       remote = true;
       var by = {};
       DEFS.forEach(function (d) { by[d.key] = d; });
-      rows.forEach(function (r) { if (r && r.key && r.rule) by[r.key] = Object.assign({}, by[r.key], r, { legacy: r.legacy || [] }); });
+      rows.forEach(function (r) {
+        if (!r || !r.key || !r.rule || (!merge && (r.rule.t === "sec" || r.rule.t === "pf"))) return;
+        var d = Object.assign({}, by[r.key], r, { legacy: r.legacy || [] });
+        if (merge && d.grp === "quest") d.grp = REMAP[d.key] || "streak";
+        by[r.key] = d;
+      });
       defs = Object.values(by).sort(function (x, y) { return x.sort - y.sort; });
       claim();
     }).catch(function () { /* الجدول غير موجود بعد: تبقى التعريفات الافتراضية */ });
@@ -189,7 +292,7 @@
   /* ===== العرض ===== */
   function card(x) {
     return '<button type="button" class="zbc2' + (x.got ? " got" : "") + '" data-zb="' + esc(x.d.key) + '">' + medal(x.d, x.got) + "<b>" + esc(x.d.title) + "</b>" +
-      (x.got ? "" : '<span class="zbp"><i style="width:' + Math.round(x.n / x.of * 100) + '%"></i></span><small>' + (x.of > 1 ? x.n + " من " + x.of : "خطوة واحدة") + "</small>") + "</button>";
+      (x.got ? "" : x.ext ? "<small>من أنشطة زاد</small>" : '<span class="zbp"><i style="width:' + Math.round(x.n / x.of * 100) + '%"></i></span><small>' + (x.of > 1 ? x.n + " من " + x.of : "خطوة واحدة") + "</small>") + "</button>";
   }
   /* القادم: أقرب وسام في كل مجموعة، دون قائمة أقفال */
   function upcoming(L) {
@@ -215,7 +318,7 @@
     o.className = "zbdlg";
     o.innerHTML = '<div class="zbbox" role="dialog" aria-modal="true" aria-label="' + esc(x.d.title) + '">' + medal(x.d, x.got, 120) + "<h2>" + esc(x.d.title) + "</h2><p class=\"zbtag\">" + (g ? g[1] : "") + " · " + (LEVELS[x.d.level] || "") + "</p><p>" +
       (x.got ? "حصلت عليه لأنك حقّقت: <b>" + esc(x.d.descr) + "</b></p><p class=\"zbwhen\">" + (x.date ? "يوم " + esc(x.date) : "من إنجازاتك السابقة") + " · أحسنت! 🎉"
-        : "طريقك إليه: <b>" + esc(x.d.descr) + '</b></p><span class="zbp big"><i style="width:' + Math.round(x.n / x.of * 100) + '%"></i></span><p class="zbwhen">' + (x.of > 1 ? "أنجزت " + x.n + " من " + x.of + "، باقي " + (x.of - x.n) : "باقي خطوة واحدة، جرّب متى شئت")) +
+        : "طريقك إليه: <b>" + esc(x.d.descr) + '</b></p><span class="zbp big"><i style="width:' + Math.round(x.n / x.of * 100) + '%"></i></span><p class="zbwhen">' + (x.ext ? "يُمنح من صفحة «أعمالي وشهاداتي» بعد إكمال النشاط" : x.of > 1 ? "أنجزت " + x.n + " من " + x.of + "، باقي " + (x.of - x.n) : "باقي خطوة واحدة، جرّب متى شئت")) +
       '</p><button type="button" class="zbx">إغلاق</button></div>';
     o.onclick = function (e) { if (e.target === o || e.target.className === "zbx") o.remove(); };
     document.body.appendChild(o);
@@ -229,14 +332,19 @@
     if (!document.querySelector('link[href*="badges.css"]')) document.head.appendChild(css);
     document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-zb]"); if (b) detail(b.getAttribute("data-zb")); });
     load();
+    if (merge) rest("pf_badges?select=slug,title,descr,status").then(function (rows) {
+      (rows || []).forEach(function (r) {
+        defs.forEach(function (d) { if (d.key === "pf_" + r.slug) { d.title = String(r.title).replace(/^شارة/, "وسام"); d.descr = r.descr; d.status = r.status === "active" ? "active" : "stopped"; } });
+      });
+    }).catch(function () { /* */ });
     /* واجهة ثابتة لبقية المنصة (رفاق زاد): قراءة فقط */
     window.ZBADGES = {
       list: function () { return list().map(function (x) { return { key: x.d.key, title: x.d.title, grp: x.d.grp, level: x.d.level, earned: x.got, date: x.date, n: x.n, of: x.of }; }); },
       earned: function () { return this.list().filter(function (x) { return x.earned; }); },
       has: function (k) { return !!store()["bd2:" + k]; }
     };
-    return { earn: earn, list: list, section: section, medal: function (x) { return medal(x.def, true, 44); }, counts: function () { var L = list(); return { got: L.filter(function (x) { return x.got; }).length, up: upcoming(L) }; } };
+    return { merge: merge, earn: earn, list: list, section: section, medal: function (x) { return medal(x.def, true, 44); }, counts: function () { var L = list(); return { got: L.filter(function (x) { return x.got; }).length, up: upcoming(L) }; } };
   }
 
-  window.ZBADGE = { on: on, init: init, defs: DEFS, groups: GROUPS, levels: LEVELS, art: artUrl };
+  window.ZBADGE = { on: on, merge: merge, live: MERGE, remap: function (k) { return REMAP[k] || "streak"; }, init: init, defs: DEFS, groups: GROUPS, levels: LEVELS, art: artUrl };
 })();
