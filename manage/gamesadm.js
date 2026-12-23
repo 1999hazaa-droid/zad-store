@@ -14,8 +14,8 @@ const EXT = (() => { try { const q = new URLSearchParams(location.search).get("z
 let MT = {}, ST = {}, NEEDSQL = false;
 /* ألعاب الصف الثالث الجديدة: منشورة؛ ?zg3=0 يطفئها في متصفح واحد */
 const ZG3P = (() => { try { const q = new URLSearchParams(location.search).get("zg3"); if (q !== null) sessionStorage.setItem("zg3", q); return sessionStorage.getItem("zg3") !== "0"; } catch (e) { return true; } })();
-/* ألعاب الصف الأول الجديدة: معاينة قبل النشر ?zg1=1 */
-const ZG1P = (() => { try { const q = new URLSearchParams(location.search).get("zg1"); if (q !== null) sessionStorage.setItem("zg1", q); return sessionStorage.getItem("zg1") === "1"; } catch (e) { return false; } })();
+/* ألعاب الصف الأول الجديدة: منشورة؛ ?zg1=0 يطفئها في متصفح واحد */
+const ZG1P = (() => { try { const q = new URLSearchParams(location.search).get("zg1"); if (q !== null) sessionStorage.setItem("zg1", q); return sessionStorage.getItem("zg1") !== "0"; } catch (e) { return true; } })();
 /* ألعاب الصف الرابع الجديدة: معاينة قبل النشر ?zg4=1 */
 const ZG4P = (() => { try { const q = new URLSearchParams(location.search).get("zg4"); if (q !== null) sessionStorage.setItem("zg4", q); return sessionStorage.getItem("zg4") !== "0"; } catch (e) { return true; } })();
 const PICS = [["", "الصورة الأصلية"], ["1f682", "قطار"], ["1f43e", "آثار أقدام"], ["1f338", "زهرة"], ["1f33b", "دوّار الشمس"], ["i_numbers", "أرقام"], ["1f3a8", "ألوان"], ["1f9e9", "تركيب"], ["1f404", "بقرة"], ["1f981", "أسد"], ["1f986", "بطة"], ["1f431", "قطة"], ["1f34e", "تفاحة"], ["1f353", "فراولة"], ["1f697", "سيارة"], ["1f680", "صاروخ"], ["1f333", "شجرة"], ["1f388", "بالون"], ["2b50", "نجمة"], ["1f9f8", "دبدوب"], ["26bd", "كرة"], ["1f4d6", "كتاب"]];

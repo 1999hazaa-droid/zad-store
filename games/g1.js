@@ -1,9 +1,9 @@
 /* ===== زاد — خمس ألعاب للصف الأول فقط: أبطال القراءة، تحدي العمليات، صياد الأخطاء، مغامرة العلوم، مهمة المستكشف.
-   معاينة قبل النشر: ?zg1=1 (و ?zg1=0 يطفئها). لا تغيّر شيئًا للزوار وهي مطفأة.
+   منشورة للزوار (LIVE=true)؛ ?zg1=0 يطفئها في متصفح واحد.
    المحتوى في DATA، وتعدّله لوحة التحكم (جدول game_content) عبر manage/g1adm.js. التسجيل بخطّاف واحد ZADG1 من games.js ===== */
 (function () {
 "use strict";
-var LIVE = false;
+var LIVE = true;
 var ON = (function () {
   try {
     var q = new URLSearchParams(location.search).get("zg1");
