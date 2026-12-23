@@ -20,12 +20,13 @@ async function main(){
   var head="PAGE games/ : DOMContentLoaded "+Math.round(nav.domContentLoadedEventEnd)+"ms, load "+Math.round(nav.loadEventEnd)+"ms (frame "+tl+"ms)\nrequests "+es.length+", body "+kb(tot)+"KB, wire "+kb(wire)+"KB\nby type KB: "+Object.keys(by).map(function(k){return k+" "+kb(by[k])}).join(", ")+"\nbiggest: "+big.slice(0,12).map(function(x){return kb(x[0])+" "+x[1]}).join(" | ");
   o.textContent=head;
   if(!q.get("all"))return;
-  var cat=await (await fetch("../games/catalog.json")).json(),res=[];
+  var cat=[];for(const n of ["z1","z3","age4","age6","g1","g2","g4","g5","grade3"]){try{cat=cat.concat(await (await fetch("../games/"+n+".json")).json())}catch(e){}}
+  var res=[];
   for(var i=0;i<cat.length;i++){
     var id=cat[i].id;
     try{
-      w.location.hash="#g="+id;await wait(500);
-      var go=w.document.querySelector("#zstgo, .lvcard:not(.lock)");if(go){go.click();await wait(700)}
+      await new Promise(function(r){f.onload=r;f.src="../games/?m="+i+"#g="+id});await wait(1800);w=f.contentWindow;
+      var go=w.document.querySelector("#zstgo, .lvcard:not(.lock)");if(go){go.click();await wait(1200)}
       var urls={},st=w.document.getElementById("stage");
       if(st){st.querySelectorAll("*").forEach(function(el){if(el.tagName==="IMG"&&el.src)urls[el.src]=1;var b=w.getComputedStyle(el).backgroundImage,m=b&&b.match(/url\("([^"]+)"\)/g);if(m)m.forEach(function(x){urls[x.slice(5,-2)]=1})})}
       var sum=0,list=Object.keys(urls).filter(function(u){return u.indexOf("data:")});
