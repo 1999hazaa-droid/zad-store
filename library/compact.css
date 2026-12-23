@@ -47,3 +47,4 @@
 /* القسم الأول تسعة أقسام: ٣×٣ حتى التابلت وصف واحد على الحاسوب، فلا يبقى بطاقة وحيدة */
 :root.zlb.zlb.zlb .lh-sec[aria-labelledby="lh-a"] .lh-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(min-width:900px){:root.zlb.zlb.zlb .lh-sec[aria-labelledby="lh-a"] .lh-grid{grid-template-columns:repeat(9,minmax(0,1fr))}}
+@media(max-width:480px){:root.zlb.zlb.zlb .lh-files>span{font-size:0}:root.zlb.zlb.zlb .lh-files>span::after{content:"←";font-size:16px}:root.zlb.zlb.zlb .lh-files b{font-size:12px}}
