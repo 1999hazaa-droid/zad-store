@@ -2,13 +2,13 @@
    المحتوى كله في كائن DATA (قابل للتعديل)، والتسجيل في تطبيق الألعاب عبر خطّاف واحد ZAD6 من games.js ===== */
 (function () {
 "use strict";
-var ON = false;
+var A_ON = false, ON = false;
 try {
   if (/[?&]z6=1/.test(location.search)) sessionStorage.setItem("z6", "1");
   if (/[?&]z6=0/.test(location.search)) sessionStorage.removeItem("z6");
   ON = sessionStorage.getItem("z6") === "1";
 } catch (e) { ON = /[?&]z6=1/.test(location.search); }
-if (!ON) return;
+A_ON = ON;
 
 /* ---------- المحتوى ---------- */
 var DATA = {
@@ -20,6 +20,7 @@ sent: {
 /* كلمات لا تنتمي للجملة (المستوى ٣) */
 decoy: ["الثلاجة", "أزرق", "نامت", "قفز", "الطاولة", "ثلاثة"],
 /* [السؤال, الإجابة الصحيحة, خيار, خيار] حسب أول كلمة في الجملة */
+math: [10, 15, 20],
 ask: {"الولد": ["من يلعب بالكرة؟", "1f9d2", "1f431", "1f426"], "القطة": ["ماذا تشرب القطة؟", "1f95b", "1f955", "26bd"], "العصفور": ["أين العصفور؟ فوق ماذا؟", "1f333", "1f697", "x_bed"], "الأرنب": ["ماذا يأكل الأرنب؟", "1f955", "1f95b", "1f4d6"], "أقرأ": ["ماذا أقرأ؟", "1f4d6", "26bd", "1f955"], "الجمل": ["أين يمشي الجمل؟", "1f334", "1fae7", "x_bed"], "ينزل": ["ماذا ينزل من السماء؟", "1f327", "1f34e", "1f4d6"], "أغسل": ["بماذا أغسل يدي مع الماء؟", "1f9fc", "1f955", "1f4d6"], "يزرع": ["ماذا يزرع الفلاح؟", "1f33e", "1f41f", "26bd"], "أرتّب": ["ماذا أرتّب كل صباح؟", "x_bed", "1f333", "1f41f"], "يعالج": ["من يعالج المريض؟", "x_doctor", "x_farmer", "x_chef"]},
 
 /* المحقق العلمي: [الفئة, الإجابة "اسم:صورة", المشتبهون, الأدلة (من العام إلى الخاص), معلومة] */
@@ -79,20 +80,63 @@ sol: {
 }
 };
 
+var sp = function (s) { var i = s.lastIndexOf(":"); return [s.slice(0, i), s.slice(i + 1)]; };
+
+/* ---------- تعديلات لوحة التحكم على المحتوى (جدول game_content إن وُجد). كل نص يُنظَّف، والقائمة الناقصة تُهمل ---------- */
+var SCHEMA = { k6_x_sent: [["s1", 5], ["s2", 5], ["s3", 5]], k6_x_key: [["math", 3]], k6_x_det: [["d1", 5], ["d2", 5], ["d3", 5]], k6_x_sol: [["o1", 5], ["o2", 5], ["o3", 5]] };
+var clean = function (v) { return String(v == null ? "" : v).replace(/[<>"'&`\\]/g, "").replace(/\s+/g, " ").trim().slice(0, 90); };
+var PIC = /^[A-Za-z0-9_-]{1,30}$/;
+var pair = function (x) { var n = x && clean(x[0]).replace(/:/g, ""), p = x && x[1]; return n && PIC.test(p || "") ? n + ":" + p : null; };
+var texts = function (a) { return (Array.isArray(a) ? a : []).map(clean).filter(Boolean); };
+function convert(key, r) {
+  if (!r) return null;
+  if (key === "math") { var m = parseInt(r.n, 10); return m >= 5 && m <= 20 ? m : null; }
+  if (key[0] === "s") { var w = (r.pairs || []).map(pair).filter(Boolean), ws = w.map(function (x) { return sp(x)[0]; }); return w.length >= 2 && w.length <= 5 && ws.every(function (x, j) { return ws.indexOf(x) === j; }) ? w : null; }
+  if (key[0] === "d") {
+    var ans = pair(r.answer), sus = (r.suspects || []).map(pair).filter(Boolean), cl = texts(r.clues);
+    var names = [ans].concat(sus).map(function (x) { return x && sp(x)[0]; });
+    return ans && sus.length >= 2 && sus.length <= 5 && cl.length >= 1 && names.every(function (x, j) { return names.indexOf(x) === j; }) ? [clean(r.cat) || "العلوم", ans, sus, cl, clean(r.fact)] : null;
+  }
+  var type = r.type === "plan" ? "plan" : "pick", opts = texts(r.opts), text = clean(r.text), pic = PIC.test(r.pic || "") ? r.pic : "";
+  return text && pic && opts.length >= 2 && opts.length <= 4 && opts.every(function (x, j) { return opts.indexOf(x) === j; }) ? [type, pic, text, opts, clean(r.why)] : null;
+}
+function apply(id, content) {
+  (SCHEMA[id] || []).forEach(function (k) {
+    var key = k[0], rows = content && Array.isArray(content[key]) ? content[key].slice(0, 30).map(function (r) { return convert(key, r); }).filter(Boolean) : [];
+    if (rows.length < k[1]) return;
+    if (key === "math") DATA.math = rows.slice(0, 3);
+    else DATA[{ s: "sent", d: "det", o: "sol" }[key[0]]][key[1]] = rows;
+  });
+}
+var loaded = {};
+function load(id, db) {
+  if (!db || !db.url || !SCHEMA[id]) return null;
+  if (!loaded[id]) {
+    var c = new AbortController(), tm = setTimeout(function () { c.abort(); }, 1500);
+    loaded[id] = fetch(db.url + "/rest/v1/game_content?select=data&game_id=eq." + id, { headers: { apikey: db.key, Authorization: "Bearer " + db.key }, signal: c.signal })
+      .then(function (r) { return r.ok ? r.json() : []; }).then(function (rows) { clearTimeout(tm); rows[0] && apply(id, rows[0].data); }).catch(function () {});
+  }
+  return loaded[id];
+}
+window.ZAD6_ADM = { data: DATA, schema: SCHEMA, apply: apply, check: function (key, r) { return convert(key, r) != null; } };
+if (!A_ON) return;
+
 /* ---------- التسجيل ---------- */
 window.ZAD6 = function (A) {
 var st = A.st, K = A.K, zsay = A.zsay, zl = A.zl;
 var IM = function (c, cls, alt) { return '<img class="z6i ' + (cls || "") + '" src="../images/zad/' + c + '.webp" alt="' + (alt || "") + '" draggable="false">'; };
-var sp = function (s) { var i = s.lastIndexOf(":"); return [s.slice(0, i), s.slice(i + 1)]; };
 var mix = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
 var rnd = function (a, b) { return a + Math.floor(Math.random() * (b - a + 1)); };
-var lv = function () { return zl.m ? 3 : zl.l || 1; };
+/* إعدادات لوحة التحكم (game_meta): الصعوبة ١–٣ تنزل أو ترفع المستوى خطوة، والمراحل ١–٣ تقصّر الجولة */
+var DIFF = 2, PART = 1;
+var lv = function () { return Math.max(1, Math.min(3, (zl.m ? 3 : zl.l || 1) + DIFF - 2)); };
 var test = function () { return !!zl.m; };
 var owl = function (pose) { return '<img class="z6owl" src="../images/owl/sm/owl-' + pose + '.webp" alt="بومة زاد" draggable="false">'; };
 
 /* محرّك الجولات المشترك: mk(stage, i, done) — done(true إذا من أول محاولة) */
 function run(t, n, msg, mk) {
   var i = 0, first = 0;
+  n = Math.max(1, Math.ceil(n * PART));
   function next() {
     if (!t.isConnected) return;
     if (i >= n) return A.T(t, first, n, msg);
@@ -170,15 +214,15 @@ function meaning(s, full, a) {
 
 /* ٢) كنز الحساب: كل قفل يُفتح بجمع القطع أو طرحها أو بمقارنة كفّتي الميزان. ثلاثة مفاتيح تفتح الصندوق */
 function mkMath(L, i) {
-  var kind = ["add", "sub", "cmp"][i % 3], max = [10, 15, 20][L - 1], a, b;
+  var kind = ["add", "sub", "cmp"][i % 3], max = DATA.math[L - 1], a, b;
   if (kind === "cmp") { a = rnd(1, max); b = i % 6 === 5 ? a : rnd(1, max); return { k: "cmp", a: a, b: b }; }
   if (kind === "add") { a = rnd(1, max - 2); b = rnd(1, max - a); return { k: "add", a: a, b: b, r: a + b, missing: L === 3 }; }
   a = rnd(3, max); b = rnd(1, a - 1); return { k: "sub", a: a, b: b, r: a - b, missing: false };
 }
 function coins(n, gone) { var h = ""; for (var k = 0; k < n; k++) h += IM("x_coin", gone && k >= n - gone ? "gone" : ""); return '<span class="z6coins">' + h + "</span>"; }
 function gKey(t) {
-  var L = lv(), N = 6;
-  run(t, N, "فتحت صناديق الكنز كلها!", function (s, i) {
+  var L = lv(), N = PART < 0.5 ? 3 : 6;
+  run(t, N / PART, "فتحت صناديق الكنز كلها!", function (s, i) {
     var p = mkMath(L, i), keys = i % 3, chest = Math.floor(i / 3) + 1;
     var map = '<div class="z6map" aria-label="المفاتيح ' + keys + ' من 3">' + [0, 1, 2].map(function (k) { return '<span class="' + (k < keys ? "got" : "") + '">' + IM("1f511") + "</span>"; }).join("") + '<b>الصندوق ' + chest + " " + IM("1f9f0") + "</b></div>";
     function win(text) { var k = s.el.querySelectorAll(".z6map span")[keys]; k && k.classList.add("got"); if (keys === 2) { s.el.querySelector(".z6map").classList.add("open"); text += " — انفتح الصندوق!"; } s.end(text, 3000); }
@@ -411,7 +455,15 @@ var G = [
 var ids = G.map(function (g) { return g[0]; });
 G.forEach(function (g) {
   if (K.some(function (k) { return k.id === g[0]; })) return;
-  K.push({ id: g[0], ic: g[1], t: g[2], s: g[3], c: "linear-gradient(135deg," + g[4][0] + "," + g[4][1] + ")", run: g[5] });
+  var play = function (t) {
+    var go = function () {
+      if (!t.isConnected) return;
+      var m = (A.meta && A.meta(g[0])) || {};
+      DIFF = m.diff || 2; PART = (m.stages || 3) / 3; g[5](t);
+    }, wait = load(g[0], A.db);
+    wait ? wait.then(go) : go();
+  };
+  K.push({ id: g[0], ic: g[1], t: g[2], s: g[3], c: "linear-gradient(135deg," + g[4][0] + "," + g[4][1] + ")", run: play });
   A.ZGI[g[0]] = g[6]; A.ZNK.add(g[0]);
 });
 var a6 = st.find(function (x) { return x.id === "a6"; });

@@ -39,6 +39,7 @@ async function load() {
   const [z, mt, rp] = await Promise.all([fetch("../games/z3.json").then((x) => x.json()).catch(() => []), sb.from("game_meta").select("*").limit(2000), sb.rpc("game_report", { p_days: 30 })]);
   z.forEach((x) => { if (!G.some((g) => g.id === x.id)) G.unshift({ id: x.id, t: x.t, s: x.s, lv: ["a3"], sec: "", sk: [], stages: x.stages }); });
   (await fetch("../games/g5.json").then((x) => x.json()).catch(() => [])).forEach((x) => { const g = G.find((y) => y.id === x.id); if (g) g.stages = x.stages; else G.unshift({ id: x.id, t: x.t, s: x.s, lv: ["a5"], sec: "", sk: [], stages: x.stages }); });
+  (await fetch("../games/age6.json").then((x) => x.json()).catch(() => [])).forEach((x) => { const g = G.find((y) => y.id === x.id); if (g) g.stages = x.stages; else G.unshift({ id: x.id, t: x.t, s: x.s, lv: ["a6"], sec: "", sk: [], stages: x.stages }); });
   NEEDSQL = !!(mt.error || rp.error);
   MT = {}; (mt.data || []).forEach((x) => (MT[x.game_id] = x));
   ST = {}; (rp.data || []).forEach((x) => (ST[x.game] = x));
@@ -88,6 +89,7 @@ function edit(g) {
 <button class="btn ${e.hidden ? "" : "red"}" id="ghd" style="margin-top:10px">${e.hidden ? "إظهار اللعبة للزوار" : "إخفاء اللعبة عن الزوار"}</button>${extForm(g)}`);
   extWire(g, s);
   if (EXT && window.ZG5ADM) window.ZG5ADM.button(g, s, { sb, $, $$, esc, toast, sheet, closeSheet });
+  if (EXT && window.ZAD6ADM) window.ZAD6ADM.button(g, s, { sb, $, $$, esc, toast, sheet, closeSheet });
   $("#gsv", s).onclick = async () => {
     const v = $$("#glv input:checked", s).map((i) => i.value);
     if (!v.length) return toast("اختر عمرًا أو صفًّا واحدًا على الأقل");
