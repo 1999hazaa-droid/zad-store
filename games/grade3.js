@@ -289,17 +289,42 @@ var esc = function (t) { return String(t).replace(/[&<>"']/g, function (c) { ret
 var src = function (k) { return /^https:/.test(k) ? k : "../images/zad/" + k + ".webp"; };
 var img = function (k, cls) { return k ? '<img class="' + (cls || "g3i") + '" src="' + esc(src(k)) + '" alt="" draggable="false" decoding="async">' : ""; };
 var owl = function (n) { return '<img class="g3-owl" src="../images/owl/sm/owl-' + n + '.webp" alt="بومة زاد" draggable="false">'; };
-var say = function (t) { return A.zsay(t); };
-var audio = null;
-var speak = function (text, snd) {
-  if (audio) { try { audio.pause(); } catch (e) { /* */ } audio = null; }
-  if (snd) { audio = new Audio(snd); var p = audio.play(); p && p.catch && p.catch(function () {}); return; }
-  say(text);
+/* الصوت بلا توليد مدفوع: صوت مرفوع من اللوحة، وإلا مقطع «هلا» المخزّن إن سبق توليده، وإلا صوت الجهاز */
+var audio = null, turn = 0, clips = {};
+var muted = function () { try { return localStorage.getItem("hg_vmute") === "1"; } catch (e) { return false; } };
+var spoken = function (t) { return String(t || "").replace(/<[^>]*>/g, " ").replace(/×/g, " ضرب ").replace(/÷/g, " على ").replace(/\+/g, " زائد ").replace(/−/g, " ناقص ").replace(/[«»"()]/g, " ").replace(/\s+/g, " ").trim(); };
+var hush = function () { turn++; try { audio && audio.pause(); } catch (e) { /* */ } try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) { /* */ } };
+var play = function (url) { try { audio = audio || new Audio(); audio.src = url; var p = audio.play(); p && p.catch && p.catch(function () {}); } catch (e) { /* */ } };
+var device = function (text) {
+  if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
+  try {
+    var u = new SpeechSynthesisUtterance(text), v = speechSynthesis.getVoices().filter(function (x) { return /^ar/i.test(x.lang); })[0];
+    u.lang = v ? v.lang : "ar-SA"; if (v) u.voice = v; u.rate = 0.85;
+    speechSynthesis.speak(u);
+  } catch (e) { /* */ }
 };
+var stored = function (text) {
+  if (!A.db || !window.crypto || !crypto.subtle || text.length > 88) return Promise.resolve(null);
+  if (!clips[text]) clips[text] = crypto.subtle.digest("SHA-256", new TextEncoder().encode("hala1|" + text)).then(function (b) {
+    var h = Array.prototype.slice.call(new Uint8Array(b), 0, 12).map(function (x) { return x.toString(16).padStart(2, "0"); }).join("");
+    var u = A.db.url + "/storage/v1/object/public/wiam/" + h + ".mp3";
+    return fetch(u, { method: "HEAD" }).then(function (r) { return r.ok ? u : null; });
+  }).catch(function () { return null; });
+  return clips[text];
+};
+var speak = function (text, snd) {
+  hush(); if (muted()) return;
+  if (snd) return play(snd);
+  var t = spoken(text), mine = turn;
+  stored(t).then(function (u) { if (mine !== turn || muted()) return; u ? play(u) : device(t); });
+};
+/* فتح صوت الجهاز على الآيفون من داخل أول ضغطة */
+var unlocked = false;
+var unlock = function () { if (unlocked) return; unlocked = true; try { window.speechSynthesis && speechSynthesis.speak(new SpeechSynthesisUtterance("")); } catch (e) { /* */ } };
 var cache = {};
 function load(id) {
   if (cache[id]) return cache[id];
-  var db = A.db || window.ZAD3G_DB;
+  var db = A.db;
   if (!db || !db.url) return Promise.resolve(merged(id, null));
   var c = new AbortController(), tm = setTimeout(function () { c.abort(); }, 1500);
   cache[id] = fetch(db.url + "/rest/v1/game_content?select=data&game_id=eq." + id, { headers: { apikey: db.key, Authorization: "Bearer " + db.key }, signal: c.signal })
@@ -318,7 +343,7 @@ function adventure(t, spec) {
   try { var s = JSON.parse(localStorage.getItem(key) || "null"); if (s && s.done) st = s; } catch (e) { /* */ }
   var keep = function () { try { localStorage.setItem(key, JSON.stringify(st)); } catch (e) { /* */ } };
   var data = null;
-  var box = function (html) { t.innerHTML = A.R + '<div class="g3z ' + spec.id + '" dir="rtl">' + html + "</div>"; return t.querySelector(".g3z"); };
+  var box = function (html) { hush(); t.innerHTML = A.R + '<div class="g3z ' + spec.id + '" dir="rtl">' + html + "</div>"; var r = t.querySelector(".g3z"); r.addEventListener("click", unlock, true); return r; };
   var count = function (s) { var n = data[s].length; return clamp(spec.count ? spec.count(c.diff, n) : c.diff + 1, 1, n); };
 
   function map() {
@@ -342,7 +367,7 @@ function adventure(t, spec) {
       A.Ft();
       var total = 0, sum = 0;
       for (var s = 1; s <= c.stages; s++) { total += 3; sum += st.done[s] || 0; }
-      A.tgend(t, total, spec.end, 300, sum);
+      A.tgend(t, total, "", 300, sum);
     };
   }
 
