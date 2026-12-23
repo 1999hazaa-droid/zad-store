@@ -1896,4 +1896,4 @@ html.zv-mute body .rep .zx,html.zv-mute body .zrp .zx{display:inline}
 :root[data-zsp][data-zsp] body .zv2.zhome .zhb>.zkc,:root[data-zsp][data-zsp] body .zv2.zhome .zhb>.zkgo,:root[data-zsp][data-zsp] body .zv2.zhome .zhb>.zhmore,:root[data-zsp][data-zsp] body .zv2.zhome .zhb>.zhacc{margin-left:auto!important;margin-right:auto!important}
 :root[data-zsp][data-zsp] body .zv2.zhome .zhb>.zkgo{position:static;width:100%;max-width:560px;margin-top:14px;scroll-margin-bottom:96px}
 :root[data-zsp][data-zsp] body .zv2.zhome .zhb{padding-bottom:110px}
-:root[data-zsp][data-zsp] body .zv2 .zkbt .zkbi img{aspect-ratio:260/150;object-fit:contain;-webkit-mask-image:none;mask-image:none;background:#fff}
+:root[data-zsp][data-zsp] body .zv2 .zkbt .zkbi img{aspect-ratio:260/150!important;height:auto;object-fit:contain;-webkit-mask-image:none;mask-image:none;background:#fff}
