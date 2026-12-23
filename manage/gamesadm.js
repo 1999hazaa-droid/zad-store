@@ -12,8 +12,8 @@ let G = [], O = {}, M = null;
 const EXT_LIVE = true;
 const EXT = (() => { try { const q = new URLSearchParams(location.search).get("z3"); if (q !== null) sessionStorage.setItem("z3", q); const v = sessionStorage.getItem("z3"); return EXT_LIVE ? v !== "0" : v === "1"; } catch (e) { return EXT_LIVE; } })();
 let MT = {}, ST = {}, NEEDSQL = false;
-/* ألعاب الصف الثالث الجديدة: معاينة قبل النشر ?zg3=1 */
-const ZG3P = (() => { try { const q = new URLSearchParams(location.search).get("zg3"); if (q !== null) sessionStorage.setItem("zg3", q); return sessionStorage.getItem("zg3") === "1"; } catch (e) { return false; } })();
+/* ألعاب الصف الثالث الجديدة: منشورة؛ ?zg3=0 يطفئها في متصفح واحد */
+const ZG3P = (() => { try { const q = new URLSearchParams(location.search).get("zg3"); if (q !== null) sessionStorage.setItem("zg3", q); return sessionStorage.getItem("zg3") !== "0"; } catch (e) { return true; } })();
 /* ألعاب الصف الأول الجديدة: معاينة قبل النشر ?zg1=1 */
 const ZG1P = (() => { try { const q = new URLSearchParams(location.search).get("zg1"); if (q !== null) sessionStorage.setItem("zg1", q); return sessionStorage.getItem("zg1") === "1"; } catch (e) { return false; } })();
 /* ألعاب الصف الرابع الجديدة: معاينة قبل النشر ?zg4=1 */
