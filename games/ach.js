@@ -353,7 +353,7 @@
   }
 
   if (on && !/\/manage\//.test(location.pathname) && !document.querySelector('link[href*="ach.css"]')) {
-    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = BASE + "games/ach.css?v=2"; document.head.appendChild(l);
+    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = BASE + "games/ach.css?v=3"; document.head.appendChild(l);
   }
   window.ZACH = { get on() { return on; }, live: LIVE, init: init, enhance: enhance, check: check, merge: merge, SECTIONS: SECTIONS, AREAS: AREAS, GOAL_TYPES: GOAL_TYPES, DEF_GOALS: DEF_GOALS };
 })();

@@ -139,5 +139,5 @@
   .za2{gap:8px}
   .za2 .za-summary{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
   .za2 .za-badges{grid-column:auto}
-  .za2 .za-badges.z2-wide{grid-column:1/-1}
+  .za2 .za-badges.z2-wide,.za2 .za-log{grid-column:1/-1}
 }
