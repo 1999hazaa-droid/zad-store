@@ -46,6 +46,7 @@ async function load() {
   (await fetch("../games/age6.json").then((x) => x.json()).catch(() => [])).forEach((x) => { const g = G.find((y) => y.id === x.id); if (g) g.stages = x.stages; else G.unshift({ id: x.id, t: x.t, s: x.s, lv: ["a6"], sec: "", sk: [], stages: x.stages }); });
   /* ألعاب الصف الثاني في المعاينة فقط (?zg2=1) إلى أن تُنشر */
   if (sessionStorage.getItem("zg2") === "1") (await fetch("../games/g2.json").then((x) => x.json()).catch(() => [])).forEach((x) => { const g = G.find((y) => y.id === x.id); if (g) g.stages = x.stages; else G.unshift({ id: x.id, t: x.t, s: x.s, lv: ["g2"], sec: x.sec, sk: [], stages: x.stages }); });
+  (await fetch("../games/z1.json").then((x) => x.json()).catch(() => [])).forEach((x) => { if (!G.some((g) => g.id === x.id)) G.unshift({ id: x.id, t: x.t, s: x.s, lv: ["a2"], sec: "", sk: [] }); });
   NEEDSQL = !!(mt.error || rp.error);
   MT = {}; (mt.data || []).forEach((x) => (MT[x.game_id] = x));
   ST = {}; (rp.data || []).forEach((x) => (ST[x.game] = x));
@@ -94,6 +95,7 @@ function edit(g) {
 <button class="btn" id="gsv" style="margin-top:10px">حفظ التصنيف</button>
 <button class="btn ${e.hidden ? "" : "red"}" id="ghd" style="margin-top:10px">${e.hidden ? "إظهار اللعبة للزوار" : "إخفاء اللعبة عن الزوار"}</button>${extForm(g)}`);
   extWire(g, s);
+  if (EXT && window.ZSORTADM) window.ZSORTADM.field(g, s, { sb, $, toast, cur: MT[g.id] });
   if (EXT && window.ZG5ADM) window.ZG5ADM.button(g, s, { sb, $, $$, esc, toast, sheet, closeSheet });
   if (EXT && window.ZA4ADM) window.ZA4ADM.button(g, s, { sb, $, $$, esc, toast, sheet, closeSheet });
   if (EXT && window.ZAD6ADM) window.ZAD6ADM.button(g, s, { sb, $, $$, esc, toast, sheet, closeSheet });
