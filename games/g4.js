@@ -1,15 +1,15 @@
 /* ===== خمس ألعاب الصف الرابع الجديدة: تحدي العباقرة، غرفة المحقق اللغوي، مختبر الابتكار، مدير المدينة الذكية، تحدي البيانات والأرقام.
-   معاينة: ?zg4=1 (و ?zg4=0 للإلغاء) — لا تغيّر شيئًا للزوار قبل النشر.
+   منشورة للزوار؛ ?zg4=0 يخفيها في متصفح واحد.
    المحتوى كله في DATA (قابل للتعديل من لوحة التحكم عبر game_content)، والتسجيل عبر window.ZEXT.
    الصوت: مقطع «هلا» المخزّن إن وُجد (مجاني)، وإلا صوت الجهاز. هذا الملف لا يولّد صوتًا مدفوعًا أبدًا. ===== */
 (function () {
 "use strict";
-var ON = false;
+var ON = true;
 try {
-  if (/[?&]zg4=1/.test(location.search)) sessionStorage.setItem("zg4", "1");
-  if (/[?&]zg4=0/.test(location.search)) sessionStorage.removeItem("zg4");
-  ON = sessionStorage.getItem("zg4") === "1";
-} catch (e) { ON = /[?&]zg4=1/.test(location.search); }
+  if (/[?&]zg4=0/.test(location.search)) sessionStorage.setItem("zg4", "0");
+  if (/[?&]zg4=1/.test(location.search)) sessionStorage.removeItem("zg4");
+  ON = sessionStorage.getItem("zg4") !== "0";
+} catch (e) { ON = !/[?&]zg4=0/.test(location.search); }
 
 /* =============================== المحتوى الأصلي =============================== */
 /* كل صف كائن بنفس حقول لوحة التحكم، فيكون التعديل منها مباشرًا */
