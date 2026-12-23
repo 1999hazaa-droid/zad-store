@@ -1,9 +1,9 @@
 /* خمس ألعاب زاد الجديدة لعمر سنة إلى سنتين: لمس وسحب بسيط، بلا مؤقت ولا خسارة.
-   ملف مستقل يسجّل نفسه عبر window.ZEXT. معاينة قبل النشر: تظهر فقط مع ?zb1=1 (و ?zb1=0 يطفئها). */
+   ملف مستقل يسجّل نفسه عبر window.ZEXT. منشورة؛ ?zb1=0 يخفيها في متصفح واحد. */
 (function () {
 "use strict";
-var on = false;
-try { var q = location.search; if (/[?&]zb1=1/.test(q)) sessionStorage.setItem("zb1", "1"); if (/[?&]zb1=0/.test(q)) sessionStorage.removeItem("zb1"); on = sessionStorage.getItem("zb1") === "1"; } catch (e) { on = /[?&]zb1=1/.test(location.search); }
+var on = true;
+try { var q = location.search; if (/[?&]zb1=0/.test(q)) sessionStorage.setItem("zb1", "0"); if (/[?&]zb1=1/.test(q)) sessionStorage.removeItem("zb1"); on = sessionStorage.getItem("zb1") !== "0"; } catch (e) { on = !/[?&]zb1=0/.test(location.search); }
 if (!on) return;
 (window.ZEXT = window.ZEXT || []).push(function (A) {
 const {D,S,Vt,X,O,R,tgs,tgok,tgim,tgend,tgboom,zfx,w,G,Ft}=A;
