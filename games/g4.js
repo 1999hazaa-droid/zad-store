@@ -22,7 +22,6 @@ var CASE = "title intro s1 r1 c1 s2 r2 c2 s3 r3 c3 note kind n1 t1 k1 n2 t2 k2 n
 var FLT = function (rows) { return R("fault story", rows); };
 var CIR = function (rows) { return R("type s1 s2 broken", rows); };
 var JOB = function (rows) { return R("job water heat elec flex light why", rows); };
-var ITM = function (rows) { return R("name img mag", rows); };
 var POL = function (rows) { return R("count story", rows); };
 var ENG = function (rows) { return R("story need p1 p2 p3", rows); };
 var DAY = function (rows) { return R("story power water clean green money q a b c why", rows); };
@@ -85,9 +84,6 @@ g4n_lab: {
   t1: JOB([["مقبض قدر ساخن", "", "لا", "", "لا", "", "المقبض يُصنع من مادة لا تنقل الحرارة بسرعة حتى لا نحترق."], ["معطف للمطر", "لا", "", "لا", "نعم", "", "معطف المطر لا يمتص الماء وينثني مع الجسم، ولا يوصل الكهرباء."], ["منشفة للتجفيف", "نعم", "", "", "نعم", "", "المنشفة تمتص الماء وتنثني."]]),
   t2: JOB([["غلاف سلك كهربائي", "لا", "", "لا", "نعم", "", "الغلاف عازل للكهرباء ومرن ولا يمتص الماء."], ["قلب السلك الكهربائي", "", "", "نعم", "نعم", "", "قلب السلك معدن: يوصل الكهرباء وينثني."], ["نافذة الفصل", "لا", "", "", "", "نعم", "النافذة يمر منها الضوء ولا تمتص الماء."]]),
   t3: JOB([["قاعدة إناء فوق النار", "", "نعم", "", "لا", "", "قاعدة الإناء تنقل الحرارة إلى الطعام وتبقى صلبة."], ["قفاز كهربائي للأمان", "لا", "لا", "لا", "نعم", "", "القفاز عازل للكهرباء والحرارة، ومرن لليد."], ["مسطرة شفافة صلبة", "لا", "", "لا", "لا", "نعم", "مادة يمر منها الضوء وصلبة ولا توصل الكهرباء."]]),
-  g1: ITM([["مسمار حديد", "x_nail", "نعم"], ["مقص حديد", "x_scissors", "نعم"], ["مطرقة رأسها حديد", "x_hammer", "نعم"], ["ممحاة", "i_eraser", "لا"], ["ورقة", "x_paper", "لا"], ["زجاجة بلاستيك", "x_pbottle", "لا"], ["ورقة شجر", "x_leaf", "لا"]]),
-  g2: ITM([["مسمار حديد", "x_nail", "نعم"], ["مقص حديد", "x_scissors", "نعم"], ["مطرقة رأسها حديد", "x_hammer", "نعم"], ["علبة ألمنيوم", "x_can", "لا"], ["قلم خشب", "i_pencil", "لا"], ["حجر جيري", "x_stone", "لا"], ["مسطرة بلاستيك", "i_ruler", "لا"]]),
-  g3: ITM([["مسمار حديد", "x_nail", "نعم"], ["مطرقة رأسها حديد", "x_hammer", "نعم"], ["مقص حديد", "x_scissors", "نعم"], ["علبة ألمنيوم", "x_can", "لا"], ["عملة نحاس", "x_coin", "لا"], ["كأس زجاج", "x_jar", "لا"], ["ملعقة خشب", "x_spoon", "لا"]]),
   p1: POL([["1", "ادفع العربة نحو المحطة بمغناطيس خلفها."], ["1", "عربة الإمداد تنتظر دفعة."]]),
   p2: POL([["2", "مغناطيس يدفع من الخلف، وآخر يسحب من الأمام."], ["2", "المسار أطول: نحتاج دفعًا وسحبًا."]]),
   p3: POL([["2", "اضبط المغناطيسين معًا قبل التشغيل، فمحاولة واحدة تكفي المخترع الماهر."]]),
@@ -232,7 +228,6 @@ function convert(game, key, r) {
     if (k === "a") return ["battery", "wire", "switch", "bulb"].indexOf(o.fault) >= 0 && o.story ? o : null;
     if (k === "s") return ["series", "parallel", "main"].indexOf(o.type) >= 0 && /^(on|off)$/.test(o.s1) && /^(on|off)$/.test(o.s2) && /^[012]$/.test(o.broken) ? o : null;
     if (k === "t") { var needs = needsOf(o); return o.job && needs.length && MATS.some(function (mt) { return fits(mt, needs); }) && !MATS.every(function (mt) { return fits(mt, needs); }) ? o : null; }
-    if (k === "g") { return o.name && o.img && /^(نعم|لا)$/.test(o.mag) ? o : null; }
     if (k === "p") return int(o.count, 1, 2) && o.story ? o : null;
     var need = int(o.need, 2, 12), total = 0;
     for (i = 1; i <= 3; i++) { var pr = listNums(o["p" + i]); if (pr.length !== 2 || pr[0] > 2 || pr[1] > 2) return null; total += Math.max(pr[0], pr[1]) * 2; }
@@ -251,11 +246,10 @@ function convert(game, key, r) {
   return vals.filter(function (v) { return v === mx; }).length === 1 && mx !== mn ? o : null;
 }
 /* القواعد المجمّعة: عدد المهمات الأدنى لكل مجموعة (المدينة: أيام المستوى بالترتيب) */
-var MIN = { g4n_genius: { m: 3, f: 3, e: 3, b: 3 }, g4n_detective: { c: 1 }, g4n_lab: { a: 1, s: 2, t: 1, g: 6, p: 1, w: 1 }, g4n_city: { d: 2 }, g4n_data: { s: 1 } };
+var MIN = { g4n_genius: { m: 3, f: 3, e: 3, b: 3 }, g4n_detective: { c: 1 }, g4n_lab: { a: 1, s: 2, t: 1, p: 1, w: 1 }, g4n_city: { d: 2 }, g4n_data: { s: 1 } };
 var minOf = function (game, key) { return MIN[game][key[0]]; };
-/* يدقق مجموعة كاملة: المغناطيس يحتاج معدنين منجذبين وغير منجذبين، والمدينة ميزانيتها تكفي كل يوم */
+/* يدقق مجموعة كاملة: ميزانية المدينة تكفي كل يوم */
 function checkList(game, key, rows) {
-  if (game === "g4n_lab" && key[0] === "g" && (rows.filter(function (r) { return r.mag === "نعم"; }).length < 3 || rows.filter(function (r) { return r.mag === "لا"; }).length < 3)) return "أضف ثلاثة أشياء ينجذب وثلاثة لا تنجذب على الأقل";
   if (game === "g4n_city") {
     var money = 0, i;
     for (i = 0; i < rows.length; i++) { money += num(rows[i].money); if (cheapest({ power: num(rows[i].power), water: num(rows[i].water), clean: num(rows[i].clean), green: num(rows[i].green) }) > money) return "الميزانية لا تكفي حاجة اليوم " + (i + 1); }
@@ -696,29 +690,6 @@ function benchStep(row) {
     s.hint(function () { var m = MATS.filter(function (x) { return fits(x, needs); })[0]; s.note("اختبر هذه المادة: " + m[0]); });
   } };
 }
-function craneStep(rows) {
-  return { stage: "الرافعة المغناطيسية", run: function (s) {
-    var yes = mix(rows.filter(function (r) { return r.mag === "نعم"; })), no = mix(rows.filter(function (r) { return r.mag !== "نعم"; }));
-    var items = mix(yes.slice(0, 3).concat(no.slice(0, 3))), sel = [];
-    s.el.innerHTML = '<div class="g4crane" aria-hidden="true"><span class="arm"></span><span class="mag">U</span></div><div class="g4grid"></div><div class="g4row g4ctl"></div>';
-    var grid = s.el.querySelector(".g4grid"), crane = s.el.querySelector(".g4crane");
-    items.forEach(function (it, j) {
-      grid.appendChild(btn("g4tile", IM(it.img) + "<span>" + esc(it.name) + "</span>", function (b) {
-        if (s.done) return; sel[j] = !sel[j]; b.classList.remove("up", "stay"); b.classList.toggle("sel", sel[j]);
-      }));
-    });
-    s.el.querySelector(".g4ctl").appendChild(btn("g4go", "شغّل الرافعة", function () {
-      if (s.done) return;
-      if (!sel.some(Boolean)) return s.note("توقّع أولًا: المس الأشياء التي سترفعها الرافعة");
-      crane.classList.add("run"); var wrong = 0;
-      items.forEach(function (it, j) { var b = grid.children[j], m = it.mag === "نعم"; b.classList.toggle("up", m); b.classList.toggle("stay", !m); if (!!sel[j] !== m) wrong++; });
-      if (!wrong) return s.end("كل توقعاتك صحيحة!", "المغناطيس يجذب الحديد والفولاذ، ولا يجذب الخشب ولا البلاستيك ولا الورق، ولا بعض المعادن مثل الألمنيوم والنحاس. ارتفع: " + yes.slice(0, 3).map(function (x) { return x.name; }).join("، ") + ".");
-      s.bad("انظر ما ارتفع وما بقي، ثم صحّح توقعك في " + wrong + " منها");
-    }));
-    s.ask("أي الأشياء سترفعها الرافعة المغناطيسية؟ اختر ثم شغّلها.");
-    s.hint(function () { s.note("المغناطيس يجذب ما صُنع من الحديد، وليس كل معدن"); });
-  } };
-}
 function poleStep(row) {
   return { stage: "عربة المغناطيس", row: row, run: function (s) {
     var n = num(row.count), mags = [{ push: true }];
@@ -778,11 +749,11 @@ function energyStep(row) {
 }
 function gLab(t) {
   var L = lv(), D = DATA.g4n_lab, G = "g4n_lab";
-  var steps = [faultStep(mix(D["a" + L])[0])].concat(pick(G, "s" + L, 2).map(predictStep), [benchStep(mix(D["t" + L])[0]), craneStep(D["g" + L]), poleStep(mix(D["p" + L])[0]), energyStep(mix(D["w" + L])[0])]);
+  var steps = [faultStep(mix(D["a" + L])[0])].concat(pick(G, "s" + L, 2).map(predictStep), [benchStep(mix(D["t" + L])[0]), poleStep(mix(D["p" + L])[0]), energyStep(mix(D["w" + L])[0])]);
   if (PART < 1) steps = steps.filter(function (x, i) { return i % (PART < 0.5 ? 3 : 2) === 0 || i === steps.length - 1; });
   adventure(t, {
     title: "مختبر الابتكار", icon: "1f52c", badge: "وسام المخترع",
-    intro: "منارة زاد مطفأة! أصلح الدوائر، واختر المواد، وشغّل الرافعة والعربة، ثم ولّد الطاقة لتضيئها.",
+    intro: "منارة زاد مطفأة! أصلح الدوائر، واختر المواد، وحرّك العربة بالمغانط، ثم ولّد الطاقة لتضيئها.",
     outro: ["أُضيئت منارة زاد!", "بفضل توقعاتك وتجاربك صار المختبر يعمل كله."], msg: "أنت مخترع رائع!",
     steps: steps
   });
