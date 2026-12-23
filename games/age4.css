@@ -1,0 +1,117 @@
+/* ألعاب زاد لعمر ٤ سنوات — بنفسجي وأبيض وذهبي. كل القواعد تحت ‎.za4‎ */
+body[data-gm] .stage:has(.za4)~.buddy,body[data-gm] .buddy:has(~.stage .za4){display:none}
+.za4{width:100%;max-width:600px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:10px;box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;color:#2F2160}
+.za4 *{box-sizing:border-box}
+.za4 button{font:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.za4 img{-webkit-user-drag:none;pointer-events:none}
+.za4-head{display:flex;align-items:center;gap:8px;width:100%;background:#fff;border-radius:20px;padding:6px 8px;box-shadow:0 0 0 2px #E9DFFF,0 4px 0 #D9CCF5}
+.za4 .za4-head .rep{position:static!important;flex:none;margin:0!important;inset:auto!important}
+.za4-owl{background:none;padding:0;flex:none;width:52px;height:52px}
+.za4-owl img{width:100%;height:100%;object-fit:contain}
+.za4-say{flex:1;margin:0;font-weight:800;font-size:16px;line-height:1.5;text-align:right}
+.za4-hint{flex:none;width:42px;height:42px;border-radius:50%;background:#FFF3C4;box-shadow:0 3px 0 #E8B923;padding:6px}
+.za4-hint img{width:100%;height:100%}
+.za4-tray{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:12px;width:100%}
+.za4-glow{animation:za4glow .7s ease-in-out 3;position:relative;z-index:3}
+@keyframes za4glow{50%{filter:drop-shadow(0 0 10px #FFC107) drop-shadow(0 0 4px #FFC107);scale:1.1}}
+.za4-drag{z-index:20;position:relative;filter:drop-shadow(0 10px 8px #0003)}
+
+/* محقق زاد */
+.za4-want{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.za4-w{width:50px;height:50px;border-radius:14px;background:#fff;box-shadow:0 0 0 2px #E9DFFF;padding:5px;position:relative}
+.za4-w img{width:100%;height:100%;object-fit:contain}
+.za4-w.got{background:#E7F9E9;box-shadow:0 0 0 3px #34B65A}
+.za4-w.got::after{content:"✓";position:absolute;bottom:-4px;left:-4px;background:#34B65A;color:#fff;border-radius:50%;width:20px;height:20px;font-size:13px;line-height:20px;text-align:center}
+.za4-scene{position:relative;width:100%;aspect-ratio:4/var(--rows);border-radius:24px;overflow:hidden;box-shadow:0 0 0 4px #fff,0 8px 0 #D9CCF5;direction:ltr}
+.za4-scene.room{background:linear-gradient(180deg,#EFE7FF 0 62%,#D9A86C 62% 64%,#EBC38E 64%)}
+.za4-scene.garden{background:linear-gradient(180deg,#BEE6FF 0 38%,#9BD86B 38% 40%,#B9E58C 40%)}
+.za4-scene.kitchen{background:repeating-linear-gradient(90deg,#fff0 0 38px,#ffffff80 38px 40px),linear-gradient(180deg,#FFF3D6 0 58%,#C98B55 58% 61%,#F5DDB8 61%)}
+.za4-obj{position:absolute;width:20%;aspect-ratio:1;background:none;padding:0}
+.za4-obj img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 3px #0003)}
+.za4-obj.got{background:#ffffffd0;border-radius:50%;box-shadow:0 0 0 4px #FFC107}
+
+/* مدينة الحروف */
+.za4-road{display:flex;gap:6px;width:100%;overflow-x:auto;padding:36px 4px 4px;background:linear-gradient(180deg,#DDF1FF,#EFE7FF);border-radius:20px;justify-content:safe center}
+.za4-st{position:relative;flex:1 0 56px;max-width:80px;display:flex;flex-direction:column;align-items:center;border-bottom:8px solid #B8A6E8;padding-bottom:2px}
+.za4-st>img:not(.za4-walker):not(.za4-badge){width:44px;height:44px;object-fit:contain}
+.za4-st small{font-size:11px;font-weight:700}
+.za4-st.now{border-color:#FFC107}
+.za4-walker{position:absolute;top:-36px;width:42px;height:42px;object-fit:contain;animation:za4walk .9s ease-out}
+@keyframes za4walk{from{transform:translateX(56px)}}
+.za4-badge{position:absolute;top:-4px;right:0;width:22px;height:22px}
+.za4-pic{width:min(34vw,150px);aspect-ratio:1;background:#fff;border-radius:26px;box-shadow:0 0 0 4px #EDE4FF,0 8px 0 #DCCDFB;padding:12px}
+.za4-pic img{width:100%;height:100%;object-fit:contain}
+.za4-board{width:92px;height:92px;border-radius:18px;border:4px dashed #8B5CF6;background:#FBF9FF;display:grid;place-items:center;font-size:54px;font-weight:900;color:#B8A6E8}
+.za4-board.ok{border-style:solid;border-color:#FFC107;color:#5B21B6;background:#FFF8E1}
+.za4-letter,.za4-num{width:74px;height:74px;border-radius:22px;background:linear-gradient(180deg,#9B7BF0,#6D48D9);color:#fff;font-size:42px!important;font-weight:900!important;box-shadow:0 6px 0 #4E2FAE;line-height:1}
+.za4-letter.used{visibility:hidden}
+.za4-num.ok{background:linear-gradient(180deg,#5CD67E,#2E9E4F);box-shadow:0 6px 0 #1F7337}
+
+/* مهندس البناء */
+.za4-bwrap{display:flex;gap:8px;width:100%;align-items:flex-end;direction:rtl}
+.za4-model{width:30%;flex:none;background:#fff;border-radius:16px;padding:6px;box-shadow:0 0 0 2px #E9DFFF;text-align:center}
+.za4-model small{font-weight:800;color:#6D48D9}
+.za4-grid{position:relative;width:100%;aspect-ratio:1;direction:ltr}
+.za4-grid i{position:absolute;display:block}
+.za4-grid svg{width:100%;height:100%;display:block}
+.za4-site{flex:1;background:linear-gradient(180deg,#DDF1FF,#F6F2FF);border-radius:18px;border-bottom:10px solid #9BD86B}
+.za4-spot{opacity:0}
+.za4-build.lv1 .za4-spot{opacity:.28;filter:grayscale(1)}
+.za4-build.lv2 .za4-spot{opacity:.14;filter:grayscale(1) brightness(.6)}
+.za4-spot.za4-glow{opacity:.55}
+.za4-spot.put{opacity:1!important;filter:none!important}
+.za4-parts{min-height:92px;gap:8px}
+.za4-part{background:#fff;border-radius:14px;padding:6px;box-shadow:0 0 0 2px #E9DFFF,0 4px 0 #D9CCF5;width:calc(var(--w) * 22px + 26px);height:calc(var(--h) * 22px + 26px);min-width:52px;min-height:52px}
+.za4-part svg{width:100%;height:100%;display:block;pointer-events:none}
+.za4-part.sel{box-shadow:0 0 0 4px #FFC107}
+.za4-part.used{visibility:hidden}
+
+/* مطبخ زاد */
+.za4-line{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;width:100%;list-style:none;margin:0;padding:8px;background:#F3EDFF;border-radius:18px}
+.za4-line li{min-height:88px;border-radius:12px;border:3px dashed #B8A6E8;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;text-align:center}
+.za4-line li.now{border-color:#FFC107;background:#FFF8E1}
+.za4-line li.full{border-style:solid;border-color:#8B5CF6}
+.za4-line li b{font-size:26px;color:#B8A6E8}
+.za4-line .za4-ci{width:44px;height:44px}
+.za4-line small{font-size:10px;line-height:1.3;padding:0 2px}
+.za4-ci{position:relative;display:block;width:80px;height:80px;margin:0 auto}
+.za4-ci .a{width:100%;height:100%;object-fit:contain}
+.za4-ci .b{position:absolute;bottom:-4px;left:-4px;width:52%;height:52%;object-fit:contain;filter:drop-shadow(0 2px 2px #0004)}
+.za4-step{width:calc(50% - 8px);max-width:160px;background:#fff;border-radius:22px;padding:10px 6px;box-shadow:0 0 0 3px #EDE4FF,0 6px 0 #DCCDFB;color:#2F2160}
+.za4-step small{display:block;font-weight:800;font-size:13px;margin-top:6px;line-height:1.4}
+.za4-step.ok{box-shadow:0 0 0 4px #34B65A}
+.za4-step.used{visibility:hidden}
+.za4-health .za4-opts{margin-top:20px}
+
+/* تحدي الكنز */
+.za4-map{display:flex;justify-content:space-between;align-items:center;width:100%;background:#FFF1CC;border-radius:18px;padding:8px;box-shadow:inset 0 0 0 3px #E8C266;position:relative}
+.za4-map::before{content:"";position:absolute;inset-inline:24px;top:50%;border-top:4px dotted #B98A2E}
+.za4-node{position:relative;width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #B8A6E8;display:grid;place-items:center;flex:none}
+.za4-node img{width:30px;height:30px;object-fit:contain}
+.za4-node.now{box-shadow:0 0 0 4px #FFC107;transform:scale(1.15)}
+.za4-node.chest{border-radius:10px}
+.za4-pile{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;background:#fff;border-radius:22px;padding:14px;width:100%;box-shadow:0 0 0 3px #EDE4FF}
+.za4-one{width:58px;height:58px;background:none;padding:0;position:relative}
+.za4-one img{width:100%;height:100%;object-fit:contain}
+.za4-one b{position:absolute;bottom:-4px;right:-2px;color:#5B21B6;font-size:18px;text-shadow:0 0 3px #fff,0 0 3px #fff}
+.za4-two{display:flex;gap:14px;width:100%}
+.za4-basket{flex:1;min-height:150px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:4px;background:linear-gradient(180deg,#FFF7E6,#F5D9A0);border-radius:18px 18px 40px 40px;padding:12px 8px;box-shadow:0 8px 0 #C99A4B}
+.za4-basket img{width:42px;height:42px;object-fit:contain}
+.za4-basket.ok{box-shadow:0 0 0 4px #34B65A,0 8px 0 #2E9E4F}
+.za4-compass{position:relative;width:min(100%,300px);aspect-ratio:1;background:radial-gradient(circle,#fff 0 30%,#EFE7FF 70%);border-radius:30px;box-shadow:0 0 0 3px #DCCDFB}
+.za4-compass .me,.za4-compass .target{position:absolute;left:50%;top:50%;width:64px;height:64px;object-fit:contain;transform:translate(calc(-50% + var(--x,0) * 62px),calc(-50% + var(--y,0) * 62px));transition:transform .7s}
+.za4-compass .target{width:40px;height:40px}
+.za4-compass .me{z-index:2}
+.za4-arrow{position:absolute;width:58px;height:58px;border-radius:50%;background:#6D48D9;color:#fff;font-size:28px!important;box-shadow:0 5px 0 #4E2FAE;line-height:1}
+.za4-arrow.up{left:calc(50% - 29px);top:6px}
+.za4-arrow.down{left:calc(50% - 29px);bottom:10px}
+.za4-arrow.left{left:6px;top:calc(50% - 29px)}
+.za4-arrow.right{right:6px;top:calc(50% - 29px)}
+.za4-chest{background:none;position:relative;width:200px;height:220px;padding:0;margin-top:30px}
+.za4-chest .box{width:100%;height:100%;object-fit:contain;animation:za4wob 1.4s ease-in-out infinite}
+.za4-chest.open .box{animation:none}
+.za4-loot img{position:absolute;width:64px;height:64px;left:68px;top:40px;animation:za4pop .8s ease-out forwards}
+.za4-loot .l0{--x:0px;--y:-80px}.za4-loot .l1{--x:-80px;--y:-40px}.za4-loot .l2{--x:80px;--y:-40px}.za4-loot .l3{--x:-55px;--y:20px}.za4-loot .l4{--x:55px;--y:20px}
+@keyframes za4pop{to{transform:translate(var(--x),var(--y)) scale(1.1)}}
+@keyframes za4wob{25%{rotate:-3deg}75%{rotate:3deg}}
+@media (prefers-reduced-motion:reduce){.za4 *{animation-duration:.01s!important;transition-duration:.01s!important}}
