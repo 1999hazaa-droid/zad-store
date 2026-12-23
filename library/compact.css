@@ -44,3 +44,6 @@
 :root.zlb.zlb.zlb .lh-tools{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px;font-size:0}
 :root.zlb.zlb.zlb .lh-tools a{min-height:34px;font-size:12px;padding:0 10px;margin:0;border-radius:99px;background:#F5F0FF}
 :root.zlb.zlb.zlb .zrwrap{margin-top:10px!important}
+/* القسم الأول تسعة أقسام: ٣×٣ حتى التابلت وصف واحد على الحاسوب، فلا يبقى بطاقة وحيدة */
+:root.zlb.zlb.zlb .lh-sec[aria-labelledby="lh-a"] .lh-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:900px){:root.zlb.zlb.zlb .lh-sec[aria-labelledby="lh-a"] .lh-grid{grid-template-columns:repeat(9,minmax(0,1fr))}}
