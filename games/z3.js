@@ -36,6 +36,7 @@ if (!on) return;
       if (i >= n) { keep(0); return A.tgend(t, n, msg, 700, n); }
       A.X(n, i);
       var tries = 0, done = false, r = rounds[i];
+      var solo = function () { return window.zadSolo && window.zadSolo.on(); };
       var speak = function () { return A.tgs(function () { return say(api.line); }); };
       var api = {
         line: "",
@@ -43,13 +44,17 @@ if (!on) return;
         wrong: function (b, hintEl) {
           tries++; A.tgno(b); A.snd.bad();
           if (tries >= 2 && hintEl) hintEl.classList.add("hint");
-          setTimeout(function () { t.isConnected && !done && speak(); }, 700);
+          setTimeout(function () {
+            if (!t.isConnected || done) return;
+            solo() ? A.tgs(function () { return say("حاول مرة أخرى"); }, function () { return say(api.line); }) : speak();
+          }, 700);
         },
         right: function (b, after, wait) {
           if (done) return; done = true;
           if (b) { b.classList.remove("hint"); b.classList.add("ok"); A.tgok(t, b); A.tgboom(b); }
           A.zfx("chime"); A.snd.ok();
-          var q = A.tgs.apply(null, [function () { return G(200); }].concat(after || []));
+          var cheer = solo() ? [function () { return say(["أحسنت", "رائع", "ممتاز", "برافو"][i % 4]); }] : [];
+          var q = A.tgs.apply(null, [function () { return G(200); }].concat(after || [], cheer));
           Promise.all([q, G(wait || 900)]).then(function () { if (t.isConnected) { i++; keep(i < n ? i : 0); show(); } });
         }
       };
@@ -278,7 +283,9 @@ if (!on) return;
     var ranges = [[1, 2, 3], [2, 3, 4], [3, 4, 5]];
     for (var s = 0; s < c.stages; s++) {
       var max = 3 + s;
-      w(ranges[s]).slice(0, 2).forEach(function (num) {
+      var pick = w(ranges[s]).slice(0, 2);
+      if (window.zadSolo && window.zadSolo.on()) pick.sort();
+      pick.forEach(function (num) {
         var at = rounds.length, top = max;
         rounds.push(function (root, api) {
           var item = w(NITEM)[0], count = 0, n = clamp(c.diff + 1, 2, 4);

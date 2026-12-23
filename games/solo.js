@@ -1,0 +1,73 @@
+/* معاينة «الطفل يلعب وحده»: games/?zsolo=1 — على لعبة «رحلة الأرقام» فقط.
+   لا تغيّر شيئًا للزوار (LIVE=false حتى يوافق المالك).
+   الصوت: المقاطع المسجّلة إن وُجدت، وإلا صوت الجهاز العربي المجاني. لا توليد صوت مدفوع. */
+(function () {
+  "use strict";
+  var LIVE = false, GAMES = { z3_numbers: 1 };
+  var on = LIVE;
+  try {
+    var q = location.search.match(/[?&]zsolo=([01])/);
+    if (q) sessionStorage.setItem("zsolo", q[1]);
+    var v = sessionStorage.getItem("zsolo");
+    if (v !== null) on = v === "1";
+  } catch (e) { /* */ }
+  if (!on) return;
+
+  var active = false, synth = window.speechSynthesis, primed = false;
+  var arVoice = function () {
+    return synth.getVoices().filter(function (x) { return /^ar/i.test(x.lang); })[0];
+  };
+  /* آيفون وآيباد لا ينطقان إلا بعد أول لمسة */
+  document.addEventListener("click", function () {
+    if (primed || !synth) return;
+    primed = true;
+    try { var u = new SpeechSynthesisUtterance(" "); u.volume = 0; synth.speak(u); } catch (e) { /* */ }
+  }, true);
+
+  var relabel = function () {
+    if (!active) return;
+    var next = document.getElementById("nextg"), menu = document.getElementById("menu");
+    var box = next && next.querySelector(".zngt");
+    if (box && !box.dataset.solo) { box.dataset.solo = 1; box.innerHTML = "<b>لعبة أخرى</b>"; }
+    if (menu) {
+      if (next) menu.hidden = true;
+      else if (!menu.dataset.solo) { menu.dataset.solo = 1; menu.textContent = "لعبة أخرى"; }
+    }
+  };
+  new MutationObserver(relabel).observe(document.documentElement, { childList: true, subtree: true });
+
+  window.zadSolo = {
+    game: function (id) {
+      active = !!GAMES[id];
+      if (document.body) document.body.toggleAttribute("data-solo", active);
+      if (!active && synth) synth.cancel();
+    },
+    on: function () { return active; },
+    stop: function () { if (synth) synth.cancel(); },
+    tts: function (text) {
+      return new Promise(function (done) {
+        if (!synth) return done();
+        try {
+          synth.cancel();
+          var u = new SpeechSynthesisUtterance(text), a = arVoice();
+          u.lang = a ? a.lang : "ar-SA";
+          if (a) u.voice = a;
+          u.rate = 0.85;
+          u.onend = u.onerror = function () { done(); };
+          synth.speak(u);
+          setTimeout(done, 4000);
+        } catch (e) { done(); }
+      });
+    }
+  };
+
+  var css = document.createElement("style");
+  css.textContent =
+    "body[data-solo] .rep{width:76px;height:76px;background:#FFC93C;color:#35107A;border:3px solid #fff;box-shadow:0 5px 0 #D89E00}" +
+    "body[data-solo] .rep .zsi{width:42px;height:42px}" +
+    "body[data-solo] .zstart ~ *, body[data-solo] .lvsk, body[data-solo] .lvhero small{display:none!important}" +
+    "body[data-solo] .zwin .zwr, body[data-solo] .zwin .realcard, body[data-solo] .realcard, body[data-solo] .cta2{display:none!important}" +
+    "body[data-solo] .zwin #again, body[data-solo] .zwin #nextg, body[data-solo] .zwin #menu:not([hidden]){min-height:76px;font-size:1.35rem;width:100%;justify-content:center}" +
+    "body[data-solo] .zwin .row{flex-direction:column}";
+  document.head.appendChild(css);
+})();
