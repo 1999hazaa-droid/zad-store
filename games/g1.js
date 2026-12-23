@@ -652,7 +652,7 @@ function gQuest(t) {
                 var o = btn("zq1w num", String(x));
                 o.onclick = function () {
                   if (s.done) return;
-                  if (x === good) { b.textContent = x; b.classList.remove("caught"); b.classList.add("zq1ok"); o.classList.add("zq1ok"); s.win("النمط الصحيح: " + seq.join("، ")); }
+                  if (x === good) { b.textContent = x; b.classList.remove("caught"); b.classList.add("zq1ok"); o.classList.add("zq1ok"); s.win("النمط الصحيح: " + seq.join(" ثم ")); }
                   else { o.disabled = true; o.classList.add("off"); s.bad("جرّب عددًا آخر يناسب النمط"); }
                 };
                 opts.appendChild(o);
