@@ -1,0 +1,73 @@
+/* تصميم مصغّر لصفحة الملفات التعليمية. معاينة: ?zlf=1 */
+:root.zlf.zlf.zlf .zwh.zwh.zwh{padding:4px 0 0!important}
+:root.zlf.zlf.zlf .zwh .zwh-card{padding:6px 12px;gap:8px;border-radius:14px}
+:root.zlf.zlf.zlf .zwh .zwh-card::before{display:none}
+:root.zlf.zlf.zlf .zwh .zwh-tx{flex-direction:row;flex-wrap:wrap;align-items:center;gap:2px 10px}
+/* مسار التنقل والوصف وزر «تصفّح» ورابط المكتبة مكررة: زر الرجوع والملفات نفسها والشريط السفلي تكفي */
+:root.zlf.zlf.zlf .zwh :is(.zwh-bc,.zwh-d,.zwh-cta,.zwh-links){display:none!important}
+:root.zlf.zlf.zlf .zwh .zwh-tx>h1{font-size:18px!important;margin:0!important;line-height:1.5!important}
+:root.zlf.zlf.zlf .zwh .zwh-chips{margin:0!important;gap:5px}
+:root.zlf.zlf.zlf .zwh .zwh-chips>*{min-height:20px;font-size:11px!important;padding:0 8px!important}
+:root.zlf.zlf.zlf .zwh .zwh-chips>*:last-child{display:none}
+:root.zlf.zlf.zlf .zwh .zwh-owl{width:42px;height:42px;margin:0;align-self:center}
+
+:root.zlf.zlf.zlf .zsrch{margin-top:6px}
+:root.zlf.zlf.zlf .zsrch .zw>div{min-height:42px;padding:0 12px;gap:8px}
+:root.zlf.zlf.zlf .zsrch input{padding:6px 0;min-height:40px}
+:root.zlf.zlf.zlf .zsrch input::placeholder{font-size:13px}
+:root.zlf.zlf.zlf .zsrch .lic{width:18px;height:18px}
+:root.zlf.zlf.zlf .zsrch button{min-width:34px;min-height:34px}
+
+:root.zlf.zlf.zlf main#lmain{padding-top:6px}
+:root.zlf.zlf.zlf .ltabs{margin:0 0 6px;padding:3px;gap:3px;border-radius:12px}
+:root.zlf.zlf.zlf .ltabs button{min-height:34px;font-size:12.5px;border-radius:10px}
+:root.zlf.zlf.zlf .ltabs .lsvg{width:16px;height:16px}
+:root.zlf.zlf.zlf .lfl{margin:0;padding:6px 8px;gap:5px;border-radius:14px;border-width:1px}
+:root.zlf.zlf.zlf .lfl .zrow{gap:5px;padding:0}
+:root.zlf.zlf.zlf .lfl .zrow b{min-width:34px;font-size:11.5px}
+:root.zlf.zlf.zlf .lfl .zpill{min-height:32px;font-size:12px;padding:2px 9px;gap:4px;border-width:1px}
+:root.zlf.zlf.zlf .lfl .zpill img{width:17px;height:17px}
+/* القوائم الأربع في صفّين على الجوال وصف واحد على الأكبر؛ أسماؤها تبقى لقارئ الشاشة (أول خيار يصف القائمة) */
+:root.zlf.zlf.zlf .lsel{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+:root.zlf.zlf.zlf .lsel label{grid-column:auto;font-size:0;gap:0;min-width:0}
+:root.zlf.zlf.zlf .lsel select{min-height:34px;height:34px;font-size:12.5px;border-width:1px;border-radius:10px;padding:0 8px}
+:root.zlf.zlf.zlf .lclr2{min-height:32px;font-size:12px;padding:0 12px}
+@media(min-width:700px){:root.zlf.zlf.zlf .lsel{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* أقسام العمر/القسم/المادة الكبيرة تكرّر الفلاتر أعلاه */
+:root.zlf.zlf.zlf #lres .lsec:has(>.ltiles,>.lsubs){display:none}
+:root.zlf.zlf.zlf #lres .lsec{margin-top:10px}
+:root.zlf.zlf.zlf .lsec>h2{font-size:15px;margin:0 0 6px}
+:root.zlf.zlf.zlf .lsec>h2 button{min-height:32px;font-size:12.5px}
+:root.zlf.zlf.zlf .lsec>p{display:none}
+:root.zlf.zlf.zlf .lbar{margin:8px 0 6px}
+:root.zlf.zlf.zlf .lbar p{font-size:12.5px}
+:root.zlf.zlf.zlf .lclr{min-height:30px;font-size:12px}
+:root.zlf.zlf.zlf .lgroup{margin-top:12px}
+:root.zlf.zlf.zlf .lgroup h3{font-size:15px;margin-bottom:6px}
+
+:root.zlf.zlf.zlf .lgrid{gap:8px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+:root.zlf.zlf.zlf .lc{border-radius:14px}
+:root.zlf.zlf.zlf .lbd{gap:3px;padding:6px 8px}
+:root.zlf.zlf.zlf .lbd h3{font-size:13px}
+:root.zlf.zlf.zlf .lbd .lds{font-size:11.5px;-webkit-line-clamp:1}
+:root.zlf.zlf.zlf .lmeta{gap:3px}
+:root.zlf.zlf.zlf .lmeta span{font-size:10.5px;padding:1px 7px}
+:root.zlf.zlf.zlf .lft{font-size:10.5px}
+:root.zlf.zlf.zlf .lact{padding:0 8px 8px;gap:5px}
+:root.zlf.zlf.zlf .lbt{min-height:34px;font-size:12px;flex-direction:row;gap:4px;border-radius:10px}
+:root.zlf.zlf.zlf .lbt .lsvg{width:15px;height:15px}
+:root.zlf.zlf.zlf .lfav{width:34px;height:34px}
+:root.zlf.zlf.zlf .lfav svg{width:17px;height:17px}
+@media(max-width:560px){
+  :root.zlf.zlf.zlf .lgrid{grid-template-columns:minmax(0,1fr)}
+  :root.zlf.zlf.zlf .lc{grid-template-columns:80px minmax(0,1fr);column-gap:8px}
+  :root.zlf.zlf.zlf .lth{width:80px;height:100px;margin:8px;margin-inline-end:0}
+  :root.zlf.zlf.zlf .lbd{padding:8px 0 6px;padding-inline-end:8px}
+  :root.zlf.zlf.zlf .lfav{top:72px;inset-inline-start:52px}
+}
+:root.zlf.zlf.zlf .lempty{padding:16px 8px}
+:root.zlf.zlf.zlf .lempty img{width:60px;height:60px}
+:root.zlf.zlf.zlf .lmorel{margin-top:12px;gap:6px}
+:root.zlf.zlf.zlf .lmorel a{min-height:34px;font-size:12px;padding:0 12px}
+:root.zlf.zlf.zlf .lfoot{margin-top:14px;font-size:11.5px}
