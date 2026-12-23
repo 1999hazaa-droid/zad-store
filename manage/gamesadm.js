@@ -8,8 +8,8 @@ const LV = [["a2", "1–2 سنة"], ["a3", "3 سنوات"], ["a4", "4 سنوات
 const lvName = Object.fromEntries(LV);
 const CSS = `.gm *{box-sizing:border-box}.gm .rs{background:#fff;border:1px solid #e4d9ff;border-radius:12px;padding:10px;margin:6px 0;display:flex;gap:8px;align-items:center;justify-content:space-between}.gm .tg{display:inline-block;border-radius:8px;padding:1px 8px;font-size:12px;margin-inline-end:6px;color:#fff;background:#5B2FC9}.gm .tg.off{background:#888}.gm input,.gm select{padding:9px;border:1px solid #cdbdf5;border-radius:10px;font:inherit;min-width:0}.gm .row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.gm .mut{color:#666}`;
 let G = [], O = {}, M = null;
-/* الإدارة الموسّعة (الاسم/الوصف/الصورة/المراحل/الصعوبة/أرقام اللعب) — معاينة قبل النشر: ?z3=1 */
-const EXT_LIVE = false;
+/* الإدارة الموسّعة (الاسم/الوصف/الصورة/المراحل/الصعوبة/أرقام اللعب) — ?z3=0 يطفئها في متصفح واحد */
+const EXT_LIVE = true;
 const EXT = (() => { try { const q = new URLSearchParams(location.search).get("z3"); if (q !== null) sessionStorage.setItem("z3", q); const v = sessionStorage.getItem("z3"); return EXT_LIVE ? v !== "0" : v === "1"; } catch (e) { return EXT_LIVE; } })();
 let MT = {}, ST = {}, NEEDSQL = false;
 const PICS = [["", "الصورة الأصلية"], ["1f682", "قطار"], ["1f43e", "آثار أقدام"], ["1f338", "زهرة"], ["1f33b", "دوّار الشمس"], ["i_numbers", "أرقام"], ["1f3a8", "ألوان"], ["1f9e9", "تركيب"], ["1f404", "بقرة"], ["1f981", "أسد"], ["1f986", "بطة"], ["1f431", "قطة"], ["1f34e", "تفاحة"], ["1f353", "فراولة"], ["1f697", "سيارة"], ["1f680", "صاروخ"], ["1f333", "شجرة"], ["1f388", "بالون"], ["2b50", "نجمة"], ["1f9f8", "دبدوب"], ["26bd", "كرة"], ["1f4d6", "كتاب"]];
@@ -37,7 +37,7 @@ async function load() {
   G = unify(G, merged(js));
   if (!EXT) return;
   const [z, mt, rp] = await Promise.all([fetch("../games/z3.json").then((x) => x.json()).catch(() => []), sb.from("game_meta").select("*").limit(2000), sb.rpc("game_report", { p_days: 30 })]);
-  z.forEach((x) => { if (!G.some((g) => g.id === x.id)) G.unshift({ id: x.id, t: x.t, s: x.s, lv: ["a3"], sec: "", sk: [], stages: x.stages }); });
+  z.forEach((x) => { const h = G.find((g) => g.id === x.id); if (h) Object.assign(h, { stages: x.stages, s: x.s }); else G.unshift({ id: x.id, t: x.t, s: x.s, lv: ["a3"], sec: "", sk: [], stages: x.stages }); });
   (await fetch("../games/g5.json").then((x) => x.json()).catch(() => [])).forEach((x) => { const g = G.find((y) => y.id === x.id); if (g) g.stages = x.stages; else G.unshift({ id: x.id, t: x.t, s: x.s, lv: ["a5"], sec: "", sk: [], stages: x.stages }); });
   (await fetch("../games/age6.json").then((x) => x.json()).catch(() => [])).forEach((x) => { const g = G.find((y) => y.id === x.id); if (g) g.stages = x.stages; else G.unshift({ id: x.id, t: x.t, s: x.s, lv: ["a6"], sec: "", sk: [], stages: x.stages }); });
   NEEDSQL = !!(mt.error || rp.error);
