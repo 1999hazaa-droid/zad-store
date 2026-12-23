@@ -2,6 +2,7 @@ from PIL import Image,ImageDraw,ImageFilter
 import os
 R='/home/claude/zad-store/images/zad/';H=R+'h/';O=R+'c/';os.makedirs(O,exist_ok=True)
 W,Hh=750,300
+SH=50
 def src(k):
     im=Image.open(H+k+'.webp').convert('RGB');w,h=im.size;r=int(h*.14);p=im.load()
     for y in range(r):
@@ -13,13 +14,9 @@ def extend(k):
     im=src(k);w,h=im.size;wide=abs(w/h-2)<.02 and w>=640
     nh=300 if wide else 280;nw=round(w*nh/h);im=im.resize((nw,nh),Image.LANCZOS)
     if not wide: im=im.filter(ImageFilter.UnsharpMask(1.2,50,2))
-    x0=(W-nw)//2;c=Image.new('RGB',(W,Hh))
+    x0=(W-nw)//2+min(55,(W-nw)//2-12);c=Image.new('RGB',(W,Hh))
     def col(x): return im.crop((x,0,x+6,nh//3 if k=='g1_arabic' else nh)).resize((1,8),Image.BOX).resize((1,nh),Image.BICUBIC)
-    c.paste(col(2).resize((W//2,nh)),(0,0));c.paste(col(nw-8).resize((W-W//2,nh)),(W//2,0))
-    if k=='a4_nature':
-        pad=x0+2
-        c.paste(im.crop((0,0,pad,nh)).transpose(Image.FLIP_LEFT_RIGHT).filter(ImageFilter.GaussianBlur(2)),(x0-pad+1,0))
-        c.paste(im.crop((nw-pad,0,nw,nh)).transpose(Image.FLIP_LEFT_RIGHT).filter(ImageFilter.GaussianBlur(2)),(x0+nw-1,0))
+    c.paste(col(2).resize((x0+nw//2,nh)),(0,0));c.paste(col(nw-8).resize((W-x0-nw//2,nh)),(x0+nw//2,0))
     m=Image.new('L',(nw,nh),255);d=ImageDraw.Draw(m);f=30
     for i in range(f):
         a=int(255*i/f);d.line([(i,0),(i,nh)],fill=a);d.line([(nw-1-i,0),(nw-1-i,nh)],fill=a)
@@ -44,6 +41,7 @@ def shadow(c,x,y,w):
     s=Image.new('L',(W,Hh),0);ImageDraw.Draw(s).ellipse([x-w/2,y-9,x+w/2,y+7],fill=70)
     c.paste(Image.new('RGBA',(W,Hh),(80,50,120,255)),(0,0),s.filter(ImageFilter.GaussianBlur(6)))
 def put(c,a,x,b,h,rot=0,sh=True,hue=None):
+    x+=SH
     im=Image.open(R+a+'.webp').convert('RGBA');im=im.crop(im.split()[3].point(lambda v:255 if v>40 else 0).getbbox())
     if hue is not None:
         al=im.split()[3];hsv=im.convert('RGB').convert('HSV');hh,s,v=hsv.split();hh=hh.point(lambda t:(t+hue)%256);im=Image.merge('HSV',(hh,s,v)).convert('RGB').convert('RGBA');im.putalpha(al)
@@ -52,7 +50,7 @@ def put(c,a,x,b,h,rot=0,sh=True,hue=None):
     if sh: shadow(c,x,b,nw*.8)
     c.alpha_composite(im,(round(x-nw/2),b-h))
 def shape(c,kind,x,y,r,col):
-    S=4;m=Image.new('L',(W*S,Hh*S),0);d=ImageDraw.Draw(m);X,Y,Rr=x*S,y*S,r*S
+    x+=SH;S=4;m=Image.new('L',(W*S,Hh*S),0);d=ImageDraw.Draw(m);X,Y,Rr=x*S,y*S,r*S
     if kind=='circle': d.ellipse([X-Rr,Y-Rr,X+Rr,Y+Rr],fill=255)
     elif kind=='square': d.rounded_rectangle([X-Rr,Y-Rr,X+Rr,Y+Rr],radius=Rr*.22,fill=255)
     else:
