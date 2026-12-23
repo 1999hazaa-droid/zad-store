@@ -63,8 +63,9 @@
 
   var css = document.createElement("style");
   css.textContent =
-    "body[data-solo] .rep{width:76px;height:76px;background:#FFC93C;color:#35107A;border:3px solid #fff;box-shadow:0 5px 0 #D89E00}" +
-    "body[data-solo] .rep .zsi{width:42px;height:42px}" +
+    "html body[data-solo] #stage{--z-snd:76px;--z-snd-ic:42px}" +
+    "html body[data-solo] #stage .rep{background:#FFC93C!important;color:#35107A!important;border:3px solid #fff!important;box-shadow:0 5px 0 #D89E00!important}" +
+    "body[data-solo] .gshare{display:none!important}" +
     "body[data-solo] .zstart ~ *, body[data-solo] .lvsk, body[data-solo] .lvhero small{display:none!important}" +
     "body[data-solo] .zwin .zwr, body[data-solo] .zwin .realcard, body[data-solo] .realcard, body[data-solo] .cta2{display:none!important}" +
     "body[data-solo] .zwin #again, body[data-solo] .zwin #nextg, body[data-solo] .zwin #menu:not([hidden]){min-height:76px;font-size:1.35rem;width:100%;justify-content:center}" +
