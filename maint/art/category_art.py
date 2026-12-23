@@ -9,6 +9,10 @@ def src(k):
         for x in range(r):
             for xx,ix in ((x,r),(w-1-x,w-1-r)):
                 if (r-x)**2+(r-y)**2>(r*.85)**2 and sum(p[xx,y])>690: p[xx,y]=p[ix,y]
+    if k=='g1_memory':
+        for y in range(int(h*.89),h):
+            for x in range(int(w*.55),int(w*.75)):
+                if sum(p[x,y])<330: p[x,y]=p[int(w*.4),h-2] 
     return im
 def extend(k):
     im=src(k);w,h=im.size;wide=abs(w/h-2)<.02 and w>=640
