@@ -148,6 +148,9 @@ async function load() {
     });
     /* تعديلات المدير على الألعاب (إخفاء/عمر/صف) من game_overrides */
     const gov = {}; (await safe("game_overrides", rest("game_overrides?select=*&limit=2000"), [])).forEach((o) => { gov[o.game_id] = o; });
+    /* نسخ دُمجت بالكامل في لعبة أخرى (ZMRG في games/games.js): لا تظهر مرتين في البحث */
+    const MERGED = ["build", "match", "count", "mul3", "div3", "k6_g2pl", "k6_g4saf"];
+    for (let i = raws.length - 1; i >= 0; i--) if (raws[i].src === "games" && MERGED.includes(raws[i].slug)) raws.splice(i, 1);
     for (let i = raws.length - 1; i >= 0; i--) { const r = raws[i]; if (r.src !== "games") continue; const o = gov[r.slug]; if (!o) continue; if (o.hidden) { raws.splice(i, 1); continue; } const lv = [...(o.ages || []), ...(o.grades || [])].filter((l) => LVK.includes(l)); if (lv.length) r.levels = lv; if (o.section) r.subject = o.section; }
     X.all = raws.map((r) => build(r, ov)).filter(Boolean);
     /* التصنيف الموحد (المادة والمهارة): روابط العناصر المنشورة فقط من taxonomy_public؛ عند الفشل تبقى الفلاتر الأخرى تعمل */

@@ -2337,9 +2337,9 @@ function zchal(sid){const wl=zlog().filter(x=>x&&x.i&&x.d>=zwk0()),ids=new Set(w
 function zchalAll(){try{const m=zgj("hg_chal")||{},sid=ZSID();if(!sid||sid[0]!=="g")return!1;const c=zchal(sid),k=zwk0();if(c.every(x=>x.on)&&!m[k]){m[k]=1;zgput("hg_chal",m)}return Object.keys(m).length>0}catch{return!1}}
 function zchalCard(sid){if(!sid||sid[0]!=="g")return"";const c=zchal(sid),dn=c.filter(x=>x.on).length;return`<section class="zchal"><h2 class="zht">${zpicon("target",24)} تحدّيات الأسبوع <small>${dn} من ${c.length}</small></h2><p class="zhs">تحدّيات بسيطة ومتاحة طوال الأسبوع، لا داعي للاستعجال</p><div class="zchal-l">${c.map(x=>`<div class="${x.on?"on":""}"><span>${zpicon(x.on?"ok":"star0",22)}</span><div><b>${x.t}</b><small>${x.d}</small><span class="zpbar"><i style="width:${Math.round(x.n/x.of*100)}%"></i></span></div></div>`).join("")}</div>${dn===c.length?`<p class="zchal-w">${zpicon("trophy",22)} أكملت كل تحدّيات هذا الأسبوع، أحسنت!</p>`:""}</section>`}
 
-/* ===== دمج الألعاب المكرّرة (معاينة خلف ?zgm=1): في المرحلة المذكورة تظهر اللعبة المعتمدة مرة واحدة بدل النسخة الثانية.
+/* ===== دمج الألعاب المكرّرة (?zgm=0 يوقفه في متصفح واحد): في المرحلة المذكورة تظهر اللعبة المعتمدة مرة واحدة بدل النسخة الثانية.
    لا تُحذف أي لعبة ولا أي سؤال، ولا يُكتب شيء فوق تقدّم الطفل: نجوم النسخة القديمة تُحتسب للمعتمدة عند القراءة. ===== */
-const ZGM=(()=>{try{const q=location.search;/[?&]zgm=0/.test(q)&&sessionStorage.removeItem("zgm");/[?&]zgm=1/.test(q)&&sessionStorage.setItem("zgm","1");return sessionStorage.getItem("zgm")==="1"}catch{return!1}})();
+const ZGM=(()=>{try{const q=location.search;/[?&]zgm=0/.test(q)&&sessionStorage.setItem("zgm","0");/[?&]zgm=1/.test(q)&&sessionStorage.removeItem("zgm");return sessionStorage.getItem("zgm")!=="0"}catch{return!0}})();
 /* [النسخة الثانية، اللعبة المعتمدة، المراحل التي تُستبدل فيها] */
 const ZMRG=[["build","k5_spell",["a6","g1"]],["k4_spell","k5_spell",["a5","g1","g2"]],["match","k5_link",["g1"]],["count","k4_cnt",["a4","a5","a6","g1"]],["k_mem","k6_mem",["a6","g1"]],["mul3","k6_g3mul",["g3"]],["div3","k6_g3div",["g3"]],["k6_g2pl","plural",["g2","g3"]],["k6_g2ant","opp",["g2"]],["k6_g4saf","k6_g3safe",["g4"]],["k6_g3fcmp","k6_g4fc",["g4"]]];
 const zalias=i=>ZGM?ZMRG.filter(r=>r[1]===i).map(r=>r[0]):[];

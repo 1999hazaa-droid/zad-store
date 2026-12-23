@@ -8,14 +8,27 @@ const LV = [["a2", "1–2 سنة"], ["a3", "3 سنوات"], ["a4", "4 سنوات
 const lvName = Object.fromEntries(LV);
 const CSS = `.gm *{box-sizing:border-box}.gm .rs{background:#fff;border:1px solid #e4d9ff;border-radius:12px;padding:10px;margin:6px 0;display:flex;gap:8px;align-items:center;justify-content:space-between}.gm .tg{display:inline-block;border-radius:8px;padding:1px 8px;font-size:12px;margin-inline-end:6px;color:#fff;background:#5B2FC9}.gm .tg.off{background:#888}.gm input,.gm select{padding:9px;border:1px solid #cdbdf5;border-radius:10px;font:inherit;min-width:0}.gm .row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.gm .mut{color:#666}`;
 let G = [], O = {}, M = null;
+/* النسخ المدموجة: نقرأ جدول ZMRG من games.js نفسه حتى يبقى المصدر واحدًا */
+const merged = (t) => { try { return JSON.parse(t.match(/const ZMRG=(\[\[.*\]\]);/)[1]); } catch (e) { return []; } };
+function unify(list, rules) {
+  const by = new Map(list.map((g) => [g.id, g]));
+  rules.forEach(([dup, main, stages]) => {
+    const d = by.get(dup), m = by.get(main); if (!d || !m) return;
+    d.lv = d.lv.filter((k) => !stages.includes(k)); d.cut = 1;
+    m.lv = LV.map((x) => x[0]).filter((k) => m.lv.includes(k) || stages.includes(k)); (m.has = m.has || []).push(d.t);
+  });
+  return list.filter((g) => !g.cut || g.lv.length);
+}
 const norm = (s) => String(s || "").replace(/[ً-ٰٟـ]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/\s+/g, " ").trim().toLowerCase();
 const catAges = (t) => { const s = String(t || "").replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)); const o = []; const gm = { الأول: 1, الثاني: 2, الثالث: 3, الرابع: 4 }; const g = s.match(/الصف\s*(الأول|الثاني|الثالث|الرابع)(?:\s*[–-]\s*(الأول|الثاني|الثالث|الرابع))?/); if (g) { for (let k = gm[g[1]]; k <= (g[2] ? gm[g[2]] : gm[g[1]]); k++) o.push("g" + k); return o; } const m = s.match(/(\d+)\s*[–-]\s*(\d+)/); if (m) for (let k = +m[1]; k <= +m[2]; k++) { if (k >= 1 && k <= 6) o.push(k <= 2 ? "a2" : "a" + k); } return [...new Set(o)]; };
 async function load() {
-  const [c, r, o] = await Promise.all([fetch("../games/catalog.json").then((x) => x.json()), fetch("../games/registry.json").then((x) => x.json()), sb.from("game_overrides").select("*").limit(2000)]);
+  const [c, r, o, js] = await Promise.all([fetch("../games/catalog.json").then((x) => x.json()), fetch("../games/registry.json").then((x) => x.json()), sb.from("game_overrides").select("*").limit(2000), fetch("../games/games.js", { cache: "no-cache" }).then((x) => x.text()).catch(() => "")]);
   O = {}; (o.data || []).forEach((x) => (O[x.game_id] = x));
   const seen = new Set(); G = [];
   (c || []).forEach((x) => { seen.add(x.id); G.push({ id: x.id, t: x.t, lv: catAges(x.age), sec: x.subj || "", src: "الكتالوج" }); });
   Object.values((r && r.games) || {}).forEach((x) => { if (seen.has(x.id) || x.status !== "approved") return; G.push({ id: x.id, t: x.title, lv: [...(x.ages || []), ...(x.grades || [])], sec: x.section || "", src: "السجل" }); });
+  const skills = (r && r.games) || {}; G.forEach((g) => (g.sk = (skills[g.id] && skills[g.id].skills) || []));
+  G = unify(G, merged(js));
 }
 const eff = (g) => { const o = O[g.id]; const lv = o && ((o.ages || []).length || (o.grades || []).length) ? [...(o.ages || []), ...(o.grades || [])] : g.lv; return { hidden: !!(o && o.hidden), lv, sec: (o && o.section) || g.sec }; };
 const save = async (g, patch) => {
@@ -48,7 +61,7 @@ function edit(g) {
 function paint() {
   const q = norm($("#gq", M)?.value), st = $("#gs", M)?.value || "", lv = $("#gl", M)?.value || "";
   const list = G.filter((g) => { const e = eff(g); return (!q || norm(g.t).includes(q) || norm(g.id).includes(q)) && (!st || (st === "hidden") === e.hidden) && (!lv || e.lv.includes(lv)); });
-  $("#gr", M).innerHTML = `<p class="mut">${list.length} من ${G.length} لعبة${list.length > 100 ? " (أول 100)" : ""}</p>` + list.slice(0, 100).map((g) => { const e = eff(g); return `<div class="rs"><span><span class="tg${e.hidden ? " off" : ""}">${e.hidden ? "مخفية" : "ظاهرة"}</span>${esc(g.t)}<br><small class="mut">${e.lv.length ? e.lv.map((k) => lvName[k] || k).join("، ") : "بلا عمر/صف"}${e.sec ? " · " + esc(e.sec) : ""}</small></span><button class="chip" data-g="${esc(g.id)}">تعديل</button></div>`; }).join("");
+  $("#gr", M).innerHTML = `<p class="mut">${list.length} من ${G.length} لعبة${list.length > 100 ? " (أول 100)" : ""}</p>` + list.slice(0, 100).map((g) => { const e = eff(g); return `<div class="rs"><span><span class="tg${e.hidden ? " off" : ""}">${e.hidden ? "مخفية" : "ظاهرة"}</span>${esc(g.t)}<br><small class="mut">${e.lv.length ? e.lv.map((k) => lvName[k] || k).join("، ") : "بلا عمر/صف"}${e.sec ? " · " + esc(e.sec) : ""}${g.sk.length ? "<br>المهارات: " + esc(g.sk.join("، ")) : ""}${g.has ? "<br>تشمل: " + esc([...new Set(g.has)].join("، ")) : ""}</small></span><button class="chip" data-g="${esc(g.id)}">تعديل</button></div>`; }).join("");
   $$("[data-g]", M).forEach((b) => (b.onclick = () => edit(G.find((x) => x.id === b.dataset.g))));
 }
 SUB.gamesadm = { title: "إدارة الألعاب المجانية", fn: async function (m) {
