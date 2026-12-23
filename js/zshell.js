@@ -116,7 +116,7 @@
     if (e.closest("nav,select,table,svg,form,.ztab,[data-zx-nocap],.stage,.zsf,header,footer,[role=group],[role=tablist],[role=radiogroup],[role=listbox],[role=toolbar]")) return false;
     if (/^(INPUT|OPTION|LABEL|SPAN|B|I|IMG)$/.test(k[0].tagName)) return false;
     var hs = 0, m = 0; for (var j = 0; j < n && m < 6; j++) { var h = k[j].offsetHeight; if (h) { hs += h; m++; } }
-    if (!m || hs / m < 70) return false;
+    if (!m || hs / m < (e.id === "qlist" ? 40 : 70)) return false; /* بطاقات الاختبارات المصغّرة أقصر، وتبقى مطويّة */
     var c = {}, best = 0;
     for (var i = 0; i < n; i++) { var t = k[i].tagName + "." + (k[i].classList[0] || ""); c[t] = (c[t] || 0) + 1; if (c[t] > best) best = c[t]; }
     return best / n >= 0.8;
