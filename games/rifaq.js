@@ -74,10 +74,11 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 /* تقييم التقدّم: يحتفظ بالقديم مرة واحدة، ثم يفتح كل من تحقق شرطه. يعيد الجديدين. */
 function evaluate() {
   const k = C.get("hg_rfk") || {}, before = JSON.stringify(k), fresh = [];
+  /* أثناء المعاينة لا نثبّت شيئًا: ما يفتحه الطفل بالنجوم في الواجهة القديمة يبقى محسوبًا حتى النشر */
   if (!k._init) {
     const kid = C.kid(), legacy = !(kid && kid.c >= SINCE), stars = C.stars();
-    if (legacy && stars > 0 && !k._free) { DEF.forEach((d) => { if (C.oldNeed(d.old) <= stars) { k[d.id] = 1; k._free = 1; } }); k._init = 1; }
-    else if (!legacy || k._free) k._init = 1;
+    if (legacy && stars > 0) { DEF.forEach((d) => { if (C.oldNeed(d.old) <= stars) { k[d.id] = 1; k._free = 1; } }); if (LIVE) k._init = 1; }
+    else if (!legacy && LIVE) k._init = 1;
   }
   const m = C.metrics();
   LIST.forEach((d) => { if (!d.hidden && !k[d.id] && (m[d.cond_type] || 0) >= d.cond_n) { k[d.id] = 1; fresh.push(d); } });
@@ -88,7 +89,7 @@ const selected = () => { const s = C && C.get("hg_rfs"); if (!s) return null; co
 function choose(id) {
   const { k } = evaluate(), d = LIST.find((x) => x.id === id);
   if (!d) return false;
-  if (!k[id]) { if (k._free || !d.starter || d.hidden) return false; k[id] = 1; k._free = 1; C.put("hg_rfk", k); }
+  if (!k[id]) { if (k._free || !d.starter || d.hidden) return false; k[id] = 1; k._free = 1; if (LIVE) k._init = 1; C.put("hg_rfk", k); }
   C.put("hg_rfs", { c: id, u: Date.now() });
   return true;
 }
@@ -132,14 +133,14 @@ function buddy() {
 }
 function winHTML() {
   const d = on && C ? selected() : null;
-  return d ? `<p class="rf-win"><img src="${esc(src(d.img))}" alt="" width="44" height="44"><span>${esc(d.name)} يفرح معك!</span></p>` : "";
+  return d ? `<p class="rf-win"><img src="${esc(src(d.img))}" alt="" width="44" height="44"><span>أحسنت! ${esc(d.name)} معك</span></p>` : "";
 }
 /* بعد الإنجاز: إعلان الرفيق الجديد */
 function announce() {
   const { fresh } = evaluate();
   if (!fresh.length) return;
   const d = fresh[fresh.length - 1];
-  setTimeout(() => C.pop(d.img, fresh.length > 1 ? `${fresh.length} رفاق جدد!` : "رفيق جديد!", fresh.length > 1 ? "اذهب إلى رفاق زاد لتراهم" : `${d.name} ينتظرك في رفاق زاد`), 900);
+  setTimeout(() => C.pop(d.img, fresh.length > 1 ? `${fresh.length} رفاق جدد!` : "رفيق جديد!", fresh.length > 1 ? "اذهب إلى رفاق زاد لتراهم" : `${d.name} الآن في رفاق زاد`), 900);
 }
 async function fetchRows(db) {
   try {
