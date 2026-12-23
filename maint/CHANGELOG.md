@@ -115,3 +115,7 @@
 ## 2026-12-23 — نشر: صفحة «إنجازاتي» الموحدة
 - بطلب Hazaa («انشر إنجازاتي»): games/ach.js (LIVE=true) + ach.css، للزوار على games/#ach. سكربت قاعدة البيانات لم يُطبَّق.
 - التراجع: LIVE=false في games/ach.js (أو ?zach=0 في متصفح واحد). نسخة احتياطية: backup/2026-12-23-before-achievements-publish.
+
+## 2026-12-23 — نشر: صيغ العدد وحقول الدخول في صفحة ولي الأمر
+- بطلب Hazaa («أنشرها»): parent/parent.js (v5) و parent.css (v3).
+- التراجع: ?zpf=0 في متصفح واحد، أو عكس الالتزام. نسخة احتياطية: backup/2026-12-23-before-parent-forms-publish.

@@ -6,8 +6,8 @@ const SB = String(W.ATHR_SUPABASE_URL || "https://zcnwzpevehudhnsuljdy.supabase.
 const ANON = W.ATHR_SUPABASE_ANON || "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpjbnd6cGV2ZWh1ZGhuc3VsamR5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIwNDc4MDIsImV4cCI6MjEwNzYyMzgwMn0.WNr3b4xybHT7bb7Z0lnDHJq3QimA5-Ds9x-Pwic5840";
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const AD = (n) => String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
-/* معاينة: صيغ العدد وحقول الدخول — تظهر فقط مع ?zpf=1 */
-const PV = /[?&]zpf=1(&|$)/.test(location.search);
+/* صيغ العدد وحقول الدخول. ‎?zpf=0 يعيد العرض السابق في هذا المتصفح */
+const PV = !/[?&]zpf=0(&|$)/.test(location.search);
 if (PV) document.body.dataset.zpf = "1";
 /** صيغة المعدود: [واحد، اثنان، من ٣ إلى ١٠، من ١١ إلى ٩٩] */
 const forms = (n, f) => { const r = n % 100; return n === 2 ? f[1] : r >= 3 && r <= 10 ? f[2] : r >= 11 ? f[3] : f[0]; };
