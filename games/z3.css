@@ -1,11 +1,11 @@
 /* ألعاب عمر ٣ الجديدة (z3.js): بنفسجي وأبيض وذهبي */
 body:has(.z3) .buddy{display:none}
-.z3{width:100%;max-width:620px;margin:0 auto;direction:rtl}
-.z3 .tg-opt{background:linear-gradient(180deg,#fff,#F3EEFF);box-shadow:0 0 0 4px #fff,0 8px 0 #CDBBF5}
-.z3 .tg-opt.ok{box-shadow:0 0 0 4px #fff,0 0 0 9px #FFD84D,0 8px 0 #E9C24A}
-.z3 .tg-opt.hint{box-shadow:0 0 0 4px #fff,0 0 0 9px #FFD84D,0 8px 0 #E9C24A}
-.z3 .tg-opt img{width:100%;height:100%;object-fit:contain}
-.z3 .tg-ch{margin-top:18px}
+.z3{width:100%;max-width:620px;margin:0 auto;direction:rtl;display:block}
+:root body .z3 .tg-opt{background:linear-gradient(180deg,#fff,#F3EEFF);box-shadow:0 0 0 4px #fff,0 8px 0 #CDBBF5}
+:root body .z3 .tg-opt.ok{box-shadow:0 0 0 4px #fff,0 0 0 9px #FFD84D,0 8px 0 #E9C24A}
+:root body .z3 .tg-opt.hint{box-shadow:0 0 0 4px #fff,0 0 0 9px #FFD84D,0 8px 0 #E9C24A}
+:root body .z3 .tg-opt img{width:100%;height:100%;object-fit:contain}
+:root body .z3 .tg-ch{margin-top:18px}
 .z3-owl{pointer-events:none;width:84px;height:84px;object-fit:contain}
 /* القطار */
 .z3-sky{position:relative;border-radius:28px;background:linear-gradient(180deg,#E9E0FF,#fff 62%,#DDF3CF 62%,#C9E9B4);box-shadow:0 0 0 4px #fff,0 8px 0 #CDBBF5;height:220px;overflow:hidden}
@@ -19,8 +19,8 @@ body:has(.z3) .buddy{display:none}
 @keyframes z3in{from{transform:translateX(90px);opacity:0}}
 .z3-train.drive{animation:z3drive 2.1s ease-in forwards}
 @keyframes z3drive{15%{transform:translateX(14px)}to{transform:translateX(-120%)}}
-.z3 .tg-opt.z3-car{aspect-ratio:120/100;padding:6px}
-.z3 .tg-opt.z3-car svg{width:100%;height:100%}
+:root body .z3 .tg-opt.z3-car{aspect-ratio:120/100;padding:6px}
+:root body .z3 .tg-opt.z3-car svg{width:100%;height:100%}
 .z3-yard{margin-top:18px}
 .z3-go{display:block;margin:0 auto;width:150px;height:150px;border-radius:50%;border:6px solid #fff;background:radial-gradient(circle at 35% 30%,#FFE79A,#FFC93C);box-shadow:0 10px 0 #D99E12;cursor:pointer;animation:z3pulse 1.3s ease-in-out infinite}
 .z3-go img{width:76%;height:76%}

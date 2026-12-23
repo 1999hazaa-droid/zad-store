@@ -53,7 +53,7 @@ if (!on) return;
           Promise.all([q, G(wait || 900)]).then(function () { if (t.isConnected) { i++; keep(i < n ? i : 0); show(); } });
         }
       };
-      t.innerHTML = A.R + '<div class="tg z3 z3-' + id.slice(3) + '"></div>';
+      t.innerHTML = A.R + '<div class="tg z3 z3g-' + id.slice(3) + '"></div>';
       r(t.querySelector(".z3"), api);
     }
     show();
@@ -92,7 +92,7 @@ if (!on) return;
   }
   function train(t) {
     var c = cfg("z3_train"), names = Object.keys(COL), rounds = [], cars = [];
-    for (var s = 0; s < c.stages; s++) {
+    var stage = function (s) { /* متغيّرات مستقلة لكل مرحلة */
       var seq = w(names).slice(0, 3), n = clamp(2 + s + (c.diff - 2), 2, 4);
       seq.forEach(function (color, k) {
         rounds.push(function (root, api) {
@@ -119,7 +119,8 @@ if (!on) return;
           });
         });
       });
-    }
+    };
+    for (var s = 0; s < c.stages; s++) stage(s);
     play(t, "z3_train", rounds, "انطلق قطارك الملوّن!");
   }
 
