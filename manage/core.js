@@ -142,7 +142,7 @@ const NAV = [
     ["storiesadm", "story", "القصص"], ["activitiesadm", "puzzle", "الأنشطة التعليمية"], ["bankadm", "puzzle", "بنك الأنشطة"],
     ["quizadm", "quiz", "الاختبارات والمسابقات"], ["quizzes", "quiz", "الاختبارات والتقييمات"], ["qbank", "quiz", "بنك الأسئلة"], ["qtests", "quiz", "اختبارات من البنك"],
     ["pathsadm", "route", "المسارات التعليمية"], ["seriesadm", "route", "السلاسل المتدرجة"],
-    ["badgesadm", "award", "الإنجازات والمكافآت"], ["pfadm", "award", "ملف الإنجاز والشهادات"],
+    ["badgesadm", "award", "الإنجازات والمكافآت"], ["pfadm", "award", "ملف الإنجاز والشهادات"], ["rifaqadm", "award", "رفاق زاد", "أسماء الرفاق وصورهم وشروط فتحهم"],
     ["recsmart", "spark", "المقترحات التعليمية"], ["recadm", "spark", "مركز التوصيات"]
   ] },
   { k: "extra", t: "محتوى إضافي", items: [
@@ -176,7 +176,7 @@ const NAV = [
   { k: "acct", t: "الحساب", items: [["account", "user", "حسابي"]] }
 ];
 const NAVI = {}; NAV.forEach((g) => g.items.forEach((it) => { NAVI[it[0]] = { g, it }; }));
-const OWNER_ONLY = new Set(["iconsadm", "assist", "accesslog", "services", "settings", "learn", "orders", "cats", "coupons", "customers", "reviews", "usersadm", "logadm", "backupadm", "siteadm", "taxadm"]);
+const OWNER_ONLY = new Set(["rifaqadm", "iconsadm", "assist", "accesslog", "services", "settings", "learn", "orders", "cats", "coupons", "customers", "reviews", "usersadm", "logadm", "backupadm", "siteadm", "taxadm"]);
 const allowed = (k) => (OWNER_ONLY.has(k) ? isOwner() : canView(k)) && (VIEWS[k] || SUB[k]);
 const navHTML = (q = "") => {
   const qq = q.trim();

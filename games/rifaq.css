@@ -1,0 +1,21 @@
+/* رفاق زاد */
+.rf{max-width:760px;margin:0 auto;padding-bottom:90px}
+.rf h2{font-size:17px;margin:18px 2px 8px;color:#3a2475}.rf h2 small{font-weight:700;color:#7a6aa8;font-size:13px}
+.rf-hero{display:flex;align-items:center;gap:14px;background:#fff;border-radius:20px;padding:14px 16px;margin-top:8px;box-shadow:0 3px 12px #2b1b4f12}
+.rf-hero img{width:104px;height:104px;object-fit:contain;flex:none}.rf-hero h1{margin:0;font-size:22px;color:#4c1d95}.rf-hero p{margin:4px 0 0;color:#5d5480;font-weight:700;line-height:1.6}
+.rf-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.rf-c{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;background:#fff;border:2px solid transparent;border-radius:18px;padding:10px 6px;font:inherit;color:#2a1650;box-shadow:0 3px 10px #2b1b4f10;min-width:0}
+button.rf-c{cursor:pointer}
+.rf-c img{width:72px;height:72px;object-fit:contain}.rf-c b{font-size:15px}.rf-c small{font-size:12px;line-height:1.5;color:#6b5f8f;font-weight:700}
+.rf-c.on{border-color:#6d3fe0;background:#f4efff}
+.rf-tag{font-style:normal;font-size:12px;font-weight:800;color:#fff;background:#6d3fe0;border-radius:9px;padding:1px 8px}
+.rf-c.off{background:#f6f5f9;box-shadow:none}.rf-c.off img{filter:grayscale(1);opacity:.45}.rf-c.off b{color:#77708f}
+.rf-bar{display:block;width:80%;height:6px;background:#e3dff0;border-radius:6px;overflow:hidden;direction:rtl}.rf-bar i{display:block;height:100%;background:#22a861}
+.rf-more{display:block;margin:12px auto 0;background:none;border:1.5px solid #cdbdf5;border-radius:14px;padding:8px 18px;font:inherit;font-weight:800;color:#5B34D6;cursor:pointer}
+.rf-hub{display:flex;align-items:center;gap:10px;width:100%;text-align:start;background:#fff;border:1.5px solid #e4d9ff;border-radius:18px;padding:8px 12px;margin:8px 0;font:inherit;color:#2a1650;cursor:pointer}
+.rf-hub img{width:56px;height:56px;object-fit:contain;flex:none}.rf-hub span{flex:1;min-width:0}.rf-hub b{display:block;font-size:15px}.rf-hub small{display:block;font-size:12px;color:#6b5f8f;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rf-hub em{font-style:normal;font-size:13px;font-weight:800;color:#5B34D6;white-space:nowrap}
+.rf-win{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0;font-weight:800;color:#4c1d95}.rf-win img{width:44px;height:44px;object-fit:contain}
+@media(min-width:700px){.rf-g{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1000px){.rf{max-width:920px}.rf-g{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:340px){.rf-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
