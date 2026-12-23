@@ -128,6 +128,7 @@ function render() {
 <section class="art" id="s-prof"><h2>الملف التعليمي والخصوصية</h2>${profile(id, S, P)}</section>`);
   bind(id);
   recs_(id, P, recs);
+  heroes();
 }
 function inP(t) { const z = Date.now(), a = z - (PER === "month" ? 30 : 7) * DAY; return t >= a && t <= z; }
 function report(id, known, ps, badges, P) {
@@ -155,9 +156,15 @@ async function recs_(id, P, recs) {
 function empty() {
   const cons = (() => { try { return localStorage.getItem("zad-pf-consent") === "1"; } catch (e) { return false; } })();
   skel(`<div class="zbc"><a href="../">الرئيسية</a> › متابعة ولي الأمر</div><section class="art pgate"><h2>مرحبًا ${esc(SESS.email || "")}</h2><p>لا توجد نسخة لملف طفل في حسابك بعد، فلا يوجد ما يُعرض. لن نعرض أرقامًا غير موجودة.</p><p>لحفظ ملف الطفل في الحساب: افتح <a href="${ROOT}portfolio/">ملف الإنجاز</a> على جهاز الطفل وسجّل الدخول بالحساب نفسه ووافق على الحفظ. أو ارفع بيانات هذا الجهاز الآن:</p><label class="pfck"><input type="checkbox" id="pcn" ${cons ? "checked" : ""}> أوافق، بصفتي وليّ الأمر، على حفظ ملف إنجاز طفلي على الخادم داخل حسابي</label><div class="btns"><button class="abtn go" type="button" id="pup">رفع بيانات هذا الجهاز إلى حسابي</button><button class="abtn" type="button" id="padd">إنشاء ملف طفل جديد</button><button class="abtn" type="button" id="plo">تسجيل الخروج</button></div><p class="hint" id="pmsg" role="status"></p></section>`);
+  heroes();
   $("#plo").onclick = () => { setSess(null); location.reload(); };
   $("#padd").onclick = () => addKid();
   $("#pup").onclick = async () => { const m = $("#pmsg"); try { if (!$("#pcn").checked) throw new Error("ضع علامة الموافقة أولًا."); let d = null; try { d = JSON.parse(localStorage.getItem(LK)); } catch (e) { /* */ } if (!d || !d.kids || !Object.keys(d.kids).length) throw new Error("لا توجد بيانات طفل على هذا الجهاز."); try { localStorage.setItem("zad-pf-consent", "1"); } catch (e) { /* */ } CLOUD = d; await pushCloud(); m.textContent = "تم الرفع."; setTimeout(() => location.reload(), 600); } catch (e) { m.textContent = e.message; } };
+}
+function heroes() {
+  if (!W.ZHEROP || !SESS) return;
+  let local = []; try { local = JSON.parse(localStorage.getItem("hg_profiles")) || []; } catch (e) { /* */ }
+  W.ZHEROP.mount(view, { sb: SB, key: ANON, email: SESS.email, players: [...new Set([...(gj("hg_profiles") || []), ...local])].filter((x) => typeof x === "string" && x) });
 }
 async function addKid() {
   if (!CLOUD) CLOUD = { cur: "k1", kids: {} };
@@ -185,7 +192,7 @@ function bind(id) {
   $("#pda").onclick = async () => {
     if (!confirm("حذف كل بيانات حسابك المحفوظة في الخادم (ملفات الأطفال وتقدم الألعاب) نهائيًا؟")) return;
     if (!confirm("تأكيد أخير: لا يمكن التراجع عن الحذف من الخادم.")) return;
-    try { const t = await tok(); await sb("/rest/v1/learn_saves?user_id=eq." + SESS.uid, { method: "DELETE", tok: t }); await sb("/rest/v1/games_saves?user_id=eq." + SESS.uid, { method: "DELETE", tok: t }); try { localStorage.setItem("zad-pf-consent", "0"); } catch (e) { /* */ } CLOUD = null; GS = {}; MSG = ""; skel('<div class="zbc"><a href="../">الرئيسية</a> › متابعة ولي الأمر</div><section class="art pgate"><h2>تم الحذف</h2><p>حُذفت بيانات حسابك من الخادم وأُوقف الحفظ التلقائي. بيانات هذا الجهاز تبقى عليه.</p><div class="btns"><a class="abtn go" href="../">الرئيسية</a></div></section>'); } catch (e) { MSG = e.message; render(); }
+    try { const t = await tok(); await sb("/rest/v1/learn_saves?user_id=eq." + SESS.uid, { method: "DELETE", tok: t }); await sb("/rest/v1/games_saves?user_id=eq." + SESS.uid, { method: "DELETE", tok: t }); try { await sb("/rest/v1/rpc/hero_leave", { method: "POST", tok: t, body: {} }); } catch (e) { /* اللوحة غير مفعّلة */ } try { localStorage.setItem("zad-pf-consent", "0"); } catch (e) { /* */ } CLOUD = null; GS = {}; MSG = ""; skel('<div class="zbc"><a href="../">الرئيسية</a> › متابعة ولي الأمر</div><section class="art pgate"><h2>تم الحذف</h2><p>حُذفت بيانات حسابك من الخادم وأُوقف الحفظ التلقائي. بيانات هذا الجهاز تبقى عليه.</p><div class="btns"><a class="abtn go" href="../">الرئيسية</a></div></section>'); } catch (e) { MSG = e.message; render(); }
   };
 }
 async function init() {

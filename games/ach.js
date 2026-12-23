@@ -335,6 +335,11 @@
     var more = box.querySelector(".za-more");
     if (more) more.addEventListener("toggle", function () { moreOpen = more.open; });
     paint();
+    if (window.ZHERO && window.ZHERO.on) {
+      var hs = document.createElement("section"); hs.className = "za-c za-heroes"; hs.hidden = true;
+      var after = box.querySelector('[data-s="summary"]') || box.querySelector(".za-hero");
+      after.insertAdjacentElement("afterend", hs); window.ZHERO.mount(hs);
+    }
     box.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;
       if (b.dataset.more) { var k = b.dataset.more, was = b.getBoundingClientRect().top; open[k] = !open[k]; paint(); var nb = box.querySelector('[data-more="' + k + '"]'); if (nb) { window.scrollBy(0, nb.getBoundingClientRect().top - was); nb.focus({ preventScroll: true }); } }
