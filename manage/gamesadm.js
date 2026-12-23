@@ -27,7 +27,7 @@ async function load() {
   const seen = new Set(); G = [];
   (c || []).forEach((x) => { seen.add(x.id); G.push({ id: x.id, t: x.t, lv: catAges(x.age), sec: x.subj || "", src: "الكتالوج" }); });
   Object.values((r && r.games) || {}).forEach((x) => { if (seen.has(x.id) || x.status !== "approved") return; G.push({ id: x.id, t: x.title, lv: [...(x.ages || []), ...(x.grades || [])], sec: x.section || "", src: "السجل" }); });
-  const skills = (r && r.games) || {}; G.forEach((g) => (g.sk = (skills[g.id] && skills[g.id].skills) || []));
+  const skills = (r && r.games) || {}; G.forEach((g) => { const x = skills[g.id]; g.sk = (x && x.skills) || []; /* المربعات تبدأ من المراحل الفعلية في السجل، لا من نص العمر في الكتالوج */ const real = x ? [...(x.ages || []), ...(x.grades || [])] : []; if (real.length) g.lv = real; });
   G = unify(G, merged(js));
 }
 const eff = (g) => { const o = O[g.id]; const lv = o && ((o.ages || []).length || (o.grades || []).length) ? [...(o.ages || []), ...(o.grades || [])] : g.lv; return { hidden: !!(o && o.hidden), lv, sec: (o && o.section) || g.sec }; };
@@ -49,7 +49,7 @@ function edit(g) {
   $("#gsv", s).onclick = async () => {
     const v = $$("#glv input:checked", s).map((i) => i.value);
     if (!v.length) return toast("اختر عمرًا أو صفًّا واحدًا على الأقل");
-    if (!(await ask(`تعديل تصنيف «${g.t}»؟ سيتغيّر ظهورها في البحث حسب العمر/الصف الجديد.`, "نعم، احفظ"))) return;
+    if (!(await ask(`تعديل تصنيف «${g.t}»؟ سيتغيّر ظهورها في صفحة الألعاب والبحث حسب العمر/الصف الجديد.`, "نعم، احفظ"))) return;
     if (await save(g, { ages: v.filter((x) => x[0] === "a"), grades: v.filter((x) => x[0] === "g"), section: $("#gsec", s).value.trim() })) { closeSheet(); toast("تم الحفظ ✓"); paint(); }
   };
   $("#ghd", s).onclick = async () => {
