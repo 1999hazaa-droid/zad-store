@@ -1,11 +1,11 @@
 /* ===== صفحة «إنجازاتي» الموحدة =====
-   معاينة خاصة: games/?zach=1#ach (الزوار بلا تغيير ما دام LIVE=false). للإطفاء في متصفح واحد: ?zach=0
+   منشورة للزوار (games/#ach). لإطفائها في متصفح واحد: games/?zach=0 ، وإعادتها: ?zach=1
    لا تخترع أرقامًا: كل ما تعرضه من سجلات الطفل نفسه (hg_*) ومن أنظمة الأوسمة والرفاق الحالية.
    لا تكرر أنظمة: الأوسمة من badges.js، الرفاق من rifaq.js، وباقي أقسام «إنجازاتي» القديمة تبقى كما هي تحت «المزيد من رحلتي».
    المفتاح الوحيد الجديد لكل طفل: hg_goals (أختام الأهداف الأسبوعية). الإعدادات من جدول zad_ach_config إن وُجد. */
 (function () {
   "use strict";
-  var LIVE = false;
+  var LIVE = true;
   var on = LIVE;
   try {
     var q = location.search.match(/[?&]zach=([01])/);
@@ -268,7 +268,7 @@
       }).catch(function () { /* الجدول غير موجود بعد: تبقى القيم الافتراضية */ });
   }
 
-  if (on && !/\/manage\//.test(location.pathname)) {
+  if (on && !/\/manage\//.test(location.pathname) && !document.querySelector('link[href*="ach.css"]')) {
     var l = document.createElement("link"); l.rel = "stylesheet"; l.href = BASE + "games/ach.css?v=1"; document.head.appendChild(l);
   }
   window.ZACH = { get on() { return on; }, live: LIVE, init: init, enhance: enhance, check: check, merge: merge, SECTIONS: SECTIONS, AREAS: AREAS, GOAL_TYPES: GOAL_TYPES, DEF_GOALS: DEF_GOALS };

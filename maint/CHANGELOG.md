@@ -102,3 +102,7 @@
 - games/ach.js + ach.css + manage/achadm.js؛ تعمل فقط مع games/?zach=1#ach (الزوار بلا تغيير ما دام LIVE=false).
 - قاعدة البيانات: maint/sql/2026-12-23_zad_achievements.sql (لم يُطبَّق).
 - نسخة احتياطية: backup/2026-12-23-before-achievements.
+
+## 2026-12-23 — نشر: صفحة «إنجازاتي» الموحدة
+- بطلب Hazaa («انشر إنجازاتي»): games/ach.js (LIVE=true) + ach.css، للزوار على games/#ach. سكربت قاعدة البيانات لم يُطبَّق.
+- التراجع: LIVE=false في games/ach.js (أو ?zach=0 في متصفح واحد). نسخة احتياطية: backup/2026-12-23-before-achievements-publish.
