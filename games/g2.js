@@ -198,7 +198,7 @@ function run(t, n, msg, mk) {
     hush();
     if (i >= n) return A.T(t, first, n, msg);
     A.X(n, i);
-    t.innerHTML = '<div class="g2" dir="rtl"><div class="g2top"><img class="g2owl" src="../images/owl/sm/owl-explaining.webp" alt="بومة زاد" draggable="false"><p class="g2q" aria-live="polite"></p><button type="button" class="g2say" aria-label="اسمع مرة أخرى">🔊</button></div><div class="g2b"></div><button type="button" class="g2hint" hidden>💡 تلميح</button><p class="g2fb" role="status"></p><div class="g2why" hidden><p></p><button type="button" class="g2next">التالي ◀</button></div></div>';
+    t.innerHTML = '<div class="g2" dir="rtl"><div class="g2top"><img class="g2owl" src="../images/owl/sm/owl-explaining.webp" alt="بومة زاد" draggable="false"><p class="g2q" aria-live="polite"></p><button type="button" class="g2say" aria-label="اسمع مرة أخرى">🔊</button></div><div class="g2b"></div><button type="button" class="g2hint" hidden>💡 تلميح</button><p class="g2fb" role="status"></p><div class="g2why" hidden><p></p><button type="button" class="g2next">التالي ←</button></div></div>';
     var box = t.querySelector(".g2"), q = box.querySelector(".g2q"), fb = box.querySelector(".g2fb"), owl = box.querySelector(".g2owl"), hb = box.querySelector(".g2hint"), why = box.querySelector(".g2why");
     var last = "", clip = "", hint = null;
     var s = {
@@ -218,7 +218,7 @@ function run(t, n, msg, mk) {
         fb.className = "g2fb ok"; fb.textContent = title || "أحسنت!";
         why.hidden = false; why.querySelector("p").textContent = explain || ""; why.querySelector("p").hidden = !explain;
         say((title || "أحسنت") + ". " + (explain || ""), A.db);
-        var nx = why.querySelector(".g2next"); nx.textContent = i + 1 >= n ? "النتيجة ◀" : "التالي ◀";
+        var nx = why.querySelector(".g2next"); nx.textContent = i + 1 >= n ? "النتيجة ←" : "التالي ←";
         nx.onclick = function () { nx.disabled = true; i++; next(); };
         setTimeout(function () { nx.isConnected && nx.scrollIntoView && nx.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, 60);
       }
@@ -467,7 +467,7 @@ function clockSvg(h, m) {
   var out = '<svg class="g2clock" viewBox="0 0 120 120" role="img" aria-label="ساعة بعقارب"><circle cx="60" cy="60" r="56" fill="#fff" stroke="#5B2FC9" stroke-width="5"/>';
   for (var k = 1; k <= 12; k++) { var a = k * Math.PI / 6; out += '<text x="' + (60 + 43 * Math.sin(a)).toFixed(1) + '" y="' + (64 - 43 * Math.cos(a)).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="800" fill="#2b1b5e">' + k + "</text>"; }
   var ha = (h % 12 + m / 60) * 30, ma = m * 6;
-  return out + '<line x1="60" y1="60" x2="60" y2="34" stroke="#2b1b5e" stroke-width="5" stroke-linecap="round" transform="rotate(' + ha + ' 60 60)"/><line x1="60" y1="60" x2="60" y2="22" stroke="#F5B301" stroke-width="4" stroke-linecap="round" transform="rotate(' + ma + ' 60 60)"/><circle cx="60" cy="60" r="4" fill="#5B2FC9"/></svg>';
+  return out + '<line x1="60" y1="60" x2="60" y2="22" stroke="#F5B301" stroke-width="4" stroke-linecap="round" transform="rotate(' + ma + ' 60 60)"/><line x1="60" y1="60" x2="60" y2="34" stroke="#2b1b5e" stroke-width="5" stroke-linecap="round" transform="rotate(' + ha + ' 60 60)"/><circle cx="60" cy="60" r="4" fill="#5B2FC9"/></svg>';
 }
 var timeName = function (h, m) { return m === 0 ? h + " تمامًا" : m === 30 ? h + " والنصف" : m === 15 ? h + " والربع" : (h % 12 + 1) + " إلا ربعًا"; };
 function gTime(t) {
