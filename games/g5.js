@@ -137,6 +137,7 @@ function frame(stage, api, owl, text, say) {
 }
 /* عدّاد المراحل: score = عدد الأسئلة التي حُلّت دون خطأ */
 function rounds(stage, api, n, play, doneMsg) {
+  n = Math.max(1, Math.ceil(n * (api.part || 1)));
   let i = 0, score = 0;
   const next = (clean) => {
     if (clean !== undefined) { score += clean ? 1 : 0; i++; }
@@ -348,6 +349,51 @@ function tale(stage, api) {
   choose(0);
 }
 
+/* تعديلات لوحة التحكم على الأسئلة (جدول game_content إن وُجد). كل نص يُنظَّف قبل عرضه، والقائمة الناقصة تُهمل. */
+const SCHEMA = {
+  k5_zword: [["w1", 5], ["w2", 5], ["w3", 5]], k5_zshop: [["goods", 4]],
+  k5_zlab: [["float", 3], ["magnet", 2], ["shadow", 2]], k5_ztale: [["heroes", 4], ["places", 4], ["finds", 4], ["ends", 2]]
+};
+const clean = (v) => String(v == null ? "" : v).replace(/[<>"'&`\\]/g, "").replace(/\s+/g, " ").trim().slice(0, 80);
+const PIC = /^[A-Za-z0-9_-]{1,30}$/;
+function convert(key, r) {
+  const n = clean(r.n), p = PIC.test(r.p || "") ? r.p : "";
+  if (!n || !p) return null;
+  if (key[0] === "w" && key.length === 2) { const syl = clean(r.s).split(" ").filter(Boolean); return syl.length > 1 && syl.join("") === n ? [n, p, syl] : null; }
+  if (key === "float" || key === "magnet") return [n, p, r.a ? 1 : 0, clean(r.y) || n];
+  if (key === "shadow") return [p, n];
+  return [n, p];
+}
+function apply(id, content) {
+  (SCHEMA[id] || []).forEach(([key, min]) => {
+    const rows = content && Array.isArray(content[key]) ? content[key].slice(0, 30).map((r) => r && convert(key, r)).filter(Boolean) : [];
+    if (rows.length < min) return;
+    if (key[0] === "w" && key.length === 2) data.words[key[1]] = rows;
+    else if (key === "goods") data.shop.goods = rows;
+    else if (key === "float" || key === "magnet") data.lab[key].items = rows;
+    else if (key === "shadow") data.lab.shadow.shapes = rows;
+    else data.tale[key] = rows;
+  });
+}
+const loaded = {};
+function load(id, opts) {
+  if (!opts || !opts.url || !SCHEMA[id]) return null;
+  if (!loaded[id]) {
+    const c = new AbortController(), tm = setTimeout(() => c.abort(), 1500);
+    loaded[id] = fetch(opts.url + "/rest/v1/game_content?select=data&game_id=eq." + id, { headers: { apikey: opts.key, Authorization: "Bearer " + opts.key }, signal: c.signal })
+      .then((r) => (r.ok ? r.json() : [])).then((rows) => { clearTimeout(tm); rows[0] && apply(id, rows[0].data); }).catch(() => {});
+  }
+  return loaded[id];
+}
 const PLAY = { k5_zword: word, k5_zshop: shop, k5_zmaze: maze, k5_zlab: lab, k5_ztale: tale };
-window.ZG5 = { data, run: (id, stage, api) => PLAY[id](stage, api) };
+window.ZG5 = {
+  data, apply, SCHEMA,
+  run(id, stage, api) {
+    /* المراحل (١–٣) تقصّر الجولة، والصعوبة (سهل/عادي/متقدّم) تنزل أو ترفع المستوى خطوة */
+    const m = (api.meta && api.meta(id)) || {};
+    api = Object.assign({}, api, { level: Math.max(1, Math.min(4, api.level + (m.diff || 2) - 2)), part: (m.stages || 3) / 3 });
+    const go = () => PLAY[id](stage, api), wait = load(id, api.db);
+    wait ? wait.then(() => stage.isConnected && go()) : go();
+  }
+};
 })();
