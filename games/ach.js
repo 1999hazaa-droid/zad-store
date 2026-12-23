@@ -14,6 +14,16 @@
     if (v !== null) on = v === "1";
   } catch (e) { /* */ }
 
+  /* التصميم المبسّط: معاينة حتى يطلب نشره (games/?zach2=1 ، وإلغاؤها ?zach2=0) */
+  var SLIM = false;
+  var slim = SLIM;
+  try {
+    var q2 = location.search.match(/[?&]zach2=([01])/);
+    if (q2) sessionStorage.setItem("zach2", q2[1]);
+    var v2 = sessionStorage.getItem("zach2");
+    if (v2 !== null) slim = v2 === "1";
+  } catch (e) { /* */ }
+
   var BASE = (document.currentScript && document.currentScript.src || "").replace(/games\/ach\.js.*$/, "") || "../";
   var SECTIONS = [["summary", "ملخص إنجازاتي"], ["companion", "شخصيتي ورفاق زاد"], ["goals", "أهدافي الصغيرة"], ["badges", "رف الأوسمة"], ["progress", "تقدمي التعليمي"], ["log", "سجل الإنجازات"], ["more", "المزيد من رحلتي"]];
   /* المجالات: [المعرّف، الاسم، رموز منطقة اللعبة، الأيقونة] */
@@ -196,6 +206,77 @@
     }
   };
 
+  /* ===== التصميم المبسّط: نفس البيانات والأزرار في بطاقات صغيرة ===== */
+  var open = {}, lockSel = "";
+  var hd = function (t, small, more) { return '<div class="z2-h"><h2>' + t + (small !== "" && small != null ? " <small>" + small + "</small>" : "") + "</h2>" + (more || "") + "</div>"; };
+  var toggle = function (key, label) { return '<button type="button" class="z2-more" data-more="' + key + '" aria-expanded="' + !!open[key] + '">' + (open[key] ? "عرض أقل" : label) + "</button>"; };
+  var S = {
+    summary: function (c) {
+      var L = c.levels, lv = 0;
+      L.forEach(function (l, i) { if (c.stars >= l[1]) lv = i; });
+      var nx = L[lv + 1], played = c.games.filter(c.played).length;
+      var tile = function (ic, n, t) { return "<div>" + zi(ic, 26) + "<b>" + n + "</b><small>" + t + "</small></div>"; };
+      return '<div class="z2-sum">' + tile("i_star", c.stars, "النجوم") + tile("i_trophy", c.badges ? c.badges.counts().got : 0, "الأوسمة") + tile("i_blocks", played, "ألعاب مكتملة") + tile("i_castle", c.advn, "مغامرات منتهية") + "</div>" +
+        '<div class="z2-lv">' + zi("i_rocket", 30) + "<div><p><b>المستوى " + (lv + 1) + " · " + esc(L[lv][0]) + "</b><small>" + (nx ? "باقي " + starsWord(nx[1] - c.stars) + " لمستوى «" + esc(nx[0]) + "»" : "وصلت أعلى مستوى، أحسنت!") + "</small></p>" + (nx ? bar(c.stars - L[lv][1], nx[1] - L[lv][1]) : bar(1, 1)) + "</div></div>";
+    },
+    companion: function () {
+      var Z = window.ZRIF, s = Z && Z.on && Z.state && Z.state();
+      if (!s) return "";
+      var face = function (d, w) { return '<img src="' + esc(Z.src(d.img)) + '" alt="" width="' + w + '" height="' + w + '" loading="lazy">'; };
+      var cur = '<button type="button" class="z2-cur" data-nav="companions" aria-label="' + (s.sel ? "رفيقي " + esc(s.sel.name) + "، تغيير الرفيق" : "اختيار الرفيق") + '">' + (s.sel ? face(s.sel, 48) + "<b>" + esc(s.sel.name) + "</b><small>رفيقي · غيّره</small>" : img("owl/owl-encouraging.webp", 48) + "<b>اختر رفيقك</b>" + (s.free ? "<small>هدية لك</small>" : "")) + "</button>";
+      var mine = s.mine.filter(function (d) { return !s.sel || d.id !== s.sel.id; }).map(function (d) { return '<button type="button" class="za-fr" data-fr="' + esc(d.id) + '">' + face(d, 40) + "<b>" + esc(d.name) + "</b></button>"; }).join("");
+      var lk = s.locked.slice(0, 3), sel = lk.filter(function (d) { return d.id === lockSel; })[0];
+      var next = lk.map(function (d) { return '<button type="button" class="za-fr z2-off" data-lock="' + esc(d.id) + '" aria-expanded="' + (d === sel) + '" aria-label="' + esc(d.name) + "، مقفل: " + esc(d.cond) + '">' + face(d, 40) + "<b>" + esc(d.name) + "</b><small>🔒 " + d.have + "/" + d.cond_n + "</small></button>"; }).join("");
+      return hd("شخصيتي ورفاق زاد", s.mine.length || "", '<button type="button" class="z2-more" data-nav="companions">كل الرفاق ‹</button>') +
+        '<div class="z2-comp">' + cur + '<div class="za-strip" aria-label="رفاقي">' + mine + next + "</div></div>" +
+        (sel ? '<p class="za-note">🔒 ' + esc(sel.name) + ": " + esc(sel.cond) + "</p>" : "");
+    },
+    goals: function (c) {
+      var G = check(c, true);
+      if (!G.length) return "";
+      var todo = G.filter(function (x) { return !x.done; }).sort(function (a, b) { return b.n / b.of - a.n / a.of; }), done = G.filter(function (x) { return x.done; });
+      var show = open.goals ? todo.concat(done) : todo.length ? todo.slice(0, 2) : done.slice(0, 1);
+      return hd("أهدافي هذا الأسبوع", done.length + " من " + G.length, G.length > show.length || open.goals ? toggle("goals", "كل الأهداف") : "") + show.map(function (x) {
+        return '<div class="z2-goal"><span><b>' + esc(x.g.title) + "</b>" + bar(x.n, x.of) + "</span><em>" + x.n + "/" + x.of + "</em>" +
+          (x.done ? '<i class="za-stamp" aria-label="تحقق">★</i>' : '<button type="button" data-goal="' + esc(x.g.id) + '">ابدأ</button>') + "</div>";
+      }).join("") + (open.goals ? '<p class="za-note">أختام جمعتها: <b>' + stamps(c) + "</b> ★ · الأهداف تتجدد كل أحد، ولا يضيع منك شيء إن لم تكملها</p>" : "");
+    },
+    badges: function (c) {
+      if (!c.badges || !window.ZBADGE) return "";
+      var B = window.ZBADGE, L = c.badges.list();
+      var got = L.filter(function (x) { return x.got; }).sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")); });
+      var head2 = hd("أوسمتي", got.length || "", toggle("badges", "عرض جميع الأوسمة"));
+      if (open.badges) return head2 + R.badges(c).replace(/^<h2>.*?<\/h2>/, "");
+      var near = L.filter(function (x) { return !x.got; }).sort(function (a, b) { return b.n / b.of - a.n / a.of || a.d.sort - b.d.sort; });
+      var size = Math.min(8, Math.ceil(Math.max(got.length, 1) / 4) * 4);
+      var cells = got.slice(0, 8);
+      cells = cells.concat(near.slice(0, size - cells.length));
+      if (!cells.length) return "";
+      return head2 + '<div class="z2-bg">' + cells.map(function (x) {
+        return '<button type="button" class="zbc2' + (x.got ? " got" : " z2-off") + '" data-zb="' + esc(x.d.key) + '"><span class="zbm zbm-' + esc(x.d.level) + (x.got ? " got" : "") + '" style="--s:40px"><img src="' + B.art(x.d.art) + '" alt="" loading="lazy"></span><b>' + esc(x.d.title) + "</b>" + (x.got ? "" : "<small>🔒 " + x.n + "/" + x.of + "</small>") + "</button>";
+      }).join("") + "</div>";
+    },
+    progress: function (c) {
+      var rows = AREAS.map(function (a) {
+        var G = c.stage.filter(function (i) { return areaOf(c, i) === a[0]; });
+        var dn = G.filter(c.played).length, ms = G.filter(c.mastered).length, qs = 0, qn = 0;
+        var other = c.games.filter(function (i) { return c.stage.indexOf(i) < 0 && c.played(i) && areaOf(c, i) === a[0]; }).length;
+        (c.quiz || []).forEach(function (x) { if (QZ[x.sj] === a[0]) { qs += +x.s || 0; qn += +x.n || 0; } });
+        if (!G.length && !qn) return "";
+        var pct = G.length ? (dn ? Math.max(1, Math.round(dn / G.length * 100)) : 0) : Math.round(qs / qn * 100);
+        var det = (G.length ? "أكملت " + dn + " من " + G.length + " لعبة" + (ms ? " · أتقنت " + ms : "") + (other ? " · و" + other + " من مراحل أخرى" : "") : "") + (qn ? (G.length ? " · " : "") + "الاختبارات: " + qs + " إجابة صحيحة من " + qn : "");
+        return '<div class="z2-dom">' + zi(a[3], 22) + "<b>" + a[1] + "</b>" + bar(pct, 100) + "<em>" + (G.length ? pct + "%" : qs + "/" + qn) + "</em></div>" + (open.progress ? '<p class="z2-det">' + det + "</p>" : "");
+      }).join("");
+      return rows ? hd("تقدمي التعليمي", "", toggle("progress", "عرض التفاصيل")) + rows + (open.progress ? '<p class="za-note">الأرقام من ألعابك واختباراتك في زاد فقط</p>' : "") : "";
+    },
+    log: function (c) {
+      var E = events(c);
+      return hd("سجل الإنجازات", "", E.length > 2 ? toggle("log", "عرض السجل الكامل") : "") + (E.length ? E.slice(0, open.log ? 30 : 2).map(function (e) {
+        return '<div class="z2-ev">' + zi(e.ic, 22) + "<span><b>" + esc(e.t) + "</b>" + (e.s ? " · " + esc(e.s) : "") + "</span><time>" + when(e.d, c.today) + "</time></div>";
+      }).join("") : '<p class="za-note">أكمل لعبة اليوم ليبدأ سجلك</p>');
+    }
+  };
+
   /* يعيد ترتيب صفحة «إنجازاتي» القديمة: الأقسام الجديدة أولًا، وما بقي منها (بأزراره) تحت «المزيد من رحلتي» */
   var ctx = null, root = null;
   function paint() {
@@ -204,8 +285,9 @@
       var el = box.querySelector('[data-s="' + s.id + '"]');
       if (!el || s.id === "more") return;
       var h = "";
-      if (s.on) { try { h = R[s.id](ctx); } catch (e) { console.error(e); } }
+      if (s.on) { try { h = (slim ? S : R)[s.id](ctx); } catch (e) { console.error(e); } }
       el.innerHTML = h; el.hidden = !h;
+      if (slim && s.id === "badges") el.classList.toggle("z2-wide", !!open.badges);
     });
   }
   function enhance(el, c) {
@@ -219,8 +301,8 @@
     });
     var st = el.querySelector(":scope > .ach-stats"); if (st) st.remove();
     var box = document.createElement("div");
-    box.className = "za";
-    box.innerHTML = '<header class="za-hero">' + img("owl/owl-success.webp", 92, "za-owl") + "<div><h1>إنجازاتي</h1><p>أحسنت يا " + esc(c.name) + "! هذه رحلتك في عالم زاد</p></div></header>" +
+    box.className = slim ? "za za2" : "za";
+    box.innerHTML = '<header class="za-hero">' + img("owl/owl-success.webp", slim ? 58 : 92, "za-owl") + "<div><h1>إنجازاتي</h1><p>أحسنت يا " + esc(c.name) + (slim ? "! واصل إنجازاتك" : "! هذه رحلتك في عالم زاد") + "</p></div></header>" +
       CFG.sections.map(function (s) {
         return s.id === "more" ? (s.on ? '<details class="za-c za-more" data-s="more"' + (moreOpen ? " open" : "") + '><summary>المزيد من رحلتي</summary><div class="za-old"></div><p class="za-old-l"><a href="' + BASE + 'achievements/">أعمالي وشهاداتي ‹</a></p></details>' : "")
           : '<section class="za-c za-' + s.id + '" data-s="' + s.id + '"></section>';
@@ -233,7 +315,9 @@
     paint();
     box.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;
-      if (b.dataset.tab) { tab = b.dataset.tab; paint(); }
+      if (b.dataset.more) { var k = b.dataset.more, was = b.getBoundingClientRect().top; open[k] = !open[k]; paint(); var nb = box.querySelector('[data-more="' + k + '"]'); if (nb) { window.scrollBy(0, nb.getBoundingClientRect().top - was); nb.focus({ preventScroll: true }); } }
+      else if (b.dataset.lock) { lockSel = lockSel === b.dataset.lock ? "" : b.dataset.lock; var x = (box.querySelector(".z2-comp .za-strip") || {}).scrollLeft; paint(); var st2 = box.querySelector(".z2-comp .za-strip"); if (st2) st2.scrollLeft = x; }
+      else if (b.dataset.tab) { tab = b.dataset.tab; paint(); }
       else if (b.dataset.log) { moreLog = !moreLog; paint(); }
       else if (b.dataset.fr) { if (window.ZRIF.choose(b.dataset.fr)) { ctx.cheer(b); paint(); } }
       else if (b.dataset.nav) ctx.nav(b.dataset.nav);
@@ -269,7 +353,7 @@
   }
 
   if (on && !/\/manage\//.test(location.pathname) && !document.querySelector('link[href*="ach.css"]')) {
-    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = BASE + "games/ach.css?v=1"; document.head.appendChild(l);
+    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = BASE + "games/ach.css?v=2"; document.head.appendChild(l);
   }
   window.ZACH = { get on() { return on; }, live: LIVE, init: init, enhance: enhance, check: check, merge: merge, SECTIONS: SECTIONS, AREAS: AREAS, GOAL_TYPES: GOAL_TYPES, DEF_GOALS: DEF_GOALS };
 })();
