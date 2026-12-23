@@ -9,9 +9,12 @@ const DIFF = ["", "سهل", "متوسط", "متقدّم"];
 const norm = (s) => String(s || "").replace(/[ً-ٰٟـ]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/\s+/g, " ").trim().toLowerCase();
 const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 let A = null, CAT = {}, REG = {}, EXT = {}, q = "", sub = "", skl = "";
+/* نجمع التسميات الكثيرة في مواد قليلة يفهمها ولي الأمر */
+const GROUPS = [[/رياضيات|أعداد|عدد|حساب|مقارن/, "الرياضيات"], [/عربي|حروف|قراء|كلمات|كتاب|إملاء|قصص/, "اللغة العربية"], [/قرآن|دين|إسلام|أدعية|سور/, "القرآن والأدعية"], [/علوم|حيوان|طبيعة|بيئة|طقس|فصول|جسم|حواس|أصوات|استكشاف|نبات/, "العلوم"], [/تفكير|ذاكرة|تركيز|انتباه|متاه|مختلف|تصنيف|ترتيب|ذكاء|تركيب|ألغاز|برمج/, "التفكير والذاكرة"], [/رسم|إبداع|تلوين|ألوان|أشكال|كبير|صغير/, "الألوان والأشكال والرسم"]];
+const group = (s) => (!s ? "" : (GROUPS.find((g) => g[0].test(s)) || [0, "الحياة اليومية"])[1]);
 const info = (id) => {
   const c = CAT[id] || {}, r = REG[id] || {}, g = A.game(id) || {}, m = A.meta(id) || {};
-  return { g, sub: r.section || c.subj || (EXT[id] && EXT[id].sec) || "", skills: (r.skills && r.skills.length ? r.skills : c.skill ? [c.skill] : []), diff: m.diff || c.lv || (EXT[id] ? 2 : 0) };
+  return { g, sub: group(r.section || c.subj || (EXT[id] && EXT[id].sec) || ""), skills: (r.skills && r.skills.length ? r.skills : c.skill ? [c.skill] : []), diff: m.diff || c.lv || (EXT[id] ? 2 : 0) };
 };
 const state = (id) => A.played(id) ? { t: "أكملتها", k: "done", s: A.stars(id) } : A.started(id) ? { t: "بدأتها", k: "go", s: A.stars(id) } : { t: "جديدة", k: "new", s: 0 };
 const stars = (n) => (n ? '<span class="zcs">' + "★".repeat(n) + "☆".repeat(3 - n) + "</span>" : "");
