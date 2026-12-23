@@ -71,3 +71,4 @@
 :root.zlf.zlf.zlf .lmorel{margin-top:12px;gap:6px}
 :root.zlf.zlf.zlf .lmorel a{min-height:34px;font-size:12px;padding:0 12px}
 :root.zlf.zlf.zlf .lfoot{margin-top:14px;font-size:11.5px}
+@media(max-width:380px){:root.zlf.zlf.zlf .lsel select{font-size:11.5px;padding:0 3px}:root.zlf.zlf.zlf .ltabs button{font-size:12px}}
