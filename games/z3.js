@@ -323,7 +323,7 @@ if (!on) return;
     ids.push(g.id); A.ZGI[g.id] = pics[g.id]; A.ZST.add(g.id);
   });
   var st = A.st.find(function (s) { return s.id === "a3"; });
-  ids.forEach(function (i) { st.games.push(i); });
+  st.games = ids.concat(st.games);
   A.ZCAT.a3.cats.unshift(["z3new", "مغامرات جديدة", "خمس مغامرات مع بومة زاد", ["zad/1f682.webp"], ids.slice()]);
 });
 })();
