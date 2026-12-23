@@ -228,3 +228,5 @@
 :root.zqc.zqc.zqc .qzchip{min-height:42px;font-size:15px;padding:4px 10px}
 :root.zqc.zqc.zqc .qzchip img{width:28px;height:28px}
 :root.zqc.zqc.zqc .qzchip.letter{min-width:44px;font-size:20px}
+/* النجوم غير المكتسبة تظهر باهتة (كانت تظهر ممتلئة) */
+:root.zqc.zqc.zqc .qzstars .o,:root.zqc.zqc.zqc .qzstars .o img{filter:grayscale(1)!important;opacity:.35!important}
