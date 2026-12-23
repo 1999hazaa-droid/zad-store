@@ -48,8 +48,8 @@ async function load() {
   (await fetch("../games/age4.json").then((x) => x.json()).catch(() => [])).forEach((x) => { const g = G.find((y) => y.id === x.id); if (g) g.stages = x.stages; else G.unshift({ id: x.id, t: x.t, s: x.s, lv: ["a4"], sec: "", sk: [], stages: x.stages }); });
   (await fetch("../games/grade3.json").then((x) => x.json()).catch(() => [])).forEach((x) => { const g = G.find((y) => y.id === x.id); if (g) g.stages = x.stages; else if (ZG3P) G.unshift({ id: x.id, t: x.t, s: x.s, lv: ["g3"], sec: "", sk: [], stages: x.stages }); });
   (await fetch("../games/age6.json").then((x) => x.json()).catch(() => [])).forEach((x) => { const g = G.find((y) => y.id === x.id); if (g) g.stages = x.stages; else G.unshift({ id: x.id, t: x.t, s: x.s, lv: ["a6"], sec: "", sk: [], stages: x.stages }); });
-  /* ألعاب الصف الثاني في المعاينة فقط (?zg2=1) إلى أن تُنشر */
-  if (sessionStorage.getItem("zg2") === "1") (await fetch("../games/g2.json").then((x) => x.json()).catch(() => [])).forEach((x) => { const g = G.find((y) => y.id === x.id); if (g) g.stages = x.stages; else G.unshift({ id: x.id, t: x.t, s: x.s, lv: ["g2"], sec: x.sec, sk: [], stages: x.stages }); });
+  /* ألعاب الصف الثاني الخمس (?zg2=0 يخفيها في متصفح واحد) */
+  if (sessionStorage.getItem("zg2") !== "0") (await fetch("../games/g2.json").then((x) => x.json()).catch(() => [])).forEach((x) => { const g = G.find((y) => y.id === x.id); if (g) g.stages = x.stages; else G.unshift({ id: x.id, t: x.t, s: x.s, lv: ["g2"], sec: x.sec, sk: [], stages: x.stages }); });
   (await fetch("../games/z1.json").then((x) => x.json()).catch(() => [])).forEach((x) => { if (!G.some((g) => g.id === x.id)) G.unshift({ id: x.id, t: x.t, s: x.s, lv: ["a2"], sec: "", sk: [] }); });
   const G1SUBJ = { k1_zread: "اللغة العربية", k1_zops: "الرياضيات", k1_zspell: "اللغة العربية", k1_zsci: "العلوم", k1_zquest: "رياضيات ولغة وعلوم" };
   (await fetch("../games/g1.json").then((x) => x.json()).catch(() => [])).forEach((x) => { const g = G.find((y) => y.id === x.id); if (g) g.stages = x.stages; else if (ZG1P) G.unshift({ id: x.id, t: x.t, s: x.s, lv: ["g1"], sec: G1SUBJ[x.id] || "", sk: [], stages: x.stages }); });

@@ -1,14 +1,14 @@
-/* ===== خمس ألعاب الصف الثاني الجديدة. معاينة: ?zg2=1 (و ?zg2=0 للإلغاء) — لا تغيّر شيئًا للزوار قبل النشر.
+/* ===== خمس ألعاب الصف الثاني الجديدة. منشورة للزوار؛ ?zg2=0 يوقفها في متصفح واحد (و ?zg2=1 يعيدها).
    المحتوى كله في DATA (قابل للتعديل من لوحة التحكم عبر game_content)، والتسجيل عبر خطّاف واحد ZGR2 من games.js.
    الصوت: مقطع «هلا» المخزّن إن وُجد (مجاني)، وإلا صوت الجهاز. هذا الملف لا يولّد صوتًا مدفوعًا أبدًا. ===== */
 (function () {
 "use strict";
-var ON = false;
+var ON = true;
 try {
-  if (/[?&]zg2=1/.test(location.search)) sessionStorage.setItem("zg2", "1");
-  if (/[?&]zg2=0/.test(location.search)) sessionStorage.removeItem("zg2");
-  ON = sessionStorage.getItem("zg2") === "1";
-} catch (e) { ON = /[?&]zg2=1/.test(location.search); }
+  if (/[?&]zg2=0/.test(location.search)) sessionStorage.setItem("zg2", "0");
+  if (/[?&]zg2=1/.test(location.search)) sessionStorage.removeItem("zg2");
+  ON = sessionStorage.getItem("zg2") !== "0";
+} catch (e) { ON = !/[?&]zg2=0/.test(location.search); }
 
 /* ---------- المحتوى ---------- */
 var DATA = {
