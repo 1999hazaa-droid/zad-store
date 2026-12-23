@@ -1,4 +1,4 @@
-/* تصميم مصغّر لصفحة الملفات التعليمية. معاينة: ?zlf=1 */
+/* تصميم مصغّر لصفحة الملفات التعليمية. يُفعَّل بالصنف zlf على وسم html */
 :root.zlf.zlf.zlf .zwh.zwh.zwh{padding:4px 0 0!important}
 :root.zlf.zlf.zlf .zwh .zwh-card{padding:6px 12px;gap:8px;border-radius:14px}
 :root.zlf.zlf.zlf .zwh .zwh-card::before{display:none}
