@@ -1,5 +1,5 @@
 /* الرئيسية على الآيباد بالوضع الأفقي فقط (شاشة لمس بعرض 1000–1376). لا يمس العمودي ولا الجوال ولا الكمبيوتر.
-   معاينة: ?zl=1 ، إيقافها: ?zl=0 (التفعيل للجميع من index.html: ZL_LIVE) */
+   مفعّل للجميع منذ 2026-12-23 (ZL_LIVE=true في index.html) */
 @media (orientation:landscape) and (min-width:1000px) and (max-width:1376px) and (min-height:560px) and (any-pointer:coarse){
 
 /* هامش جانبي متساوٍ يترك مكانًا لزر البومة العائم فلا يغطي نصًا ولا زرًا */
