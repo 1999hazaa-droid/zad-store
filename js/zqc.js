@@ -9,7 +9,7 @@
   if (!on) return;
   var ROOT = new URL("../", D.currentScript.src).href;
   D.documentElement.classList.add("zqc");
-  var css = D.createElement("link"); css.rel = "stylesheet"; css.href = ROOT + "css/zqc.css?v=5"; D.head.appendChild(css);
+  var css = D.createElement("link"); css.rel = "stylesheet"; css.href = ROOT + "css/zqc.css?v=6"; D.head.appendChild(css);
 
   /* صفحة tests/ فقط: بحث سريع، فلاتر مدمجة، وسطر واحد لكل بطاقة */
   var LV = { a2: "سنة إلى سنتين", a3: "3 سنوات", a4: "4 سنوات", a5: "5 سنوات", a6: "6 سنوات", g1: "الصف الأول", g2: "الصف الثاني", g3: "الصف الثالث", g4: "الصف الرابع" };

@@ -230,3 +230,4 @@
 :root.zqc.zqc.zqc .qzchip.letter{min-width:44px;font-size:20px}
 /* النجوم غير المكتسبة تظهر باهتة (كانت تظهر ممتلئة) */
 :root.zqc.zqc.zqc .qzstars .o,:root.zqc.zqc.zqc .qzstars .o img{filter:grayscale(1)!important;opacity:.35!important}
+:root.zqc.zqc.zqc .zq-find input:focus,:root.zqc.zqc.zqc .zq-find input:focus-visible{outline:0!important}
