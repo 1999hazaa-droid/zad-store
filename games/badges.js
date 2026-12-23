@@ -56,8 +56,8 @@
     on = sessionStorage.getItem("zb") !== "0";
   } catch (e) { /* */ }
 
-  /* دمج «شارات الأقسام» و«شارات الأنشطة» في «أوسمتي». معاينة خاصة: games/?zm=1 (وإلغاؤها ?zm=0). الزوار لا يتغير عندهم شيء حتى تصبح MERGE = true */
-  var MERGE = false;
+  /* دمج «شارات الأقسام» و«شارات الأنشطة» في «أوسمتي». منشور للزوار. للعرض السابق في متصفح واحد: games/?zm=0 ، وإعادته: ?zm=1 */
+  var MERGE = true;
   var merge = MERGE;
   try {
     var qm = location.search.match(/[?&]zm=([01])/);
