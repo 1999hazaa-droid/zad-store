@@ -1,10 +1,10 @@
 /* ===== لوحة «أبطال زاد» (داخل «إنجازاتي») =====
-   خلف معاينة: games/?zh=1#ach (إيقافها: ?zh=0). للزوار لا يتغير شيء ما دام LIVE=false.
+   منشورة للزوار. لإطفائها في متصفح واحد: games/?zh=0 ، وإعادتها: ?zh=1
    الترتيب والنقاط من الخادم فقط (maint/sql/2026-12-23_zad_heroes.sql). المتصفح يطلب الاحتساب ولا يرسل نقاطًا.
    لا يُرسل اسم الطفل: بصمة داخل حساب ولي الأمر فقط، والاسم المستعار من قائمتين ثابتتين. */
 (function () {
   "use strict";
-  var LIVE = false, on = LIVE;
+  var LIVE = true, on = LIVE;
   try {
     var q = location.search.match(/[?&]zh=([01])/);
     if (q) sessionStorage.setItem("zh", q[1]);
