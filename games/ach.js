@@ -124,6 +124,7 @@
   /* ===== الأقسام ===== */
   var tab = "", moreLog = false, moreOpen = false;
   var head = function (t, small) { return "<h2>" + t + (small != null && small !== "" ? " <small>" + small + "</small>" : "") + "</h2>"; };
+  var starsWord = function (n) { return n === 1 ? "نجمة واحدة" : n === 2 ? "نجمتان" : n <= 10 ? n + " نجوم" : n + " نجمة"; };
   var bar = function (n, of) { return '<span class="za-bar" role="img" aria-label="' + n + " من " + of + '"><i style="width:' + Math.round(of ? n / of * 100 : 0) + '%"></i></span>'; };
 
   var R = {
@@ -133,7 +134,7 @@
       var nx = L[lv + 1], played = c.games.filter(c.played).length;
       var tile = function (ic, n, t) { return "<div>" + zi(ic, 38) + "<b>" + n + "</b><small>" + t + "</small></div>"; };
       return '<div class="za-sum">' + tile("i_star", c.stars, "نجومي") + tile("i_trophy", c.badges ? c.badges.counts().got : 0, "أوسمتي") + tile("i_blocks", played, "ألعاب أكملتها") + tile("i_castle", c.advn, "مغامرات أنهيتها") +
-        '<div class="za-lv">' + zi("i_rocket", 38) + "<span><small>مستواي الآن</small><b>" + esc(L[lv][0]) + "</b>" + (nx ? bar(c.stars - L[lv][1], nx[1] - L[lv][1]) + "<small>باقي " + (nx[1] - c.stars) + " نجمة لتصبح «" + esc(nx[0]) + "»</small>" : "<small>وصلت أعلى مستوى، أحسنت!</small>") + "</span></div></div>";
+        '<div class="za-lv">' + zi("i_rocket", 38) + "<span><small>مستواي الآن</small><b>" + esc(L[lv][0]) + "</b>" + (nx ? bar(c.stars - L[lv][1], nx[1] - L[lv][1]) + "<small>باقي " + starsWord(nx[1] - c.stars) + " لتصبح «" + esc(nx[0]) + "»</small>" : "<small>وصلت أعلى مستوى، أحسنت!</small>") + "</span></div></div>";
     },
     companion: function () {
       var Z = window.ZRIF, s = Z && Z.on && Z.state && Z.state();
