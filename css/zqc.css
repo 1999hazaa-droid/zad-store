@@ -223,3 +223,8 @@
 :root.zqc.zqc.zqc .qzcats{scrollbar-width:none}
 :root.zqc.zqc.zqc .stg .dtabs .zpill{font-size:11px;line-height:1.3;white-space:normal}
 :root.zqc.zqc.zqc .qs-ring small{font-size:9.5px}
+:root.zqc.zqc.zqc .qzspk,:root.zqc.zqc.zqc .qzspk.big{min-height:40px;font-size:13px;padding:2px 12px}
+:root.zqc.zqc.zqc .qzspk img,:root.zqc.zqc.zqc .qzspk.big img{width:24px;height:24px}
+:root.zqc.zqc.zqc .qzchip{min-height:42px;font-size:15px;padding:4px 10px}
+:root.zqc.zqc.zqc .qzchip img{width:28px;height:28px}
+:root.zqc.zqc.zqc .qzchip.letter{min-width:44px;font-size:20px}
