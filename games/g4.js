@@ -797,7 +797,7 @@ function cityStep(city, day, idx, days) {
       city.map[i] = sel; A.zfx && A.zfx("pop", 0.4); s.note("بنيت " + f[1], true); draw();
     }
     FAC.forEach(function (f) {
-      var b = btn("g4fac", IM(f[2]) + "<b>" + f[1] + "</b><small>الثمن " + f[3] + " · " + METER[f[4]][0] + " +" + f[5] + "</small>", function () { if (s.done || ran) return; sel = f[0]; draw(); });
+      var b = btn("g4fac", IM(f[2]) + "<b>" + f[1] + "</b><small>الثمن " + f[3] + "</small><small>" + METER[f[4]][0] + " <bdi>+" + f[5] + "</bdi></small>", function () { if (s.done || ran) return; sel = f[0]; draw(); });
       b.dataset.f = f[0]; shop.appendChild(b);
     });
     var explain = function () { return Object.keys(METER).filter(function (k) { return need[k] > 0; }).map(function (k) { return METER[k][0] + ": " + (city.map.filter(function (c) { return c && c !== "house" && fac(c)[4] === k; }).map(function (c) { return fac(c)[5]; }).join(" + ") || "0") + " = " + supply(k) + " (المطلوب " + need[k] + ")"; }).join(". ") + ". دفعت " + spent() + " من " + money + "."; };
