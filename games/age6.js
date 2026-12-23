@@ -467,7 +467,7 @@ G.forEach(function (g) {
   A.ZGI[g[0]] = g[6]; A.ZNK.add(g[0]);
 });
 var a6 = st.find(function (x) { return x.id === "a6"; });
-ids.forEach(function (i) { a6.games.indexOf(i) < 0 && a6.games.push(i); });
+a6.games.unshift.apply(a6.games, ids.filter(function (i) { return a6.games.indexOf(i) < 0; }));
 A.ZCAT.a6.cats.unshift(["adv6", "مغامرات المدرسة", "خمس مغامرات جديدة لعمر ٦", ["zad/1f5fa.webp"], ids]);
 A.ZHA.a6.adv6 = "a6_puzzles";
 A._e.push(["k6new", "مغامر السادسة", "أنهِ المغامرات الخمس الجديدة", "rocket", function () { return ids.every(function (i) { return A.zget(i).some(function (v) { return v > 0; }); }); }]);
