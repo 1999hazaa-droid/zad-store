@@ -1,0 +1,67 @@
+/* الرئيسية على الآيباد بالوضع الأفقي فقط (شاشة لمس بعرض 1000–1376). لا يمس العمودي ولا الجوال ولا الكمبيوتر.
+   معاينة: ?zl=1 ، إيقافها: ?zl=0 (التفعيل للجميع من index.html: ZL_LIVE) */
+@media (orientation:landscape) and (min-width:1000px) and (max-width:1376px) and (min-height:560px) and (any-pointer:coarse){
+
+/* هامش جانبي متساوٍ يترك مكانًا لزر البومة العائم فلا يغطي نصًا ولا زرًا */
+:root[data-zl][data-zl][data-zl] :is(.zm-hero,.zm-sec) .wrap{box-sizing:border-box;width:100%;max-width:1180px;margin-inline:auto;padding-left:max(76px,calc(env(safe-area-inset-left,0px) + 70px));padding-right:max(76px,calc(env(safe-area-inset-right,0px) + 70px))}
+:root[data-zl][data-zl][data-zl] body:has(.zm-hero) .zfo{max-width:1180px;padding-left:max(76px,calc(env(safe-area-inset-left,0px) + 70px));padding-right:max(76px,calc(env(safe-area-inset-right,0px) + 70px))}
+
+/* ---------- الترحيب: النص ثم الزران يمينًا، والطفلان يسارًا ---------- */
+:root[data-zl][data-zl][data-zl] .zm-hero{padding:14px 0}
+:root[data-zl][data-zl][data-zl] .zm-hero .zm-hg{display:grid;grid-template-columns:auto auto minmax(0,1fr) 260px;grid-template-rows:auto auto;column-gap:12px;row-gap:12px;align-content:center;align-items:center;min-height:0;padding-block:0}
+:root[data-zl][data-zl][data-zl] .zm-hero .zm-ht{grid-column:1/4;grid-row:1;align-self:end}
+:root[data-zl][data-zl][data-zl] .zm-hero .zm-kick{font-size:13px;padding:3px 12px}
+:root[data-zl][data-zl][data-zl] .zm-hero h1{font-size:32px;line-height:1.35;margin:8px 0 2px}
+:root[data-zl][data-zl][data-zl] .zm-hero .zm-lead{font-size:17px;margin:0}
+:root[data-zl][data-zl][data-zl] .zm-hero .zm-hv{display:contents}
+:root[data-zl][data-zl][data-zl] .zm-hero .zm-chip{position:static;display:inline-flex;grid-row:2;align-self:start;justify-self:start;font-size:15px;min-height:44px;box-sizing:border-box;padding:6px 16px 6px 14px;border-radius:13px;margin:0}
+:root[data-zl][data-zl][data-zl] .zm-hero .zm-chip.c1{grid-column:1}
+:root[data-zl][data-zl][data-zl] .zm-hero .zm-chip.c2{grid-column:2}
+:root[data-zl][data-zl][data-zl] .zm-hero .zm-chip.c3{display:none}
+:root[data-zl][data-zl][data-zl] .zm-hero .zm-chip img{width:26px;height:26px}
+:root[data-zl][data-zl][data-zl] .zm-hero .zm-circ{position:static;grid-column:4;grid-row:1/3;justify-self:center;align-self:center;width:150px;height:150px;transform:none}
+:root[data-zl][data-zl][data-zl] .zm-hero .zm-kid{position:relative;grid-column:4;grid-row:1/3;justify-self:center;align-self:center;left:auto;bottom:auto;height:164px;width:auto}
+:root[data-zl][data-zl][data-zl] .zm-hero .zm-kid.k1{transform:translateX(-52%)}
+:root[data-zl][data-zl][data-zl] .zm-hero .zm-kid.k2{transform:translateX(52%)}
+:root[data-zl][data-zl][data-zl] .zm-hero :is(.zm-spk,.zm-dot,.zm-sq){display:none}
+
+/* ---------- بطاقة الألعاب: أقصر، والطفل كامل في الوسط عموديًا ---------- */
+:root[data-zl][data-zl][data-zl] .zm-sec.zm-top{padding:14px 0 2px}
+:root[data-zl][data-zl][data-zl] .zm-top .zgc{grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"tx v" "b v";gap:12px 24px;padding:18px 32px;border-radius:22px}
+:root[data-zl][data-zl][data-zl] .zm-top .zgc-tx{gap:4px}
+:root[data-zl][data-zl][data-zl] .zm-top .zgc-tag{font-size:13px}
+:root[data-zl][data-zl][data-zl] .zm-top .zgc-t{font-size:28px;margin:2px 0}
+:root[data-zl][data-zl][data-zl] .zm-top .zgc-d{font-size:16px}
+:root[data-zl][data-zl][data-zl] .zm-top .zgc-v{width:auto;height:auto;align-self:center;justify-self:stretch;align-items:center;justify-content:center}
+:root[data-zl][data-zl][data-zl] .zm-top .zgc-v::before{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:#ffffff17;left:50%;top:50%;transform:translate(-50%,-50%);z-index:-1}
+:root[data-zl][data-zl][data-zl] .zm-top img.zgc-kid{height:156px;width:auto;margin:0}
+:root[data-zl][data-zl][data-zl] .zm-top .zgc:before{display:none}
+:root[data-zl][data-zl][data-zl] .zm-top .zgc-b a{min-height:46px;font-size:15px}
+:root[data-zl][data-zl][data-zl] .zm-top .zgc-b .zgc-play{font-size:16px}
+
+/* ---------- اختصارات التعلّم: عمودان × صفّان ---------- */
+:root[data-zl][data-zl][data-zl] .zm-sec.zm-shorts{padding:12px 0 6px}
+:root[data-zl][data-zl][data-zl] .zm-shorts h2{font-size:21px;margin:0}
+:root[data-zl][data-zl][data-zl] .zm-shorts .zm-head{margin-bottom:10px}
+:root[data-zl][data-zl][data-zl] .zm-grid.zm-short{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:1fr;gap:14px}
+:root[data-zl][data-zl][data-zl] .zm-short .zm-card{grid-template-columns:56px minmax(0,1fr) auto;grid-template-areas:"ic tag go" "ic b go" "ic d go";align-content:center;column-gap:14px;row-gap:2px;padding:14px 18px;border-radius:16px}
+:root[data-zl][data-zl][data-zl] .zm-short .zm-card .zm-ic{width:56px;height:56px;margin:0;border-radius:15px}
+:root[data-zl][data-zl][data-zl] .zm-short .zm-card .zm-ic img{width:42px;height:42px}
+:root[data-zl][data-zl][data-zl] .zm-short .zm-card .zm-tag{font-size:12px}
+:root[data-zl][data-zl][data-zl] .zm-short .zm-card b{font-size:18px;line-height:1.5}
+:root[data-zl][data-zl][data-zl] .zm-short .zm-card small{font-size:14px;margin:0;display:block;overflow:visible}
+:root[data-zl][data-zl][data-zl] .zm-short .zm-card .zm-go{grid-area:go;align-self:center;font-size:15px;white-space:nowrap}
+:root[data-zl][data-zl][data-zl] .zm-short .zm-card .zm-go svg{width:15px;height:15px}
+:root[data-zl][data-zl][data-zl] .zm-more{margin-top:8px;font-size:15px}
+
+/* ---------- تابع من حيث توقفت ---------- */
+:root[data-zl][data-zl][data-zl] .zrwrap{padding:4px 0 18px}
+:root[data-zl][data-zl][data-zl] .zrwrap .zr-sec{margin:0;padding:0;max-width:none}
+:root[data-zl][data-zl][data-zl] .zrwrap .zr-hd h2{font-size:19px;margin:0}
+:root[data-zl][data-zl][data-zl] .zrwrap .zr-all{font-size:14px;min-height:40px}
+:root[data-zl][data-zl][data-zl] .zrwrap .zr-list{grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
+:root[data-zl][data-zl][data-zl] .zrwrap .zr-row{padding:8px 12px;border-radius:14px}
+:root[data-zl][data-zl][data-zl] .zrwrap .zr-row img{flex-basis:52px;width:52px;height:52px}
+:root[data-zl][data-zl][data-zl] .zrwrap .zr-row h3{font-size:16px;white-space:normal;overflow:visible}
+:root[data-zl][data-zl][data-zl] .zrwrap .zr-btn{min-height:40px;font-size:14px;padding:0 18px}
+}
