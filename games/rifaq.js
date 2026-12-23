@@ -153,7 +153,14 @@ async function fetchRows(db) {
     LIST = merge(ROWS);
   } catch (e) {}
 }
-window.ZRIF = { get on() { return on; }, DEF, COND, IMG_OK, src, merge, init(ctx, db) { C = ctx; if (on && db) fetchRows(db); }, hubHTML, page, buddy, winHTML, announce };
+/* لصفحة «إنجازاتي»: حالة الرفاق للعرض هناك (الاختيار المجاني الأول يبقى في صفحة الرفاق) */
+function state() {
+  if (!on || !C) return null;
+  const { k, m } = evaluate(), vis = LIST.filter((d) => !d.hidden || k[d.id]);
+  const locked = vis.filter((d) => !k[d.id]).map((d) => ({ ...d, cond: COND[d.cond_type][1](d.cond_n), have: Math.min(m[d.cond_type] || 0, d.cond_n) })).sort((a, b) => b.have / b.cond_n - a.have / a.cond_n || a.sort - b.sort);
+  return { sel: selected(), free: !k._free, mine: vis.filter((d) => k[d.id]), locked };
+}
+window.ZRIF = { state, choose: (id) => { if (!on || !C || !evaluate().k[id] || !choose(id)) return false; return true; }, get on() { return on; }, DEF, COND, IMG_OK, src, merge, init(ctx, db) { C = ctx; if (on && db) fetchRows(db); }, hubHTML, page, buddy, winHTML, announce };
 if (on && typeof document !== "undefined" && !document.getElementById("rf-css")) {
   const l = document.createElement("link"); l.id = "rf-css"; l.rel = "stylesheet"; l.href = "rifaq.css?v=1"; if (!/\/manage\//.test(location.pathname)) document.head.appendChild(l);
 }

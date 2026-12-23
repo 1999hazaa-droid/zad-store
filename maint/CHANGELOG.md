@@ -97,3 +97,8 @@
 - games/g1.js + g1.css + g1.json + manage/g1adm.js؛ تعمل فقط مع ?zg1=1 (الزوار بلا تغيير).
 - صوت بلا تكلفة: مقاطع الموقع المحفوظة أو صوت الجهاز العربي؛ لا تستدعي wiam-tts.
 - نسخة احتياطية: backup/2026-12-23-before-grade1-games.
+
+## 2026-12-23 — معاينة: صفحة «إنجازاتي» الموحدة
+- games/ach.js + ach.css + manage/achadm.js؛ تعمل فقط مع games/?zach=1#ach (الزوار بلا تغيير ما دام LIVE=false).
+- قاعدة البيانات: maint/sql/2026-12-23_zad_achievements.sql (لم يُطبَّق).
+- نسخة احتياطية: backup/2026-12-23-before-achievements.
