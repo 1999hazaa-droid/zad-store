@@ -1,14 +1,13 @@
-/* ===== ألعاب عمر ٦ سنوات الجديدة (خمس ألعاب). معاينة: ?z6=1 — لا تغيّر شيئًا للزوار قبل النشر.
+/* ===== ألعاب عمر ٦ سنوات الجديدة (خمس ألعاب). منشورة؛ ?z6=0 يخفيها في متصفح واحد.
    المحتوى كله في كائن DATA (قابل للتعديل)، والتسجيل في تطبيق الألعاب عبر خطّاف واحد ZAD6 من games.js ===== */
 (function () {
 "use strict";
-var A_ON = false, ON = false;
+var A_ON = true;
 try {
-  if (/[?&]z6=1/.test(location.search)) sessionStorage.setItem("z6", "1");
-  if (/[?&]z6=0/.test(location.search)) sessionStorage.removeItem("z6");
-  ON = sessionStorage.getItem("z6") === "1";
-} catch (e) { ON = /[?&]z6=1/.test(location.search); }
-A_ON = ON;
+  if (/[?&]z6=0/.test(location.search)) sessionStorage.setItem("z6", "0");
+  if (/[?&]z6=1/.test(location.search)) sessionStorage.removeItem("z6");
+  A_ON = sessionStorage.getItem("z6") !== "0";
+} catch (e) { A_ON = !/[?&]z6=0/.test(location.search); }
 
 /* ---------- المحتوى ---------- */
 var DATA = {
