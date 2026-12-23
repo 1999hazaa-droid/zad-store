@@ -122,8 +122,8 @@ function edit(g) {
     if (await save(g, { hidden: h })) { closeSheet(); toast(h ? "أُخفيت اللعبة ✓" : "أُظهرت اللعبة ✓"); paint(); }
   };
 }
-/* معاينة مركز الألعاب (?zc=1): مراجعة الأسماء المتشابهة وملخص الاستخدام. عرض فقط، لا يغيّر شيئًا */
-const ZC = (() => { try { const q = new URLSearchParams(location.search).get("zc"); if (q !== null) sessionStorage.setItem("zc", q); return sessionStorage.getItem("zc") === "1"; } catch (e) { return false; } })();
+/* مركز الألعاب (?zc=0 يطفئه): مراجعة الأسماء المتشابهة وملخص الاستخدام. عرض فقط، لا يغيّر شيئًا */
+const ZC = (() => { try { const q = new URLSearchParams(location.search).get("zc"); if (q !== null) sessionStorage.setItem("zc", q); return sessionStorage.getItem("zc") !== "0"; } catch (e) { return true; } })();
 /* الاسم بلا لاحقة الصف أو العمر: «الحرف الأول – الصف الأول» = «الحرف الأول – ٥ سنوات» */
 const base = (t) => norm(String(t).split(/\s*[–—-]\s*(?=الصف|[0-9٠-٩]|سن)/)[0]);
 function similar() {

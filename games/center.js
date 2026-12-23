@@ -1,9 +1,9 @@
 /* مركز الألعاب: البحث والتصفية بالمادة والمهارة، وبطاقات أوضح (وصف ومستوى وصعوبة وتقدّم) ونقاط.
-   معاينة فقط: لا يعمل إلا بعد ?zc=1 (ويطفئه ?zc=0). يقرأ التقدّم المحفوظ ولا يغيّره. */
+   منشور؛ ?zc=0 يطفئه في متصفح واحد. يقرأ التقدّم المحفوظ ولا يغيّره. */
 (function () {
 "use strict";
-let on = false;
-try { const q = new URLSearchParams(location.search).get("zc"); if (q !== null) sessionStorage.setItem("zc", q); on = sessionStorage.getItem("zc") === "1"; } catch (e) {}
+let on = true;
+try { const q = new URLSearchParams(location.search).get("zc"); if (q !== null) sessionStorage.setItem("zc", q); on = sessionStorage.getItem("zc") !== "0"; } catch (e) {}
 if (!on) return;
 const DIFF = ["", "سهل", "متوسط", "متقدّم"];
 const norm = (s) => String(s || "").replace(/[ً-ٰٟـ]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/\s+/g, " ").trim().toLowerCase();
