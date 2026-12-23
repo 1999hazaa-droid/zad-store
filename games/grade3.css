@@ -88,7 +88,13 @@ body:has(.g3z) .buddy{display:none}
 .g3-word.sel{background:var(--pl);border-bottom-color:var(--p)}
 .g3-word.fixed{background:#E9FBEF;border-bottom-color:#16A34A}
 .g3-left{margin:0;text-align:center;font-weight:800;color:#6B5A2A;font-size:14px}
-.g3-fixes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.g3-fixes,.g3-letters,.g3-acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.g3-desk{background:var(--pl);border-radius:16px;padding:8px}
+.g3-desk p{margin:0;text-align:center;font-weight:800}
+.g3-let{width:44px;height:52px;border-radius:10px;border:2px solid var(--bd);background:#fff;color:var(--pd);font-size:26px;font-weight:900;box-shadow:0 3px 0 #D9CCFF}
+.g3-let.sel{background:var(--gl);border-color:var(--g)}
+.g3-act{min-height:44px;border-radius:999px;border:2px solid var(--p);background:#fff;color:var(--p);font-weight:900;padding:4px 16px}
+.g3-act.sel{background:var(--p);color:#fff}
 .g3-gap,.g3-mark{color:var(--pd);font-weight:900}
 .g3-gap{width:44px;height:44px;border-radius:50%;border:3px dashed #7C4DEB;background:#fff;font-size:22px;vertical-align:middle;margin:0 2px}
 .g3-gap.sel{background:var(--gl);border-style:solid;border-color:var(--g)}

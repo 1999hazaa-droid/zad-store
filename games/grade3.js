@@ -50,12 +50,12 @@ g3z_math: {
   ]
 },
 g3z_edit: {
-  /* المرحلة ١: صيّاد الأخطاء — "الخطأ=الصواب/خيار/خيار" */
+  /* المرحلة ١: مصلّح الحروف — "الخطأ=الصواب" والفرق بينهما حرف واحد (تبديل أو حذف أو إضافة) */
   1: [
-    { text: "ذهب سالم إلي المدرسه في الصباح الباكر.", fix: ["إلي=إلى/إلا/ألي", "المدرسه=المدرسة/المدرست/مدرسه"] },
-    { text: "هاذا كتابي الجديد وفيه صور جميله عن البحر.", fix: ["هاذا=هذا/هذه/هاذه", "جميله=جميلة/جميلت/جميلا"] },
-    { text: "الطالبتان يكتبان الدرس ثم قرأ كل واحده قصة.", fix: ["يكتبان=تكتبان/يكتبون/تكتبون", "قرأ=قرأت/قرؤوا/يقرأ", "واحده=واحدة/واحدت/واحدا"] },
-    { text: "ذهبنا الى الحديقه ورأينا الاشجار الخضراء.", fix: ["الى=إلى/إلي/ألى", "الحديقه=الحديقة/الحديقت/حديقه", "الاشجار=الأشجار/الإشجار/آلأشجار"] }
+    { text: "ذهب سالم إلي المدرسه في الصباح الباكر.", fix: ["إلي=إلى", "المدرسه=المدرسة"] },
+    { text: "هاذا كتابي الجديد وفيه صور جميله عن البحر.", fix: ["هاذا=هذا", "جميله=جميلة"] },
+    { text: "الطالبتان يكتبان الدرس ثم قرأ كل واحده قصة.", fix: ["يكتبان=تكتبان", "قرأ=قرأت", "واحده=واحدة"] },
+    { text: "ذهبنا الى الحديقه ورأينا الاشجار الخضراء.", fix: ["الى=إلى", "الحديقه=الحديقة", "الاشجار=الأشجار"] }
   ],
   /* المرحلة ٢: علامات الترقيم — ضع العلامة بين قوسين [ ] */
   2: [
@@ -176,12 +176,36 @@ function mathSteps(it) {
 function fixList(it) {
   var words = String(it.text).split(/\s+/).map(strip), out = {};
   for (var i = 0; i < (it.fix || []).length; i++) {
-    var m = String(it.fix[i]).split("="), w = (m[0] || "").trim(), o = (m[1] || "").split("/").map(function (x) { return x.trim(); }).filter(Boolean);
-    if (!w || o.length < 2) return "الخطأ " + (i + 1) + ": اكتبه هكذا: الخطأ=الصواب/خيار/خيار";
+    var m = String(it.fix[i]).split("="), w = (m[0] || "").trim(), r = (m[1] || "").split("/")[0].trim();
+    if (!w || !r) return "الخطأ " + (i + 1) + ": اكتبه هكذا: الخطأ=الصواب";
     if (words.indexOf(w) < 0) return "الكلمة «" + w + "» غير موجودة في النص";
-    out[w] = o;
+    if (!oneEdit(w, r)) return "«" + w + "»: التصحيح يغيّر حرفًا واحدًا (تبديل أو حذف أو إضافة)";
+    out[w] = r;
   }
   return out;
+}
+/* الحرف مع حركاته */
+function lettersOf(w) { return String(w).match(/[^\u064B-\u065F\u0670][\u064B-\u065F\u0670]*/g) || []; }
+function oneEdit(a, b) {
+  var x = lettersOf(a), y = lettersOf(b), i = 0, j = 0;
+  if (a === b || Math.abs(x.length - y.length) > 1) return false;
+  while (i < x.length && i < y.length && x[i] === y[i]) i++;
+  while (j < x.length - i && j < y.length - i && x[x.length - 1 - j] === y[y.length - 1 - j]) j++;
+  return x.length - i - j <= 1 && y.length - i - j <= 1;
+}
+/* حروف تتشابه فيخطئ فيها الأطفال: منها تُبنى خيارات التصحيح */
+var ALIKE = [["ه", "ة", "ت"], ["ا", "أ", "إ", "آ"], ["ي", "ى", "ئ"], ["ت", "ي", "ن"], ["ذ", "ز", "د"], ["و", "ؤ", "ء"]];
+function trayFor(word, right, at, kind) {
+  var x = lettersOf(word), y = lettersOf(right), want = null;
+  for (var k = 0; k < y.length; k++) {
+    var t = x.slice();
+    if (kind === "swap") t[at] = y[k]; else t.splice(kind === "after" ? at + 1 : at, 0, y[k]);
+    if (t.join("") === right) { want = y[k]; break; }
+  }
+  var pool = want ? [want] : [];
+  ALIKE.filter(function (g) { return g.indexOf(x[at]) >= 0 || g.indexOf(want) >= 0; }).forEach(function (g) { pool = pool.concat(g); });
+  pool = pool.concat(["ا", "ة", "ت", "ن", "ي", "و"]);
+  return pool.filter(function (c, n) { return pool.indexOf(c) === n && !(kind === "swap" && c === x[at]); }).slice(0, 5);
 }
 function strip(w) { return String(w).replace(/[.،؟!:]+$/g, ""); }
 var MARKS = [".", "،", "؟", "!", ":"];
@@ -531,43 +555,73 @@ function edit(api) {
 }
 function paper(title, inner) { return '<div class="g3-paper"><div class="g3-mast">' + img("270f") + "<b>" + title + "</b></div>" + inner + "</div>"; }
 function editWords(api) {
-  var it = api.item, fix = fixList(it), left = Object.keys(fix).length, open = null;
-  api.ask("أنت المحرر: المس الكلمة الخطأ ثم صحّحها", true);
+  var it = api.item, fix = fixList(it), left = Object.keys(fix).length, open = null, at = -1;
+  api.ask("أنت المحرر: المس الكلمة الخطأ ثم أصلح حرفها", true);
   api.body.innerHTML = paper("صحيفة الصف", '<p class="g3-text">' + String(it.text).split(/\s+/).map(function (x) {
     var core = strip(x), tail = x.slice(core.length);
     return '<button type="button" class="g3-word" data-w="' + esc(core) + '">' + esc(core) + "</button>" + esc(tail);
-  }).join(" ") + '</p><p class="g3-left"></p><div class="g3-fixes"></div>') + '<button type="button" class="g3-say2">🔊 اسمع النص</button>';
-  var fixes = api.body.querySelector(".g3-fixes"), lf = api.body.querySelector(".g3-left");
+  }).join(" ") + '</p><p class="g3-left"></p>') + '<div class="g3-desk" hidden></div><button type="button" class="g3-say2">🔊 اسمع النص</button>';
+  var desk = api.body.querySelector(".g3-desk"), lf = api.body.querySelector(".g3-left");
   var count = function () { lf.textContent = left ? "أخطاء باقية: " + left : "صار النص سليمًا"; };
   api.body.querySelector(".g3-say2").onclick = function () {
-    speak(String(it.text).split(/\s+/).map(function (x) { var c = strip(x); return fix[c] ? fix[c][0] + x.slice(c.length) : x; }).join(" "), it.snd);
+    speak(String(it.text).split(/\s+/).map(function (x) { var c = strip(x); return fix[c] ? fix[c] + x.slice(c.length) : x; }).join(" "), it.snd);
   };
+  /* مكتب التصحيح: حروف الكلمة، ثم ماذا نفعل بالحرف المختار */
+  function show() {
+    var word = open.dataset.w, ls = lettersOf(word);
+    desk.hidden = false;
+    desk.innerHTML = '<p>المس الحرف الذي يحتاج إلى إصلاح</p><div class="g3-letters">' + ls.map(function (c, i) {
+      return '<button type="button" class="g3-let' + (i === at ? " sel" : "") + '" data-i="' + i + '">' + c + "</button>";
+    }).join("") + '</div><div class="g3-acts"></div><div class="g3-fixes"></div>';
+    desk.querySelectorAll(".g3-let").forEach(function (b) { b.onclick = function () { A.Ft(); at = +b.dataset.i; show(); }; });
+    if (at < 0) return;
+    var acts = desk.querySelector(".g3-acts");
+    [["swap", "بدّله"], ["del", "احذفه"], ["after", "أضف بعده"]].concat(at === 0 ? [["before", "أضف قبله"]] : []).forEach(function (a) {
+      var b = el("g3-act", a[1]); b.dataset.a = a[0];
+      b.onclick = function () {
+        A.Ft();
+        desk.querySelectorAll(".g3-act").forEach(function (x) { x.classList.toggle("sel", x === b); });
+        if (a[0] === "del") { var t = ls.slice(); t.splice(at, 1); return apply(t.join(""), b); }
+        var tray = desk.querySelector(".g3-fixes"); tray.innerHTML = "";
+        w(trayFor(word, fix[word], at, a[0])).forEach(function (c) {
+          var o = el("g3-chip", c);
+          o.onclick = function () {
+            A.Ft();
+            var t = ls.slice();
+            if (a[0] === "swap") t[at] = c; else t.splice(a[0] === "after" ? at + 1 : at, 0, c);
+            apply(t.join(""), o);
+          };
+          tray.appendChild(o);
+        });
+      };
+      acts.appendChild(b);
+    });
+  }
+  function apply(result, btn) {
+    var word = open.dataset.w;
+    if (result !== fix[word]) return api.wrong(btn, "لم تصبح الكلمة صحيحة بعد، انظر إلى أولها وآخرها وهمزتها");
+    open.textContent = result; open.classList.remove("sel"); open.classList.add("fixed"); open = null; desk.hidden = true; desk.innerHTML = ""; left--; count();
+    if (!left) return api.done("أصلحت كل الأخطاء، وصارت صفحتك جاهزة للنشر");
+    api.good("تصحيح صحيح");
+  }
   api.body.querySelectorAll(".g3-word").forEach(function (b) {
     b.onclick = function () {
       A.Ft();
       if (b.classList.contains("fixed")) return;
-      var word = b.dataset.w;
-      if (!fix[word]) return api.wrong(b, "هذه الكلمة صحيحة، ابحث عن غيرها");
+      if (!fix[b.dataset.w]) return api.wrong(b, "هذه الكلمة صحيحة، ابحث عن غيرها");
       if (open) open.classList.remove("sel");
-      open = b; b.classList.add("sel"); b.classList.remove("lit"); api.note("اختر الكتابة الصحيحة");
-      fixes.innerHTML = "";
-      w(fix[word].slice()).forEach(function (o) {
-        var c = el("g3-chip", esc(o));
-        c.onclick = function () {
-          A.Ft();
-          if (o !== fix[word][0]) return api.wrong(c, "ليست هذه، انظر إلى آخر الكلمة أو همزتها");
-          b.textContent = o; b.classList.remove("sel"); b.classList.add("fixed"); fixes.innerHTML = ""; open = null; left--; count();
-          if (!left) return api.done("صحّحت كل الأخطاء، وصارت صفحتك جاهزة للنشر");
-          api.good("تصحيح صحيح");
-        };
-        fixes.appendChild(c);
-      });
+      open = b; at = -1; b.classList.add("sel"); b.classList.remove("lit"); api.note(""); show();
     };
   });
   count();
   api.hint(function () {
-    var b = Array.prototype.filter.call(api.body.querySelectorAll(".g3-word"), function (x) { return fix[x.dataset.w] && !x.classList.contains("fixed"); })[0];
-    b && b.classList.add("lit");
+    if (!open) {
+      var b = Array.prototype.filter.call(api.body.querySelectorAll(".g3-word"), function (x) { return fix[x.dataset.w] && !x.classList.contains("fixed"); })[0];
+      return b && b.classList.add("lit");
+    }
+    var x = lettersOf(open.dataset.w), y = lettersOf(fix[open.dataset.w]), i = 0;
+    while (i < x.length - 1 && x[i] === y[i]) i++;
+    var l = desk.querySelectorAll(".g3-let")[i]; l && l.classList.add("lit");
   });
 }
 var RULE = { ".": "النقطة في آخر الجملة التامة", "،": "الفاصلة تفصل بين أجزاء الجملة", "؟": "علامة الاستفهام بعد السؤال", "!": "علامة التعجب بعد الإعجاب أو الدهشة", ":": "النقطتان بعد كلمة قال وقبل الكلام" };
@@ -912,8 +966,8 @@ var SPECS = [
     stages: ["الجمع والطرح", "الضرب", "القسمة"], badges: ["جامع ماهر", "بطل الضرب", "عالم الرياضيات"], pics: ["u_plus", "u_times", "u_divide"], round: math,
     count: function (diff, n) { return diff + 1; } },
   { id: "g3z_edit", e: "✏️", t: "محرر اللغة", s: "صحّح ورقّم وابنِ", col: ["#F59E0B", "#92400E"], pic: "270f",
-    intro: "أنت محرر الصحيفة. صحّح الأخطاء، وضع علامات الترقيم، وابنِ الجمل.", end: "صحيفتك جاهزة للنشر!",
-    stages: ["صيّاد الأخطاء", "علامات الترقيم", "مصنع الجمل"], badges: ["عين المحرر", "سيد الترقيم", "رئيس التحرير"], pics: ["i_search", "270d", "i_board"], round: edit },
+    intro: "أنت محرر الصحيفة. أصلح الحروف، وضع علامات الترقيم، وابنِ الجمل.", end: "صحيفتك جاهزة للنشر!",
+    stages: ["مصلّح الحروف", "علامات الترقيم", "مصنع الجمل"], badges: ["عين المحرر", "سيد الترقيم", "رئيس التحرير"], pics: ["i_search", "270d", "i_board"], round: edit },
   { id: "g3z_world", e: "🌍", t: "رحلة حول العالم", s: "استكشف وجهّز حقيبتك", col: ["#0EA5E9", "#075985"], pic: "1f310",
     intro: "سافر بين بيئات العالم. استكشف كل محطة، وجهّز حقيبتك، واجمع أختام جوازك.", end: "طفت حول العالم!",
     stages: ["الصحراء والقطب", "الغابة والمحيط", "الجبال والسافانا"], badges: ["رحّالة", "مستكشف البيئات", "جغرافي زاد"], pics: ["1f42a", "1f42c", "1f992"], round: world,
