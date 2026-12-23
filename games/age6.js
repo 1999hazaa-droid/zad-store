@@ -201,8 +201,8 @@ function gKey(t) {
     var target = p.missing ? p.b : p.r, count = 0, sign = p.k === "add" ? "+" : "−";
     var eq = p.missing ? p.a + " + ؟ = " + p.r : p.a + " " + sign + " " + p.b + " = ؟";
     var sayq = p.missing ? "معك " + p.a + ". كم تضيف لتصبح " + p.r + "؟ ضع العدد في كيس الكنز" : p.k === "add" ? "اجمع " + p.a + " و " + p.b + ". ضع الناتج في كيس الكنز" : "اطرح " + p.b + " من " + p.a + ". ضع الباقي في كيس الكنز";
-    var pic = test() || L === 3 ? "" : '<div class="z6pics">' + (p.k === "add" ? coins(p.a) + "<i>+</i>" + coins(p.b) : coins(p.a, p.b)) + "</div>";
-    s.el.innerHTML = map + '<p class="z6eq" dir="rtl"><bdi>' + eq + "</bdi></p>" + pic + '<div class="z6bag" aria-live="polite"></div><div class="z6ctl"></div>';
+    var pic = test() || L === 3 ? "" : '<div class="z6pics" dir="ltr">' + (p.k === "add" ? coins(p.a) + "<i>+</i>" + coins(p.b) : coins(p.a, p.b)) + "</div>";
+    s.el.innerHTML = map + '<p class="z6eq" dir="ltr"><bdi>' + eq + "</bdi></p>" + pic + '<div class="z6bag" aria-live="polite"></div><div class="z6ctl"></div>';
     s.ask("ضع القطع في كيس الكنز", sayq);
     var bag = s.el.querySelector(".z6bag"), ctl = s.el.querySelector(".z6ctl");
     function draw() { bag.innerHTML = "<b>" + count + "</b>" + coins(count); }
