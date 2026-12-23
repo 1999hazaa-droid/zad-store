@@ -81,3 +81,8 @@
   :root.zlf.zlf.zlf .lth{aspect-ratio:4/3}
   :root.zlf.zlf.zlf .lact:not(.two) .lbt{flex-direction:column;gap:1px;min-height:40px;font-size:11px}
 }
+/* المعاينة: الوصف يلتف بدل التمرير الأفقي، وزر البومة لا يغطي أزرار التنزيل والطباعة */
+:root.zlf.zlf.zlf .lpv .lpvd{white-space:normal;max-height:3.4em;margin:2px 0 0;font-size:12.5px}
+:root.zlf.zlf.zlf.lpv-on #zas-btn{display:none!important}
+:root.zlf.zlf.zlf .lpvb .lbt{flex-direction:row;font-size:13.5px}
+:root.zlf.zlf.zlf .lpvh{padding:6px 10px}
