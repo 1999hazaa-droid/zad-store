@@ -79,7 +79,7 @@ function zgdone(i){if(!i||i==="rev"||i==="adv")return;const o={...zgd()};o[i]=(o
 function zglast(i){const o=zgj("hg_gl")||{};o[i]=zday();zgput("hg_gl",o)}
 function zhist(i){const o=zgj("hg_hist")||{},d=zday(),r=o[d]&&typeof o[d]=="object"?o[d]:(o[d]={});r[i]=(r[i]||0)+1;const ks=Object.keys(o).sort();ks.length>120&&ks.slice(0,ks.length-120).forEach(k=>delete o[k]);zgput("hg_hist",o)}
 /* معاينة «العودة للعب»: games/?zret=1 (LIVE=false حتى يوافق المالك) */
-function zretOn(){const LIVE=false;try{const q=location.search.match(/[?&]zret=([01])/);if(q)sessionStorage.setItem("zret",q[1]);const v=sessionStorage.getItem("zret");if(v!==null)return v==="1"}catch{}return LIVE}
+function zretOn(){const LIVE=true;try{const q=location.search.match(/[?&]zret=([01])/);if(q)sessionStorage.setItem("zret",q[1]);const v=sessionStorage.getItem("zret");if(v!==null)return v==="1"}catch{}return LIVE}
 function zplayDays(){try{const d=new Set(Object.keys(zgj("hg_hist")||{}));Object.values(zgj("hg_gs")||{}).forEach(x=>d.add(x));Object.values(zgj("hg_gl")||{}).forEach(x=>d.add(x));zlog().forEach(x=>x&&x.d&&d.add(x.d));return d.size}catch{return 0}}
 function zstk(){return zretOn()?zplayDays():Math.max(C.sk,C.streak)}
 function zstl(){return zretOn()?"أيام لعبت":"أيام متتالية"}

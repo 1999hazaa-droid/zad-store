@@ -1,9 +1,9 @@
 /* معاينة «الطفل يلعب وحده»: games/?zsolo=1 — على لعبة «رحلة الأرقام» فقط.
-   لا تغيّر شيئًا للزوار (LIVE=false حتى يوافق المالك).
+   منشورة للزوار بموافقة المالك. ?zsolo=0 تعيد العرض القديم في المتصفح نفسه.
    الصوت: المقاطع المسجّلة إن وُجدت، وإلا صوت الجهاز العربي المجاني. لا توليد صوت مدفوع. */
 (function () {
   "use strict";
-  var LIVE = false, GAMES = { z3_numbers: 1 };
+  var LIVE = true, GAMES = { z3_numbers: 1 };
   var on = LIVE;
   try {
     var q = location.search.match(/[?&]zsolo=([01])/);
