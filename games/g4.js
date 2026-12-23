@@ -983,7 +983,7 @@ G.forEach(function (g) {
 });
 var stage = st.find(function (x) { return x.id === "g4"; });
 stage.games.unshift.apply(stage.games, ids.filter(function (i) { return stage.games.indexOf(i) < 0; }));
-A.ZCAT.g4.cats.unshift(["g4new", "مغامرات الصف الرابع", "خمس ألعاب: عباقرة • محقق • مختبر • مدينة • بيانات", ["zad/1f989.webp"], ids.slice()]);
+A.ZCAT.g4.cats.unshift(["g4new", "مغامرات الصف الرابع", "خمس ألعاب: عباقرة • محقق • مختبر • مدينة • بيانات", ["owl/owl-welcome.webp"], ids.slice()]);
 /* شارة لكل لعبة وشارة للخمس معًا */
 var won = function (i) { return A.zget(i).some(function (v) { return v > 0; }); };
 G.filter(function (g) { return ids.indexOf(g[0]) >= 0; }).forEach(function (g) { A._e.push([g[0].replace("g4n_", "g4n"), g[2], g[7], "star", function () { return won(g[0]); }]); });

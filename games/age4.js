@@ -457,6 +457,6 @@ if (!on) return;
     ZGI[id] = "zad/" + pic + ".webp";
   });
   st.find((s) => s.id === "a4").games.unshift(...GAMES.map((g) => g[0]));
-  ZCAT.a4.cats.unshift(["zadnew", "ألعاب زاد الجديدة", "خمس مغامرات لعمر ٤ سنوات", ["zad/1f989.webp"], GAMES.map((g) => g[0])]);
+  ZCAT.a4.cats.unshift(["zadnew", "ألعاب زاد الجديدة", "خمس مغامرات لعمر ٤ سنوات", ["owl/owl-welcome.webp"], GAMES.map((g) => g[0])]);
 });
 })();

@@ -266,7 +266,7 @@ return`<section class="zm-hero" aria-labelledby="zm-h1"><div class="wrap zm-hg">
 <div class="zgc"><a class="zgc-ov" href="${A("games/#start")}" tabindex="-1" aria-hidden="true"></a>
 <div class="zgc-tx"><span class="zgc-tag">${X("من سنة إلى الصف الرابع")}</span>
 <h2 id="zm-gh" class="zgc-t">${X("الألعاب التعليمية المجانية")}</h2>
-<p class="zgc-d">${X("أكثر من 80 لعبة تعليمية لكل عمر وصف.")}</p></div>
+<p class="zgc-d">${X("أكثر من 400 لعبة تعليمية لكل عمر وصف.")}</p></div>
 <div class="zgc-b"><a class="zgc-play" href="${A("games/#start")}">${X("ابدأ اللعب")}</a><a class="zgc-more" href="${A("games/#more")}">${X("المزيد")}</a></div>
 <div class="zgc-v" aria-hidden="true"><img class="zgc-kid" src="${A("games/chars/poses/boy-joy-160.png")}" srcset="${A("games/chars/poses/boy-joy-160.png")} 116w, ${A("games/chars/poses/boy-joy-320.png")} 232w" sizes="(min-width:768px) 130px, 88px" alt="" width="116" height="160" decoding="async" fetchpriority="high"></div>
 </div></div></section>
