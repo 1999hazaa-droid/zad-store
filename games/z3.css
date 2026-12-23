@@ -80,3 +80,5 @@ body:has(.z3) .buddy{display:none}
 :root body .z3 .tg-ch{width:100%;grid-template-columns:repeat(2,minmax(0,1fr));box-sizing:border-box}
 :root body .z3 .tg-ch.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
 :root body .z3 .tg-ch.z3-yard:not(:has(.tg-opt)){display:block}
+.z3-mound{height:52px;border-radius:50% 50% 16px 16px/90% 90% 16px 16px;background:radial-gradient(circle at 35% 30%,#A8713F,#6E421F)}
+.z3-plant{bottom:34px}.z3-seed{bottom:22px}

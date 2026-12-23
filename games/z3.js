@@ -211,7 +211,7 @@ if (!on) return;
     var scene = function () {
       return '<div class="z3-yardbg">' + (have.sun ? img("2600", "z3-sun") : "") +
         '<button type="button" class="z3-spot tree" data-s="tree" aria-label="الشجرة" tabindex="-1">' + img("1f333", "z3-base") + (have.bird ? img("1f426", "z3-on bird") : "") + (have.fly ? img("1f98b", "z3-on fly") : "") + "</button>" +
-        '<button type="button" class="z3-spot soil" data-s="soil" aria-label="التراب" tabindex="-1">' + img("x_soil", "z3-base") + plant() + (have.bee ? img("1f41d", "z3-on bee") : "") + (have.rose ? img("1f339", "z3-on rose") : "") + "</button>" +
+        '<button type="button" class="z3-spot soil" data-s="soil" aria-label="التراب" tabindex="-1">' + '<span class="z3-base z3-mound"></span>' + plant() + (have.bee ? img("1f41d", "z3-on bee") : "") + (have.rose ? img("1f339", "z3-on rose") : "") + "</button>" +
         '<button type="button" class="z3-spot pond" data-s="pond" aria-label="البركة" tabindex="-1"><span class="z3-water"></span>' + (have.frog ? img("1f438", "z3-on frog") : "") + (have.duck ? img("1f986", "z3-on duck") : "") + "</button>" +
         owl("encouraging", "gd") + "</div>";
     };
