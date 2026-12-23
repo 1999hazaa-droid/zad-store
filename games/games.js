@@ -2017,8 +2017,8 @@ function zkav(k,h=160){return`<img class="zkim" src="chars/${k.ch}-${h}.png" alt
 function zkchips(k){const s=zkstage(k),n=zkgames(k).length;return`<span class="zkchip2">👤 ${Ht(k.n)}</span>${k.age?`<span class="zkchip2">🎂 ${zka(k.age)}</span>`:""}${k.grade?`<span class="zkchip2">🎒 ${zkgl(k.grade)}</span>`:""}<span class="zkchip2 g">🎮 ${n} لعبة مناسبة</span>`}
 function zkdock(back){return`<div class="top">${back?`<button class="pill btn" id="back">${F(M.back)} رجوع</button>`:`<a class="pill" id="zhome" href="../">${F(M.back)} رجوع</a>`}<span class="zdock">${zdock()}</span></div>`}
 const zkpg=()=>{wz="";wt="";document.body.dataset.cat="";document.body.dataset.zk="1"};
-/* معاينة صفحة الاختيار: games/?zsp=1 (LIVE=false حتى يوافق المالك) */
-function zspOn(){const LIVE=false;try{const q=location.search.match(/[?&]zsp=([01])/);if(q)sessionStorage.setItem("zsp",q[1]);const v=sessionStorage.getItem("zsp");if(v!==null)return v==="1"}catch{}return LIVE}
+/* تحسين صفحة الاختيار: منشور للزوار. games/?zsp=0 يعيد السابق في متصفح واحد */
+function zspOn(){const LIVE=true;try{const q=location.search.match(/[?&]zsp=([01])/);if(q)sessionStorage.setItem("zsp",q[1]);const v=sessionStorage.getItem("zsp");if(v!==null)return v==="1"}catch{}return LIVE}
 function zform(edit){zkpg();const zsp=zspOn();document.documentElement.toggleAttribute("data-zsp",zsp);const zspGo=()=>{if(zsp){const g=y("#zkgo");g&&g.scrollIntoView({block:"nearest",behavior:"smooth"})}};const o=edit&&zk?zk:{};let sv={};if(!edit){try{sv=JSON.parse(localStorage.getItem("zad_form")||"{}")||{}}catch{}}
 const d={n:o.n||"",sex:o.sex||sv.sex||"b",ch:o.ch||sv.ch||"",age:edit?(o.age||0):(o.age||sv.age||0),grade:edit?(o.grade||0):(o.grade||sv.grade||0)};d.sex=d.sex==="g"?"g":"b";if(!d.ch||(d.sex==="b")!==(d.ch==="boy"))d.ch=d.sex==="b"?"boy":"girl1";
 let md=d.grade&&!d.age?"g":"a";if(md==="a")d.grade=0;else d.age=0;const kids=zkids(),back=!!zk,ages=[1,2,3,4,5,6],grades=[1,2,3,4];
