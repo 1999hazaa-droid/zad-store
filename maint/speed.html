@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قياس السرعة | صيانة زاد</title>
+<style>body{margin:0;padding:8px;font:12px system-ui;direction:ltr}iframe{width:390px;height:700px;border:1px solid #999}pre{white-space:pre-wrap}</style></head>
+<body><!-- أداة صيانة: تقيس وزن صفحة الألعاب، ثم وزن صور كل لعبة. speed.html أو speed.html?all=1 -->
+<pre id="o">loading...</pre><iframe id="f"></iframe>
+<script>
+var o=document.getElementById("o"),f=document.getElementById("f"),q=new URLSearchParams(location.search);
+var wait=function(ms){return new Promise(function(r){setTimeout(r,ms)})},S={};
+function kb(n){return Math.round(n/1024)}
+async function size(u){if(S[u]===undefined){try{var r=await fetch(u,{cache:"force-cache"});S[u]=(await r.blob()).size}catch(e){S[u]=0}}return S[u]}
+async function main(){
+  var t0=performance.now();
+  await new Promise(function(r){f.onload=r;f.src="../games/"});
+  var tl=Math.round(performance.now()-t0);await wait(6000);
+  var w=f.contentWindow,nav=w.performance.getEntriesByType("navigation")[0],es=w.performance.getEntriesByType("resource");
+  var by={},tot=0,wire=0,big=[];
+  es.forEach(function(e){var s=e.encodedBodySize||0,k=e.initiatorType;by[k]=(by[k]||0)+s;tot+=s;wire+=e.transferSize||0;big.push([s,e.name.split("/zad-store/")[1]||e.name])});
+  big.sort(function(a,b){return b[0]-a[0]});
+  var head="PAGE games/ : DOMContentLoaded "+Math.round(nav.domContentLoadedEventEnd)+"ms, load "+Math.round(nav.loadEventEnd)+"ms (frame "+tl+"ms)\nrequests "+es.length+", body "+kb(tot)+"KB, wire "+kb(wire)+"KB\nby type KB: "+Object.keys(by).map(function(k){return k+" "+kb(by[k])}).join(", ")+"\nbiggest: "+big.slice(0,12).map(function(x){return kb(x[0])+" "+x[1]}).join(" | ");
+  o.textContent=head;
+  if(!q.get("all"))return;
+  var cat=await (await fetch("../games/catalog.json")).json(),res=[];
+  for(var i=0;i<cat.length;i++){
+    var id=cat[i].id;
+    try{
+      w.location.hash="#g="+id;await wait(500);
+      var go=w.document.querySelector("#zstgo, .lvcard:not(.lock)");if(go){go.click();await wait(700)}
+      var urls={},st=w.document.getElementById("stage");
+      if(st){st.querySelectorAll("*").forEach(function(el){if(el.tagName==="IMG"&&el.src)urls[el.src]=1;var b=w.getComputedStyle(el).backgroundImage,m=b&&b.match(/url\("([^"]+)"\)/g);if(m)m.forEach(function(x){urls[x.slice(5,-2)]=1})})}
+      var sum=0,list=Object.keys(urls).filter(function(u){return u.indexOf("data:")});
+      for(var j=0;j<list.length;j++)sum+=await size(list[j]);
+      res.push([sum,id,list.length,st?1:0]);
+    }catch(e){res.push([0,id,0,-1])}
+    if(i%10===0||i===cat.length-1){var s=res.slice().sort(function(a,b){return b[0]-a[0]});o.textContent=head+"\n\nGAMES "+(i+1)+"/"+cat.length+" reached "+res.filter(function(r){return r[2]>0}).length+"\ntop: "+s.slice(0,12).map(function(r){return r[1]+" "+kb(r[0])+"KB/"+r[2]}).join(" | ")}
+  }
+  o.textContent+="\nDONE";
+}
+main();
+</script></body></html>
