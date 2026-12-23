@@ -214,3 +214,8 @@
 :root.zqc.zqc.zqc .zph h1{font-size:17px!important;margin:0!important}
 :root.zqc.zqc.zqc .zph h1 img{width:28px;height:28px}
 :root.zqc.zqc.zqc .fzfoot{font-size:11.5px}
+/* أثناء الاختبار: الشريط السفلي والتذييل كانا يغطيان زر «التالي» */
+:root.zqc.zqc.zqc.qz-on :is(.ztab,.zfo,footer){display:none!important}
+:root.zqc.zqc.zqc.qz-on body{padding-bottom:0!important;margin-bottom:0!important}
+:root.zqc.zqc.zqc.qz-on #zas-btn{bottom:86px!important}
+:root.zqc.zqc.zqc .qz-filt select:only-of-type{grid-column:1/-1}
