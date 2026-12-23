@@ -33,7 +33,7 @@
     ["real", "مستكشف الواقع", "أنجز نشاطاً خارج الشاشة", "explore", "easy", "1f9ed", { t: "real", n: 1 }, ["real"]],
     ["move", "بطل الحركة", "أكمل 3 ألعاب حركة", "explore", "medium", "1f3c3", { t: "games", n: 3, cats: ["a6:move"] }, ["k6move"], "stopped"],
 
-    ["streak3", "ثلاثة أيام", "العب 3 أيام متتالية", "streak", "medium", "1f525", { t: "streak", n: 3 }, ["st3"]],
+    ["streak3", "ثلاثة أيام", (function(){try{return /[?&]zret=1/.test(location.search)||(sessionStorage.getItem("zret")==="1"&&!/[?&]zret=0/.test(location.search))}catch(e){return false}})()?"العب في 3 أيام مختلفة":"العب 3 أيام متتالية", "streak", "medium", "1f525", { t: "streak", n: 3 }, ["st3"]],
     ["days5", "متعلّم مواظب", "تعلّم في 5 أيام مختلفة", "streak", "easy", "1f4c5", { t: "days", n: 5 }, ["sba"]],
     ["week", "نجم الأسبوع", "أنجز تحدّي الأسبوع", "streak", "medium", "1f5d3", { t: "week", n: 1 }, ["wk"]],
 
