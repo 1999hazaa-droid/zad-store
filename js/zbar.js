@@ -150,7 +150,7 @@
     bar.classList.toggle("play", playing);
     var logo = $(".ztb-logo", bar); if (playing) logo.removeAttribute("href"); else if (!logo.getAttribute("href")) logo.setAttribute("href", BASE);
     var gb = $("#app .bar");
-    if (gb) gb.classList.toggle("ztb-empty", ![].some.call(gb.children, function (c) { return !c.matches("#back,.title,.zdock") && !c.hidden; }));
+    if (gb) gb.classList.toggle("ztb-empty", ![].some.call(gb.children, function (c) { return !c.matches("#back,.title,.zdock,#vmute,#mute") && !c.hidden; }));
     var k = kid(), who = $(".zhub .h3who b"), r2 = $(".ztb-r2", bar);
     var name = who && who.textContent ? who.textContent : k && k.n ? "أهلًا يا " + k.n : "";
     var sub = ($(".zhub .h3who span") || {}).textContent || (k && k.s) || "";

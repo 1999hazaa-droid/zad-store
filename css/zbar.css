@@ -32,7 +32,7 @@
 
 /* إخفاء الرؤوس القديمة (تبقى أزرارها في الصفحة ليضغطها الشريط) */
 html.ztb-on body #app .top.top,html.ztb-on body #app .zhub .zhd .top,html.ztb-on body #app .zv2 .zhd .top{display:none!important}
-html.ztb-on body #app .bar>#back,html.ztb-on body #app .bar>.title,html.ztb-on body #app .bar>.zdock,html.ztb-on body #app .bar.ztb-empty{display:none!important}
+html.ztb-on body #app .bar>#back,html.ztb-on body #app .bar>.title,html.ztb-on body #app .bar>.zdock,html.ztb-on body #app .bar>#vmute,html.ztb-on body #app .bar>#mute,html.ztb-on body #app .bar.ztb-empty{display:none!important}
 html.ztb-on body .h3snd.h3snd{display:none!important}
 html.ztb-on body #zbk{display:none!important}
 html.ztb-on header.ztop .zlogo,html.ztb-on header.ztop .zn-search,html.ztb-on header.ztop.ztb-none{display:none!important}

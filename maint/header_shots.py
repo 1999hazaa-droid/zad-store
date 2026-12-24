@@ -50,7 +50,7 @@ def main():
                               const bs = [...b.querySelectorAll('.ztb-logo,.ztb-b')].filter(e => e.getClientRects().length).map(e => e.getBoundingClientRect());
                               return {bars: document.querySelectorAll('#ztb').length, left: x.left, width: x.width, vw: v, over: document.documentElement.scrollWidth - v,
                                 out: bs.filter(r => r.left < -1 || r.right > v + 1).length, rows: new Set(bs.map(r => Math.round((r.top + r.bottom) / 8))).size,
-                                old: [...document.querySelectorAll('header.ztop .zlogo, header.top .brand, .zhd .top, #app .bar>#back')].filter(e => e.getClientRects().length).length}; }""")
+                                old: [...document.querySelectorAll('header.ztop .zlogo, header.top .brand, .zhd .top, #app .bar>#back, #app .bar>#mute, #app .bar>#vmute')].filter(e => e.getClientRects().length).length}; }""")
                             if not r: fails.append(f"{tag}: الشريط لم يظهر")
                             elif r["bars"] != 1 or abs(r["left"]) > 1 or abs(r["width"] - r["vw"]) > 1 or r["over"] > 1 or r["out"] or r["rows"] > 1 or r["old"]:
                                 fails.append(f"{tag}: {r}")
