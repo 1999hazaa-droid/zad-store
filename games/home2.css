@@ -1,4 +1,4 @@
-/* تصميم صفحة ألعاب الطفل المبسّطة (معاينة ?zhm=1) */
+/* تصميم صفحة ألعاب الطفل المبسّطة (?zhm=0 للقديمة) */
 html:has(body.zh2) #zas-btn#zas-btn{display:none!important}
 html body.zh2 .zhub .zhd .top::after{display:none!important}
 body.zh2 #zo-pill,body.zh2 #zo-strip,body.zh2 #zo-banner{display:none!important}
