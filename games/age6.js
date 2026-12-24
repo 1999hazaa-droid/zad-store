@@ -148,7 +148,9 @@ function run(t, n, msg, mk) {
       pose: function (p) { o.src = "../images/owl/sm/owl-" + p + ".webp"; },
       good: function (text) { A.$.ok(); st_.pose("success"); fb.className = "z6fb ok"; fb.textContent = text || "أحسنت!"; },
       bad: function (text) { st_.miss++; A.$.bad(); st_.pose("encouraging"); fb.className = "z6fb no"; fb.textContent = text || "فكّر مرة أخرى"; zsay(fb.textContent); },
-      end: function (text, wait) { if (!st_.miss) first++; st_.done = true; st_.good(text); if (text) zsay(text); setTimeout(function () { i++; next(); }, wait || 2600); },
+      end: function (text, wait) { if (!st_.miss) first++; st_.done = true; st_.good(text);
+        /* المعاينة الثابتة: بعد آخر إجابة يمتلئ شريط التقدم */
+        if (i === n - 1 && box.classList.contains("z6det")) { var bar = document.querySelector("#dots .hp i"); bar && (bar.style.width = "100%"); } if (text) zsay(text); setTimeout(function () { i++; next(); }, wait || 2600); },
       alive: function () { return box.isConnected; }
     };
     box.querySelector(".z6say").onclick = function () { zsay(spoken); };
@@ -269,6 +271,7 @@ function gDet(t) {
   var L = lv(), list = mix(DATA.det[L]).slice(0, 5);
   run(t, list.length, "حللت كل القضايا العلمية!", function (s, i) {
     var c = list[i], ans = sp(c[1]), shown = 0, wrong = 0;
+    if (document.documentElement.classList.contains("zst")) s.el.parentNode.classList.add("z6det");
     s.el.innerHTML = '<span class="z6tag">قضية من ' + c[0] + '</span><ol class="z6clues"></ol><button type="button" class="z6more">🔍 دليل آخر</button><div class="z6sus n' + (c[2].length + 1) + '"></div>';
     var clues = s.el.querySelector(".z6clues"), more = s.el.querySelector(".z6more"), sus = s.el.querySelector(".z6sus");
     function clue() {

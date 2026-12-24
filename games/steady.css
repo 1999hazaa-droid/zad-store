@@ -1,0 +1,41 @@
+/* مساحات ثابتة للعبة «المحقق العلمي»: لا يتحرك شيء عند ظهور الأدلة أو التشجيع أو عند الإجابة */
+html.zst:root #stage:has(.z6det){animation:none!important;transform:none!important}
+/* رسالة الباندا: مكان محجوز دائمًا. (سبب القفزة: البطاقة الصحيحة تأخذ الصنف win نفسه الخاص بشاشة الفوز) */
+html.zst:root body:has(#stage .z6det) .buddy{display:flex!important;height:40px;min-height:40px;margin:0 0 4px}
+html.zst:root body:has(#stage .z6det) .buddy .bb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.zst:root body .z6det{width:100%;gap:6px}
+html.zst:root body .z6det .z6top{padding:4px 8px;height:60px;box-sizing:border-box}
+html.zst:root body .z6det .z6owl{width:48px;height:48px}
+html.zst:root body .z6det .z6say{width:42px;height:42px}
+html.zst:root body .z6det .z6b{gap:6px}
+html.zst:root body .z6det .z6tag{height:22px;line-height:18px;box-sizing:border-box}
+html.zst:root body .z6det .z6clues{height:106px;gap:5px}
+html.zst:root body .z6det .z6clues li{height:32px;flex:none;box-sizing:border-box;padding:0 8px;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1.25;animation:none}
+html.zst:root body .z6det .z6more{min-height:0;height:40px;padding:0 22px;box-sizing:border-box}
+html.zst:root body .z6det .z6more[hidden]{display:inline-block!important;visibility:hidden}
+html.zst:root body .z6det .z6sus{gap:8px;grid-auto-rows:98px}
+html.zst:root body .z6det .z6sus .z6card{height:98px;box-sizing:border-box;justify-content:center;gap:2px;padding:4px;margin:0;border-width:2px;border-style:solid;border-radius:16px;box-shadow:none;animation:none;transform:none}
+html.zst:root body .z6det .z6sus .z6card .z6i{width:52px;height:52px}
+html.zst:root body .z6det .z6sus .z6card b{line-height:1.4}
+/* عند الإجابة يتغير اللون فقط */
+html.zst:root body .z6det .z6sus .z6card:not(.win):not(.hint){border-color:#cdbdf5}
+html.zst:root body .z6det .z6sus .z6card.win{border-color:#19a35b;background:#e8fbef}
+html.zst:root body .z6det .z6fb{height:48px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1.5}
+/* الشاشات القصيرة (سفاري مع شريطه، والهواتف الصغيرة) */
+@media (max-height:720px){
+  html.zst:root body .z6det,html.zst:root body .z6det .z6b{gap:4px}
+  html.zst:root body .z6det .z6top{height:50px}
+  html.zst:root body .z6det .z6owl{width:40px;height:40px}
+  html.zst:root body .z6det .z6say{width:38px;height:38px}
+  html.zst:root body .z6det .z6clues{height:92px;gap:4px}
+  html.zst:root body .z6det .z6clues li{height:28px;font-size:14px}
+  html.zst:root body .z6det .z6more{height:36px}
+  html.zst:root body .z6det .z6sus{grid-auto-rows:84px;gap:6px}
+  html.zst:root body .z6det .z6sus .z6card{height:84px}
+  html.zst:root body .z6det .z6sus .z6card .z6i{width:42px;height:42px}
+  html.zst:root body .z6det .z6fb{height:44px;font-size:14px}
+}
+/* لا هوامش فارغة أسفل الصفحة أثناء اللعب، فلا يبقى تمرير */
+html.zst:root:has(#stage .z6det),html.zst:root body:has(#stage .z6det){padding-bottom:0;min-height:0}
+html.zst:root body:has(#stage .z6det) #app{padding-bottom:0;min-height:0}
+html.zst:root body:has(#stage .z6det) #stage{margin-bottom:0}
