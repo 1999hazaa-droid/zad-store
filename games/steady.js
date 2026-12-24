@@ -12,7 +12,7 @@
   if (!on) return;
   document.documentElement.classList.add("zst");
   var l = document.createElement("link");
-  l.rel = "stylesheet"; l.href = "steady.css?v=3";
+  l.rel = "stylesheet"; l.href = "steady.css?v=4";
   document.head.appendChild(l);
 
   /* قواعد «شاشة الفوز» تخص .win الابن المباشر للمسرح فقط. بطاقة الإجابة الصحيحة تأخذ الصنف نفسه فكانت
