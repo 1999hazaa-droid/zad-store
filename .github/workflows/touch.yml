@@ -5,16 +5,30 @@ on:
 permissions:
   contents: write   # لحفظ صور الاختبار في فرع touch-shots فقط
 jobs:
-  touch:
+  scoring:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji fonts-noto-core
       - run: pip install playwright && playwright install --with-deps chromium
-      - run: python3 maint/touch_scoring_test.py
+      - run: timeout 2400 python3 maint/touch_scoring_test.py all
       - if: always()
-        run: python3 maint/touch_test.py
+        name: حفظ الصور في فرع touch-scoring
+        run: |
+          cd touch-shots
+          git init -q -b touch-scoring
+          git config user.name "touch-test" && git config user.email "touch-test@users.noreply.github.com"
+          git add . && git commit -qm "صور ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" touch-scoring
+  full:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji fonts-noto-core
+      - run: pip install playwright && playwright install --with-deps chromium
+      - run: timeout 2400 python3 maint/touch_test.py
       - if: always()
         name: حفظ الصور في فرع touch-shots
         run: |

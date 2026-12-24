@@ -33,7 +33,7 @@ def zig(b, n, vertical=False, m=.12):
     return [(x + w*i/n, y + (i % 2)*h) for i in range(n+1)]
 def loops(cx, cy, rx, ry, turns):
     return [(cx + rx*math.cos(i/4)*(1 - i/(turns*50)), cy + ry*math.sin(i/4*1.07)) for i in range(int(turns*25))]
-def dense(pts, step=6):
+def dense(pts, step=14):
     res = [pts[0]]
     for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
         n = max(1, int(math.hypot(x1-x0, y1-y0)/step))
@@ -46,21 +46,28 @@ def reject(pg, cdp, label, strokes):
     if pg.query_selector(".ok"): pg.wait_for_timeout(200); pg.click(".ok")
     if won(pg):
         bad.append(label + ": قُبلت وهي خطأ"); pg.screenshot(path=str(out / ("bad-" + str(len(bad)) + ".png"))); return False
-    log.append(label + ": رُفضت"); wipe(pg); return True
+    note(label + ": رُفضت"); wipe(pg); return True
 def accept(pg, label, do):
     do()
     if pg.query_selector(".ok"): pg.wait_for_timeout(200); pg.click(".ok")
     if not won(pg): bad.append(label + ": الكتابة الصحيحة رُفضت: " + pg.inner_text(".msg")); pg.screenshot(path=str(out / ("bad-" + str(len(bad)) + ".png"))); return False
-    log.append(label + ": قُبلت"); pg.wait_for_selector(".play.win", state="detached"); return True
+    note(label + ": قُبلت"); pg.wait_for_selector(".play.win", state="detached"); return True
 def model_box(pg, cdp):
     r = pg.evaluate(JS, [1, 0, 0]); xs = [p[0] for l in r["body"] for p in l]; ys = [p[1] for l in r["body"] for p in l]
     w, h = max(xs)-min(xs), max(max(ys)-min(ys), 60)
     return {"x": min(xs), "y": min(ys), "width": max(w, 60), "height": h}, r
+if len(sys.argv) == 2 and sys.argv[1] == "all":
+    q = {k: subprocess.Popen([sys.executable, __file__, k]) for k in ("phone", "ipad")}
+    codes = [v.wait() for v in q.values()]
+    text = "\n\n".join((out / f"scoring-{k}.txt").read_text(encoding="utf-8") if (out / f"scoring-{k}.txt").exists() else f"{k}: توقف" for k in q)
+    (out / "scoring.txt").write_text(text, encoding="utf-8"); sys.exit(1 if any(codes) else 0)
+def note(x): log.append(x); print(x, flush=True)
 with sync_playwright() as p:
     br = p.chromium.launch()
-    for tag, (w, h) in {"phone": (390, 844), "ipad": (820, 1180)}.items():
+    for tag, (w, h) in [(sys.argv[1], {"phone": (390, 844), "ipad": (820, 1180)}[sys.argv[1]])]:
         ctx = br.new_context(viewport={"width": w, "height": h}, has_touch=True)
-        pg = ctx.new_page(); cdp = ctx.new_cdp_session(pg)
+        ctx.add_init_script("window.ZAD_SPEED=0.7"); pg = ctx.new_page(); cdp = ctx.new_cdp_session(pg)
+        pg.set_default_timeout(8000)
         errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.goto(url); pg.click(".ages button[data-a='5']")
         # ج س ع (شخبطة) و ح ر (نقطة زائدة) في المراحل الثلاث
@@ -118,4 +125,4 @@ with sync_playwright() as p:
         bad += [f"{tag}: {e}" for e in errs]; ctx.close()
     br.close()
 text = ("\n".join(bad) or "نجح") + f"\n---\nفحوص: {len(log)}\n" + "\n".join(log)
-(out / "scoring.txt").write_text(text, encoding="utf-8"); print(text); sys.exit(1 if bad else 0)
+(out / f"scoring-{sys.argv[1]}.txt").write_text(sys.argv[1] + ": " + text, encoding="utf-8"); print(text); sys.exit(1 if bad else 0)
