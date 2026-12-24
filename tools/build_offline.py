@@ -37,7 +37,7 @@ add("zui.css", "core")
 add("compact.css", "core")
 add("ill.js", "core")
 add("emo.js", "core")
-add("home2.css?v=2", "core")
+add("home2.css?v=3", "core")
 ZD = os.path.join(G, "..", "images", "zad")
 for f in sorted(os.listdir(ZD)):
     if f.endswith((".svg", ".webp")): add("../images/zad/" + f, "core")

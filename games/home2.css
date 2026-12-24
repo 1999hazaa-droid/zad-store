@@ -1,50 +1,72 @@
-/* تصميم صفحة ألعاب الطفل المبسّطة (?zhm=0 للقديمة) */
-html:has(body.zh2) #zas-btn#zas-btn{display:none!important}
-html body.zh2 .zhub .zhd .top::after{display:none!important}
-body.zh2 #zo-pill,body.zh2 #zo-strip,body.zh2 #zo-banner{display:none!important}
-body.zh2 .zhub .zwh,body.zh2 .zhub .zhwl,body.zh2 .zhub .zhh,body.zh2 .zhub .zsug,body.zh2 .zhub .zkacts,body.zh2 .zhub .zgh:not(.zsheet *),body.zh2 .zhub .zrec,body.zh2 .zhub #zprog,body.zh2 .zhub .h2p .zcp{display:none!important}
-body.zh2 .zhub .zhb>*:not(.h2p):not(.zcathd):not(.grid):not(.zsheet){display:none!important}
-body.zh2 .zhub.h2cat .zcx{display:none!important}
-body.zh2 .zhub{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}
-body.zh2 .zhub .zhd{position:sticky;top:0;z-index:30}
-body.zh2 .zhub .zhd .top{display:flex!important;align-items:center;justify-content:space-between;min-height:58px;padding-bottom:6px;position:relative;background:#351078}
-.h2logo{position:absolute;left:50%;transform:translateX(-50%);width:38px;height:38px;border-radius:10px}
-.h2par{margin-inline-start:auto;position:relative;border:0;border-radius:99px;background:#ffffff26;color:#fff;font:700 13px Cairo,sans-serif;height:36px;padding:0 13px}
-.h2par i{display:none;position:absolute;top:0;left:2px;width:10px;height:10px;border-radius:9px;background:#FFC53D}.h2par.upd i{display:block}
-.h2p{display:none;max-width:560px;margin:0 auto;width:100%}.h2p.on{display:block}
-.zhb>.h2p{grid-column:1/-1}
-.h2top button{font-family:Cairo,sans-serif;border:0;cursor:pointer}
-.h2hi{display:flex;align-items:center;gap:10px;width:100%;background:none;padding:8px 0 6px;text-align:start}
-.h2hi img{width:70px;height:70px;object-fit:contain;flex:none}
-.h2hi span{flex:1;background:#fff;border-radius:18px;padding:8px 14px;box-shadow:0 3px 10px #3510781a;color:#2a1466;min-width:0}
-.h2hi b{display:block;font-size:18px}.h2hi small{font-size:13px;color:#6b5a99}
-.h2go{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;min-height:78px;margin:2px 0 14px;border-radius:22px;background:linear-gradient(#ffcf4d,#ffb31f);box-shadow:0 5px 0 #d98e00;color:#3a1d00;padding:6px 12px}
-.h2go b{display:block;font-size:28px;line-height:1.3}.h2go small{display:block;font-size:14px;font-weight:700}
-.h2go em{font-style:normal;font-size:38px;line-height:1}.h2go em img{width:46px;height:46px}.h2go em[hidden]{display:none}
-.h2go i{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
-.h2go i:after{content:"";border:11px solid transparent;border-right:17px solid #351078;border-left:0;margin-right:-4px}
-html body.zh2 .zhub .h2p0 .zcats{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;margin:0 0 10px!important}
-html body.zh2 .zhub .h2p0 .zcats>.zcat{display:block!important;position:relative;padding:0!important;min-height:0!important;height:auto!important;border-radius:20px!important;overflow:hidden;background:#fff!important;text-align:center}
-html body.zh2 .zhub .h2p0 .zcat .zca{display:block!important;position:static!important;width:100%!important;height:106px!important;margin:0!important;background:var(--zb,#ece5ff)}
-html body.zh2 .zhub .h2p0 .zcat .zca>img{width:100%!important;height:106px!important;object-fit:cover!important;object-position:70% center!important;margin:0!important}
-html body.zh2 .zhub .h2p0 .zcat .zca.zcf>span{display:flex;align-items:center;justify-content:center;height:106px}
-html body.zh2 .zhub .h2p0 .zcat .zcf img{width:52px;height:52px;object-fit:contain}
-html body.zh2 .zhub .h2p0 .zcat>b{display:block!important;font-size:15px!important;line-height:1.5;padding:4px 4px 7px!important;margin:0!important;color:#2a1466}
-html body.zh2 .zhub .h2p0 .zcat>small{display:none!important}
-html body.zh2 .zhub .h2p0 .zcat .zcbadge{position:absolute!important;top:7px!important;right:7px!important;left:auto!important;bottom:auto!important;margin:0!important;background:#fff!important;color:#2a1466!important;border-radius:99px;font-size:11px;font-weight:700;padding:1px 9px}
-.h2t{margin:12px 2px 6px!important;font-size:22px;color:#2a1466;text-align:start}
-.h2st{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:8px}
-.h2st>div,.h2box{background:#fff;border-radius:20px;box-shadow:0 3px 10px #3510781a;color:#2a1466}
-.h2st>div{padding:12px 4px;text-align:center}.h2st img{width:42px;height:42px;margin:0 auto;display:block}.h2st b{display:block;font-size:24px}.h2st span{font-size:13px}
-.h2box{padding:14px;margin-bottom:8px}.h2box u{display:block;height:12px;border-radius:9px;background:#e6defc;margin-top:8px}.h2box s{display:block;height:100%;border-radius:9px;background:#7b4ee0;width:0}
-.h2r{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;margin:0 0 8px;border:0;border-radius:18px;background:#fff;box-shadow:0 2px 8px #35107817;padding:8px 14px;font-family:Cairo,sans-serif;color:#2a1466;text-align:start;cursor:pointer}
-.h2r[hidden],.h2d[hidden]{display:none!important}
-.h2r>img{width:34px;height:34px;object-fit:contain;flex:none}.h2r span{flex:1;line-height:1.4}.h2r b{display:block;font-size:15px}.h2r small{display:block;font-size:12px;color:#6b5a99}.h2r i{font-style:normal;font-size:22px;color:#7b4ee0}
-.h2d{margin:0 0 8px}.h2d[data-d="snd"]{display:flex;gap:10px;justify-content:center;background:#351078;border-radius:18px;padding:10px}
-.h2search{margin-bottom:8px}
-.h2nav{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -4px 18px #35107826;padding:7px 10px calc(8px + env(safe-area-inset-bottom))}
-.h2nav button{display:flex;flex-direction:column;align-items:center;border:0;background:none;border-radius:18px;padding:5px 0;font:700 13px Cairo,sans-serif;color:#6b5a99;cursor:pointer}
-.h2nav button.on{background:#ece5ff;color:#351078}.h2nav img{width:30px;height:30px}
-.h2sheet{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;justify-content:flex-end}.h2sheet[hidden]{display:none}
-.h2sheet>div{position:absolute;inset:0;background:#1a084066}
-.h2sheet section{position:relative;background:#f4f1fd;border-radius:24px 24px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));color:#2a1466;text-align:center}.h2sheet section>b{display:block;margin-bottom:10px;font-size:17px}.h2sheet p{display:none}
+/* التصميم العصري لصفحة ألعاب الطفل (?zhm=0 للقديمة) */
+html:has(body.zh3) #zas-btn#zas-btn{display:none!important}
+html:has(body.zh3) body{background:#f6f5fb!important}
+body.zh3 .sky{display:none}
+body.zh3 #zo-pill,body.zh3 #zo-strip,body.zh3 #zo-banner{display:none!important}
+body.zh3 .zhub .zwh,body.zh3 .zhub .zhwl,body.zh3 .zhub .zhh,body.zh3 .zhub .zsug,body.zh3 .zhub .zkacts,body.zh3 .zhub .zgh0,body.zh3 .zhub .zcp,body.zh3 .zhub #zcmore{display:none!important}
+body.zh3 .zhub .zhb>.zrec,body.zh3 .zhub .zhb>#zprog,body.zh3 .zhub .zhb>.zgh:not(.zsugh),body.zh3 .zhub .zhb>.zsugh,body.zh3 .zhub .zhb>.zpth{display:none!important}
+body.zh3 .zhub{padding:0 0 calc(92px + env(safe-area-inset-bottom))!important}
+html body.zh3 .zhub .zhd{margin:0!important;padding:0!important;background:none!important;box-shadow:none!important}
+html body.zh3 .zhub .zhd .top{display:flex!important;align-items:center;gap:8px;width:100%!important;margin:0!important;padding:calc(12px + env(safe-area-inset-top)) 14px 74px!important;background:linear-gradient(160deg,#2a0e66,#4a1fae)!important;border-radius:0 0 28px 28px!important;box-shadow:none!important;position:static!important;color:#fff}
+html body.zh3 .zhub .zhd .top::before,html body.zh3 .zhub .zhd .top::after{display:none!important}
+html body.zh3 .zhub .zhd .top #zhome{order:0;width:38px;height:38px;min-height:0;padding:0!important;border-radius:12px;background:#ffffff1c!important;font-size:0!important;display:grid;place-items:center;flex:none}
+html body.zh3 .zhub .zhd .top #zhome svg{width:20px;height:20px}
+.h3who{order:1;flex:1;min-width:0;line-height:1.4;text-align:start}.h3who b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.h3who span{font-size:12px;opacity:.75}
+html body.zh3 .zhub .zhd .top .zdock{order:2;display:flex;flex:none}
+html body.zh3 .zhub .zhd .top .zdock .pill{width:38px;height:38px;min-height:0;padding:0!important;border-radius:12px!important;background:#ffffff1c!important;display:grid;place-items:center;box-shadow:none!important}
+.h3par{order:3;position:relative;width:38px;height:38px;border:0;border-radius:12px;background:#ffffff1c;color:#fff;display:grid;place-items:center;flex:none;cursor:pointer}
+.h3par i{display:none;position:absolute;top:7px;left:8px;width:8px;height:8px;border-radius:9px;background:#ffc53d}.h3par.upd i{display:block}
+.h3logo{order:4;width:34px;height:34px;border-radius:10px;flex:none}
+.h3par svg,.h3nav svg,.h3r>svg,.h3si svg,.h3fb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+html body.zh3 .zhub .zhb{display:block!important;background:none!important;border:0!important;box-shadow:none!important;padding:0 14px!important;margin:0 auto!important;max-width:640px;position:relative}
+.zh3 .zcx{position:relative;margin:-60px 0 12px!important;z-index:2}
+html body.zh3 .zcx .zcq{height:46px;border-radius:14px!important;background:#ffffff24!important;border:1px solid #ffffff30!important;color:#fff!important;padding:0 44px!important;font-size:16px}
+html body.zh3 .zcx .zcq::placeholder{color:#ffffffc0}
+.h3si{position:absolute;top:12px;right:13px;color:#fff;pointer-events:none}
+.h3fb{position:absolute;top:5px;left:6px;width:36px;height:36px;border:0;background:none;color:#fff;display:grid;place-items:center;cursor:pointer}
+html body.zh3 .zhub .zcx .zcf2{display:none!important;margin-top:18px}html body.zh3 .zhub.h3f .zcx .zcf2{display:flex!important}
+html body.zh3 .zhub.h3cat .zcx{display:none!important}
+html body.zh3 .zhub.h3cat .zhd .top{padding-bottom:14px!important;margin-bottom:10px!important}
+.h3card{background:#fff;border:1px solid #ece9f6;border-radius:20px;box-shadow:0 8px 24px #2a0e6612;width:100%;font-family:Cairo,sans-serif;color:#1d1240}
+.h3card[hidden]{display:none!important}
+.h3hero{display:flex;align-items:center;gap:12px;padding:12px}
+.h3hero em{font-style:normal;width:68px;height:68px;border-radius:16px;background:#f0ebff;display:grid;place-items:center;font-size:36px;flex:none;overflow:hidden}.h3hero em img{width:48px;height:48px;object-fit:contain}
+.h3hero>div{flex:1;min-width:0;text-align:start}.h3hero small{font-size:11.5px;font-weight:700;color:#7a6fa3}.h3hero b{display:block;font-size:18px;line-height:1.4}
+.h3hero button{border:0;background:#ffbe2e;color:#2a1600;border-radius:14px;min-height:44px;padding:0 16px;font:900 15px Cairo,sans-serif;cursor:pointer;flex:none}
+.h3stats{display:grid;grid-template-columns:repeat(3,1fr);padding:10px 0;margin-top:12px;cursor:pointer}
+.h3stats>span{display:flex;align-items:center;justify-content:center;gap:8px;border-inline-start:1px solid #ece9f6}.h3stats>span:first-child{border:0}
+.h3stats img{width:26px;height:26px}.h3stats b{display:block;font-size:17px;line-height:1.3}.h3stats small{display:block;font-size:11px;color:#7a6fa3;line-height:1.3}
+.h3h{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 10px}.h3h h2{margin:0!important;font-size:17px!important;color:#1d1240!important}
+.h3h button{border:0;background:none;color:#6b3fe0;font:700 13px Cairo,sans-serif;cursor:pointer;padding:6px}
+.h3chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -14px 12px;padding:0 14px}.h3chips::-webkit-scrollbar{display:none}
+.h3chips[hidden]{display:none!important}
+.h3chips button{flex:none;height:36px;padding:0 14px;border-radius:99px;background:#fff;border:1px solid #e4e0f2;font:700 13px Cairo,sans-serif;color:#4b3f73;cursor:pointer}
+.h3chips button.on{background:#1d1240;border-color:#1d1240;color:#fff}
+html body.zh3 .zhub .h3cats .zcats{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important;margin:0!important}
+html body.zh3 .zhub .h3cats .zcats.zmore{margin-top:12px!important}
+html body.zh3 .zhub:not(.h3all) .h3cats .zcats>.zcat:nth-child(n+7),html body.zh3 .zhub:not(.h3all) .h3cats .zcats.zmore{display:none!important}
+html body.zh3 .zhub .h3cats .zcats>.zcat{display:flex!important;flex-direction:column;align-items:stretch;position:relative;padding:0 0 10px!important;min-height:0!important;height:auto!important;border-radius:20px!important;border:1px solid #ece9f6!important;overflow:hidden;background:#fff!important;box-shadow:0 8px 24px #2a0e660f!important;text-align:start}
+html body.zh3 .zhub .h3cats .zcat .zca{display:block!important;position:static!important;width:100%!important;height:100px!important;margin:0!important;background:var(--zb,#ece5ff)}
+html body.zh3 .zhub .h3cats .zcat .zca>img{width:100%!important;height:100px!important;object-fit:cover!important;object-position:70% center!important;margin:0!important}
+html body.zh3 .zhub .h3cats .zcat .zca.zcf>span{display:flex;align-items:center;justify-content:center;height:100px}
+html body.zh3 .zhub .h3cats .zcat .zcf img{width:52px;height:52px;object-fit:contain}
+html body.zh3 .zhub .h3cats .zcat>b{font-size:13.5px!important;line-height:1.5;margin:0!important;padding:8px 12px 0!important;color:#1d1240;text-align:start}
+html body.zh3 .zhub .h3cats .zcat>small{display:none!important}
+html body.zh3 .zhub .h3cats .zcat .zcbadge{position:static!important;background:none!important;border:0!important;box-shadow:none!important;color:#7a6fa3!important;font-size:11.5px;font-weight:600;padding:0 12px!important;margin:0!important;align-self:flex-start}
+.h3p{display:block;height:4px;margin:6px 12px 0;border-radius:9px;background:#ece9f6;overflow:hidden}.h3p>i{display:block;height:100%;background:#6b3fe0}
+html body.zh3 .zhub .h3paths .zsugh{display:block!important;text-align:start;margin:20px 2px 10px}
+html body.zh3 .zhub .h3paths .zsugh p{display:none}
+html body.zh3 .zhub .h3paths .zpth{display:flex!important;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -14px!important;padding:0 14px 4px}
+html body.zh3 .zhub .h3paths .zpth>*{flex:0 0 160px!important;background:#fff!important;border:1px solid #ece9f6!important;border-radius:18px!important}
+.h3today>.rf-hub{margin:0 0 10px!important;width:100%}
+.h3today>*:not(.h3h):not(.h3r){margin-bottom:10px!important}
+.h3r{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;margin:0 0 10px;padding:8px 14px;border:1px solid #ece9f6;border-radius:18px;background:#fff;font-family:Cairo,sans-serif;color:#1d1240;text-align:start;cursor:pointer}
+.h3r[hidden]{display:none!important}.h3r>img{width:36px;height:36px;object-fit:contain;flex:none}.h3r>span{flex:1;line-height:1.45}.h3r b{display:block;font-size:14px}.h3r small{display:block;font-size:12px;color:#7a6fa3}.h3r>svg{color:#9a8fc4;width:18px;height:18px}
+.h3nav{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;background:#fff;border-top:1px solid #ece9f6;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.h3nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;padding:4px 0;font:700 11.5px Cairo,sans-serif;color:#8a82a8;cursor:pointer}.h3nav button.on{color:#5a2ed0}.h3nav button[hidden]{display:none}
+.h3sheet{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;justify-content:flex-end}.h3sheet[hidden]{display:none}
+.h3bg{position:absolute;inset:0;background:#1a084066}
+.h3sheet section{position:relative;max-height:85%;overflow:auto;background:#f6f5fb;border-radius:24px 24px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom));color:#1d1240}.h3sheet section>b{display:block;text-align:center;margin-bottom:12px;font-size:17px}
+.h3snd{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#2a0e66;color:#fff;border-radius:18px;font-weight:700;font-size:14px}
+html body.zh3 .zhub.h3cat .h3hero,html body.zh3 .zhub.h3cat .h3stats,html body.zh3 .zhub.h3cat .zhb>.h3h,html body.zh3 .zhub.h3cat .h3chips,html body.zh3 .zhub.h3cat .h3cats,html body.zh3 .zhub.h3cat .h3paths,html body.zh3 .zhub.h3cat .h3today,html body.zh3 .zhub.h3cat .h3fav,html body.zh3 .zhub.h3cat .zhb>.rf-hub,html body.zh3 .zhub.h3cat .zhb>.zchal{display:none!important}
+html body.zh3 .zhub .h3paths .zsugh{margin-bottom:8px}
