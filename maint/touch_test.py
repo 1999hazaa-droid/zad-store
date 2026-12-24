@@ -36,7 +36,7 @@ with sync_playwright() as p:
         check(pg, tag + " home"); pg.screenshot(path=str(out / f"{tag}-1-home.png"))
         letters = range(28) if tag in ("phone", "ipad") else [1, 6, 15, 23]
         for li in letters:
-            pg.tap(f".grid button[data-i='{li}']")
+            pg.wait_for_timeout(500); pg.tap(f".grid button[data-i='{li}']")
             for st in range(3):
                 pg.wait_for_selector(".play:not(.win)"); pg.wait_for_timeout(250); check(pg, f"{tag} ح{li} م{st+1}")
                 if st == 0: pg.screenshot(path=str(out / f"{tag}-L{li:02d}.png"))
@@ -54,9 +54,13 @@ with sync_playwright() as p:
             if pg.query_selector(".cert"):
                 check(pg, tag + " cert")
                 if li == 1: pg.wait_for_timeout(2500); pg.screenshot(path=str(out / f"{tag}-5-cert.png"))
-                pg.tap(".cert .alt")
-            else: pg.tap(".back")
-            pg.wait_for_selector(".grid")
+                pg.wait_for_timeout(500); pg.tap(".cert .alt")
+            else:
+                pg.wait_for_timeout(500); pg.tap(".back")
+            try: pg.wait_for_selector(".grid", timeout=4000)
+            except Exception:
+                pg.screenshot(path=str(out / f"{tag}-stuck-{li}.png")); bad.append(f"{tag} ح{li}: زر الرجوع لم يستجب للمسة الأولى")
+                pg.tap(".cert .alt" if pg.query_selector(".cert") else ".back"); pg.wait_for_selector(".grid", timeout=8000)
         pg.screenshot(path=str(out / f"{tag}-6-home-done.png"))
         bad += [f"{tag}: {e}" for e in errs]; ctx.close()
     br.close()
