@@ -34,8 +34,9 @@ with sync_playwright() as p:
             if st == 0:
                 touch(cdp, [(box0["x"] + 20 + i * 8, box0["y"] + 20 + (i % 2) * 30) for i in range(25)])
                 if pg.query_selector(".play.win"): bad.append(tag + ": قُبلت خربشة")
-                pg.tap(".wipe")
-                if pg.query_selector(".ink"): bad.append(tag + ": امسح لم تمسح")
+                pg.evaluate("window.__ev=[];['pointerdown','pointerup','pointercancel','click'].forEach(t=>addEventListener(t,e=>__ev.push(t+':'+(e.target.className.baseVal??e.target.className)),true))")
+                pg.wait_for_timeout(400); pg.tap(".wipe"); pg.wait_for_timeout(400)
+                if pg.query_selector(".ink"): bad.append(tag + ": امسح لم تمسح " + str(pg.evaluate("__ev")))
                 pg.tap(".hear")
             args = (.8, 8, -4) if st == 2 else (1, 0, 0)
             write(pg, cdp, "body", *args)
