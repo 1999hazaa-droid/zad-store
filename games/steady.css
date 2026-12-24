@@ -61,5 +61,3 @@ html.zst:root body #stage .tg-code .tg-prog{min-height:56px!important}
 html.zst:root body #stage:has(>.seqbtns),html.zst:root body #stage:has(>.sn-bank){display:flex;flex-direction:column;gap:10px}
 html.zst:root body #stage>.seqout,html.zst:root body #stage>.sn-line{order:2}
 html.zst:root body #stage .tg-g1t .g1top{min-height:140px!important}
-/* صنف «zst» على <html> كان يأخذ قاعدة شاشة البدء (.zst{max-width:440px}) فيضيق عمود الألعاب على الكمبيوتر */
-@media (min-width:441px){html.zst{max-width:none;width:auto;margin:0;padding-bottom:0;gap:0}}

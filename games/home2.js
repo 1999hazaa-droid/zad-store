@@ -185,7 +185,7 @@ function arrange() {
   $(".h3rf", hub).hidden = !$(".rf-hub", hub);
 }
 
-var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "home2.css?v=4"; document.head.appendChild(css);
+var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "home2.css?v=5"; document.head.appendChild(css);
 var busy = false;
 new MutationObserver(function () {
   if (busy) return; busy = true;

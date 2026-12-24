@@ -154,7 +154,7 @@
 @media(min-width:600px){:root[data-zf=games] body .zpth{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
 /* --- بطاقات الأقسام (الفئات): أبعاد موحّدة وصورة متناسبة --- */
-:root[data-zf=games] body .zv2 .zcats{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:10px}
+:root[data-zf=games] body .zv2 .zcats{grid-auto-rows:1fr;gap:10px}
 :root[data-zf=games] body .zv2 .zcat{padding:0 0 8px;border-width:2px;border-radius:var(--zf-r);box-shadow:0 3px 10px #5b3fd11f,0 0 0 1px var(--zf-line);gap:1px}
 :root[data-zf=games] body .zv2 .zcat .zca img,
 :root[data-zf=games] body .zv2 .zcat .zca.zcf{aspect-ratio:5/2;object-fit:cover;object-position:center 45%}
@@ -163,8 +163,8 @@
 :root[data-zf=games] body .zv2 .zcat .zcbadge{top:6px;left:6px;padding:2px 8px;font-size:11px}
 :root[data-zf=games] body .zv2 .zcmore{min-height:46px;margin:12px auto 6px;font-size:16px;box-shadow:0 3px 0 #43229F,0 6px 14px #5b2fd033}
 :root[data-zf=games] body .zv2 .zcmi .zhpc{width:30px;height:19px}
-@media(min-width:600px){:root[data-zf=games] body .zv2 .zcats{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(min-width:760px){:root[data-zf=games] body .zv2 .zcats{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
+@media(min-width:600px){:root[data-zf=games] body .zv2 .zcats{}}
+@media(min-width:760px){:root[data-zf=games] body .zv2 .zcats{gap:12px}}
 /* رأس القسم المفتوح */
 :root[data-zf=games] body .zv2 .zcht{margin-top:8px;gap:10px;border-width:2px;border-radius:var(--zf-r);box-shadow:0 3px 10px #5b3fd11f,0 0 0 1px var(--zf-line)}
 :root[data-zf=games] body .zv2 .zcht .zca{flex:0 0 34%;max-width:170px}

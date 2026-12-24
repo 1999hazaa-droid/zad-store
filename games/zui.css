@@ -653,7 +653,7 @@
 :root body .tg-cv{display:block;width:100%;height:clamp(260px,44vh,420px);border-radius:24px;background:#fff;box-shadow:0 0 0 4px #F3E8FF,0 8px 0 #DCCDFB;cursor:crosshair}
 
 /* ===== صفحة أقسام عمر ٤ سنوات ===== */
-.zcats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.zcats{display:grid;gap:12px}
 .zcats.zmore{margin-top:12px}
 .zcat{--bg1:#FDF2FF;--bg2:#F5E6FF;--bd:#EBD6FB;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 10px 14px;border:1px solid var(--bd);border-radius:22px;background:linear-gradient(180deg,var(--bg1),var(--bg2));box-shadow:0 6px 16px #5426c712;color:#241747;text-align:center;cursor:pointer;font:inherit;-webkit-tap-highlight-color:transparent;transition:transform .15s ease,box-shadow .15s ease}
 .zcat:hover{transform:translateY(-2px);box-shadow:0 10px 22px #5426c720}
@@ -690,8 +690,8 @@
 .zplc{position:absolute;top:8px;inset-inline-end:8px;z-index:3;width:22px;height:22px;padding:3px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 2px #fff;pointer-events:none}
 .zplc svg{display:block;width:100%;height:100%}
 .zfavg .gcard{--bg:#FFF0F6;--bd:#F8CFE0}
-@media (min-width:640px){.zcats{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
-@media (min-width:980px){.zcats{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.zci{height:100px}}
+@media (min-width:640px){.zcats{gap:14px}}
+@media (min-width:980px){.zcats{gap:16px}.zci{height:100px}}
 @media (prefers-reduced-motion:reduce){.zcat,.zcmore{transition:none}}
 
 :root body .tg-plate{padding:5%}:root body .tg-plate .tg-grp .tgi{width:44%}:root body .tg-plate .tg-grp.g1 .tgi{width:66%}:root body .tg-plate .tg-grp.g4 .tgi,:root body .tg-plate .tg-grp.g5 .tgi{width:32%}
@@ -1231,7 +1231,7 @@
 :root body .zv2 .zhwl{margin:0 4px 12px;text-align:center;font-weight:800;font-size:15px;color:#5B3FD1}
 :root body .zv2 .zgh0{display:none}
 /* بطاقات الأقسام */
-:root body .zv2 .zcats{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+:root body .zv2 .zcats{gap:12px}
 :root body .zv2 .zcat{--zb:#F4EEFF;display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:0 0 12px;border:2.5px solid #fff;border-radius:24px;background:var(--zb);box-shadow:0 6px 16px #5b3fd126,0 0 0 1px #E6DCFF;overflow:hidden;text-align:center;cursor:pointer;transition:transform .15s,box-shadow .2s}
 :root body .zv2 .zcat:hover{transform:translateY(-3px);box-shadow:0 12px 26px #5b3fd13d,0 0 0 1px #CDB9FF,0 0 22px #b79bff66}
 :root body .zv2 .zcat:active{transform:scale(.95);box-shadow:0 3px 8px #5b3fd126,0 0 0 1px #CDB9FF}
@@ -1264,8 +1264,8 @@
 :root body .zv2 .zkg .gcard:active{transform:scale(.95)}
 :root body .zv2 .zkg .gcard::after{content:"ابدأ اللعب";position:absolute;inset:auto 14px 12px 14px;width:auto;height:auto;top:auto;opacity:1;transform:none;display:grid;place-items:center;min-height:32px;border-radius:999px;background:linear-gradient(180deg,#9A6BFF,#6B3FE0);color:#fff;font:800 14px/1 Cairo,Tajawal,system-ui,sans-serif;box-shadow:0 3px 0 #4A26AE}
 :root body .zv2 .zkg .gcard b{font:900 clamp(15px,4.2vw,18px)/1.3 Cairo,Tajawal,system-ui,sans-serif}
-@media(min-width:600px){:root body .zv2 .zcats{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
-@media(min-width:760px){:root body .zv2 .zcats{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}:root body .zv2 .zhd{margin:0;border-radius:30px 30px 0 0}:root body .zv2 .zhero{min-height:230px}:root body .zv2 .zhcl{margin-top:10px}:root body .zv2 .zhh1{font-size:32px}:root body .zv2 .zhd .top::after{width:150px}:root body .zv2 .zhb{padding:22px 18px 10px}}
+@media(min-width:600px){:root body .zv2 .zcats{gap:14px}}
+@media(min-width:760px){:root body .zv2 .zcats{gap:16px}:root body .zv2 .zhd{margin:0;border-radius:30px 30px 0 0}:root body .zv2 .zhero{min-height:230px}:root body .zv2 .zhcl{margin-top:10px}:root body .zv2 .zhh1{font-size:32px}:root body .zv2 .zhd .top::after{width:150px}:root body .zv2 .zhb{padding:22px 18px 10px}}
 @media(min-width:1000px){:root body .zv2 .zhh1{font-size:36px}}
 /* الصفحة الرئيسية (اختيار الشخصية والعمر) */
 :root body .zv2.zhome .zhb{display:block}

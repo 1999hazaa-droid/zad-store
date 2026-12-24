@@ -178,9 +178,9 @@ body[data-zk] #app{max-width:920px}
 .zkt{margin:14px 0 2px;text-align:center;font-size:clamp(28px,7.5vw,40px);color:#fff;font-weight:800;line-height:1.3}
 .zkt.s{text-align:start;font-size:26px;margin:0 0 8px}
 .zksub{text-align:center;margin:0 0 4px;font-size:20px;color:#EDE6FF;font-weight:700}
-.grid.zkg{grid-template-columns:repeat(2,1fr)}
-@media(min-width:560px){.grid.zkg{grid-template-columns:repeat(3,1fr)}}
-@media(min-width:820px){.grid.zkg{grid-template-columns:repeat(4,1fr)}}
+.grid.zkg{}
+@media(min-width:560px){.grid.zkg{}}
+@media(min-width:820px){.grid.zkg{}}
 .zkstr{font-size:14px;letter-spacing:1px}
 .zkh2{color:#fff;font-size:20px;margin:18px 0 8px}
 body[data-zk] .zsg{background:#fff}
@@ -252,7 +252,7 @@ body[data-zk] .zsg{background:#fff}
 .lve .zem{width:2em;height:2em}.hs .zem{width:1.3em;height:1.3em}.zic .zem{width:1.5em;height:1.5em;vertical-align:middle}.zpb .zem{width:1.6em;height:1.6em}
 .hintbtn .zem{width:1.4em;height:1.4em;vertical-align:middle}.zrp .zem{width:1.3em;height:1.3em;vertical-align:middle}
 /* بداية الألعاب: صفحة واحدة مضغوطة */
-.zst{width:100%;max-width:440px;margin:0 auto;gap:8px;padding-bottom:18px}
+body .zst{width:100%;max-width:440px;margin:0 auto;gap:8px;padding-bottom:18px}
 .zqh{text-align:center;padding:0}
 .zqh h1{color:#fff;margin:2px 0 0;font-size:clamp(22px,6vw,28px);line-height:1.3}
 .zqh p{margin:0;color:#E9E1FF;font-size:14px}
@@ -292,7 +292,7 @@ body[data-zk] .zsg{background:#fff}
 
 /* ===== صفحة ألعاب زاد (الإصدار الملوّن) ===== */
 body[data-zk="hub"]{background:linear-gradient(180deg,#EEE7FF 0,#F7F4FF 320px,#F4FAFF 100%);min-height:100vh;color:#241747}
-.zhub{max-width:960px;margin:0 auto;color:#241747;direction:rtl}
+.zhub{margin:0 auto;color:#241747;direction:rtl}
 .zhub .top{margin-bottom:12px;gap:8px}
 .zhub .top .pill{box-shadow:none;border:1px solid #E4DBFA;min-height:44px;font-size:15px;color:#351477;background:#fff}
 /* الترحيب */
@@ -321,9 +321,9 @@ body[data-zk="hub"]{background:linear-gradient(180deg,#EEE7FF 0,#F7F4FF 320px,#F
 .zht{margin:0;font-size:22px;font-weight:800;color:#351477;line-height:1.3}
 .zhs{margin:2px 0 0;font-size:14px;color:#77718D;font-weight:600}
 /* بطاقات الألعاب */
-.zhub .grid.zkg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
-@media(min-width:560px){.zhub .grid.zkg{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(min-width:820px){.zhub .grid.zkg{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
+.zhub .grid.zkg{display:grid;gap:12px;align-items:stretch}
+@media(min-width:560px){.zhub .grid.zkg{}}
+@media(min-width:820px){.zhub .grid.zkg{gap:14px}}
 .zhub .gcard{--bg:#F2ECFF;--bd:#E2D7FC;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;height:auto;min-height:0;padding:14px 10px 12px;border:1px solid var(--bd);border-radius:20px;background:var(--bg);box-shadow:0 1px 0 var(--bd);color:#241747;text-align:center;overflow:visible;transition:transform .15s ease,box-shadow .15s ease;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .zhub .gcard.zc0{--bg:#EAF5FF;--bd:#D2E8FB}.zhub .gcard.zc1{--bg:#E7F8EF;--bd:#CBEDD9}.zhub .gcard.zc2{--bg:#FFF6DB;--bd:#F6E4AE}
 .zhub .gcard.zc3{--bg:#FFEDF4;--bd:#F7D3E2}.zhub .gcard.zc4{--bg:#F2ECFF;--bd:#E0D4FB}.zhub .gcard.zc5{--bg:#E2F8F6;--bd:#C1EBE6}

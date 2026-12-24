@@ -1,23 +1,16 @@
 /* آيباد بكامل الشاشة (منشور؛ ?zip=0 للسابق). كل القواعد مقيدة بشاشات اللمس الكبيرة، فالهاتف لا يتغير. */
 @media (min-width:700px) and (min-height:600px) and (pointer:coarse){
-  /* إصلاح العمود الضيق: صنف «zst» على <html> كان يأخذ قاعدة شاشة البدء (.zst{max-width:440px}) */
-  html.zip.zst{max-width:none;width:auto;margin:0;padding-bottom:0;gap:0}
-  html.zip body #app{max-width:none!important;padding-left:max(20px,env(safe-area-inset-left))!important;padding-right:max(20px,env(safe-area-inset-right))!important}
-  html.zip body.zh3 #app{padding:0!important}
 
   /* الرئيسية */
-  html.zip body.zh3 .zhub{max-width:none!important}
   html.zip body.zh3 .zhub .zhd .top{padding-left:20px!important;padding-right:20px!important}
-  html.zip body.zh3 .zhub .zhb{max-width:none!important;padding:0 20px!important}
+  html.zip body.zh3 .zhub .zhb{padding:0 20px!important}
   html.zip body.zh3 .zhub .h3chips{margin-left:-20px;margin-right:-20px;padding:0 20px}
-  html.zip body.zh3 .zhub .h3cats .zcats{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}
+  html.zip body.zh3 .zhub .h3cats .zcats{gap:16px!important}
   html.zip body.zh3 .zhub .h3cats .zcat .zca,html.zip body.zh3 .zhub .h3cats .zcat .zca>img,html.zip body.zh3 .zhub .h3cats .zcat .zca.zcf>span{height:150px!important}
-  html.zip body.zh3 .zhub:not(.h3all) .h3cats .zcats>.zcat:nth-child(n+7):nth-child(-n+9){display:flex!important}
   html.zip body.zh3 .zhub .h3cats .zcat>b{font-size:17px!important}
-  html.zip body.zh3 .zhub .grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important}
+  html.zip body.zh3 .zhub .grid{gap:14px!important}
   html.zip body.zh3 .zhub .h3paths .zpth{margin:0 -20px!important;padding:0 20px 4px}
   html.zip body.zh3 .zhub .h3paths .zpth>*{flex:1 0 220px!important}
-  html.zip .h3sheet section{max-width:700px;width:100%;margin:0 auto}
 
   /* شاشات اللعب: كل العرض وبلا تمرير */
   html.zip body:has(#stage){padding-bottom:0;min-height:0}
@@ -60,15 +53,4 @@
   html.zip body #stage.zip-wide .za4-step small{font-size:18px}
   html.zip body #stage.zip-wide .za4-bwrap{max-width:max(560px,min(860px,calc((100vh - 470px) * 1.4)));margin:0 auto}
   html.zip body #stage.zip-wide .za4-part{width:calc(var(--w) * 30px + 36px);height:calc(var(--h) * 30px + 36px)}
-}
-@media (min-width:1000px) and (min-height:600px) and (pointer:coarse){
-  /* الأفقي: 4 في الصف، و«أكمل» والعدادات في صف واحد */
-  html.zip body.zh3 .zhub .h3cats .zcats{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-  html.zip body.zh3 .zhub:not(.h3all) .h3cats .zcats>.zcat:nth-child(n+9){display:none!important}
-  html.zip body.zh3 .zhub .grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-  html.zip body.zh3 .zhub:not(.h3cat) .zhb{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;align-content:start}
-  html.zip body.zh3 .zhub:not(.h3cat) .zhb>*{grid-column:1/-1;min-width:0}
-  html.zip body.zh3 .zhub:not(.h3cat) .zhb>.h3hero{grid-column:1}
-  html.zip body.zh3 .zhub:not(.h3cat) .zhb>.h3stats{grid-column:2;margin-top:0}
-  html.zip body.zh3 .zhub:not(.h3cat) .zhb>.h3hero[hidden]+.h3stats{grid-column:1/-1}
 }

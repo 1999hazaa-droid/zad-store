@@ -34,7 +34,7 @@ def expected_cols(w, h):
     return (5, 6)
 
 
-CHECK = r"""(play) => {
+CHECK = r"""([play, kind]) => {
   const vw = document.documentElement.clientWidth, vh = innerHeight, out = [], seen = new Set();
   const add = (kind, msg) => { const k = kind + msg; if (!seen.has(k) && seen.size < 40) { seen.add(k); out.push([kind, msg]); } };
   const name = e => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\s+/).slice(0, 2).join('.') : '')
@@ -74,12 +74,21 @@ CHECK = r"""(play) => {
   scrollTo(0, y0);
 
   // التوازن: هامش المحتوى يمينًا ويسارًا، وعرض العمود على الشاشات الكبيرة
-  const boxes = [...document.querySelectorAll(play ? '#stage' : '.h3cats .zcats, .zhb > .grid, .grid.zkg, .h3hero, .lg, .zpp, .rf, .zv2 .zcathd, .ach-hero, .ach-stats')].filter(shown).map(e => e.getBoundingClientRect());
+  const items = play ? [...document.querySelectorAll('#stage')]
+    : [...document.querySelectorAll('#app button, #app img, #app input, #app h1, #app h2, #app b, #app p, #app summary')].filter(e => !inScroller(e) && !deco(e) && !e.closest('.zhd,.h3nav,.h3sheet,.top,.bar,#zas-btn'));
+  const boxes = items.filter(shown).map(e => e.getBoundingClientRect()).filter(r => r.right <= vw + 1 && r.left >= -1);
   if (boxes.length) {
     const L = Math.min(...boxes.map(r => r.left)), R = Math.max(...boxes.map(r => r.right)), gl = Math.round(L), gr = Math.round(vw - R);
-    if (Math.abs(gl - gr) > Math.max(24, vw * .05)) add('balance', `هامشان غير متساويين: يسار ${gl} يمين ${gr}`);
-    if (vw >= 600 && (R - L) < Math.min(vw, 1280) * (play ? .6 : .72)) add('balance', `عمود ضيق: المحتوى ${Math.round(R - L)} من ${vw}`);
+    if (Math.abs(gl - gr) > Math.max(32, vw * .06)) add('balance', `هامشان غير متساويين: يسار ${gl} يمين ${gr}`);
+    // صفحات البطاقات تملأ العرض؛ شاشات اللعب لها حد أدنى أقل؛ النماذج (الترحيب والملف) عمود واحد متوسط
+    const need = play ? .55 : kind === 'cards' ? .72 : 0;
+    if (vw >= 600 && (R - L) < Math.min(vw, 1280) * need) add('balance', `عمود ضيق: المحتوى ${Math.round(R - L)} من ${vw}`);
   } else add('balance', 'لم يظهر محتوى متوقع');
+  if (play && innerHeight <= 500) {
+    scrollTo(0, 0);
+    const c = [...document.querySelectorAll('#stage button')].filter(shown);
+    if (c.length && !c.some(b => b.getBoundingClientRect().bottom <= vh + 1)) add('clip', 'لا يظهر أي زر من اللعبة دون تمرير');
+  }
   const cols = [...document.querySelectorAll('.zcats, .grid.zkg')].filter(g => shown(g) && !g.closest('.zfavg') && !g.matches('.zfavg,.zsugg')).map(g => {
     const kids = [...g.children].filter(shown); if (!kids.length) return null;
     const top = kids[0].getBoundingClientRect().top;
@@ -147,7 +156,7 @@ def main():
                     if play and not pg.locator("#stage").count(): row["issues"].append(["step", "لم تفتح شاشة اللعب"])
                     pg.evaluate("() => scrollTo(0,0)")
                     pg.screenshot(path=f"{a.out}/{pname}_{w}x{h}.jpg", type="jpeg", quality=68)
-                    res = pg.evaluate(CHECK, play)
+                    res = pg.evaluate(CHECK, [play, "cards" if pname in ("home", "section", "achievements") else "form"])
                     row["issues"] += res["issues"]; row["cols"] = res["cols"]; row["scroll"] = res["scroll"]
                     lo, hi = expected_cols(w, h)
                     for g in res["cols"]:

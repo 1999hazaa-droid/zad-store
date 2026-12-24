@@ -18,7 +18,7 @@ html body.zh3 .zhub .zhd .top .zdock .pill{width:38px;height:38px;min-height:0;p
 .h3par i{display:none;position:absolute;top:7px;left:8px;width:8px;height:8px;border-radius:9px;background:#ffc53d}.h3par.upd i{display:block}
 .h3logo{order:4;width:34px;height:34px;border-radius:10px;flex:none}
 .h3par svg,.h3nav svg,.h3r>svg,.h3si svg,.h3fb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-html body.zh3 .zhub .zhb{display:block!important;background:none!important;border:0!important;box-shadow:none!important;padding:0 14px!important;margin:0 auto!important;max-width:640px;position:relative}
+html body.zh3 .zhub .zhb{display:block!important;background:none!important;border:0!important;box-shadow:none!important;padding:0 14px!important;margin:0 auto!important;position:relative}
 .zh3 .zcx{position:relative;margin:-60px 0 12px!important;z-index:2}
 html body.zh3 .zcx .zcq{height:46px;border-radius:14px!important;background:#ffffff24!important;border:1px solid #ffffff30!important;color:#fff!important;padding:0 44px!important;font-size:16px}
 html body.zh3 .zcx .zcq::placeholder{color:#ffffffc0}
@@ -42,9 +42,9 @@ html body.zh3 .zhub.h3cat .zhd .top{padding-bottom:14px!important;margin-bottom:
 .h3chips[hidden]{display:none!important}
 .h3chips button{flex:none;height:36px;padding:0 14px;border-radius:99px;background:#fff;border:1px solid #e4e0f2;font:700 13px Cairo,sans-serif;color:#4b3f73;cursor:pointer}
 .h3chips button.on{background:#1d1240;border-color:#1d1240;color:#fff}
-html body.zh3 .zhub .h3cats .zcats{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important;margin:0!important}
+html body.zh3 .zhub .h3cats .zcats{display:grid!important;gap:12px!important;margin:0!important}
 html body.zh3 .zhub .h3cats .zcats.zmore{margin-top:12px!important}
-html body.zh3 .zhub:not(.h3all) .h3cats .zcats>.zcat:nth-child(n+7),html body.zh3 .zhub:not(.h3all) .h3cats .zcats.zmore{display:none!important}
+html body.zh3 .zhub:not(.h3all) .h3cats .zcats.zmore{display:none!important}
 html body.zh3 .zhub .h3cats .zcats>.zcat{display:flex!important;flex-direction:column;align-items:stretch;position:relative;padding:0 0 10px!important;min-height:0!important;height:auto!important;border-radius:20px!important;border:1px solid #ece9f6!important;overflow:hidden;background:#fff!important;box-shadow:0 8px 24px #2a0e660f!important;text-align:start}
 html body.zh3 .zhub .h3cats .zcat .zca{display:block!important;position:static!important;width:100%!important;height:100px!important;margin:0!important;background:var(--zb,#ece5ff)}
 html body.zh3 .zhub .h3cats .zcat .zca>img{width:100%!important;height:100px!important;object-fit:cover!important;object-position:70% center!important;margin:0!important}

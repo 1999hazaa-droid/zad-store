@@ -11,10 +11,12 @@
   if (!on) return;
   document.documentElement.classList.add("zip");
   var l = document.createElement("link");
-  l.rel = "stylesheet"; l.href = "ipad.css?v=2";
+  l.rel = "stylesheet"; l.href = "ipad.css?v=3";
   document.head.appendChild(l);
 
   var mq = window.matchMedia("(min-width:700px) and (min-height:600px) and (pointer:coarse)");
+  /* الأفقي قليل الارتفاع: نصغّر اللعبة لتظهر كاملة (المقاسات نفسها في sizes.css) */
+  var low = window.matchMedia("(max-height:500px) and (orientation:landscape)");
   var game = "", cap = 1.9, timer = 0;
 
   /* ألعاب السحب والرسم تحسب موضع الإصبع، فلا نكبّرها بالتقريب (zoom) */
@@ -34,14 +36,14 @@
     if (!stage) { game = ""; cap = 1.9; return; }
     stage.style.zoom = ""; stage.style.minHeight = "";
     stage.classList.remove("zip-wide", "zip-fill");
-    if (!mq.matches) return;
+    if (!mq.matches && !low.matches) return;
     if (drags(stage)) { stage.classList.add("zip-wide"); return; }
     var t = document.querySelector(".bar .title"), name = (t && t.textContent) + "|" + window.innerWidth + "x" + window.innerHeight;
     if (name !== game) { game = name; cap = 1.9; }
-    var k = Math.min(cap, stage.clientWidth / 440);
-    for (; k > 0.85; k -= 0.05) { stage.style.zoom = k.toFixed(2); if (fits(stage)) break; }
-    if (k <= 0.85) stage.style.zoom = "0.85";
-    k = Math.max(k, 0.85);
+    var min = low.matches ? 0.55 : 0.85, k = Math.min(cap, low.matches ? 1 : stage.clientWidth / 440);
+    for (; k > min; k -= 0.05) { stage.style.zoom = k.toFixed(2); if (fits(stage)) break; }
+    if (k <= min) stage.style.zoom = String(min);
+    k = Math.max(k, min);
     cap = k; /* لا يكبر الحجم من سؤال لآخر في اللعبة نفسها فلا تقفز العناصر */
     /* مدّ مساحة اللعب إلى أسفل الشاشة وتوسيط محتواها */
     var free = window.innerHeight - stage.getBoundingClientRect().bottom - window.scrollY - 10;

@@ -1,0 +1,76 @@
+/* ===================================================================
+   المقاسات: المكان الوحيد لعدد الأعمدة وعرض الصفحة في ألعاب زاد.
+   لا تضف أعمدة أو max-width للشبكات في أي ملف آخر.
+   الجوال أقل من 600px: عمودان.
+   الآيباد 600–1199px: 3 أعمدة، و4 أفقيًا.
+   الكمبيوتر 1200px فأكثر: 5 أعمدة (6 من 1600px) بعرض أقصى مريح.
+   بعد أي تعديل: maint/layout_test.py (انظر maint/MAINTENANCE.md).
+   =================================================================== */
+:root{--zad-cols:2;--zad-max:640px;--zad-pad:14px;--zad-cards:6}
+@media (min-width:600px){:root{--zad-cols:3;--zad-max:100%;--zad-pad:20px}}
+@media (min-width:600px) and (orientation:landscape){:root{--zad-cols:4}}
+@media (min-width:1200px){:root{--zad-cols:5;--zad-max:1200px}}
+@media (min-width:1600px){:root{--zad-cols:6;--zad-max:1360px}}
+
+/* شبكات البطاقات: الأقسام والألعاب */
+:root:root body .zcats,
+:root:root body .grid.zkg,
+:root:root body.zh3 .zhub .h3cats .zcats,
+:root:root body.zh3 .zhub .grid{grid-template-columns:repeat(var(--zad-cols),minmax(0,1fr))!important}
+
+/* عرض الصفحة: الرأس بعرض الشاشة والمحتوى في الوسط */
+:root:root body.zh3 #app{max-width:none!important;padding:0!important}
+:root:root body.zh3 .zhub{max-width:none!important}
+:root:root body.zh3 .zhub .zhb{box-sizing:border-box;width:100%;max-width:var(--zad-max)!important;padding-left:var(--zad-pad)!important;padding-right:var(--zad-pad)!important}
+:root:root body.zh3 .zhub .zhb.zkf{max-width:640px!important}
+:root:root body .h3sheet section{max-width:700px;width:100%;margin:0 auto}
+
+/* عدد الأقسام الظاهرة قبل «عرض الكل»: صفوف كاملة في كل فئة */
+:root:root body.zh3 .zhub:not(.h3all) .h3cats .zcats>.zcat:nth-child(n+7){display:none!important}
+@media (min-width:600px){
+  :root:root body.zh3 .zhub:not(.h3all) .h3cats .zcats>.zcat:nth-child(-n+9){display:flex!important}
+  :root:root body.zh3 .zhub:not(.h3all) .h3cats .zcats>.zcat:nth-child(n+10){display:none!important}
+}
+@media (min-width:600px) and (orientation:landscape){
+  :root:root body.zh3 .zhub:not(.h3all) .h3cats .zcats>.zcat:nth-child(n+9){display:none!important}
+}
+@media (min-width:1200px){
+  :root:root body.zh3 .zhub:not(.h3all) .h3cats .zcats>.zcat:nth-child(-n+10){display:flex!important}
+  :root:root body.zh3 .zhub:not(.h3all) .h3cats .zcats>.zcat:nth-child(n+11){display:none!important}
+}
+@media (min-width:1600px){
+  :root:root body.zh3 .zhub:not(.h3all) .h3cats .zcats>.zcat:nth-child(-n+12){display:flex!important}
+  :root:root body.zh3 .zhub:not(.h3all) .h3cats .zcats>.zcat:nth-child(n+13){display:none!important}
+}
+
+/* الأفقي الواسع: «أكمل» والعدّادات في صف واحد */
+@media (min-width:1000px) and (orientation:landscape){
+  :root:root body.zh3 .zhub:not(.h3cat) .zhb:not(.zkf){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;align-content:start}
+  :root:root body.zh3 .zhub:not(.h3cat) .zhb:not(.zkf)>*{grid-column:1/-1;min-width:0}
+  :root:root body.zh3 .zhub:not(.h3cat) .zhb:not(.zkf)>.h3hero{grid-column:1}
+  :root:root body.zh3 .zhub:not(.h3cat) .zhb:not(.zkf)>.h3stats{grid-column:2;margin-top:0}
+  :root:root body.zh3 .zhub:not(.h3cat) .zhb:not(.zkf)>.h3hero[hidden]+.h3stats{grid-column:1/-1}
+}
+
+/* الكمبيوتر */
+@media (min-width:1200px){
+  :root:root body.zh3 .zhub .zhd .top{padding-left:max(20px,calc((100% - var(--zad-max))/2 + 20px))!important;padding-right:max(20px,calc((100% - var(--zad-max))/2 + 20px))!important}
+  :root:root body.zh3 .zhub .h3cats .zcat .zca,:root:root body.zh3 .zhub .h3cats .zcat .zca>img,:root:root body.zh3 .zhub .h3cats .zcat .zca.zcf>span{height:140px!important}
+  :root:root body:has(#stage) #app{max-width:920px!important}
+  :root:root body #stage,:root:root body .bar,:root:root body .dots,:root:root body .buddy,:root:root body #dots~.qhead{max-width:100%!important;box-sizing:border-box}
+}
+
+/* الأفقي قليل الارتفاع (جوال مقلوب): رأس وبطاقات وأشرطة أقصر */
+@media (max-height:500px) and (orientation:landscape){
+  :root:root body.zh3 .zhub .zhd .top{padding-top:calc(6px + env(safe-area-inset-top))!important;padding-bottom:66px!important}
+  :root:root body.zh3 .zhub.h3cat .zhd .top{padding-bottom:8px!important}
+  :root:root body.zh3 .zhub .h3cats .zcat .zca,:root:root body.zh3 .zhub .h3cats .zcat .zca>img,:root:root body.zh3 .zhub .h3cats .zcat .zca.zcf>span{height:84px!important}
+  :root:root body.zh3 .zhub .h3nav{padding-top:2px;padding-bottom:calc(2px + env(safe-area-inset-bottom))}
+  :root:root body.zh3 .zhub .h3nav button{flex-direction:row;justify-content:center;gap:6px;min-height:40px}
+  :root:root body.zh3 .zhub{padding-bottom:calc(58px + env(safe-area-inset-bottom))!important}
+  :root:root body:has(#stage){padding-bottom:0;min-height:0}
+  :root:root body:has(#stage) #app{min-height:0;padding-top:4px!important;padding-bottom:4px!important}
+  :root:root body:has(#stage) .bar{min-height:0;margin-top:0;margin-bottom:2px;padding-top:2px;padding-bottom:2px}
+  :root:root body:has(#stage) .dots,:root:root body:has(#stage) .buddy{margin-top:0;margin-bottom:2px}
+  :root:root body #stage{min-height:0;margin-bottom:0}
+}
