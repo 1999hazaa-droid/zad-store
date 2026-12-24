@@ -1,8 +1,8 @@
-/* «تصميم ثابت أثناء اللعب» (معاينة): games/?zst=1 يشغّلها و ?zst=0 يطفئها. LIVE=false فلا يتغيّر شيء على الزوار.
+/* «تصميم ثابت أثناء اللعب» (منشورة للزوار بموافقة المالك): games/?zst=0 يعيد السابق في متصفح واحد.
    تبدأ بلعبة «المحقق العلمي» فقط (.z6det). لا تلمس الأسئلة ولا تقدّم الطفل. */
 (function () {
   "use strict";
-  var LIVE = false, on = LIVE;
+  var LIVE = true, on = LIVE;
   try {
     var m = location.search.match(/[?&]zst=([01])/);
     if (m) sessionStorage.setItem("zst", m[1]);
