@@ -51,3 +51,11 @@ nav{display:flex;gap:12px;width:100%;max-width:640px;padding-top:6px}
 .num{font-size:5px;font-weight:700;fill:#fff;text-anchor:middle;pointer-events:none}
 .two{display:flex;gap:10px;width:min(560px,100%)}.two .big{flex:1;width:auto}.big.alt{background:#fff;color:#39209C;box-shadow:0 5px 0 #D9CEF8}
 @media (orientation:landscape) and (max-height:520px){.home .owl{height:44px}.home .hint,.age{font-size:11px}.home input{padding:1px;font-size:16px}.home{gap:2px}.grid{gap:4px}}
+.center{justify-content:center;gap:16px}
+.ages{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(420px,100%)}.ages button{min-height:clamp(56px,12vh,96px);border-radius:24px;background:#fff;box-shadow:0 5px 0 #D9CEF8;font-size:24px;font-weight:700}
+.age{font:inherit;font-weight:700;border:0;min-height:40px}
+.grid.g3,.grid.g4{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));max-height:460px}
+.grid svg{width:80%;height:80%;fill:none;stroke:currentColor;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.paint{fill:none;stroke-width:22px;stroke-linecap:round;stroke-linejoin:round}
+.colors{justify-content:center;gap:8px}.dot{flex:1;max-width:76px;aspect-ratio:1;border-radius:50%;border:4px solid #fff;box-shadow:0 4px 0 #D9CEF8;font-size:24px;background:#fff}.dot.on{border-color:#241A45;transform:translateY(-6px)}
+@media (orientation:landscape) and (max-height:520px){.free.play nav{flex-direction:column;flex-wrap:wrap;gap:4px;align-content:center}.free .dot{flex:none;width:52px;height:52px}.ages{grid-template-columns:repeat(4,1fr);width:100%}.center .owl{height:80px}}

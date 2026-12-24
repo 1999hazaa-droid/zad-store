@@ -18,7 +18,7 @@ def touch(cdp, pts):
 JS = """([scale,dx,dy])=>{const s=document.querySelector('.board svg'),m=s.getScreenCTM(),ps=[...s.querySelectorAll('.model')];
  const boxes=ps.map(p=>{const L=p.getTotalLength(),q=Array.from({length:41},(_,i)=>p.getPointAtLength(L*i/40)),xs=q.map(a=>a.x),ys=q.map(a=>a.y);return {x:Math.min(...xs),y:Math.min(...ys),width:Math.max(...xs)-Math.min(...xs),height:Math.max(...ys)-Math.min(...ys)}}),x0=Math.min(...boxes.map(b=>b.x)),x1=Math.max(...boxes.map(b=>b.x+b.width)),y0=Math.min(...boxes.map(b=>b.y)),y1=Math.max(...boxes.map(b=>b.y+b.height)),cx=(x0+x1)/2,cy=(y0+y1)/2;
  const sc=q=>{const t=s.createSVGPoint();t.x=cx+(q.x-cx)*scale+dx;t.y=cy+(q.y-cy)*scale+dy;const r=t.matrixTransform(m);return [r.x,r.y]};
- const letter=LETTERS_[document.querySelector('.who b').textContent.replace('حرف ','')];
+ const letter=LETTERS_[document.querySelector('.who b').textContent.replace('حرف ','')]||[];
  return {body:ps.map(p=>{const L=p.getTotalLength();return Array.from({length:41},(_,i)=>sc(p.getPointAtLength(L*i/40)))}),dots:letter.map(d=>sc({x:d[0],y:d[1]}))}}"""
 def write(pg, cdp, dots_map, scale, dx, dy):
     r = pg.evaluate(JS.replace("LETTERS_", dots_map), [scale, dx, dy])
@@ -33,7 +33,7 @@ with sync_playwright() as p:
         ctx = br.new_context(viewport={"width": w, "height": h}, has_touch=True, is_mobile=True)
         ctx.add_init_script("window.ZAD_SPEED=0.6"); pg = ctx.new_page(); cdp = ctx.new_cdp_session(pg)
         errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
-        pg.goto(url); dots_map = pg.evaluate("DOTS"); pg.fill("#nm", "سالم"); pg.wait_for_timeout(300)
+        pg.goto(url); dots_map = pg.evaluate("DOTS"); check(pg, tag + " age"); pg.screenshot(path=str(out / f"{tag}-0-ages.png")); pg.tap(".ages button[data-a='5']"); pg.wait_for_timeout(300); pg.fill("#nm", "سالم"); pg.wait_for_timeout(300)
         check(pg, tag + " home"); pg.screenshot(path=str(out / f"{tag}-1-home.png"))
         letters = range(28) if tag in ("phone", "ipad") else [1, 6, 15, 23]
         for li in letters:
@@ -63,7 +63,31 @@ with sync_playwright() as p:
                 pg.screenshot(path=str(out / f"{tag}-stuck-{li}.png")); bad.append(f"{tag} ح{li}: زر الرجوع لم يستجب للمسة الأولى")
                 pg.tap(".cert .alt" if pg.query_selector(".cert") else ".back"); pg.wait_for_selector(".grid", timeout=8000)
         pg.screenshot(path=str(out / f"{tag}-6-home-done.png"))
+        def tap(sel): pg.wait_for_timeout(500); pg.tap(sel)
+        # أعمار 3 و4: كل الخطوط والأشكال
+        for age, n in (("3", 5), ("4", 6)):
+            tap(".age"); tap(f".ages button[data-a='{age}']"); pg.wait_for_selector(".grid")
+            check(pg, f"{tag} عمر{age}"); pg.screenshot(path=str(out / f"{tag}-A{age}.png"))
+            for li in range(n):
+                tap(f".grid button[data-i='{li}']")
+                for st in range(3):
+                    pg.wait_for_selector(".play:not(.win)"); pg.wait_for_timeout(250); check(pg, f"{tag} ع{age}-{li} م{st+1}")
+                    if st == 0: pg.screenshot(path=str(out / f"{tag}-A{age}-{li}.png"))
+                    write(pg, cdp, dots_map, *((.8, 4, -2) if st == 2 else (1, 0, 0)))
+                    if not pg.query_selector(".play.win"): bad.append(f"{tag} عمر{age} {li} م{st+1}: لم تكتمل: " + pg.inner_text(".msg")); break
+                    pg.wait_for_selector(".play.win", state="detached")
+                tap(".cert .alt" if pg.query_selector(".cert") else ".back"); pg.wait_for_selector(".grid")
+        # 1–2: الرسم الحر
+        tap(".age"); tap(".ages button[data-a='2']"); tap(".go2")
+        for k in range(6):
+            tap(f".dot[data-i='{k}']"); pg.wait_for_timeout(200)
+            b = pg.query_selector(".board").bounding_box()
+            touch(cdp, [(b["x"] + 30 + j * (b["width"] - 60) / 20, b["y"] + 30 + k * (b["height"] - 60) / 6 + (j % 2) * 20) for j in range(21)])
+        check(pg, tag + " رسم"); pg.screenshot(path=str(out / f"{tag}-A2.png"))
+        if len(pg.query_selector_all(".paint")) != 6: bad.append(tag + ": الرسم الحر لم يسجل 6 خطوط")
+        tap(".dot.wipe"); pg.wait_for_timeout(300)
+        if pg.query_selector(".paint"): bad.append(tag + ": امسح لم تمسح الرسم")
         bad += [f"{tag}: {e}" for e in errs]; ctx.close()
     br.close()
-text = "\n".join(bad) or "نجح: %d مقاسات، الحروف الـ28 على الجوال والآيباد" % len(SIZES)
+text = "\n".join(bad) or "نجح: %d مقاسات، الأعمار 1–5" % len(SIZES)
 (out / "report.txt").write_text(text, encoding="utf-8"); print(text); sys.exit(1 if bad else 0)

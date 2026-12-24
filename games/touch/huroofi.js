@@ -1,4 +1,4 @@
-/* «حروفي مع زاد»: سبورة زاد وتتبّع الحروف لعبة واحدة. هذه النسخة: عمر 5 سنوات، الحروف المفردة. */
+/* «حروفي مع زاد»: سبورة زاد وتتبّع الحروف لعبة واحدة. هذه النسخة: أعمار 1–2 (رسم حر)، 3 (خطوط)، 4 (أشكال)، 5 (الحروف المفردة). */
 (function () {
 "use strict";
 var LETTERS = [
@@ -38,13 +38,34 @@ var STAGES = [
   { title:"ابدأ من النقطة الخضراء", dots:false, start:true,  tol:8, need:.80 },
   { title:"الآن اكتب وحدك",         dots:false, start:false, tol:9, need:.70 }
 ];
+/* كل طفل يرى مستويات عمره فقط */
+function item(n, body, say) { return {n:n, body:[body], dots:[], say:say}; }
+var AGES = {
+  "2": {label:"1–2 سنة", free:true},
+  "3": {label:"3 سنوات", pick:"اختر خطًّا:", all:"كل الخطوط", word:"الخط", did:"رسم", ease:3, items:[
+    item("الخط المستقيم", "M84 53 L16 53"), item("الخط النازل", "M50 20 L50 86"), item("الخط المائل", "M80 24 L20 82"),
+    item("الخط المتعرج", "M88 40 L73 66 L58 40 L43 66 L28 40 L13 66"),
+    item("الخط المتموج", "M88 53 C80 30 68 30 60 53 C52 76 40 76 32 53 C26 38 18 38 12 50")]},
+  "4": {label:"4 سنوات", pick:"اختر شكلًا:", all:"كل الأشكال", word:"الشكل", did:"رسم", ease:2, items:[
+    item("الدائرة", "M50 22 C32 22 18 36 18 54 C18 72 32 86 50 86 C68 86 82 72 82 54 C82 36 68 22 50 22", "shcircle"),
+    item("المربع", "M78 26 L22 26 L22 82 L78 82 L78 26", "shsquare"),
+    item("المثلث", "M50 20 L18 80 L82 80 L50 20", "shtriangle"),
+    item("المستطيل", "M86 34 L14 34 L14 74 L86 74 L86 34", "shrect"),
+    item("القلب", "M50 38 C40 18 14 26 18 48 C22 66 40 74 50 86 C60 74 78 66 82 48 C86 26 60 18 50 38", "shheart"),
+    item("النجمة", "M50 18 L59 42 L85 43 L65 60 L72 85 L50 71 L28 85 L35 60 L15 43 L41 42 L50 18", "shstar")]},
+  "5": {label:"5 سنوات", pick:"اختر حرفًا:", all:"كل الحروف", word:"الحرف", did:"كتب", ease:0, items:LETTERS.map(function (l, i) { return {c:l.c, n:"حرف " + l.n, body:l.body, dots:l.dots, say:"lt" + i}; })}
+};
+var COLORS = [["red","#EF4444","pop"],["orange","#F97316","boing"],["yellow","#FACC15","sparkle"],["green","#22C55E","chime"],["blue","#3B82F6","pop"],["purple","#7C3AED","sparkle"]];
 var NS = "http://www.w3.org/2000/svg";
 
 window.DOTS = "({" + LETTERS.map(function (l) { return "\"" + l.n + "\":" + JSON.stringify(l.dots.map(function (d) { return [d.x, d.y]; })); }).join(",") + "})";
 
 window.ZadHuroofi = function (root, A) {
-  var name = "", stage = 0, stars = 0, timers = [], raf = 0;
-  try { name = localStorage.getItem("zad_child_name") || ""; } catch (e) {}
+  var age = "", name = "", stage = 0, stars = 0, timers = [], raf = 0;
+  try { name = localStorage.getItem("zad_child_name") || ""; age = localStorage.getItem("zad_child_age") || ""; } catch (e) {}
+  if (!AGES[age]) age = "";
+  var G;
+  function key(i) { return age === "5" ? i : age + "-" + i; }
   var player = new Audio();
   function say(k) { if (!A[k]) return; try { player.src = A[k]; var p = player.play(); p && p.catch(function () {}); } catch (e) {} }
   function later(f, ms) { timers.push(setTimeout(f, ms * (window.ZAD_SPEED || 1))); }
@@ -64,28 +85,61 @@ window.ZadHuroofi = function (root, A) {
 
   var got = {};
   try { got = JSON.parse(localStorage.getItem("zad_huroofi_done") || "{}") || {}; } catch (e) {}
+  function pickAge() {
+    var s = show('<section class="scr home center"><img class="owl" src="' + A.welcome + '" alt="بومة زاد"><h1>حروفي مع زاد</h1><p>كم عمر طفلك؟</p><div class="ages">' +
+      ["2","3","4","5"].map(function (k) { return '<button data-a="' + k + '">' + AGES[k].label + '</button>'; }).join("") + '</div></section>');
+    s.querySelectorAll(".ages button").forEach(function (b) { b.onclick = function () { age = b.dataset.a; try { localStorage.setItem("zad_child_age", age); } catch (e) {} home(); }; });
+  }
+  function icon(l) { return l.c || '<svg viewBox="6 12 88 82"><path d="' + l.body[0] + '"/></svg>'; }
   function home() {
-    var s = show('<section class="scr home"><div class="top-row"><img class="owl" src="' + A.welcome + '" alt="بومة زاد"><div><h1>حروفي مع زاد</h1><p class="age">عمر 5 سنوات</p></div></div>' +
-      '<input id="nm" maxlength="20" placeholder="اسم الطفل" autocomplete="off" aria-label="اسم الطفل"><p class="hint">الاسم يبقى على هذا الجهاز فقط. اختر حرفًا:</p><div class="grid">' +
-      LETTERS.map(function (l, i) { return '<button data-i="' + i + '" class="' + (got[i] ? "done" : "") + '" aria-label="حرف ' + l.n + '">' + l.c + '</button>'; }).join("") + '</div></section>');
+    if (!age) return pickAge();
+    G = AGES[age];
+    var s = show('<section class="scr home' + (G.free ? " center" : "") + '"><div class="top-row"><img class="owl" src="' + A.welcome + '" alt="بومة زاد"><div><h1>حروفي مع زاد</h1><button class="age">' + G.label + ' ✎</button></div></div>' +
+      (G.free ? '<button class="big go2">ابدأ الرسم</button>' :
+      '<input id="nm" maxlength="20" placeholder="اسم الطفل" autocomplete="off" aria-label="اسم الطفل"><p class="hint">الاسم يبقى على هذا الجهاز فقط. ' + G.pick + '</p><div class="grid g' + age + '">' +
+      G.items.map(function (l, i) { return '<button data-i="' + i + '" class="' + (got[key(i)] ? "done" : "") + '" aria-label="' + l.n + '">' + icon(l) + '</button>'; }).join("") + '</div>') + '</section>');
+    s.querySelector(".age").onclick = pickAge;
+    if (G.free) { s.querySelector(".go2").onclick = free; return; }
     var inp = s.querySelector("#nm"); inp.value = name;
     inp.oninput = function () { name = inp.value.trim(); try { localStorage.setItem("zad_child_name", name); } catch (e) {} };
     s.querySelectorAll(".grid button").forEach(function (b) { b.onclick = function () { open(+b.dataset.i); }; });
   }
-  function open(i) { idx = i; LETTER = LETTERS[i]; stage = 0; stars = 0; board(); }
+  function open(i) { idx = i; LETTER = G.items[i]; stage = 0; stars = 0; board(); }
+
+  /* 1–2 سنة: رسم حر بالإصبع مع ألوان وأصوات */
+  function free() {
+    var color = COLORS[0];
+    var s = show('<section class="scr play free"><header><button class="ic back" aria-label="رجوع">➜</button><div class="who"><b>ارسم كما تحب</b></div><img class="buddy" src="' + A.face + '" alt="بومة زاد"></header>' +
+      '<div class="board"><svg aria-label="سبورة الرسم"></svg></div><nav class="colors">' +
+      COLORS.map(function (c, i) { return '<button data-i="' + i + '" class="dot' + (i ? "" : " on") + '" style="background:' + c[1] + '" aria-label="لون"></button>'; }).join("") +
+      '<button class="dot wipe" aria-label="امسح">🧽</button></nav></section>');
+    var svg = s.querySelector("svg"), live = {};
+    function xy(e) { var r = svg.getBoundingClientRect(); return (e.clientX - r.left).toFixed(0) + " " + (e.clientY - r.top).toFixed(0); }
+    svg.addEventListener("pointerdown", function (e) {
+      e.preventDefault(); try { svg.setPointerCapture(e.pointerId); } catch (x) {}
+      var p = document.createElementNS(NS, "path"); p.setAttribute("class", "paint"); p.style.stroke = color[1]; p.setAttribute("d", "M" + xy(e) + " l.1 0"); svg.appendChild(p); live[e.pointerId] = p; say(color[2]);
+    });
+    svg.addEventListener("pointermove", function (e) { var p = live[e.pointerId]; if (p) p.setAttribute("d", p.getAttribute("d") + " L" + xy(e)); });
+    function up(e) { delete live[e.pointerId]; }
+    svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", up);
+    s.querySelectorAll(".dot[data-i]").forEach(function (b) { b.onclick = function () { color = COLORS[+b.dataset.i]; s.querySelectorAll(".dot").forEach(function (d) { d.classList.remove("on"); }); b.classList.add("on"); say("col" + color[0]); }; });
+    s.querySelector(".wipe").onclick = function () { svg.innerHTML = ""; live = {}; say("boing"); };
+    s.querySelector(".back").onclick = home;
+  }
 
   function board() {
-    var S = STAGES[stage];
+    var S = Object.assign({}, STAGES[stage]); S.tol += G.ease; if (stage === 2 && G.ease) S.title = "الآن ارسم وحدك"; if (stage === 0 && G.ease) S.title = "ارسم على النقاط";
     var s = show('<section class="scr play"><header><button class="ic back" aria-label="رجوع">➜</button>' +
-      '<div class="who"><b>حرف ' + LETTER.n + '</b><div class="stars">' + starRow() + '</div></div><img class="buddy" src="' + A.face + '" alt="بومة زاد"></header>' +
+      '<div class="who"><b>' + LETTER.n + '</b><div class="stars">' + starRow() + '</div></div><img class="buddy" src="' + A.face + '" alt="بومة زاد"></header>' +
       '<p class="msg">' + S.title + '</p>' +
-      '<div class="board"><svg viewBox="4 10 92 87" role="img" aria-label="سبورة حرف ' + LETTER.n + '"></svg></div>' +
-      '<nav><button class="tool wipe"><i>🧽</i>امسح</button><button class="tool again"><i>🔁</i>أعد</button><button class="tool hear"><i>🔊</i>استمع</button></nav></section>');
+      '<div class="board"><svg viewBox="4 10 92 87" role="img" aria-label="سبورة ' + LETTER.n + '"></svg></div>' +
+      '<nav><button class="tool wipe"><i>🧽</i>امسح</button><button class="tool again"><i>🔁</i>أعد</button>' + (LETTER.say ? '<button class="tool hear"><i>🔊</i>استمع</button>' : "") + '</nav></section>');
     var svg = s.querySelector("svg"), msg = s.querySelector(".msg"), buddy = s.querySelector(".buddy");
     function mk(tag, attr, parent) { var e = document.createElementNS(NS, tag); for (var k in attr) e.setAttribute(k, attr[k]); (parent || svg).appendChild(e); return e; }
-    /* سطرا الدفتر */
-    mk("line", {x1:-100, x2:200, y1:40, y2:40, "class":"top"});
-    mk("line", {x1:-100, x2:200, y1:66, y2:66, "class":"base"});
+    if (age === "5") { /* سطرا الدفتر */
+      mk("line", {x1:-100, x2:200, y1:40, y2:40, "class":"top"});
+      mk("line", {x1:-100, x2:200, y1:66, y2:66, "class":"base"});
+    }
     var paths = LETTER.body.map(function (def) {
       var m = mk("path", {d:def, "class":"model"}), len = m.getTotalLength(), l = [];
       for (var i = 0, n = Math.ceil(len / 2); i <= n; i++) l.push(m.getPointAtLength(len * i / n));
@@ -160,14 +214,14 @@ window.ZadHuroofi = function (root, A) {
     }
     function result() {
       var r = judge();
-      if (r === "more" || r === "small") { msg.textContent = "جميل! أكمل الحرف"; return; }
+      if (r === "more" || r === "small") { msg.textContent = "جميل! أكمل " + G.word; return; }
       if (r === "dot") { msg.textContent = LETTER.dots.length > 1 ? "رائع! أكمل نقاط الحرف" : "رائع! بقيت نقطة الحرف"; return; }
       if (r === "extra") { msg.textContent = "محاولة جميلة! امسح وجرّب مرة أخرى"; return; }
       done = true; stars++; s.querySelector(".stars").innerHTML = starRow();
       var first = strokes[0][0], wrongEnd = S.start && dist(first, paths[0].pts[paths[0].pts.length-1]) < dist(first, pts[0]) && dist(paths[0].pts[0], paths[0].pts[paths[0].pts.length-1]) > 12;
       msg.textContent = wrongEnd ? "أحسنت! المرة القادمة ابدأ من النقطة الخضراء" : "أحسنت! نجمة لك";
       s.classList.add("win"); buddy.src = A.success; confetti(s); say("good");
-      later(function () { if (++stage < STAGES.length) board(); else { got[idx] = 1; try { localStorage.setItem("zad_huroofi_done", JSON.stringify(got)); } catch (e) {} cert(); } }, 2400);
+      later(function () { if (++stage < STAGES.length) board(); else { got[key(idx)] = 1; try { localStorage.setItem("zad_huroofi_done", JSON.stringify(got)); } catch (e) {} cert(); } }, 2400);
     }
     function add(p) {
       var l = cur[cur.length-1];
@@ -186,18 +240,18 @@ window.ZadHuroofi = function (root, A) {
     function wipe() { if (done) return; noDemo(); strokes = []; cur = null; pid = null; inkg.innerHTML = ""; msg.textContent = S.title; }
     s.querySelector(".wipe").onclick = wipe;
     s.querySelector(".again").onclick = function () { if (done) return; if (stage) { stage = 0; stars = 0; board(); } else { wipe(); demo(); } };
-    s.querySelector(".hear").onclick = function () { say("lt" + idx); };
+    if (LETTER.say) s.querySelector(".hear").onclick = function () { say(LETTER.say); };
     s.querySelector(".back").onclick = home;
     hand.style.display = "none";
     if (S.dots) later(demo, 500);
-    later(function () { say("lt" + idx); }, 300);
+    later(function () { say(LETTER.say); }, 300);
   }
 
   function cert() {
-    var s = show('<section class="scr cert"><div class="paper"><img src="' + A.success + '" alt="بومة زاد"><small>منصة زاد التعليمية</small><h1>شهادة حروفي مع زاد</h1><p>تُمنح إلى</p><h2></h2><p>لأنه كتب حرف ' + LETTER.n + ' بإصبعه وحده</p><div class="stars"><span class="on">★★★</span></div><time></time></div><p class="hint">الشهادة والاسم يبقيان على هذا الجهاز. صوّر الشاشة للاحتفاظ بها.</p><div class="two"><button class="big next">الحرف التالي</button><button class="big alt">كل الحروف</button></div></section>');
+    var s = show('<section class="scr cert"><div class="paper"><img src="' + A.success + '" alt="بومة زاد"><small>منصة زاد التعليمية</small><h1>شهادة حروفي مع زاد</h1><p>تُمنح إلى</p><h2></h2><p>لأنه ' + G.did + ' ' + LETTER.n + ' بإصبعه وحده</p><div class="stars"><span class="on">★★★</span></div><time></time></div><p class="hint">الشهادة والاسم يبقيان على هذا الجهاز. صوّر الشاشة للاحتفاظ بها.</p><div class="two"><button class="big next">التالي</button><button class="big alt">' + G.all + '</button></div></section>');
     s.querySelector("h2").textContent = name || "بطل زاد";
     try { s.querySelector("time").textContent = new Date().toLocaleDateString("ar-OM-u-nu-latn"); } catch (e) {}
-    confetti(s); s.querySelector(".next").onclick = function () { open((idx + 1) % LETTERS.length); }; s.querySelector(".alt").onclick = home;
+    confetti(s); s.querySelector(".next").onclick = function () { open((idx + 1) % G.items.length); }; s.querySelector(".alt").onclick = home;
   }
   home();
 };
