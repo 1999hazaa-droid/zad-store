@@ -217,11 +217,11 @@ function clock(s, row) {
   var h = row[1] === 12 ? 6 : 12, m = 0;
   s.ask("اضبط الساعة على <b>" + row[0] + "</b>");
   var nums = "", ticks = "";
-  for (var k = 1; k <= 12; k++) { var a = k * Math.PI / 6; nums += '<text x="' + (60 + 45 * Math.sin(a)).toFixed(1) + '" y="' + (63.6 - 45 * Math.cos(a)).toFixed(1) + '">' + k + "</text>"; }
+  for (var k = 1; k <= 12; k++) { var a = k * Math.PI / 6; nums += '<text x="' + (60 + 47 * Math.sin(a)).toFixed(1) + '" y="' + (63.6 - 47 * Math.cos(a)).toFixed(1) + '">' + k + "</text>"; }
   for (var j = 0; j < 60; j += 5) ticks += '<line x1="60" y1="5" x2="60" y2="8" transform="rotate(' + j * 6 + ' 60 60)"/>';
   s.board.innerHTML = '<svg class="zt-clock" viewBox="0 0 120 120" role="img" aria-label="ساعة بعقارب تُسحب"><circle class="face" cx="60" cy="60" r="57"/><g class="ticks">' + ticks + '</g><g class="nums">' + nums + "</g>" +
-    '<g class="mh" tabindex="0" role="slider" aria-label="عقرب الدقائق"><line x1="60" y1="60" x2="60" y2="24"/><circle cx="60" cy="24" r="7"/></g>' +
-    '<g class="hh" tabindex="0" role="slider" aria-label="عقرب الساعات"><line x1="60" y1="60" x2="60" y2="37"/><circle cx="60" cy="37" r="7.5"/></g><circle class="pin" cx="60" cy="60" r="4"/></svg>';
+    '<g class="mh" tabindex="0" role="slider" aria-label="عقرب الدقائق"><line x1="60" y1="60" x2="60" y2="27"/><circle cx="60" cy="27" r="7"/></g>' +
+    '<g class="hh" tabindex="0" role="slider" aria-label="عقرب الساعات"><line x1="60" y1="60" x2="60" y2="40"/><circle cx="60" cy="40" r="7"/></g><circle class="pin" cx="60" cy="60" r="4"/></svg>';
   var svg = s.board.querySelector("svg"), mh = svg.querySelector(".mh"), hh = svg.querySelector(".hh");
   function draw() {
     mh.setAttribute("transform", "rotate(" + m * 6 + " 60 60)");
@@ -246,7 +246,7 @@ function clock(s, row) {
     e.preventDefault(); try { svg.setPointerCapture(e.pointerId); } catch (x) {}
     var p = at(e), dm = gap(p.deg, m * 6), dh = gap(p.deg, (h % 12 + m / 60) * 30);
     /* العقربان فوق بعض: القريب من المركز للساعات، والبعيد للدقائق */
-    held = Math.abs(dm - dh) < 20 ? (p.r > 31 ? "m" : "h") : dm < dh ? "m" : "h";
+    held = Math.abs(dm - dh) < 20 ? (p.r > 27 ? "m" : "h") : dm < dh ? "m" : "h";
     move(p);
   });
   svg.addEventListener("pointermove", function (e) { if (held && !s.done()) move(at(e)); });

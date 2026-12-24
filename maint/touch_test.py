@@ -50,9 +50,9 @@ def answer(pg, game, row, wrong):
         h, m = row[1], row[2]
         if wrong: h = h % 12 + 1
         now = pg.evaluate("() => [+document.querySelector('.zt-clock .hh').getAttribute('aria-valuenow'), +document.querySelector('.zt-clock .mh').getAttribute('aria-valuenow')]")
-        drag(pg, clock_point(pg, now[1] * 6, 36), clock_point(pg, m * 6, 40))
+        drag(pg, clock_point(pg, now[1] * 6, 33), clock_point(pg, m * 6, 40))
         cur = pg.evaluate("() => document.querySelector('.zt-clock .hh').getAttribute('transform')")
-        drag(pg, clock_point(pg, float(cur.split('(')[1].split()[0]), 23), clock_point(pg, (h % 12 + m / 60) * 30, 23))
+        drag(pg, clock_point(pg, float(cur.split('(')[1].split()[0]), 20), clock_point(pg, (h % 12 + m / 60) * 30, 20))
         pg.locator(".zt-ctl .zt-btn").click()
     elif game == "k6_g3money":
         while pg.locator(".zt-in .zt-money").count(): pg.locator(".zt-in .zt-money").first.click()
