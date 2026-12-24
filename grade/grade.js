@@ -17,7 +17,9 @@ function cardH(it, btn) {
 }
 function render(items) {
   const out = []; const stats = [];
-  GROUPS.forEach((G) => {
+  /* js/zsections.js: المجموعات المخفيّة مؤقتًا */
+  const ON = window.ZOFF && window.ZOFF.on ? GROUPS.filter((G) => G.id !== "files" && G.id !== "lib").map((G) => (G.id === "quiz" ? Object.assign(G, { t: "الأنشطة التفاعلية", s: "أنشطة تفاعلية موجودة فعلًا" }) : G)) : GROUPS;
+  ON.forEach((G) => {
     const l = items.filter(G.test); G.l = l; stats.push(l.length);
     out.push(`<section class="gsec" id="${G.id}" aria-labelledby="h-${G.id}"><h2 id="h-${G.id}"><i></i>${esc(G.t)} <small style="font-weight:400;color:#6b5b95">(${l.length})</small></h2><p class="gs">${esc(G.s)}</p>` +
       (l.length ? `<div class="glist" data-grp="${G.id}">${l.slice(0, PER).map((i) => cardH(i, G.btn)).join("")}</div>` + (l.length > PER ? `<button type="button" class="gmore" data-more="${G.id}">عرض المزيد (${l.length - PER})</button>` : "") : `<p class="gnone">لا يوجد محتوى مصنَّف لهذا الصف في هذا القسم حاليًا.</p>`) +
@@ -28,7 +30,7 @@ function render(items) {
   const lab = Object.fromEntries(((Z.X.tax && Z.X.tax.terms) || []).map((t) => [t.k, t.label]));
   const sk = Object.keys(subs).sort((a, b) => subs[b] - subs[a]);
   $("#gsubj").innerHTML = sk.length ? sk.map((k) => `<a href="../../find/?lv=${g}&tx=${encodeURIComponent(k)}">${esc(lab[k] || k)} <small>${subs[k]}</small></a>`).join("") : '<p class="gnone">لم تُصنَّف مواد لهذا الصف بعد.</p>';
-  $("#gstats").innerHTML = `<span>${items.length} عنصرًا مرتبطًا</span>` + GROUPS.map((G, i) => (stats[i] ? `<span>${esc(G.t)}: ${stats[i]}</span>` : "")).join("");
+  $("#gstats").innerHTML = `<span>${items.length} عنصرًا مرتبطًا</span>` + ON.map((G, i) => (stats[i] ? `<span>${esc(G.t)}: ${stats[i]}</span>` : "")).join("");
   D.addEventListener("click", (e) => { const b = e.target.closest("[data-more]"); if (!b) return; const G = GROUPS.find((x) => x.id === b.dataset.more), box = $(`[data-grp="${G.id}"]`), n = box.children.length; box.insertAdjacentHTML("beforeend", G.l.slice(n, n + STEP).map((i) => cardH(i, G.btn)).join("")); const left = G.l.length - box.children.length; if (left > 0) b.textContent = `عرض المزيد (${left})`; else b.remove(); });
 }
 if (!Z) { $("#gbody").innerHTML = '<p class="gnone">تعذّر تحميل المحتوى. أعد المحاولة.</p>'; return; }

@@ -100,7 +100,7 @@ function touchLib(slug) { return loadCfg().then(() => put("lib:" + slug)); }
 /* ---------- العرض ---------- */
 const fdate = (t) => { const d = new Date(t), n = new Date(), day = (x) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime(), df = Math.round((day(n) - day(d)) / 864e5); if (df <= 0) return "اليوم"; if (df === 1) return "أمس"; try { return d.toLocaleDateString("ar-OM", { day: "numeric", month: "long" }); } catch (e) { return ""; } };
 let ZP = null;
-function needZ() { if (W.ZFIND) return W.ZFIND.load().then(() => W.ZFIND).catch(() => W.ZFIND); if (ZP) return ZP; ZP = new Promise((res) => { const s = document.createElement("script"); s.src = ROOT + "find/zfind.js?v=2"; s.onload = () => W.ZFIND.load().then(() => res(W.ZFIND)).catch(() => res(W.ZFIND)); s.onerror = () => res(null); document.head.appendChild(s); }); return ZP; }
+function needZ() { if (W.ZFIND) return W.ZFIND.load().then(() => W.ZFIND).catch(() => W.ZFIND); if (ZP) return ZP; ZP = new Promise((res) => { const s = document.createElement("script"); s.src = ROOT + "find/zfind.js?v=14"; s.onload = () => W.ZFIND.load().then(() => res(W.ZFIND)).catch(() => res(W.ZFIND)); s.onerror = () => res(null); document.head.appendChild(s); }); return ZP; }
 /** يطابق السجل مع المحتوى المنشور الحالي؛ غير المتاح يُعلَّم "gone" إلا إن فشل تحميل قسمه */
 function resolve(Z, rows) {
   const X = Z.X, by = new Map(X.all.map((i) => [i.key, i]));
