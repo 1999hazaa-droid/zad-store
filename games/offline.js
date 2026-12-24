@@ -180,9 +180,9 @@
       ${confirmDel ? `<div class="zo-confirm">سنحذف ملفات الألعاب (${mb2(size)}) من هذا الجهاز. نجومك وتقدّمك لن تُحذف.<div class="zo-btns"><button class="zo-b d" data-a="del2">نعم، احذفها</button><button class="zo-b g" data-a="no">لا، ابقِها</button></div></div>` : `<div class="zo-btns">${main}${del}</div>`}
       <p class="v2-st sm">• الملفات مشتركة بين كل الأعمار، فتُنزَّل وتُحذف معاً.<br>• النجوم والتقدّم محفوظة حتى بعد الحذف.<br>• أضف الموقع إلى الشاشة الرئيسية لتجربة أفضل.<br>• التحديثات لا تُنزَّل إلا بموافقتك.</p></section>`;
     const owl = document.getElementById("zas-btn") ? `<button class="v2-owl" data-a="owl" aria-label="مساعد بومة زاد"><img src="../images/zad/1f989.webp" alt="" width="30" height="30"></button>` : "";
-    const mark = ready ? `<i class="v2-ok" role="img" aria-label="جاهزة بدون إنترنت">✓</i>` : `<i class="v2-ok no" role="img" aria-label="تحتاج تنزيل">↓</i>`;
+    const mark = ready ? `<i class="v2-ok" role="img" aria-label="جاهزة بدون إنترنت"></i>` : `<i class="v2-ok no" role="img" aria-label="تحتاج تنزيل"></i>`;
     d.innerHTML = `<div class="zo-in"><header class="v2-top"><button class="v2-btn" data-a="back">‹ رجوع</button><h1>ألعابي المحمّلة</h1>${owl}<button class="v2-btn" data-a="par">للوالدين</button></header>${strip}
-      <div class="v2-grid">${SECTIONS.map(([id, , n, c], i) => `<button class="v2-card" data-p="${id}" style="--c:${COLS[i % COLS.length]}">${mark}<img src="../images/zad/h/${PIC[id]}.webp" alt="" width="52" height="52"><b>${n}</b><small>${games(c)}</small></button>`).join("")}</div></div>${sheetHtml}`;
+      <div class="v2-grid">${SECTIONS.map(([id, , n, c], i) => `<button class="v2-card" data-p="${id}" style="--c:${COLS[i % COLS.length]}">${mark}<img src="../images/zad/h/${PIC[id]}.webp" alt="" width="80" height="52"><b>${n}</b><small>${games(c)}</small></button>`).join("")}</div></div>${sheetHtml}`;
     const act = {
       back: closePanel, par: () => { sheet = true; panelFill(); }, shut: () => { sheet = confirmDel = false; panelFill(); },
       owl: () => { const b = document.getElementById("zas-btn"); b && b.click(); },
