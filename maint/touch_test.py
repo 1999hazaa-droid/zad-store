@@ -22,7 +22,9 @@ JS = """([scale,dx,dy])=>{const s=document.querySelector('.board svg'),m=s.getSc
  return {body:ps.map(p=>{const L=p.getTotalLength();return Array.from({length:41},(_,i)=>sc(p.getPointAtLength(L*i/40)))}),dots:letter.map(d=>sc({x:d[0],y:d[1]}))}}"""
 def write(pg, cdp, dots_map, scale, dx, dy):
     r = pg.evaluate(JS.replace("LETTERS_", dots_map), [scale, dx, dy])
-    for pts in r["body"]: touch(cdp, pts)
+    pg.evaluate("window.__ev=[];['pointerdown','pointerup','pointercancel','touchstart','touchend'].forEach(t=>addEventListener(t,e=>{const p=e.touches?e.changedTouches[0]:e;__ev.push(t+':'+(e.target.className.baseVal??e.target.className)+'@'+(p.clientX|0)+','+(p.clientY|0))},true))")
+    for pts in r["body"]:
+        pg.wait_for_timeout(300); touch(cdp, pts)
     early = bool(r["dots"]) and pg.query_selector(".play.win") is not None
     for d in r["dots"]: touch(cdp, [d])
     return early
@@ -49,7 +51,7 @@ with sync_playwright() as p:
                 args = (.8, 6, -3) if st == 2 else (1, 0, 0)
                 if write(pg, cdp, dots_map, *args): bad.append(f"{tag} ح{li}: نجح قبل وضع النقاط")
                 if pg.query_selector(".board").bounding_box() != box0: bad.append(tag + ": السبورة تحركت")
-                if not pg.query_selector(".play.win"): bad.append(f"{tag} ح{li} م{st+1}: لم تكتمل: " + pg.inner_text(".msg") + " حبر=" + str(pg.evaluate("[...document.querySelectorAll('.ink')].map(e=>{const b=e.getBBox();return [b.x|0,b.y|0,b.width|0,b.height|0]})"))); pg.screenshot(path=str(out / f"{tag}-fail.png")); break
+                if not pg.query_selector(".play.win"): bad.append(f"{tag} ح{li} م{st+1}: لم تكتمل: " + pg.inner_text(".msg") + " حبر=" + str(pg.evaluate("[...document.querySelectorAll('.ink')].map(e=>{const b=e.getBBox();return [b.x|0,b.y|0,b.width|0,b.height|0]})"))); bad.append(str(pg.evaluate("__ev"))[-600:]); pg.screenshot(path=str(out / f"{tag}-fail.png")); break
                 pg.wait_for_selector(".play.win", state="detached")
             if pg.query_selector(".cert"):
                 check(pg, tag + " cert")
