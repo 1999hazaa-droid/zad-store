@@ -1,0 +1,5 @@
+phone: نجح
+phone-small: نجح
+phone-land: نجح
+ipad: نجح
+ipad-land: نجح
