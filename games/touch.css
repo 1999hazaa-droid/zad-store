@@ -1,0 +1,88 @@
+/* ألعاب اللمس والسحب (touch.js): كل شيء ظاهر دون تمرير. الارتفاع يضبطه touch.js على ما بقي من الشاشة. */
+.zt{box-sizing:border-box;display:flex;flex-direction:column;gap:6px;width:100%;max-width:820px;margin:0 auto;color:#2b1b5e;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;text-align:center}
+.zt p{margin:0}
+.zt button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.zt-head{position:relative;flex:none}
+.zt-how{font-size:clamp(13px,3.6vw,17px);font-weight:700;color:#5b3fb0;padding:0 34px}
+.zt-say{position:absolute;top:0;left:0;width:34px;height:34px;border:0;border-radius:50%;background:#ede9fe}
+.zt-say[hidden]{display:none}
+.zt-q{font-size:clamp(17px,4.6vw,24px);font-weight:800;margin-top:4px!important;line-height:1.5}
+.zt-board{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;container-type:size;width:100%}
+.zt-fb{flex:none;min-height:2.9em;font-size:clamp(13px,3.6vw,17px);font-weight:700;line-height:1.45;border-radius:12px;padding:2px 8px}
+.zt-fb:empty{background:none}
+.zt-fb.ok{background:#dcfce7;color:#14532d}
+.zt-fb.no{background:#fef3c7;color:#7c2d12}
+.zt-why{display:block;font-weight:600}
+.zt-ctl{flex:none;display:flex;justify-content:center;gap:8px;min-height:46px}
+.zt .zt-btn{min-width:180px;min-height:46px;border:0;border-radius:16px;background:linear-gradient(135deg,#7c3aed,#5b21b6);color:#fff;font-size:19px;font-weight:800}
+.zfr{display:inline-flex;flex-direction:column;vertical-align:middle;line-height:1.05;font-size:.9em;margin:0 2px}
+.zfr b:first-child{border-bottom:2px solid currentColor;padding:0 3px}
+.zt-lift{opacity:.4}
+.zt-ghost{position:fixed!important;z-index:9999;pointer-events:none;transform:translate(-50%,-50%) scale(1.12);margin:0!important;opacity:.95}
+.zt-ghost svg{position:absolute;width:150px;height:150px;left:-105px;top:-40px;overflow:visible}
+
+/* الحروف */
+.zt-pic{display:flex;justify-content:center;align-items:center;gap:4px;height:38cqh;flex:none}
+.zt-pic img{height:100%;max-width:60cqw;object-fit:contain}
+.zt-pic.many img{max-width:28cqw}
+.zt-emo{font-size:min(30cqh,40cqw);line-height:1.1}
+.zt-slots,.zt-tiles{display:flex;justify-content:center;gap:6px;width:100%}
+.zt .zt-slot,.zt .zt-tile,button.zt-tile.zt-ghost{width:min(13.5cqw,22cqh,76px);height:min(15cqw,22cqh,76px);min-height:34px;border-radius:14px;font-size:min(8cqw,12cqh,40px);font-weight:800;color:#2b1b5e;padding:0;line-height:1}
+.zt .zt-slot{border:3px dashed #a78bfa;background:#f5f3ff}
+.zt .zt-tile,button.zt-tile.zt-ghost{border:0;background:#fde68a;box-shadow:0 4px 0 #d97706}
+button.zt-tile.zt-ghost{font-size:34px;font-family:inherit}
+.zt .zt-tile.used{visibility:hidden}
+
+/* الساعة */
+.zt-clock{width:min(96cqw,98cqh,460px);height:min(96cqw,98cqh,460px);overflow:visible}
+.zt-clock .face{fill:#fff;stroke:#5b2fc9;stroke-width:4}
+.zt-clock .ticks line{stroke:#a78bfa;stroke-width:1.4}
+.zt-clock .nums text{font-size:10px;font-weight:800;text-anchor:middle;fill:#2b1b5e;pointer-events:none}
+.zt-clock .mh line{stroke:#f59e0b;stroke-width:3.5;stroke-linecap:round}
+.zt-clock .mh circle{fill:#f59e0b;stroke:#fff;stroke-width:2}
+.zt-clock .hh line{stroke:#5b21b6;stroke-width:6;stroke-linecap:round}
+.zt-clock .hh circle{fill:#5b21b6;stroke:#fff;stroke-width:2}
+.zt-clock .pin{fill:#2b1b5e}
+
+/* المتجر */
+.zt-wallet{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;flex:none}
+.zt .zt-money,button.zt-money.zt-ghost{display:flex;flex-direction:column;align-items:center;justify-content:center;width:min(19cqw,21cqh,72px);height:min(19cqw,21cqh,72px);min-width:40px;min-height:40px;border-radius:50%;border:3px solid #b45309;background:#fcd34d;color:#451a03;padding:0;line-height:1}
+.zt .zt-money b,.zt-money.zt-ghost b{font-size:min(6cqw,8cqh,22px)}
+.zt .zt-money small,.zt-money.zt-ghost small{font-size:min(3cqw,4cqh,12px);font-weight:700}
+.zt-money.m5,.zt-money.m10{background:#fdba74!important}
+.zt-money.m25,.zt-money.m50{background:#e5e7eb!important;border-color:#6b7280!important}
+.zt .zt-money.m100,.zt .zt-money.m500,.zt .zt-money.m1000,button.zt-money.m100.zt-ghost,button.zt-money.m500.zt-ghost,button.zt-money.m1000.zt-ghost{border-radius:10px;width:min(23cqw,28cqh,100px)}
+.zt-money.m100{background:#bbf7d0!important;border-color:#15803d!important}
+.zt-money.m500{background:#bfdbfe!important;border-color:#1d4ed8!important}
+.zt-money.m1000{background:#fbcfe8!important;border-color:#be185d!important}
+button.zt-money.zt-ghost b{font-size:20px}
+.zt-drop{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;border:3px dashed #7c3aed;border-radius:18px;background:#f5f3ff;padding:4px;box-sizing:border-box;overflow:hidden}
+.zt-in{flex:1;min-height:0;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:4px}
+.zt .zt-in .zt-money{width:min(12.5cqw,15cqh,56px);height:min(12.5cqw,15cqh,56px);min-width:34px;min-height:34px}
+.zt .zt-in .zt-money.m100,.zt .zt-in .zt-money.m500,.zt .zt-in .zt-money.m1000{width:min(16cqw,20cqh,74px)}
+.zt-sum{flex:none;font-weight:800;font-size:clamp(13px,3.6vw,17px)}
+
+/* البيتزا */
+.zt-k6_g3money .zt-board{justify-content:flex-start}
+.zt-frac4 .zt-board{flex-direction:row;gap:2cqw}
+.zt-pz{display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:800;font-size:clamp(12px,3.4vw,16px)}
+.zt .zt-pie{width:min(47cqw,82cqh,360px);height:min(47cqw,82cqh,360px);padding:0;border:0;background:none;border-radius:50%}
+.zt-pie svg{width:100%;height:100%;display:block}
+.zt-pie .pan{fill:#ede9fe;stroke:#7c3aed;stroke-width:1.5}
+.sl path{stroke:#fff;stroke-width:.9}
+.sl .crust{fill:#d97706}
+.sl .cheese{fill:#fcd34d;stroke:none}
+.sl .dot{fill:#dc2626}
+.sl.off path{fill:none;stroke:#a78bfa;stroke-dasharray:2 2}
+.sl.off .cheese,.sl.off .dot{display:none}
+
+/* الأفقي قليل الارتفاع: اللوحة بجانب السؤال والأزرار */
+@media (max-height:500px) and (orientation:landscape){
+  .zt{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;column-gap:10px;row-gap:4px;max-width:100%}
+  .zt-board{grid-column:1;grid-row:1/-1}
+  .zt-head{grid-column:2;grid-row:1}
+  .zt-fb{grid-column:2;grid-row:2;align-self:center;overflow:auto;max-height:100%}
+  .zt-ctl{grid-column:2;grid-row:3}
+  .zt-how{font-size:12px}
+  .zt-q{font-size:16px}
+}
