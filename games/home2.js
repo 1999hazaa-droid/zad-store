@@ -5,8 +5,8 @@
 var LIVE = true, on = LIVE;
 try { var q = new URLSearchParams(location.search).get("zhm"); if (q !== null) sessionStorage.setItem("zhm", q); var v = sessionStorage.getItem("zhm"); if (v !== null) on = v === "1"; } catch (e) {}
 if (!on) return;
-/* إصلاح الشريط السفلي والرأس: معاينة ?zhf=1 */
-var FIXLIVE = false, FIX = FIXLIVE;
+/* إصلاح الشريط السفلي والرأس: منشور؛ ?zhf=0 يعرض السابق في متصفح واحد */
+var FIXLIVE = true, FIX = FIXLIVE;
 try { var qf = new URLSearchParams(location.search).get("zhf"); if (qf !== null) sessionStorage.setItem("zhf", qf); var vf = sessionStorage.getItem("zhf"); if (vf !== null) FIX = vf === "1"; } catch (e) {}
 var app = document.getElementById("app"), all = false, filt = false;
 var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
