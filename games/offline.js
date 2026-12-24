@@ -164,8 +164,21 @@
   const PIC = { a2: "a2_stack", a3: "a3_shapes", a4: "a4_letters", a5: "a5_think", a6: "a6_math", g1: "g1_arabic", g2: "g1_math", g3: "g1_science", g4: "g1_think" };
   const games = (c) => c === 1 ? "لعبة واحدة" : c === 2 ? "لعبتان" : c + (c > 10 ? " لعبة" : " ألعاب");
   const mb2 = (b) => (b / 1048576).toFixed(b < 1048576 ? 2 : 1) + " ميجابايت";
-  // تأكيد ولي الأمر: نفس بوابة «منطقة ولي الأمر» المستخدمة في الألعاب (رمز أو عملية ضرب)
-  function parentGate(go) { if (typeof window.zpdGate === "function") window.zpdGate(go); else go(); }
+  // تأكيد ولي الأمر قبل الحذف: رمز ولي الأمر إن وُجد، وإلا عملية ضرب (بنفس طريقة «منطقة ولي الأمر»)
+  async function pinHash(p) { try { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("zad-parent|" + p)); return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join(""); } catch { let h = 0; for (const c of "zad-parent|" + p) h = (h * 31 + c.charCodeAt(0)) | 0; return "x" + h; } }
+  function parentGate(go) {
+    let pin = ""; try { pin = localStorage.getItem("zad_ppin") || ""; } catch {}
+    const a = 11 + Math.floor(Math.random() * 9), b = 3 + Math.floor(Math.random() * 7), o = document.createElement("div");
+    o.className = "zpd-gate";
+    o.innerHTML = `<div class="zpd-gb" role="dialog" aria-modal="true" aria-label="تأكيد ولي الأمر"><h2>تأكيد ولي الأمر</h2><p>${pin ? "اكتب رمز ولي الأمر المكوّن من 4 أرقام" : `اكتب ناتج: <b dir="ltr">${a} × ${b}</b>`}</p><input class="zpd-in" id="zpdq" type="password" inputmode="numeric" autocomplete="off" maxlength="4" dir="ltr" aria-label="${pin ? "رمز ولي الأمر" : "الناتج"}"><p class="zpd-err" role="alert"></p><div class="zpd-gr"><button class="zpd-btn" id="zpdok">تأكيد</button><button class="zpd-btn alt" id="zpdx">إلغاء</button></div></div>`;
+    document.body.appendChild(o);
+    const q = $("#zpdq", o);
+    const ok = async () => {
+      const v = q.value.trim().replace(/[٠-٩]/g, (c) => "٠١٢٣٤٥٦٧٨٩".indexOf(c));
+      if (pin ? (await pinHash(v)) === pin : v !== "" && +v === a * b) { o.remove(); go(); } else { $(".zpd-err", o).textContent = pin ? "الرمز غير صحيح" : "الإجابة غير صحيحة"; q.value = ""; q.focus(); }
+    };
+    $("#zpdok", o).onclick = ok; q.onkeydown = (e) => { e.key === "Enter" && ok(); }; $("#zpdx", o).onclick = () => o.remove(); q.focus();
+  }
   function panelFill2(d) {
     const s = summary(), size = S.man ? S.man.total : (conf().size || 0), ready = S.state === "ready", busy = S.state === "busy", part = S.state === "partial";
     const pct = Math.round(S.done / Math.max(1, S.total) * 100), off = S.online ? "" : "disabled", upd = updAvail() && S.online;
