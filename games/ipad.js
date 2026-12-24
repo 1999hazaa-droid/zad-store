@@ -1,7 +1,7 @@
-/* «آيباد بكامل الشاشة»: معاينة فقط خلف games/?zip=1 (و?zip=0 للسابق). لا يغيّر شيئًا للزوار ولا على الهاتف. */
+/* «آيباد بكامل الشاشة»: منشورة بموافقة المالك: games/?zip=0 يعيد السابق في متصفح واحد. لا يغيّر الهاتف. */
 (function () {
   "use strict";
-  var LIVE = false, on = LIVE;
+  var LIVE = true, on = LIVE;
   try {
     var m = location.search.match(/[?&]zip=([01])/);
     if (m) sessionStorage.setItem("zip", m[1]);
@@ -11,7 +11,7 @@
   if (!on) return;
   document.documentElement.classList.add("zip");
   var l = document.createElement("link");
-  l.rel = "stylesheet"; l.href = "ipad.css?v=1";
+  l.rel = "stylesheet"; l.href = "ipad.css?v=2";
   document.head.appendChild(l);
 
   var mq = window.matchMedia("(min-width:700px) and (min-height:600px) and (pointer:coarse)");

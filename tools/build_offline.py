@@ -38,6 +38,7 @@ add("compact.css", "core")
 add("ill.js", "core")
 add("emo.js", "core")
 add("home2.css?v=4", "core")
+add("ipad.css?v=2", "core")
 ZD = os.path.join(G, "..", "images", "zad")
 for f in sorted(os.listdir(ZD)):
     if f.endswith((".svg", ".webp")): add("../images/zad/" + f, "core")

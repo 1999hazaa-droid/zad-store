@@ -1,4 +1,4 @@
-/* آيباد بكامل الشاشة (معاينة: games/?zip=1). كل القواعد مقيدة بشاشات اللمس الكبيرة، فالهاتف لا يتغير. */
+/* آيباد بكامل الشاشة (منشور؛ ?zip=0 للسابق). كل القواعد مقيدة بشاشات اللمس الكبيرة، فالهاتف لا يتغير. */
 @media (min-width:700px) and (min-height:600px) and (pointer:coarse){
   /* إصلاح العمود الضيق: صنف «zst» على <html> كان يأخذ قاعدة شاشة البدء (.zst{max-width:440px}) */
   html.zip.zst{max-width:none;width:auto;margin:0;padding-bottom:0;gap:0}
