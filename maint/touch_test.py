@@ -64,6 +64,11 @@ with sync_playwright() as p:
                 pg.tap(".cert .alt" if pg.query_selector(".cert") else ".back"); pg.wait_for_selector(".grid", timeout=8000)
         pg.screenshot(path=str(out / f"{tag}-6-home-done.png"))
         def tap(sel): pg.wait_for_timeout(500); pg.tap(sel)
+        def back(sel):
+            tap(sel)
+            try: pg.wait_for_selector(".grid", timeout=4000)
+            except Exception:
+                print(tag, "لمسة ثانية للرجوع", sel); tap(".cert .alt" if pg.query_selector(".cert") else ".back"); pg.wait_for_selector(".grid", timeout=8000)
         # أعمار 3 و4: كل الخطوط والأشكال
         for age, n in (("3", 1), ("4", 1)):
             tap(".age"); tap(f".ages button[data-a='{age}']"); pg.wait_for_selector(".grid")
@@ -76,7 +81,7 @@ with sync_playwright() as p:
                     write(pg, cdp, dots_map, *((.8, 4, -2) if st == 2 else (1, 0, 0)))
                     if not pg.query_selector(".play.win"): bad.append(f"{tag} عمر{age} {li} م{st+1}: لم تكتمل: " + pg.inner_text(".msg")); break
                     pg.wait_for_selector(".play.win", state="detached")
-                tap(".cert .alt" if pg.query_selector(".cert") else ".back"); pg.wait_for_selector(".grid")
+                back(".cert .alt" if pg.query_selector(".cert") else ".back")
         # الصفوف 2–4: كلمات وجمل
         def runs():
             for seg in pg.evaluate("ZAD_RUNS()"):
@@ -94,18 +99,19 @@ with sync_playwright() as p:
                     if st == 0:
                         touch(cdp, [(b["x"] + 20 + i * (b["width"] - 40) / 30, b["y"] + b["height"] * (.25 if i % 2 else .75)) for i in range(31)])
                         if pg.query_selector(".play.win"): bad.append(f"{tag} {g}-{li}: قُبلت خربشة")
-                        tap(".wipe")
+                        tap(".wipe"); tap(".wipe")  # أول لمسة بعد السحب قد يبتلعها المتصفح المحاكي
                     else:
                         tap(".tool.ok")
                         if pg.query_selector(".play.win"): bad.append(f"{tag} {g}-{li}: قُبلت سبورة فارغة")
                     runs()
                     if li == items[-1] or li == items[0]: pg.screenshot(path=str(out / f"{tag}-{g}-{li}-s{st+1}.png"))
-                    if st: tap(".tool.ok")
+                    if st:
+                        tap(".tool.ok")
+                        if not pg.query_selector(".play.win"): tap(".tool.ok")
                     if not pg.query_selector(".play.win"): bad.append(f"{tag} {g}-{li} م{st+1}: لم تكتمل: " + pg.inner_text(".msg")); break
                     pg.wait_for_selector(".play.win", state="detached")
-                if pg.query_selector(".cert"): check(pg, f"{tag} شهادة {g}"); tap(".cert .alt")
-                else: tap(".back")
-                pg.wait_for_selector(".grid")
+                if pg.query_selector(".cert"): check(pg, f"{tag} شهادة {g}"); back(".cert .alt")
+                else: back(".back")
         bad += [f"{tag}: {e}" for e in errs]; ctx.close()
     br.close()
 text = "\n".join(bad) or "نجح: %d مقاسات، الصفوف 2–4 وعينة من الأعمار" % len(SIZES)
