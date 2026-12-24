@@ -1,5 +1,5 @@
 """يلعب «حروفي مع زاد» (عمر 5، حرف الباء) بأحداث لمس على مقاسات الجوال والآيباد (محاكاة) ويحفظ الصور."""
-import sys, subprocess, pathlib
+import sys, subprocess, pathlib, math
 from playwright.sync_api import sync_playwright
 out = pathlib.Path("touch-shots"); out.mkdir(exist_ok=True)
 subprocess.run([sys.executable, "maint/touch_build.py", ".", str(out / "huroofi.html")], check=True)
@@ -23,19 +23,26 @@ JS = """([scale,dx,dy])=>{const s=document.querySelector('.board svg'),m=s.getSc
 def write(pg, cdp, dots_map, scale, dx, dy):
     r = pg.evaluate(JS, [scale, dx, dy])
     for pts in r["body"]:
+        pts = [(x + math.sin(i*.9)*2, y + math.cos(i*.7)*2) for i, (x, y) in enumerate(pts)]
         touch(cdp, pts); pg.wait_for_timeout(200)  # الطفل يرفع إصبعه بين الخطين
     early = bool(r["dots"]) and pg.query_selector(".play.win") is not None
     for d in r["dots"]: touch(cdp, [d])
+    pg.wait_for_timeout(1300)
     return early
+if len(sys.argv) == 1:  # كل مقاس في عملية مستقلة بالتوازي
+    procs = {k: subprocess.Popen([sys.executable, __file__, k]) for k in SIZES}
+    codes = {k: q.wait() for k, q in procs.items()}
+    text = "\n".join((out / f"report-{k}.txt").read_text(encoding="utf-8") if (out / f"report-{k}.txt").exists() else f"{k}: توقف الاختبار" for k in SIZES)
+    (out / "report.txt").write_text(text, encoding="utf-8"); print(text); sys.exit(1 if any(codes.values()) else 0)
 with sync_playwright() as p:
     br = p.chromium.launch()
-    for tag, (w, h) in SIZES.items():
+    for tag, (w, h) in [(sys.argv[1], SIZES[sys.argv[1]])]:
         ctx = br.new_context(viewport={"width": w, "height": h}, has_touch=True, is_mobile=True)
         ctx.add_init_script("window.ZAD_SPEED=1"); pg = ctx.new_page(); cdp = ctx.new_cdp_session(pg)
         errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.goto(url); dots_map = "null"; check(pg, tag + " age"); pg.screenshot(path=str(out / f"{tag}-0-ages.png")); pg.tap(".ages button[data-a='5']"); pg.wait_for_timeout(300); pg.fill("#nm", "سالم"); pg.wait_for_timeout(300)
         check(pg, tag + " home"); pg.screenshot(path=str(out / f"{tag}-1-home.png"))
-        letters = [1]
+        letters = range(28) if tag == "phone" else [1, 4, 11, 17]
         for li in letters:
             pg.wait_for_timeout(500); pg.tap(f".grid button[data-i='{li}']")
             for st in range(3):
@@ -70,7 +77,7 @@ with sync_playwright() as p:
             except Exception:
                 print(tag, "لمسة ثانية للرجوع", sel); tap(".cert .alt" if pg.query_selector(".cert") else ".back"); pg.wait_for_selector(".grid", timeout=8000)
         # أعمار 3 و4: كل الخطوط والأشكال
-        for age, n in (("3", 1), ("4", 1)):
+        for age, n in (("3", 5), ("4", 6)):
             tap(".age"); tap(f".ages button[data-a='{age}']"); pg.wait_for_selector(".grid")
             check(pg, f"{tag} عمر{age}"); pg.screenshot(path=str(out / f"{tag}-A{age}.png"))
             for li in range(n):
@@ -103,7 +110,7 @@ with sync_playwright() as p:
                     else:
                         tap(".tool.ok")
                         if pg.query_selector(".play.win"): bad.append(f"{tag} {g}-{li}: قُبلت سبورة فارغة")
-                    runs()
+                    runs(); pg.wait_for_timeout(1300)
                     if li == items[-1] or li == items[0]: pg.screenshot(path=str(out / f"{tag}-{g}-{li}-s{st+1}.png"))
                     if st:
                         tap(".tool.ok")
@@ -114,5 +121,5 @@ with sync_playwright() as p:
                 else: back(".back")
         bad += [f"{tag}: {e}" for e in errs]; ctx.close()
     br.close()
-text = "\n".join(bad) or "نجح: %d مقاسات، الصفوف 2–4 وعينة من الأعمار" % len(SIZES)
-(out / "report.txt").write_text(text, encoding="utf-8"); print(text); sys.exit(1 if bad else 0)
+text = "\n".join(bad) or f"{sys.argv[1]}: نجح"
+(out / f"report-{sys.argv[1]}.txt").write_text(text, encoding="utf-8"); print(text); sys.exit(1 if bad else 0)

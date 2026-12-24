@@ -125,7 +125,7 @@ window.ZadHuroofi = function (root, A) {
   function key(i) { return age === "5" ? i : age + "-" + i; }
   var player = new Audio();
   function say(k) { if (!A[k]) return; try { player.src = A[k]; var p = player.play(); p && p.catch(function () {}); } catch (e) {} }
-  function later(f, ms) { timers.push(setTimeout(f, ms * (window.ZAD_SPEED || 1))); }
+  function later(f, ms) { var t = setTimeout(f, ms * (window.ZAD_SPEED || 1)); timers.push(t); return t; }
   function show(html) {
     timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf);
     root.innerHTML = html; return root.firstElementChild;
@@ -176,7 +176,7 @@ window.ZadHuroofi = function (root, A) {
   /* الصفوف 2–4: المساعدة تقل: فوق الكلمة ← نقطة البداية ← كتابة حرة من نموذج صغير */
   var TSTAGES = ["اكتب فوق الخط المنقّط", "ابدأ من النقطة الخضراء ثم اضغط ✓", "الآن اكتب وحدك ثم اضغط ✓"];
   function textBoard() {
-    var st = stage, item = LETTER, done = false, strokes = [], cur = null, pid = null, lay = null;
+    var st = stage, item = LETTER, done = false, strokes = [], cur = null, pid = null, lay = null, wait = 0;
     var s = show('<section class="scr play text"><header><button class="ic back" aria-label="رجوع">➜</button><div class="who"><b>' + G.label + '</b><div class="stars">' + starRow() + '</div></div><img class="buddy" src="' + A.face + '" alt="بومة زاد"></header>' +
       '<p class="msg">' + TSTAGES[st] + '</p><div class="board"><canvas aria-label="' + item.text + '"></canvas></div>' +
       '<nav><button class="tool wipe"><i>🧽</i>امسح</button><button class="tool again"><i>🔁</i>أعد</button>' + (st ? '<button class="tool ok"><i>✅</i>انتهيت</button>' : "") + '</nav></section>');
@@ -213,41 +213,51 @@ window.ZadHuroofi = function (root, A) {
     }
     /* قناع الحروف: fat لقياس خروج الحبر، وإلا لقياس التغطية */
     function mask(paint) { var m = document.createElement("canvas"); m.width = lay.W; m.height = lay.H; var x = m.getContext("2d", {willReadFrequently:true}); paint(x); return x.getImageData(0, 0, m.width, m.height).data; }
-    function glyphs(fat) { return mask(function (x) { font(x, lay.fs); lay.lines.forEach(function (l) { x.fillText(l.t, lay.W / 2, l.y); if (fat) { x.lineWidth = lay.r * 2.4; x.lineJoin = "round"; x.strokeText(l.t, lay.W / 2, l.y); } }); }); }
+    function glyphs(fat) { return mask(function (x) { font(x, lay.fs); lay.lines.forEach(function (l) { x.fillText(l.t, lay.W / 2, l.y); if (fat) { x.lineWidth = fat; x.lineJoin = "round"; x.strokeText(l.t, lay.W / 2, l.y); } }); }); }
     function judge() {
       var pts = [].concat.apply([], strokes); if (!pts.length) return "more";
-      if (st === 0) {
-        var g = glyphs(), f = glyphs(true), ink = mask(function (x) { x.lineCap = "round"; x.lineJoin = "round"; x.lineWidth = lay.r * 2; strokes.forEach(line(x)); });
-        var covered = lay.lines.every(function (l) {
-          var all = 0, hit = 0;
-          for (var y = Math.max(0, l.a | 0); y < Math.min(lay.H, l.b); y += 2) for (var x = 0; x < lay.W; x += 2) { var i = (y * lay.W + x) * 4 + 3; if (g[i] > 128) { all++; if (ink[i] > 0) hit++; } }
-          return all && hit / all >= .68;
-        });
-        if (!covered) return "more";
-        var on = pts.filter(function (p) { return f[((p.y | 0) * lay.W + (p.x | 0)) * 4 + 3] > 0; }).length;
-        return on / pts.length >= .6 ? "ok" : "extra";
-      }
-      /* الكتابة من النموذج: لا نصحّح الحروف، نتأكد أن كل سطر كُتب بطوله */
-      return lay.lines.every(function (l) {
-        var xs = [], len = 0;
-        strokes.forEach(function (k) { k.forEach(function (p, i) { if (p.y < l.a || p.y > l.b) return; xs.push(p.x); if (i) len += Math.hypot(p.x - k[i-1].x, p.y - k[i-1].y); }); });
-        return xs.length && Math.max.apply(null, xs) - Math.min.apply(null, xs) >= l.w * .6 && len >= l.w * 1.1;
-      }) ? "ok" : "more";
+      var g = glyphs(), W = lay.W, H = lay.H, out = "ok";
+      var near = glyphs(lay.r * (st === 0 ? 1.4 : 1.7)); /* هامش الخروج عن الحرف */
+      lay.lines.forEach(function (l) {
+        if (out !== "ok") return;
+        var mine = strokes.filter(function (k) { var y = k.reduce(function (a, p) { return a + p.y; }, 0) / k.length; return y >= l.a && y < l.b; });
+        var box = {x0:W, y0:H, x1:0, y1:0}, gb = {x0:W, y0:H, x1:0, y1:0}, area = 0, len = 0;
+        function grow(o, x, y) { o.x0 = Math.min(o.x0, x); o.x1 = Math.max(o.x1, x); o.y0 = Math.min(o.y0, y); o.y1 = Math.max(o.y1, y); }
+        for (var y = Math.max(0, l.a | 0); y < Math.min(H, l.b); y += 2) for (var x = 0; x < W; x += 2) if (g[(y * W + x) * 4 + 3] > 128) { area += 4; grow(gb, x, y); }
+        mine.forEach(function (k) { k.forEach(function (p, i) { grow(box, p.x, p.y); if (i) len += Math.hypot(p.x - k[i-1].x, p.y - k[i-1].y); }); });
+        var bone = area / (lay.fs * .07); /* طول تقريبي لخط الكلمة */
+        if (!mine.length || len < bone * .3) { out = "more"; return; }
+        if (len > bone * 2.2) { out = "extra"; return; }
+        var use = mine;
+        if (st > 0) { /* من النموذج: نقبل أي حجم قريب وأي موضع على السطر، ثم نقارن الشكل */
+          var sx = (gb.x1 - gb.x0) / Math.max(1, box.x1 - box.x0), sy = (gb.y1 - gb.y0) / Math.max(1, box.y1 - box.y0);
+          if (sx > 2 || sy > 2.5) { out = "more"; return; }
+          use = mine.map(function (k) { return k.map(function (p) { return {x:gb.x0 + (p.x - box.x0) * sx, y:gb.y0 + (p.y - box.y0) * sy}; }); });
+        }
+        var ink = mask(function (x) { x.lineCap = "round"; x.lineJoin = "round"; x.lineWidth = lay.r * (st === 0 ? 2 : 2.6); use.forEach(line(x)); });
+        var all = 0, hit = 0;
+        for (var yy = Math.max(0, l.a | 0); yy < Math.min(H, l.b); yy += 2) for (var xx = 0; xx < W; xx += 2) { var j = (yy * W + xx) * 4 + 3; if (g[j] > 128) { all++; if (ink[j] > 0) hit++; } }
+        var n = 0, on = 0;
+        use.forEach(function (k) { k.forEach(function (p) { n++; var px = Math.max(0, Math.min(W - 1, p.x | 0)), py = Math.max(0, Math.min(H - 1, p.y | 0)); if (near[(py * W + px) * 4 + 3] > 0) on++; }); });
+        if (!all || hit / all < .68) out = "more";
+        else if (on / n < (st === 0 ? .75 : .68)) out = "extra";
+      });
+      return out;
     }
     function result(asked) {
       var r = judge();
       if (r === "more") { if (asked || st === 0) msg.textContent = "جميل! أكمل " + G.word; return; }
-      if (r === "extra") { msg.textContent = "محاولة جميلة! امسح واكتب فوق الخط"; return; }
+      if (r === "extra") { msg.textContent = st ? "محاولة جميلة! امسح واكتبها مثل النموذج" : "محاولة جميلة! امسح واكتب فوق الخط"; return; }
       done = true; stars++; s.querySelector(".stars").innerHTML = starRow(); draw();
       msg.textContent = "أحسنت! نجمة لك"; s.classList.add("win"); buddy.src = A.success; confetti(s); say("good");
       later(function () { if (++stage < 3) textBoard(); else { got[key(idx)] = 1; try { localStorage.setItem("zad_huroofi_done", JSON.stringify(got)); } catch (e) {} cert(); } }, 2400);
     }
     function at(e) { var r = cv.getBoundingClientRect(); return {x:Math.max(0, Math.min(lay.W - 1, e.clientX - r.left)), y:Math.max(0, Math.min(lay.H - 1, e.clientY - r.top))}; }
-    cv.addEventListener("pointerdown", function (e) { if (done || !lay || pid !== null) return; e.preventDefault(); pid = e.pointerId; try { cv.setPointerCapture(pid); } catch (x) {} cur = [at(e)]; strokes.push(cur); draw(); });
+    cv.addEventListener("pointerdown", function (e) { if (done || !lay || pid !== null) return; e.preventDefault(); clearTimeout(wait); pid = e.pointerId; try { cv.setPointerCapture(pid); } catch (x) {} cur = [at(e)]; strokes.push(cur); draw(); });
     cv.addEventListener("pointermove", function (e) { if (e.pointerId !== pid) return; e.preventDefault(); var p = at(e), q = cur[cur.length - 1], n = Math.ceil(Math.hypot(p.x - q.x, p.y - q.y) / 4); for (var i = 1; i <= n; i++) cur.push({x:q.x + (p.x - q.x) * i / n, y:q.y + (p.y - q.y) * i / n}); draw(); });
-    function up(e) { if (e.pointerId !== pid) return; pid = null; if (!done && st === 0) result(); }
+    function up(e) { if (e.pointerId !== pid) return; pid = null; if (!done && st === 0) { clearTimeout(wait); wait = later(function () { if (!done && pid === null && cv.isConnected) result(); }, 900); } }
     cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
-    function wipe() { if (done) return; strokes = []; pid = null; msg.textContent = TSTAGES[st]; draw(); }
+    function wipe() { if (done) return; clearTimeout(wait); strokes = []; pid = null; msg.textContent = TSTAGES[st]; draw(); }
     s.querySelector(".wipe").onclick = wipe;
     s.querySelector(".again").onclick = function () { if (done) return; if (st) { stage = 0; stars = 0; textBoard(); } else wipe(); };
     if (st) s.querySelector(".ok").onclick = function () { if (!done) result(true); };
@@ -322,7 +332,7 @@ window.ZadHuroofi = function (root, A) {
       if (paths.length > 1) mk("text", {x:p.pts[0].x, y:p.pts[0].y + 1.6, "class":"num"}).textContent = i + 1;
     });
     var hand = mk("text", {"class":"hand"}); hand.textContent = "👆";
-    var strokes = [], cur = null, pid = null, done = false;
+    var strokes = [], cur = null, pid = null, done = false, wait = 0;
 
     function demo() {
       cancelAnimationFrame(raf); var t0 = performance.now(); hand.style.display = "block";
@@ -341,6 +351,17 @@ window.ZadHuroofi = function (root, A) {
     function dist(a, b) { return Math.hypot(a.x-b.x, a.y-b.y); }
     function near(p, list) { var m = 1e9; for (var i = 0; i < list.length; i++) m = Math.min(m, dist(p, list[i])); return m; }
     function box(l) { var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9; l.forEach(function (p) { x0=Math.min(x0,p.x); y0=Math.min(y0,p.y); x1=Math.max(x1,p.x); y1=Math.max(y1,p.y); }); return {x:(x0+x1)/2, y:(y0+y1)/2, w:x1-x0, h:y1-y0}; }
+    /* توافق اتجاه القطعة مع أقرب اتجاه للخط (1 موازٍ، 0 متعامد) */
+    function flow(m, ux, uy) {
+      var best = 0, close = near(m, pts) + 2.5;
+      paths.forEach(function (p) {
+        for (var i = 1; i < p.pts.length; i++) {
+          var a = p.pts[i-1], b = p.pts[i], d = dist(a, b); if (!d || dist(m, b) > close) continue;
+          best = Math.max(best, Math.abs((ux * (b.x-a.x) + uy * (b.y-a.y)) / d));
+        }
+      });
+      return best;
+    }
     function judge() {
       /* النقطة ضربة صغيرة قرب موضعها، وكل نقطة تُحسب مرة واحدة؛ وما عداها هو جسم الحرف */
       var move = function (p) { return p; }, all = [].concat.apply([], strokes);
@@ -352,25 +373,38 @@ window.ZadHuroofi = function (root, A) {
         if (fs < ts * .35) return "small";
         var k = ts / fs; move = function (p) { return {x:to.x + (p.x-from.x)*k, y:to.y + (p.y-from.y)*k}; };
       }
-      var free = LETTER.dots.slice(), body = [];
+      var free = LETTER.dots.slice(), body = [], lines = [], stray = false;
       strokes.forEach(function (l) {
         if (isDot(l)) {
           var c = move(box(l)), best = -1, m = S.tol * 1.5;
           free.forEach(function (d, i) { if (dist(c, d) <= m) { m = dist(c, d); best = i; } });
           if (best >= 0) { free.splice(best, 1); return; }
+          if (near(c, pts) > S.tol * .6) { stray = true; return; } /* نقطة ليست من الحرف */
         }
-        l.forEach(function (p) { body.push(move(p)); });
+        var moved = l.map(move); lines.push(moved); body.push.apply(body, moved);
       });
       if (!body.length) return "more";
       var cov = pts.filter(function (p) { return near(p, body) <= S.tol; }).length / pts.length;
       var acc = body.filter(function (p) { return near(p, pts) <= S.tol * 1.3; }).length / body.length;
       if (cov < S.need) return "more";
-      if (acc < .65) return "extra";
+      if (stray) return "stray";
+      /* ضد الشخبطة: طول الحبر قريب من طول الحرف، واتجاهه مع اتجاه الخط */
+      var total = paths.reduce(function (a, p) { return a + p.len; }, 0), used = 0, along = 0, chords = 0;
+      lines.forEach(function (l) {
+        for (var i = 1, a = l[0]; i < l.length; i++) {
+          var b = l[i], d = dist(a, b); if (d < 4 && i < l.length - 1) continue;
+          used += d;
+          if (d >= 2) { along += d * flow({x:(a.x+b.x)/2, y:(a.y+b.y)/2}, (b.x-a.x)/d, (b.y-a.y)/d); chords += d; }
+          a = b;
+        }
+      });
+      if (acc < .75 || used > total * (1.8 + .15 * G.ease) + 12 || (chords && along / chords < .72 - .03 * G.ease)) return "extra";
       if (free.length) return "dot";
       return "ok";
     }
     function result() {
       var r = judge();
+      if (r === "stray") { msg.textContent = "محاولة جميلة! فيه نقطة زائدة، امسح وجرّب"; return; }
       if (r === "more" || r === "small") { msg.textContent = "جميل! أكمل " + (LETTER.n.indexOf("العدد") === 0 ? "الرقم" : G.word); return; }
       if (r === "dot") { msg.textContent = LETTER.dots.length > 1 ? "رائع! أكمل نقاط الحرف" : "رائع! بقيت نقطة الحرف"; return; }
       if (r === "extra") { msg.textContent = "محاولة جميلة! امسح وجرّب مرة أخرى"; return; }
@@ -388,13 +422,14 @@ window.ZadHuroofi = function (root, A) {
     }
     svg.addEventListener("pointerdown", function (e) {
       if (done || pid !== null) return; e.preventDefault(); noDemo();
-      pid = e.pointerId; try { svg.setPointerCapture(pid); } catch (x) {}
+      clearTimeout(wait); pid = e.pointerId; try { svg.setPointerCapture(pid); } catch (x) {}
       cur = []; cur.el = mk("path", {"class":"ink"}, inkg); strokes.push(cur); add(at(e));
     });
     svg.addEventListener("pointermove", function (e) { if (e.pointerId === pid) { e.preventDefault(); add(at(e)); } });
-    function up(e) { if (e.pointerId !== pid) return; pid = null; if (!done) result(); }
+    /* ننتظر قليلًا قبل الحكم حتى يضيف الطفل نقاطه أو خطه الثاني */
+    function up(e) { if (e.pointerId !== pid) return; pid = null; if (!done) { clearTimeout(wait); wait = later(function () { if (!done && pid === null && svg.isConnected) result(); }, 900); } }
     svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", up);
-    function wipe() { if (done) return; noDemo(); strokes = []; cur = null; pid = null; inkg.innerHTML = ""; msg.textContent = S.title; }
+    function wipe() { if (done) return; clearTimeout(wait); noDemo(); strokes = []; cur = null; pid = null; inkg.innerHTML = ""; msg.textContent = S.title; }
     s.querySelector(".wipe").onclick = wipe;
     s.querySelector(".again").onclick = function () { if (done) return; if (stage) { stage = 0; stars = 0; board(); } else { wipe(); demo(); } };
     if (LETTER.say) s.querySelector(".hear").onclick = function () { say(LETTER.say); };
