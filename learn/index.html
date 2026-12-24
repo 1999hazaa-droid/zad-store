@@ -12,7 +12,8 @@
 @font-face{font-family:Cairo;src:url(../fonts/cairo-bold.woff) format("woff");font-weight:700;font-display:swap}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
-body{font-family:Cairo,system-ui,sans-serif;background:#F4FBF7;color:#1B1430;display:flex;align-items:center;justify-content:center;padding:20px 16px calc(20px + env(safe-area-inset-bottom))}
+body{font-family:Cairo,system-ui,sans-serif;background:#F4FBF7;color:#1B1430;display:flex;flex-direction:column;align-items:center;padding:0 0 calc(20px + env(safe-area-inset-bottom))}
+main.zk{margin:auto;width:calc(100% - 32px)}
 .zk{width:100%;max-width:420px;background:#E4F6ED;border:1px solid #1f164014;border-radius:22px;padding:22px 20px;text-align:center;box-shadow:0 14px 30px #0b6b4a1a}
 .zk-ic{position:relative;width:96px;height:96px;margin:0 auto 8px}
 .zk-ic img{width:96px;height:96px;object-fit:contain;filter:saturate(.85)}
