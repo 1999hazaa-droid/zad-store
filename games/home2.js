@@ -73,6 +73,7 @@ function build(hub) {
   M.appendChild(row('<img src="../images/owl/owl-face.webp" alt="">', "مساعد بومة زاد", "", function () { close(); var f = $("#zas-btn"); f && f.click(); }));
   M.appendChild(row(img("i_globe"), "مراحل وأقسام أخرى", "", function () { close(); q1("#zkm").click(); }));
   var snd = el("div", "h3snd", "<span>الموسيقى</span>"); M.appendChild(snd);
+  if (document.documentElement.classList.contains("ztb-on")) M.insertBefore(off, M.firstChild);
   function open(title, key) { $("section>b", sheet).textContent = title; P.hidden = key !== "par"; M.hidden = key !== "more"; sheet.hidden = false; }
   hub.appendChild(sheet);
 
