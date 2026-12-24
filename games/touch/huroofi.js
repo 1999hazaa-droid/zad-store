@@ -231,16 +231,18 @@ window.ZadHuroofi = function (root, A) {
         var use = mine;
         if (st > 0) { /* من النموذج: نقبل أي حجم قريب وأي موضع على السطر، ثم نقارن الشكل */
           var sx = (gb.x1 - gb.x0) / Math.max(1, box.x1 - box.x0), sy = (gb.y1 - gb.y0) / Math.max(1, box.y1 - box.y0);
-          if (sx > 2 || sy > 2.5) { out = "more"; return; }
+          if (sx > 1.8 || sy > 1.8) { out = "more"; return; }
           use = mine.map(function (k) { return k.map(function (p) { return {x:gb.x0 + (p.x - box.x0) * sx, y:gb.y0 + (p.y - box.y0) * sy}; }); });
         }
-        var ink = mask(function (x) { x.lineCap = "round"; x.lineJoin = "round"; x.lineWidth = lay.r * (st === 0 ? 2 : 2.6); use.forEach(line(x)); });
-        var all = 0, hit = 0;
-        for (var yy = Math.max(0, l.a | 0); yy < Math.min(H, l.b); yy += 2) for (var xx = 0; xx < W; xx += 2) { var j = (yy * W + xx) * 4 + 3; if (g[j] > 128) { all++; if (ink[j] > 0) hit++; } }
+        var ink = mask(function (x) { x.lineCap = "round"; x.lineJoin = "round"; x.lineWidth = lay.r * (st === 0 ? 1.7 : 2.4); use.forEach(line(x)); });
+        var all = 0, hit = 0, cells = {}, size = Math.max(8, lay.fs * .2);
+        for (var yy = Math.max(0, l.a | 0); yy < Math.min(H, l.b); yy += 2) for (var xx = 0; xx < W; xx += 2) { var j = (yy * W + xx) * 4 + 3; if (g[j] > 128) { all++; var key = (xx / size | 0) + ":" + (yy / size | 0), cl = cells[key] || (cells[key] = [0, 0]); cl[0]++; if (ink[j] > 0) { hit++; cl[1]++; } } }
+        var parts = 0, filled = 0;
+        for (var c2 in cells) if (cells[c2][0] >= size * size / 32) { parts++; if (cells[c2][1] / cells[c2][0] >= .5) filled++; }
         var n = 0, on = 0;
         use.forEach(function (k) { k.forEach(function (p) { n++; var px = Math.max(0, Math.min(W - 1, p.x | 0)), py = Math.max(0, Math.min(H - 1, p.y | 0)); if (near[(py * W + px) * 4 + 3] > 0) on++; }); });
-        if (!all || hit / all < .68) out = "more";
-        else if (on / n < (st === 0 ? .75 : .68)) out = "extra";
+        if (!all || hit / all < (st === 0 ? .72 : .7) || filled / parts < (st === 0 ? .86 : .8)) out = "more";
+        else if (on / n < .75) out = "extra";
       });
       return out;
     }
@@ -367,7 +369,7 @@ window.ZadHuroofi = function (root, A) {
       var move = function (p) { return p; }, all = [].concat.apply([], strokes);
       var isDot = function (l) { var b = box(l); return b.w < 9 && b.h < 9; };
       if (stage === 2) { /* الكتابة الحرة: نقبل الحرف أينما كتبه على السبورة */
-        var big = strokes.filter(function (l) { return !LETTER.dots.length || !isDot(l); });
+        var big = strokes.filter(function (l) { return !isDot(l); });
         if (!big.length) return "more";
         var from = box([].concat.apply([], big)), to = box(pts), fs = Math.max(from.w, from.h), ts = Math.max(to.w, to.h);
         if (fs < ts * .35) return "small";
@@ -379,7 +381,7 @@ window.ZadHuroofi = function (root, A) {
           var c = move(box(l)), best = -1, m = S.tol * 1.5;
           free.forEach(function (d, i) { if (dist(c, d) <= m) { m = dist(c, d); best = i; } });
           if (best >= 0) { free.splice(best, 1); return; }
-          if (near(c, pts) > S.tol * .6) { stray = true; return; } /* نقطة ليست من الحرف */
+          if (near(c, pts) > S.tol * .4) { stray = true; return; } /* نقطة ليست من الحرف */
         }
         var moved = l.map(move); lines.push(moved); body.push.apply(body, moved);
       });
@@ -398,7 +400,7 @@ window.ZadHuroofi = function (root, A) {
           a = b;
         }
       });
-      if (acc < .75 || used > total * (1.8 + .15 * G.ease) + 12 || (chords && along / chords < .72 - .03 * G.ease)) return "extra";
+      if (acc < (stage === 2 ? .8 : .75) || used > total * (1.8 + .15 * G.ease) + 12 || (chords && along / chords < (stage === 2 ? .8 : .74) - .04 * G.ease)) return "extra";
       if (free.length) return "dot";
       return "ok";
     }
