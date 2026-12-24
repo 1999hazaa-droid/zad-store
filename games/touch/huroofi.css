@@ -62,3 +62,7 @@ nav{display:flex;gap:12px;width:100%;max-width:640px;padding-top:6px}
 .colors{display:grid;grid-template-columns:repeat(7,minmax(0,68px));justify-content:center;align-items:center;gap:6px}
 .colors .dot{width:100%;min-width:0;max-width:none;height:auto;padding:0;aspect-ratio:1}
 @media (orientation:landscape) and (max-height:520px){.free.play{display:flex}.free.play header{width:100%}.free.play nav{display:grid;grid-template-columns:repeat(7,52px);height:auto;flex:none;gap:8px;padding-top:4px}.free .dot{height:auto}}
+.ages button{min-height:clamp(52px,9vh,88px)}
+.tabs{display:flex;gap:10px}.tabs button{min-height:48px;min-width:120px;border-radius:18px;background:#fff;box-shadow:0 4px 0 #D9CEF8;font-weight:700}.tabs button.on{background:#FFC93C}
+.grid.g6.t1{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));max-height:460px}
+@media (orientation:landscape) and (max-height:520px){.ages{grid-template-columns:repeat(3,1fr)}.ages button{min-height:52px}.tabs button{min-height:34px}}

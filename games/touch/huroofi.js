@@ -39,7 +39,59 @@ var STAGES = [
   { title:"الآن اكتب وحدك",         dots:false, start:false, tol:9, need:.70 }
 ];
 /* كل طفل يرى مستويات عمره فقط */
+var ISO = LETTERS.map(function (l, i) { return {c:l.c, n:"حرف " + l.n, body:l.body, dots:l.dots, say:"lt" + i}; });
 function item(n, body, say) { return {n:n, body:[body], dots:[], say:say}; }
+var NUMS = [
+ {c:"٠",n:"العدد صفر",body:["M50 40 L62 54 L50 68 L38 54 L50 40"],dots:[],say:null},
+ {c:"١",n:"العدد واحد",body:["M48 22 L54 84"],dots:[],say:"n1"},
+ {c:"٢",n:"العدد اثنان",body:["M68 22 C64 36 50 40 40 26 L46 84"],dots:[],say:"n2"},
+ {c:"٣",n:"العدد ثلاثة",body:["M74 22 C72 36 60 38 57 24 C56 38 42 40 38 24 L44 84"],dots:[],say:"n3"},
+ {c:"٤",n:"العدد أربعة",body:["M64 22 C42 24 36 48 58 52 C34 54 30 86 66 80"],dots:[],say:"n4"},
+ {c:"٥",n:"العدد خمسة",body:["M50 28 C70 42 76 80 50 80 C24 80 30 42 50 28"],dots:[],say:"n5"},
+ {c:"٦",n:"العدد ستة",body:["M34 24 L62 24 L62 84"],dots:[],say:"n6"},
+ {c:"٧",n:"العدد سبعة",body:["M28 24 L50 84 L72 24"],dots:[],say:"n7"},
+ {c:"٨",n:"العدد ثمانية",body:["M28 84 L50 24 L72 84"],dots:[],say:"n8"},
+ {c:"٩",n:"العدد تسعة",body:["M64 38 C54 50 36 46 38 32 C42 18 64 20 64 38 L66 84"],dots:[],say:"n9"},
+ {c:"١٠",n:"العدد عشرة",body:["M36 24 L42 84","M68 44 L80 58 L68 72 L56 58 L68 44"],dots:[],say:"n10"}
+];
+var FORMS = [
+ [{p:"في أول الكلمة"},{p:"متصلًا في الوسط والآخر",body:["M84 66 L60 66 C54 66 52 62 52 54 L52 18"],dots:[]}],
+ [{p:"في أول الكلمة",body:["M60 46 L60 56 C60 64 56 66 48 66 L26 66"],dots:[{x:56,y:80}]},{p:"في وسط الكلمة",body:["M80 66 L62 66 C56 66 52 62 52 46 L52 56 C52 64 46 66 40 66 L22 66"],dots:[{x:52,y:80}]},{p:"في آخر الكلمة",body:["M90 66 L84 66 C78 66 76 60 76 46 C76 62 68 68 52 68 L36 68 C20 68 14 60 18 46"],dots:[{x:48,y:82}]}],
+ [{p:"في أول الكلمة",body:["M60 46 L60 56 C60 64 56 66 48 66 L26 66"],dots:[{x:50,y:32},{x:66,y:32}]},{p:"في وسط الكلمة",body:["M80 66 L62 66 C56 66 52 62 52 46 L52 56 C52 64 46 66 40 66 L22 66"],dots:[{x:45,y:32},{x:59,y:32}]},{p:"في آخر الكلمة",body:["M90 66 L84 66 C78 66 76 60 76 46 C76 62 68 68 52 68 L36 68 C20 68 14 60 18 46"],dots:[{x:41,y:52},{x:56,y:52}]}],
+ [{p:"في أول الكلمة",body:["M60 46 L60 56 C60 64 56 66 48 66 L26 66"],dots:[{x:50,y:34},{x:66,y:34},{x:58,y:23}]},{p:"في وسط الكلمة",body:["M80 66 L62 66 C56 66 52 62 52 46 L52 56 C52 64 46 66 40 66 L22 66"],dots:[{x:45,y:34},{x:59,y:34},{x:52,y:23}]},{p:"في آخر الكلمة",body:["M90 66 L84 66 C78 66 76 60 76 46 C76 62 68 68 52 68 L36 68 C20 68 14 60 18 46"],dots:[{x:41,y:54},{x:56,y:54},{x:48,y:42}]}],
+ [{p:"في أول الكلمة",body:["M32 44 C46 40 58 50 72 46 C62 54 52 66 40 66 L22 66"],dots:[{x:50,y:80}]},{p:"في وسط الكلمة",body:["M32 44 C46 40 58 50 70 46 L52 66","M82 66 L22 66"],dots:[{x:52,y:80}]},{p:"في آخر الكلمة",body:["M90 62 C84 58 78 52 72 46","M32 46 C46 40 58 48 72 46 C52 52 32 60 32 72 C32 88 60 92 78 82"],dots:[{x:52,y:66}]}],
+ [{p:"في أول الكلمة",body:["M32 44 C46 40 58 50 72 46 C62 54 52 66 40 66 L22 66"],dots:[]},{p:"في وسط الكلمة",body:["M32 44 C46 40 58 50 70 46 L52 66","M82 66 L22 66"],dots:[]},{p:"في آخر الكلمة",body:["M90 62 C84 58 78 52 72 46","M32 46 C46 40 58 48 72 46 C52 52 32 60 32 72 C32 88 60 92 78 82"],dots:[]}],
+ [{p:"في أول الكلمة",body:["M32 44 C46 40 58 50 72 46 C62 54 52 66 40 66 L22 66"],dots:[{x:52,y:28}]},{p:"في وسط الكلمة",body:["M32 44 C46 40 58 50 70 46 L52 66","M82 66 L22 66"],dots:[{x:52,y:28}]},{p:"في آخر الكلمة",body:["M90 62 C84 58 78 52 72 46","M32 46 C46 40 58 48 72 46 C52 52 32 60 32 72 C32 88 60 92 78 82"],dots:[{x:52,y:28}]}],
+ [{p:"في أول الكلمة"},{p:"متصلًا في الوسط والآخر",body:["M86 66 L62 63","M44 40 C54 50 62 58 62 63 C60 68 48 67 32 65"],dots:[]}],
+ [{p:"في أول الكلمة"},{p:"متصلًا في الوسط والآخر",body:["M86 66 L62 63","M44 40 C54 50 62 58 62 63 C60 68 48 67 32 65"],dots:[{x:50,y:28}]}],
+ [{p:"في أول الكلمة"},{p:"متصلًا في الوسط والآخر",body:["M86 66 C74 66 62 62 60 50 C66 66 56 80 34 84"],dots:[]}],
+ [{p:"في أول الكلمة"},{p:"متصلًا في الوسط والآخر",body:["M86 66 C74 66 62 62 60 50 C66 66 56 80 34 84"],dots:[{x:60,y:36}]}],
+ [{p:"في أول الكلمة",body:["M82 48 C84 66 70 68 68 54 C68 68 54 68 54 54 C54 66 46 66 24 66"],dots:[]},{p:"في وسط الكلمة",body:["M90 66 L84 66 C78 66 76 62 76 50 C76 68 62 68 62 52 C62 68 48 68 48 50 C48 64 40 66 16 66"],dots:[]},{p:"في آخر الكلمة",body:["M94 66 L90 66 C84 66 84 62 84 52 C84 68 70 68 70 54 C70 68 56 68 56 54 C60 70 56 84 36 84 C18 84 10 70 16 54"],dots:[]}],
+ [{p:"في أول الكلمة",body:["M82 48 C84 66 70 68 68 54 C68 68 54 68 54 54 C54 66 46 66 24 66"],dots:[{x:60,y:42},{x:74,y:42},{x:67,y:30}]},{p:"في وسط الكلمة",body:["M90 66 L84 66 C78 66 76 62 76 50 C76 68 62 68 62 52 C62 68 48 68 48 50 C48 64 40 66 16 66"],dots:[{x:56,y:40},{x:70,y:40},{x:63,y:28}]},{p:"في آخر الكلمة",body:["M94 66 L90 66 C84 66 84 62 84 52 C84 68 70 68 70 54 C70 68 56 68 56 54 C60 70 56 84 36 84 C18 84 10 70 16 54"],dots:[{x:62,y:40},{x:76,y:40},{x:69,y:28}]}],
+ [{p:"في أول الكلمة",body:["M46 66 C54 52 68 42 78 48 C90 56 80 66 64 66 L46 66 C42 60 40 56 40 48 C40 62 34 66 20 66"],dots:[]},{p:"في وسط الكلمة",body:["M88 66 L58 66 C64 52 74 44 82 48 C92 56 82 66 68 66 L52 66 C46 60 44 56 44 48 C44 62 38 66 18 66"],dots:[]},{p:"في آخر الكلمة",body:["M92 66 L56 66 C62 52 74 44 82 48 C92 56 82 66 68 66 L56 66 C50 60 46 56 46 50 C50 70 46 84 30 84 C16 84 8 72 14 54"],dots:[]}],
+ [{p:"في أول الكلمة",body:["M46 66 C54 52 68 42 78 48 C90 56 80 66 64 66 L46 66 C42 60 40 56 40 48 C40 62 34 66 20 66"],dots:[{x:64,y:30}]},{p:"في وسط الكلمة",body:["M88 66 L58 66 C64 52 74 44 82 48 C92 56 82 66 68 66 L52 66 C46 60 44 56 44 48 C44 62 38 66 18 66"],dots:[{x:68,y:30}]},{p:"في آخر الكلمة",body:["M92 66 L56 66 C62 52 74 44 82 48 C92 56 82 66 68 66 L56 66 C50 60 46 56 46 50 C50 70 46 84 30 84 C16 84 8 72 14 54"],dots:[{x:68,y:30}]}],
+ [{p:"في أول الكلمة",body:["M28 66 C44 50 62 42 74 48 C86 56 74 66 56 66 L18 66","M40 16 L40 56"],dots:[]},{p:"في وسط الكلمة",body:["M90 66 L40 66 C52 50 66 42 76 48 C88 56 76 66 60 66 L14 66","M42 16 L42 64"],dots:[]},{p:"في آخر الكلمة",body:["M92 66 L34 66 C46 50 62 42 74 48 C86 56 74 66 56 66 L34 66","M36 16 L36 64"],dots:[]}],
+ [{p:"في أول الكلمة",body:["M28 66 C44 50 62 42 74 48 C86 56 74 66 56 66 L18 66","M40 16 L40 56"],dots:[{x:62,y:30}]},{p:"في وسط الكلمة",body:["M90 66 L40 66 C52 50 66 42 76 48 C88 56 76 66 60 66 L14 66","M42 16 L42 64"],dots:[{x:66,y:30}]},{p:"في آخر الكلمة",body:["M92 66 L34 66 C46 50 62 42 74 48 C86 56 74 66 56 66 L34 66","M36 16 L36 64"],dots:[{x:62,y:30}]}],
+ [{p:"في أول الكلمة",body:["M68 42 C54 34 42 46 50 58 C56 66 46 66 26 66"],dots:[]},{p:"في وسط الكلمة",body:["M84 66 L62 66 C48 56 40 50 46 47 C52 45 62 45 66 47 C70 50 60 60 52 66 L22 66"],dots:[]},{p:"في آخر الكلمة",body:["M90 66 L68 66 C54 56 46 49 54 47 C62 45 72 46 70 50 C66 56 58 62 48 66 C34 70 30 78 34 84 C42 94 66 92 78 84"],dots:[]}],
+ [{p:"في أول الكلمة",body:["M68 42 C54 34 42 46 50 58 C56 66 46 66 26 66"],dots:[{x:56,y:22}]},{p:"في وسط الكلمة",body:["M84 66 L62 66 C48 56 40 50 46 47 C52 45 62 45 66 47 C70 50 60 60 52 66 L22 66"],dots:[{x:56,y:32}]},{p:"في آخر الكلمة",body:["M90 66 L68 66 C54 56 46 49 54 47 C62 45 72 46 70 50 C66 56 58 62 48 66 C34 70 30 78 34 84 C42 94 66 92 78 84"],dots:[{x:62,y:32}]}],
+ [{p:"في أول الكلمة",body:["M66 66 C54 66 54 48 66 48 C78 48 78 66 66 66 L24 66"],dots:[{x:66,y:34}]},{p:"في وسط الكلمة",body:["M86 66 L62 66 C48 66 48 46 60 46 C72 46 72 66 60 66 L20 66"],dots:[{x:60,y:32}]},{p:"في آخر الكلمة",body:["M92 66 L76 66 C64 66 64 48 74 48 C86 48 86 66 72 66 L44 66 C24 66 14 64 18 48"],dots:[{x:75,y:34}]}],
+ [{p:"في أول الكلمة",body:["M66 66 C54 66 54 48 66 48 C78 48 78 66 66 66 L24 66"],dots:[{x:59,y:34},{x:73,y:34}]},{p:"في وسط الكلمة",body:["M86 66 L62 66 C48 66 48 46 60 46 C72 46 72 66 60 66 L20 66"],dots:[{x:53,y:32},{x:67,y:32}]},{p:"في آخر الكلمة",body:["M92 66 L76 66 C64 66 64 48 74 48 C86 48 86 62 76 66 C78 84 62 90 46 90 C26 90 18 76 24 58"],dots:[{x:68,y:34},{x:82,y:34}]}],
+ [{p:"في أول الكلمة",body:["M66 20 L46 40 L62 52 C70 60 66 66 56 66 L24 66"],dots:[]},{p:"في وسط الكلمة",body:["M66 20 L46 40 L62 52 C70 60 66 66 56 66","M88 66 L20 66"],dots:[]},{p:"في آخر الكلمة",body:["M94 66 C86 66 78 66 74 60","M74 18 L74 62 C72 68 60 66 48 66 C28 66 16 64 20 48","M56 34 C42 34 42 44 52 45 C60 46 56 54 42 54"],dots:[]}],
+ [{p:"في أول الكلمة",body:["M62 16 L62 54 C62 64 56 66 46 66 L28 66"],dots:[]},{p:"في وسط الكلمة",body:["M82 66 L68 66 C62 66 58 62 58 54 L58 16 L58 54 C58 64 52 66 42 66 L22 66"],dots:[]},{p:"في آخر الكلمة",body:["M90 66 C78 66 72 62 70 52 L70 16 L70 66 C70 88 24 88 26 60"],dots:[]}],
+ [{p:"في أول الكلمة",body:["M64 66 C52 66 52 50 64 50 C76 50 76 66 64 66 L28 66"],dots:[]},{p:"في وسط الكلمة",body:["M86 66 L64 66 C52 66 52 50 66 50 C78 50 76 66 62 66 L22 66"],dots:[]},{p:"في آخر الكلمة",body:["M90 66 L70 66 C58 66 56 50 68 50 C80 50 78 66 62 66 L46 66 C40 66 38 70 38 74 L38 92"],dots:[]}],
+ [{p:"في أول الكلمة",body:["M60 46 L60 56 C60 64 56 66 48 66 L26 66"],dots:[{x:60,y:32}]},{p:"في وسط الكلمة",body:["M80 66 L62 66 C56 66 52 62 52 46 L52 56 C52 64 46 66 40 66 L22 66"],dots:[{x:52,y:32}]},{p:"في آخر الكلمة",body:["M90 62 C84 66 78 60 76 46 C84 72 68 84 50 84 C30 84 18 72 24 52"],dots:[{x:50,y:56}]}],
+ [{p:"في أول الكلمة",body:["M46 34 C66 42 76 66 58 66 C44 66 40 54 52 50 C62 48 60 66 44 66 L24 66"],dots:[]},{p:"في وسط الكلمة",body:["M86 66 L60 66 C50 58 44 46 52 44 C60 44 58 58 56 66 C58 76 66 84 58 86 C48 86 50 74 56 66 L22 66"],dots:[]},{p:"في آخر الكلمة",body:["M86 66 L62 66 L56 44 C44 50 36 66 50 66 C56 66 60 66 66 66"],dots:[]}],
+ [{p:"في أول الكلمة"},{p:"متصلًا في الوسط والآخر",body:["M88 66 L66 64","M64 58 C54 66 40 60 42 48 C46 34 66 36 66 56 C68 76 54 86 30 88"],dots:[]}],
+ [{p:"في أول الكلمة",body:["M60 46 L60 56 C60 64 56 66 48 66 L26 66"],dots:[{x:46,y:80},{x:60,y:80}]},{p:"في وسط الكلمة",body:["M80 66 L62 66 C56 66 52 62 52 46 L52 56 C52 64 46 66 40 66 L22 66"],dots:[{x:45,y:80},{x:59,y:80}]},{p:"في آخر الكلمة",body:["M88 66 C80 66 78 56 66 54 C56 54 58 62 66 66 C80 74 72 86 52 86 C34 86 22 78 26 62"],dots:[{x:44,y:94},{x:58,y:94}]}]
+];
+/* الصف 1: لكل حرف أشكاله بالترتيب؛ group يجمعها تحت بطاقة واحدة */
+var G1 = [];
+FORMS.forEach(function (list, g) {
+  var l = LETTERS[g];
+  list.forEach(function (f, k) {
+    G1.push({c:l.c, group:g, last:k === list.length - 1, n:l.n + " " + f.p, body:f.body || l.body, dots:f.body ? f.dots : l.dots, say:"lt" + g});
+  });
+});
 var AGES = {
   "2": {label:"1–2 سنة", free:true},
   "3": {label:"3 سنوات", pick:"اختر خطًّا:", all:"كل الخطوط", word:"الخط", did:"رسم", ease:3, items:[
@@ -53,12 +105,12 @@ var AGES = {
     item("المستطيل", "M86 34 L14 34 L14 74 L86 74 L86 34", "shrect"),
     item("القلب", "M50 38 C40 18 14 26 18 48 C22 66 40 74 50 86 C60 74 78 66 82 48 C86 26 60 18 50 38", "shheart"),
     item("النجمة", "M50 18 L59 42 L85 43 L65 60 L72 85 L50 71 L28 85 L35 60 L15 43 L41 42 L50 18", "shstar")]},
-  "5": {label:"5 سنوات", pick:"اختر حرفًا:", all:"كل الحروف", word:"الحرف", did:"كتب", ease:0, items:LETTERS.map(function (l, i) { return {c:l.c, n:"حرف " + l.n, body:l.body, dots:l.dots, say:"lt" + i}; })}
+  "5": {label:"5 سنوات", ruled:true, pick:"اختر حرفًا:", all:"كل الحروف", word:"الحرف", did:"كتب", ease:0, items:ISO},
+  "6": {label:"6 سنوات", ruled:true, tabs:[["الحروف",0,28],["الأرقام",28,39]], pick:"اختر:", all:"كل الحروف والأرقام", word:"الخط", did:"كتب", ease:0, items:ISO.concat(NUMS)},
+  "g1": {label:"الصف 1", ruled:true, grouped:true, pick:"اختر حرفًا:", all:"كل الحروف", word:"الحرف", did:"كتب", ease:0, items:G1}
 };
 var COLORS = [["red","#EF4444","pop"],["orange","#F97316","boing"],["yellow","#FACC15","sparkle"],["green","#22C55E","chime"],["blue","#3B82F6","pop"],["purple","#7C3AED","sparkle"]];
 var NS = "http://www.w3.org/2000/svg";
-
-window.DOTS = "({" + LETTERS.map(function (l) { return "\"" + l.n + "\":" + JSON.stringify(l.dots.map(function (d) { return [d.x, d.y]; })); }).join(",") + "})";
 
 window.ZadHuroofi = function (root, A) {
   var age = "", name = "", stage = 0, stars = 0, timers = [], raf = 0;
@@ -86,23 +138,33 @@ window.ZadHuroofi = function (root, A) {
   var got = {};
   try { got = JSON.parse(localStorage.getItem("zad_huroofi_done") || "{}") || {}; } catch (e) {}
   function pickAge() {
-    var s = show('<section class="scr home center"><img class="owl" src="' + A.welcome + '" alt="بومة زاد"><h1>حروفي مع زاد</h1><p>كم عمر طفلك؟</p><div class="ages">' +
-      ["2","3","4","5"].map(function (k) { return '<button data-a="' + k + '">' + AGES[k].label + '</button>'; }).join("") + '</div></section>');
+    var s = show('<section class="scr home center"><img class="owl" src="' + A.welcome + '" alt="بومة زاد"><h1>حروفي مع زاد</h1><p>كم عمر طفلك؟ أو في أي صف؟</p><div class="ages">' +
+      ["2","3","4","5","6","g1"].map(function (k) { return '<button data-a="' + k + '">' + AGES[k].label + '</button>'; }).join("") + '</div></section>');
     s.querySelectorAll(".ages button").forEach(function (b) { b.onclick = function () { age = b.dataset.a; try { localStorage.setItem("zad_child_age", age); } catch (e) {} home(); }; });
   }
   function icon(l) { return l.c || '<svg viewBox="6 12 88 82"><path d="' + l.body[0] + '"/></svg>'; }
+  var tab = 0;
+  function tiles() {
+    var from = G.tabs ? G.tabs[tab][1] : 0, to = G.tabs ? G.tabs[tab][2] : G.items.length;
+    return G.items.map(function (l, i) {
+      if (i < from || i >= to || (G.grouped && i && G.items[i - 1].group === l.group)) return "";
+      var last = i; while (G.grouped && !G.items[last].last) last++;
+      return '<button data-i="' + i + '" class="' + (got[key(last)] ? "done" : "") + '" aria-label="' + (G.grouped ? l.c : l.n) + '">' + icon(l) + '</button>';
+    }).join("");
+  }
   function home() {
     if (!age) return pickAge();
     G = AGES[age];
     var s = show('<section class="scr home' + (G.free ? " center" : "") + '"><div class="top-row"><img class="owl" src="' + A.welcome + '" alt="بومة زاد"><div><h1>حروفي مع زاد</h1><button class="age">' + G.label + ' ✎</button></div></div>' +
       (G.free ? '<button class="big go2">ابدأ الرسم</button>' :
-      '<input id="nm" maxlength="20" placeholder="اسم الطفل" autocomplete="off" aria-label="اسم الطفل"><p class="hint">الاسم يبقى على هذا الجهاز فقط. ' + G.pick + '</p><div class="grid g' + age + '">' +
-      G.items.map(function (l, i) { return '<button data-i="' + i + '" class="' + (got[key(i)] ? "done" : "") + '" aria-label="' + l.n + '">' + icon(l) + '</button>'; }).join("") + '</div>') + '</section>');
+      '<input id="nm" maxlength="20" placeholder="اسم الطفل" autocomplete="off" aria-label="اسم الطفل"><p class="hint">الاسم يبقى على هذا الجهاز فقط. ' + G.pick + '</p>' + (G.tabs ? '<div class="tabs">' + G.tabs.map(function (t, k) { return '<button data-t="' + k + '" class="' + (k === tab ? "on" : "") + '">' + t[0] + '</button>'; }).join("") + '</div>' : "") +
+      '<div class="grid g' + age + (G.tabs ? " t" + tab : "") + '">' + tiles() + '</div>') + '</section>');
     s.querySelector(".age").onclick = pickAge;
     if (G.free) { s.querySelector(".go2").onclick = free; return; }
     var inp = s.querySelector("#nm"); inp.value = name;
     inp.oninput = function () { name = inp.value.trim(); try { localStorage.setItem("zad_child_name", name); } catch (e) {} };
     s.querySelectorAll(".grid button").forEach(function (b) { b.onclick = function () { open(+b.dataset.i); }; });
+    s.querySelectorAll(".tabs button").forEach(function (b) { b.onclick = function () { tab = +b.dataset.t; home(); }; });
   }
   function open(i) { idx = i; LETTER = G.items[i]; stage = 0; stars = 0; board(); }
 
@@ -136,7 +198,7 @@ window.ZadHuroofi = function (root, A) {
       '<nav><button class="tool wipe"><i>🧽</i>امسح</button><button class="tool again"><i>🔁</i>أعد</button>' + (LETTER.say ? '<button class="tool hear"><i>🔊</i>استمع</button>' : "") + '</nav></section>');
     var svg = s.querySelector("svg"), msg = s.querySelector(".msg"), buddy = s.querySelector(".buddy");
     function mk(tag, attr, parent) { var e = document.createElementNS(NS, tag); for (var k in attr) e.setAttribute(k, attr[k]); (parent || svg).appendChild(e); return e; }
-    if (age === "5") { /* سطرا الدفتر */
+    if (G.ruled) { /* سطرا الدفتر */
       mk("line", {x1:-100, x2:200, y1:40, y2:40, "class":"top"});
       mk("line", {x1:-100, x2:200, y1:66, y2:66, "class":"base"});
     }
@@ -156,6 +218,7 @@ window.ZadHuroofi = function (root, A) {
       LETTER.body.forEach(function (def) { mk("path", {d:def, "class":"mini"}, g); });
       LETTER.dots.forEach(function (d) { mk("circle", {cx:d.x, cy:d.y, r:6, "class":"minidot"}, g); });
     }
+    LETTER.dots.forEach(function (d) { mk("circle", {cx:d.x, cy:d.y, r:0, "class":"dotpos"}); });
     var inkg = mk("g", {});
     if (S.start) paths.forEach(function (p, i) {
       var k = Math.min(5, p.pts.length - 3), a = p.pts[k], b = p.pts[k + 2];
@@ -214,14 +277,14 @@ window.ZadHuroofi = function (root, A) {
     }
     function result() {
       var r = judge();
-      if (r === "more" || r === "small") { msg.textContent = "جميل! أكمل " + G.word; return; }
+      if (r === "more" || r === "small") { msg.textContent = "جميل! أكمل " + (LETTER.n.indexOf("العدد") === 0 ? "الرقم" : G.word); return; }
       if (r === "dot") { msg.textContent = LETTER.dots.length > 1 ? "رائع! أكمل نقاط الحرف" : "رائع! بقيت نقطة الحرف"; return; }
       if (r === "extra") { msg.textContent = "محاولة جميلة! امسح وجرّب مرة أخرى"; return; }
       done = true; stars++; s.querySelector(".stars").innerHTML = starRow();
       var first = strokes[0][0], wrongEnd = S.start && dist(first, paths[0].pts[paths[0].pts.length-1]) < dist(first, pts[0]) && dist(paths[0].pts[0], paths[0].pts[paths[0].pts.length-1]) > 12;
       msg.textContent = wrongEnd ? "أحسنت! المرة القادمة ابدأ من النقطة الخضراء" : "أحسنت! نجمة لك";
       s.classList.add("win"); buddy.src = A.success; confetti(s); say("good");
-      later(function () { if (++stage < STAGES.length) board(); else { got[key(idx)] = 1; try { localStorage.setItem("zad_huroofi_done", JSON.stringify(got)); } catch (e) {} cert(); } }, 2400);
+      later(function () { if (++stage < STAGES.length) board(); else { got[key(idx)] = 1; try { localStorage.setItem("zad_huroofi_done", JSON.stringify(got)); } catch (e) {} if (G.grouped && !LETTER.last) open(idx + 1); else cert(); } }, 2400);
     }
     function add(p) {
       var l = cur[cur.length-1];
@@ -248,7 +311,7 @@ window.ZadHuroofi = function (root, A) {
   }
 
   function cert() {
-    var s = show('<section class="scr cert"><div class="paper"><img src="' + A.success + '" alt="بومة زاد"><small>منصة زاد التعليمية</small><h1>شهادة حروفي مع زاد</h1><p>تُمنح إلى</p><h2></h2><p>لأنه ' + G.did + ' ' + LETTER.n + ' بإصبعه وحده</p><div class="stars"><span class="on">★★★</span></div><time></time></div><p class="hint">الشهادة والاسم يبقيان على هذا الجهاز. صوّر الشاشة للاحتفاظ بها.</p><div class="two"><button class="big next">التالي</button><button class="big alt">' + G.all + '</button></div></section>');
+    var s = show('<section class="scr cert"><div class="paper"><img src="' + A.success + '" alt="بومة زاد"><small>منصة زاد التعليمية</small><h1>شهادة حروفي مع زاد</h1><p>تُمنح إلى</p><h2></h2><p>لأنه ' + G.did + ' ' + (G.grouped ? "حرف " + LETTERS[LETTER.group].n + " بأشكاله في الكلمة" : LETTER.n) + ' بإصبعه وحده</p><div class="stars"><span class="on">★★★</span></div><time></time></div><p class="hint">الشهادة والاسم يبقيان على هذا الجهاز. صوّر الشاشة للاحتفاظ بها.</p><div class="two"><button class="big next">التالي</button><button class="big alt">' + G.all + '</button></div></section>');
     s.querySelector("h2").textContent = name || "بطل زاد";
     try { s.querySelector("time").textContent = new Date().toLocaleDateString("ar-OM-u-nu-latn"); } catch (e) {}
     confetti(s); s.querySelector(".next").onclick = function () { open((idx + 1) % G.items.length); }; s.querySelector(".alt").onclick = home;
