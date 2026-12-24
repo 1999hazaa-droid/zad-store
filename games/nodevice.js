@@ -1,8 +1,8 @@
-/* معاينة «لا صوت للجهاز في أي لعبة»: games/?zdv=0 تطفئ صوت الجهاز، و ?zdv=1 تعيده.
-   غير منشورة للزوار (LIVE=false). تسجيلات الموقع ومقاطع «هلا» تعمل كما هي؛ ما ليس له تسجيل يبقى صامتًا. */
+/* «لا صوت للجهاز في أي لعبة»: games/?zdv=0 تطفئ صوت الجهاز، و ?zdv=1 تعيده.
+   منشورة للزوار (LIVE=true) بموافقة المالك. تسجيلات الموقع ومقاطع «هلا» تعمل كما هي؛ ما ليس له تسجيل يبقى صامتًا. */
 (function () {
   "use strict";
-  var LIVE = false, off = LIVE;
+  var LIVE = true, off = LIVE;
   try {
     var m = location.search.match(/[?&]zdv=([01])/);
     if (m) sessionStorage.setItem("zdv", m[1]);
