@@ -4,8 +4,8 @@
   "use strict";
   const PACK = "zad-pack-", LS = "zad_off";
   const SECTIONS = [["a2", "🍼", "سنة إلى سنتين", 6], ["a3", "🧸", "3 سنوات", 7], ["a4", "🎈", "4 سنوات", 7], ["a5", "✏️", "5 سنوات", 8], ["a6", "🎒", "6 سنوات", 9], ["g1", "1️⃣", "الصف الأول", 13], ["g2", "2️⃣", "الصف الثاني", 14], ["g3", "3️⃣", "الصف الثالث", 14], ["g4", "4️⃣", "الصف الرابع", 12]];
-  // معاينة التصميم المبسّط لصفحة «ألعابي المحمّلة» (?zdl=1). بدون العلم لا يتغيّر شيء للزوار.
-  const V2 = /[?&]zdl=1\b/.test(location.search);
+  // التصميم المبسّط لصفحة «ألعابي المحمّلة». ‎?zdl=0 يعرض التصميم السابق، و‎?zdl=1 يفتح الصفحة مباشرة.
+  const V2 = !/[?&]zdl=0\b/.test(location.search), OPEN = /[?&]zdl=1\b/.test(location.search);
   const $ = (s, r = document) => r.querySelector(s);
   const AD = (n) => String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
   const mb = (b) => AD((b / 1048576).toFixed(b < 1048576 ? 2 : 1)).replace(".", "٫") + " ميجابايت";
@@ -235,7 +235,7 @@
     if (supported) {
       try { await navigator.serviceWorker.register("sw.js"); await navigator.serviceWorker.ready; } catch {}
     }
-    await readStatus(); render(); if (V2) openPanel();
+    await readStatus(); render(); if (OPEN) openPanel();
     new MutationObserver(() => { injectBanner(); render(); }).observe($("#app"), { childList: true }); injectBanner();
     if (navigator.onLine) { await fetchManifest(); await readStatus(); render(); setTimeout(autoPrepare, 1500); }
     window.__zo = { S, download, remove, readStatus, render, openPanel };
