@@ -5,6 +5,9 @@
 var LIVE = true, on = LIVE;
 try { var q = new URLSearchParams(location.search).get("zhm"); if (q !== null) sessionStorage.setItem("zhm", q); var v = sessionStorage.getItem("zhm"); if (v !== null) on = v === "1"; } catch (e) {}
 if (!on) return;
+/* إصلاح الشريط السفلي والرأس: معاينة ?zhf=1 */
+var FIXLIVE = false, FIX = FIXLIVE;
+try { var qf = new URLSearchParams(location.search).get("zhf"); if (qf !== null) sessionStorage.setItem("zhf", qf); var vf = sessionStorage.getItem("zhf"); if (vf !== null) FIX = vf === "1"; } catch (e) {}
 var app = document.getElementById("app"), all = false, filt = false;
 var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
 var el = function (tag, cls, html) { var e = document.createElement(tag); e.className = cls; if (html) e.innerHTML = html; return e; };
@@ -26,6 +29,18 @@ function row(icon, title, sub, fn) {
 }
 function move(n, to) { if (n && to && n.parentNode !== to) to.appendChild(n); }
 function scrollToEl(e) { e && scrollTo({ top: Math.max(0, e.getBoundingClientRect().top + scrollY - 70), behavior: "smooth" }); }
+
+/* يلغي البحث والتصفية ليعود عرض الأقسام */
+function reset() {
+  var i = $(".zhub .zcx .zcq");
+  if (i && i.value) { i.value = ""; i.dispatchEvent(new Event("input")); }
+  var sk = $$(".zhub .zcx select")[1];
+  if (sk && sk.selectedIndex > 0) { sk.selectedIndex = 0; sk.dispatchEvent(new Event("change")); }
+  var sub = $(".zhub .zcx select");
+  if (sub && sub.selectedIndex > 0) { sub.selectedIndex = 0; sub.dispatchEvent(new Event("change")); }
+  filt = false; arrange();
+}
+function mark(i) { $$(".zhub .h3nav button").forEach(function (b, k) { b.classList.toggle("on", k === i); }); }
 
 function build(hub) {
   var top = $(".zhd .top", hub), zhb = $(".zhb", hub), q1 = function (s) { return $(s, hub); };
@@ -53,7 +68,7 @@ function build(hub) {
   P.appendChild(row(img("i_chart"), "لوحة ولي الأمر", "متابعة تقدّم طفلك", function () { close(); q1("#zkpd").click(); }));
   var off = row(img("i_cloud"), "ألعابي المحمّلة", "", function () { close(); window.__zo && window.__zo.openPanel(); }); off.classList.add("h3off"); P.appendChild(off);
   M.appendChild(row(img("i_cap"), "ملفي الشخصي", "", function () { close(); q1("#zkp").click(); }));
-  M.appendChild(row(img("i_star"), "ألعابي المفضلة", "", function () { close(); scrollToEl(q1(".h3fav")); })).className += " h3favr";
+  M.appendChild(row(img("i_star"), "ألعابي المفضلة", "", function () { close(); if (FIX) reset(); scrollToEl(q1(".h3fav")); })).className += " h3favr";
   M.appendChild(row(img("1f423"), "رفاق زاد", "", function () { close(); var b = q1(".rf-hub"); b && b.click(); })).className += " h3rf";
   M.appendChild(row('<img src="../images/owl/owl-face.webp" alt="">', "مساعد بومة زاد", "", function () { close(); var f = $("#zas-btn"); f && f.click(); }));
   M.appendChild(row(img("i_globe"), "مراحل وأقسام أخرى", "", function () { close(); q1("#zkm").click(); }));
@@ -65,6 +80,7 @@ function build(hub) {
   [["game", "الألعاب"], ["path", "المسارات"], ["cup", "إنجازاتي"], ["more", "المزيد"]].forEach(function (x, i) {
     var b = el("button", i ? "" : "on", svg(IC[x[0]]) + "<span>" + x[1] + "</span>"); b.type = "button";
     b.onclick = function () {
+      if (FIX && i < 2) { reset(); mark(i); }
       if (i === 2) q1("#zka2").click();
       else if (i === 3) open("المزيد", "more");
       else {
@@ -93,6 +109,7 @@ function chipsFill(hub) {
 
 function arrange() {
   var hub = $(".zhub.zv2", app); document.body.classList.toggle("zh3", !!hub); if (!hub) return;
+  if (FIX) document.body.classList.add("h3fx");
   if (!$(".h3nav", hub)) build(hub);
   var zhb = $(".zhb", hub), inCat = !!$(".zcathd", zhb);
   hub.classList.toggle("h3cat", inCat); hub.classList.toggle("h3all", all);
@@ -102,6 +119,11 @@ function arrange() {
     var f = el("button", "h3fb", svg(IC.filter)); f.type = "button"; f.setAttribute("aria-label", "تصفية بالمادة والمهارة");
     f.onclick = function () { filt = !filt; arrange(); };
     zcx.appendChild(f); zcx.insertAdjacentHTML("afterbegin", '<span class="h3si">' + svg(IC.search) + "</span>");
+  }
+  if (FIX && zcx) {
+    var res = $(".zcr", zcx), cl = $(".h3clear", zcx), active = !!(res && res.innerHTML);
+    if (active && !cl) { cl = el("button", "h3clear", "‹ رجوع للأقسام"); cl.type = "button"; cl.onclick = function () { reset(); mark(0); scrollTo(0, 0); }; zcx.insertBefore(cl, res); }
+    else if (!active && cl) cl.remove();
   }
   hub.classList.toggle("h3f", filt || !!($$(".zcx select", hub)[1] || {}).value);
 
@@ -163,7 +185,7 @@ function arrange() {
   $(".h3rf", hub).hidden = !$(".rf-hub", hub);
 }
 
-var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "home2.css?v=3"; document.head.appendChild(css);
+var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "home2.css?v=4"; document.head.appendChild(css);
 var busy = false;
 new MutationObserver(function () {
   if (busy) return; busy = true;
