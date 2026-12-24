@@ -39,7 +39,7 @@
     ".zm-card[data-zlock],.glinks a[data-zlock]{position:relative}" +
     ".zm-card[data-zlock]::after,.glinks a[data-zlock]::after{position:absolute;bottom:8px;left:8px;margin:0}" +
     ".zm-card[data-zlock] .zm-go{visibility:hidden}" +
-    ".ab-card[data-zlock] span{display:none}.ab-card[data-zlock]::after{align-self:flex-start;margin:0}" +
+    ".ab-card[data-zlock] span{display:none}.ab-card[data-zlock]::after{align-self:flex-start;justify-self:start;width:fit-content;margin:0}" +
     /* الشريط السفلي */
     ".ztab a[data-zlock]{position:relative}" +
     ".ztab a[data-zlock]::after{position:absolute;top:-6px;left:50%;transform:translateX(-50%);margin:0;font-size:9px;line-height:1.6;padding:0 5px;padding-inline-start:16px;background-size:9px 9px;background-position:right 5px center;z-index:2}" +
