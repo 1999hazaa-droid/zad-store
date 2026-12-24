@@ -40,7 +40,7 @@
     x: '<path d="M6 6l12 12M18 6 6 18"/>'
   };
 
-  var bar, searchBox;
+  var bar, searchBox, lastW = 0;
   function btn(cls, label, icon) { return '<button type="button" class="ztb-b ' + cls + '" aria-label="' + label + '" title="' + label + '">' + svg(IC[icon]) + "</button>"; }
 
   function kid() {
@@ -130,6 +130,7 @@
 
   /* الشريط بعرض الشاشة حتى لو كان لـ body حشوة أو عرض محدود */
   function fit() {
+    lastW = H.clientWidth;
     var s = bar.style; s.marginLeft = s.marginRight = s.marginTop = "0px"; s.width = "auto";
     var r = bar.getBoundingClientRect(), w = H.clientWidth, top = r.top + scrollY;
     s.width = w + "px";
@@ -144,6 +145,7 @@
   function text(e, t) { if (e && e.textContent !== t) e.textContent = t; }
   function show(e, yes) { if (e && e.hidden === yes) e.hidden = !yes; }
   function sync() {
+    if (H.clientWidth !== lastW) fit(); /* ظهور شريط التمرير يغيّر العرض */
     var title = $("#app .bar .title"), playing = !!(title && $("#stage"));
     show($(".ztb-src", bar), !playing); show($(".ztb-me", bar), !playing);
     text($(".ztb-title", bar), playing ? title.textContent : "");
