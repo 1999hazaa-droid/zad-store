@@ -89,6 +89,10 @@ CHECK = r"""([play, kind]) => {
     const c = [...document.querySelectorAll('#stage button')].filter(shown);
     if (c.length && !c.some(b => b.getBoundingClientRect().bottom <= vh + 1)) add('clip', 'لا يظهر أي زر من اللعبة دون تمرير');
   }
+  if (play) {
+    const small = [...document.querySelectorAll('#stage button')].filter(shown).map(b => b.getBoundingClientRect().height).filter(h => h < 30);
+    if (small.length) add('small', `أزرار صغيرة جدًا للطفل: أصغرها ${Math.round(Math.min(...small))}px`);
+  }
   const cols = [...document.querySelectorAll('.zcats, .grid.zkg')].filter(g => shown(g) && !g.closest('.zfavg') && !g.matches('.zfavg,.zsugg')).map(g => {
     const kids = [...g.children].filter(shown); if (!kids.length) return null;
     const top = kids[0].getBoundingClientRect().top;

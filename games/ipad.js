@@ -38,12 +38,18 @@
     stage.classList.remove("zip-wide", "zip-fill");
     if (!mq.matches && !low.matches) return;
     if (drags(stage)) { stage.classList.add("zip-wide"); return; }
+    if (low.matches) {
+      /* من ارتفاع اللعبة الطبيعي، ولا نصغّر أقل من 0.75 كي تبقى الأزرار مقروءة للطفل */
+      var r = stage.getBoundingClientRect(), z = (window.innerHeight - r.top - window.scrollY - 6) / r.height;
+      if (z < 1) stage.style.zoom = Math.max(0.75, z).toFixed(2);
+      return;
+    }
     var t = document.querySelector(".bar .title"), name = (t && t.textContent) + "|" + window.innerWidth + "x" + window.innerHeight;
     if (name !== game) { game = name; cap = 1.9; }
-    var min = low.matches ? 0.55 : 0.85, k = Math.min(cap, low.matches ? 1 : stage.clientWidth / 440);
-    for (; k > min; k -= 0.05) { stage.style.zoom = k.toFixed(2); if (fits(stage)) break; }
-    if (k <= min) stage.style.zoom = String(min);
-    k = Math.max(k, min);
+    var k = Math.min(cap, stage.clientWidth / 440);
+    for (; k > 0.85; k -= 0.05) { stage.style.zoom = k.toFixed(2); if (fits(stage)) break; }
+    if (k <= 0.85) stage.style.zoom = "0.85";
+    k = Math.max(k, 0.85);
     cap = k; /* لا يكبر الحجم من سؤال لآخر في اللعبة نفسها فلا تقفز العناصر */
     /* مدّ مساحة اللعب إلى أسفل الشاشة وتوسيط محتواها */
     var free = window.innerHeight - stage.getBoundingClientRect().bottom - window.scrollY - 10;
