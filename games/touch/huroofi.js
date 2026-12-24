@@ -266,7 +266,7 @@ window.ZadHuroofi = function (root, A) {
     s.querySelector(".back").onclick = home;
     /* للاختبار: مقاطع أفقية من داخل الحروف بإحداثيات الشاشة */
     window.ZAD_RUNS = function () {
-      var g = glyphs(), o = cv.getBoundingClientRect(), out = [], step = Math.max(3, Math.round(lay.r * 1.1));
+      var g = glyphs(), o = cv.getBoundingClientRect(), out = [], step = Math.max(2, Math.round(lay.r * .6));
       for (var y = 1; y < lay.H; y += step) for (var x = 0, a = -1; x <= lay.W; x++) { var on = x < lay.W && g[(y * lay.W + x) * 4 + 3] > 128; if (on && a < 0) a = x; if (!on && a >= 0) { out.push([[o.left + a, o.top + y], [o.left + x - 1, o.top + y]]); a = -1; } }
       return out;
     };
