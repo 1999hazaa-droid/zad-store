@@ -30,7 +30,7 @@ with sync_playwright() as p:
     br = p.chromium.launch()
     for tag, (w, h) in SIZES.items():
         ctx = br.new_context(viewport={"width": w, "height": h}, has_touch=True, is_mobile=True)
-        pg = ctx.new_page(); cdp = ctx.new_cdp_session(pg)
+        ctx.add_init_script("window.ZAD_SPEED=0.35"); pg = ctx.new_page(); cdp = ctx.new_cdp_session(pg)
         errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.goto(url); dots_map = pg.evaluate("DOTS"); pg.fill("#nm", "سالم"); pg.wait_for_timeout(300)
         check(pg, tag + " home"); pg.screenshot(path=str(out / f"{tag}-1-home.png"))

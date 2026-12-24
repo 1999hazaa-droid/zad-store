@@ -47,7 +47,7 @@ window.ZadHuroofi = function (root, A) {
   try { name = localStorage.getItem("zad_child_name") || ""; } catch (e) {}
   var player = new Audio();
   function say(k) { if (!A[k]) return; try { player.src = A[k]; var p = player.play(); p && p.catch(function () {}); } catch (e) {} }
-  function later(f, ms) { timers.push(setTimeout(f, ms)); }
+  function later(f, ms) { timers.push(setTimeout(f, ms * (window.ZAD_SPEED || 1))); }
   function show(html) {
     timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf);
     root.innerHTML = html; return root.firstElementChild;
