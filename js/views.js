@@ -249,7 +249,7 @@ CH=`<svg class="zm-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 
 K=(ic,t1,d,tag,href,bg,ink)=>`<a class="zm-card" href="${A(href)}" style="--bg:${bg};--ink:${ink}"><span class="zm-ic" aria-hidden="true">${I(ic)}</span><span class="zm-tag">${X(tag)}</span><b>${X(t1)}</b><small>${X(d)}</small><span class="zm-go">${X("ادخل")}${CH}</span></a>`,
 S2=(ic,t1,d,href,bg,ink)=>`<a class="zm-card" href="${A(href)}" style="--bg:${bg};--ink:${ink}"><span class="zm-ic" aria-hidden="true">${I(ic)}</span><b>${X(t1)}</b><small>${X(d)}</small><span class="zm-go">${X("ادخل")}${CH}</span></a>`,
 LK=`<svg class="zm-ch" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`,
-S3=(ic,t1,d,href,bg,ink)=>`<a class="zm-card zm-lk" href="${A(href)}" data-zk="1" style="--bg:${bg};--ink:${ink}"><span class="zm-ic" aria-hidden="true">${I(ic)}<span class="zm-lki">${LK}</span></span><span class="zm-tag">${X("قسم خاص - مغلق")}</span><b>${X(t1)}</b><small>${X(d)}</small><span class="zm-go">${X("مغلق")}${LK}</span></a>`,
+S3=(ic,t1,d,href,bg,ink)=>`<a class="zm-card zm-lk" href="${A(href)}" data-zk="1" style="--bg:${bg};--ink:${ink}"><span class="zm-ic" aria-hidden="true">${I(ic)}</span><b>${X(t1)}</b><small>${X(d)}</small><span class="zm-go">${LK}${X("مغلق")}</span></a>`,
 H=(ic,big,sm,c)=>`<div class="zm-st" style="--bg:${c}"><span class="zm-sti" aria-hidden="true">${I(ic,48)}</span><b>${X(big)}</b><small>${X(sm)}</small></div>`;
 return`<section class="zm-hero" aria-labelledby="zm-h1"><div class="wrap zm-hg">
 <div class="zm-ht"><span class="zm-kick"><img src="${A("images/ill/sparkle.svg")}" alt="" width="16" height="16">${X("للأطفال من عمر سنة إلى الصف الرابع")}</span>
