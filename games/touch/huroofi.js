@@ -85,20 +85,22 @@ window.ZadHuroofi = function (root, A) {
     function near(p, list) { var m = 1e9; for (var i = 0; i < list.length; i++) m = Math.min(m, dist(p, list[i])); return m; }
     function box(l) { var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9; l.forEach(function (p) { x0=Math.min(x0,p.x); y0=Math.min(y0,p.y); x1=Math.max(x1,p.x); y1=Math.max(y1,p.y); }); return {x:(x0+x1)/2, y:(y0+y1)/2, w:x1-x0, h:y1-y0}; }
     function judge() {
-      var ink = [].concat.apply([], strokes);
+      /* النقطة ضربة صغيرة مستقلة، وما عداها هو جسم الحرف */
+      function small(l) { var b = box(l); return b.w < 12 && b.h < 12; }
+      var body = [].concat.apply([], strokes.filter(function (l) { return !small(l); }));
+      var dots = strokes.filter(small).map(box);
+      if (!body.length) return "more";
       if (stage === 2) { /* الكتابة الحرة: نقبل الحرف أينما كتبه على السبورة */
-        var from = box(ink), to = box(pts.concat([LETTER.dot]));
+        var from = box(body), to = box(pts);
         if (from.w < to.w * .35) return "small";
-        var k = to.w / from.w;
-        ink = ink.map(function (p) { return {x:to.x + (p.x-from.x)*k, y:to.y + (p.y-from.y)*k}; });
+        var k = to.w / from.w, move = function (p) { return {x:to.x + (p.x-from.x)*k, y:to.y + (p.y-from.y)*k}; };
+        body = body.map(move); dots = dots.map(move);
       }
-      var cov = pts.filter(function (p) { return near(p, ink) <= S.tol; }).length / pts.length;
-      var dot = near(LETTER.dot, ink) <= S.tol * 1.3;
-      var all = pts.concat([LETTER.dot]);
-      var acc = ink.filter(function (p) { return near(p, all) <= S.tol * 1.3; }).length / ink.length;
+      var cov = pts.filter(function (p) { return near(p, body) <= S.tol; }).length / pts.length;
+      var acc = body.filter(function (p) { return near(p, pts) <= S.tol * 1.3; }).length / body.length;
       if (cov < S.need) return "more";
       if (acc < .65) return "extra";
-      if (!dot) return "dot";
+      if (!dots.some(function (p) { return dist(p, LETTER.dot) <= S.tol * 1.5; })) return "dot";
       return "ok";
     }
     function result() {
