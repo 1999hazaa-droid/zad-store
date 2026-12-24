@@ -1,8 +1,5 @@
 /* مساحات ثابتة للعبة «المحقق العلمي»: لا يتحرك شيء عند ظهور الأدلة أو التشجيع أو عند الإجابة */
 html.zst:root #stage:has(.z6det){animation:none!important;transform:none!important}
-/* رسالة الباندا: مكان محجوز دائمًا. (سبب القفزة: البطاقة الصحيحة تأخذ الصنف win نفسه الخاص بشاشة الفوز) */
-html.zst:root body:has(#stage .z6det) .buddy{display:flex!important;height:40px;min-height:40px;margin:0 0 4px}
-html.zst:root body:has(#stage .z6det) .buddy .bb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html.zst:root body .z6det{width:100%;gap:6px}
 html.zst:root body .z6det .z6top{padding:4px 8px;height:60px;box-sizing:border-box}
 html.zst:root body .z6det .z6owl{width:48px;height:48px}
@@ -39,3 +36,28 @@ html.zst:root body .z6det .z6fb{height:48px;overflow:hidden;display:flex;align-i
 html.zst:root:has(#stage .z6det),html.zst:root body:has(#stage .z6det){padding-bottom:0;min-height:0}
 html.zst:root body:has(#stage .z6det) #app{padding-bottom:0;min-height:0}
 html.zst:root body:has(#stage .z6det) #stage{margin-bottom:0}
+
+/* ===== كل الألعاب: مكان ثابت صغير للرفيق، ولا شيء يقفز عند الإجابة ===== */
+html.zst:root body .buddy,html.zst:root body[data-gm] .buddy,html.zst:root body:has(.z3) .buddy,html.zst:root body:has(.g3z) .buddy{display:flex!important;height:46px;min-height:46px;margin:0 0 4px;align-items:center}
+html.zst:root body:has(#stage>.win) .buddy{display:none!important}
+html.zst:root body .buddy img.zzo{height:44px;max-height:44px;width:auto;max-width:60px;object-fit:contain;filter:none}
+html.zst:root body .buddy .bb{font-size:13px;line-height:1.35;padding:3px 10px;max-height:44px;overflow:hidden;white-space:normal}
+html.zst:root #stage.hop,html.zst:root #stage.shk{animation:none!important}
+html.zst:root body #stage .zpulse,html.zst:root body #stage .hint{animation:none!important}
+html.zst:root body #stage>.z6{width:100%}
+@media (prefers-reduced-motion:no-preference){
+  html.zst:root body .buddy.ok img.zzo{animation:zstHop .6s ease 2!important}
+  html.zst:root body .buddy.bad img.zzo{animation:zstTilt .6s ease!important}
+}
+@keyframes zstHop{40%{transform:translateY(-5px) scale(1.08)}}
+@keyframes zstTilt{30%{transform:rotate(-10deg)}70%{transform:rotate(8deg)}}
+/* أماكن محجوزة لنص الإجابة في القوالب التي كان يتمدد فيها فيدفع البطاقات */
+html.zst:root body #stage .tg-g1t .g1top .g2slot{box-sizing:border-box;height:50px;font-size:14px;line-height:1.25;overflow:hidden;text-align:center}
+html.zst:root body #stage .st-tx.mu-eq{min-height:68px!important}
+html.zst:root body #stage .z3-pads{min-height:68px!important}
+html.zst:root body #stage .g2sum{min-height:40px!important}
+html.zst:root body #stage .tg-code .tg-prog{min-height:56px!important}
+/* ترتيب الأيام والجملة: سطر الإجابة تحت البطاقات فلا يدفعها حين يمتلئ */
+html.zst:root body #stage:has(>.seqbtns),html.zst:root body #stage:has(>.sn-bank){display:flex;flex-direction:column;gap:10px}
+html.zst:root body #stage>.seqout,html.zst:root body #stage>.sn-line{order:2}
+html.zst:root body #stage .tg-g1t .g1top{min-height:140px!important}

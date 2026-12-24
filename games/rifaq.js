@@ -153,6 +153,7 @@ function buddy() {
   const d = selected(), b = document.getElementById("buddy");
   if (!d || !b) return;
   b.classList.add("rf-b");
+  b.dataset.rfName = d.name;
   b.querySelectorAll("img.zzo").forEach((i) => (i.src = src(d.img)));
 }
 function winHTML() {
