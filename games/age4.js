@@ -149,9 +149,9 @@ if (!on) return;
   /* صوت المتصفح المجاني (لا يولّد تسجيلات مدفوعة). تسجيلات «هلا» تُضاف لاحقًا بموافقة صاحب المنصة. */
   /* كل نداء ينتهي دائمًا حتى لا تتعلّق اللعبة */
   const muted = () => { try { return localStorage.getItem("hg_mute") === "1"; } catch { return false; } };
-  /* تسجيلات «هلا» للعبة «تحدي الكنز» — معاينة فقط: ‎?zhk=1 (و ‎?zhk=0 للإيقاف). للنشر: LIVE = true */
+  /* تسجيلات «هلا» للعبة «تحدي الكنز» — منشورة للزوار؛ ‎?zhk=0‎ يوقفها في متصفح واحد */
   const HALA = (() => {
-    const LIVE = false;
+    const LIVE = true;
     let on = LIVE;
     try {
       const q = /[?&]zhk=([01])/.exec(location.search);
