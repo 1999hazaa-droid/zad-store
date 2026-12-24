@@ -15,41 +15,50 @@ def touch(cdp, pts):
     ev("touchStart", pts[0])
     for p in pts[1:]: ev("touchMove", p)
     ev("touchEnd")
-JS = """([part,scale,dx,dy])=>{const s=document.querySelector('.board svg'),m=s.getScreenCTM();const p=document.querySelector('.model'),L=p.getTotalLength();
- const list=part==='dot'?[{x:50,y:80}]:Array.from({length:41},(_,i)=>p.getPointAtLength(L*i/40));
- return list.map(q=>{const t=s.createSVGPoint();t.x=50+(q.x-50)*scale+dx;t.y=60+(q.y-60)*scale+dy;const r=t.matrixTransform(m);return [r.x,r.y]})}"""
-def write(pg, cdp, part, scale=1, dx=0, dy=0): touch(cdp, pg.evaluate(JS, [part, scale, dx, dy]))
+JS = """([scale,dx,dy])=>{const s=document.querySelector('.board svg'),m=s.getScreenCTM(),ps=[...s.querySelectorAll('.model')];
+ const boxes=ps.map(p=>p.getBBox()),x0=Math.min(...boxes.map(b=>b.x)),x1=Math.max(...boxes.map(b=>b.x+b.width)),y0=Math.min(...boxes.map(b=>b.y)),y1=Math.max(...boxes.map(b=>b.y+b.height)),cx=(x0+x1)/2,cy=(y0+y1)/2;
+ const sc=q=>{const t=s.createSVGPoint();t.x=cx+(q.x-cx)*scale+dx;t.y=cy+(q.y-cy)*scale+dy;const r=t.matrixTransform(m);return [r.x,r.y]};
+ const letter=LETTERS_[document.querySelector('.who b').textContent.replace('حرف ','')];
+ return {body:ps.map(p=>{const L=p.getTotalLength();return Array.from({length:41},(_,i)=>sc(p.getPointAtLength(L*i/40)))}),dots:letter.map(d=>sc({x:d[0],y:d[1]}))}}"""
+def write(pg, cdp, dots_map, scale, dx, dy):
+    r = pg.evaluate(JS.replace("LETTERS_", dots_map), [scale, dx, dy])
+    for pts in r["body"]: touch(cdp, pts)
+    early = bool(r["dots"]) and pg.query_selector(".play.win") is not None
+    for d in r["dots"]: touch(cdp, [d])
+    return early
 with sync_playwright() as p:
     br = p.chromium.launch()
     for tag, (w, h) in SIZES.items():
         ctx = br.new_context(viewport={"width": w, "height": h}, has_touch=True, is_mobile=True)
         pg = ctx.new_page(); cdp = ctx.new_cdp_session(pg)
         errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
-        pg.goto(url); pg.fill("#nm", "سالم"); pg.wait_for_timeout(300)
-        check(pg, tag + " home"); pg.screenshot(path=str(out / f"{tag}-1-home.png")); pg.tap(".big")
-        for st in range(3):
-            pg.wait_for_selector(".play:not(.win)"); pg.wait_for_timeout(2800 if st == 0 else 600); check(pg, f"{tag} م{st+1}")
-            pg.screenshot(path=str(out / f"{tag}-2-stage{st+1}.png"))
-            box0 = pg.query_selector(".board").bounding_box()
-            if st == 0:
-                touch(cdp, [(box0["x"] + 20 + i * 8, box0["y"] + 20 + (i % 2) * 30) for i in range(25)])
-                if pg.query_selector(".play.win"): bad.append(tag + ": قُبلت خربشة")
-                pg.evaluate("window.__ev=[];['pointerdown','pointerup','pointercancel','click'].forEach(t=>addEventListener(t,e=>__ev.push(t+':'+(e.target.className.baseVal??e.target.className)),true))")
-                pg.wait_for_timeout(400); pg.tap(".wipe"); pg.wait_for_timeout(400)
-                if pg.query_selector(".ink"): bad.append(tag + ": امسح لم تمسح " + str(pg.evaluate("__ev")))
-                pg.tap(".hear")
-            args = (.8, 8, -4) if st == 2 else (1, 0, 0)
-            write(pg, cdp, "body", *args)
-            if pg.query_selector(".play.win"): bad.append(tag + ": نجح قبل وضع النقطة")
-            pg.screenshot(path=str(out / f"{tag}-3-writing{st+1}.png"))
-            if pg.query_selector(".board").bounding_box() != box0: bad.append(tag + ": السبورة تحركت أثناء الكتابة")
-            write(pg, cdp, "dot", *args)
-            if not pg.query_selector(".play.win"): bad.append(f"{tag}: المرحلة {st+1} لم تكتمل: " + pg.inner_text(".msg")); break
-            pg.screenshot(path=str(out / f"{tag}-4-win{st+1}.png"))
-            pg.wait_for_selector(".play.win", state="detached")
-        if pg.query_selector(".cert"):
-            pg.wait_for_timeout(2500); check(pg, tag + " cert"); pg.screenshot(path=str(out / f"{tag}-5-cert.png"))
+        pg.goto(url); dots_map = pg.evaluate("DOTS"); pg.fill("#nm", "سالم"); pg.wait_for_timeout(300)
+        check(pg, tag + " home"); pg.screenshot(path=str(out / f"{tag}-1-home.png"))
+        letters = range(28) if tag in ("phone", "ipad") else [1, 6, 15, 23]
+        for li in letters:
+            pg.tap(f".grid button[data-i='{li}']")
+            for st in range(3):
+                pg.wait_for_selector(".play:not(.win)"); pg.wait_for_timeout(250); check(pg, f"{tag} ح{li} م{st+1}")
+                if st == 0: pg.screenshot(path=str(out / f"{tag}-L{li:02d}.png"))
+                box0 = pg.query_selector(".board").bounding_box()
+                if li == 1 and st == 0:
+                    touch(cdp, [(box0["x"] + 20 + i * 8, box0["y"] + 20 + (i % 2) * 30) for i in range(25)])
+                    if pg.query_selector(".play.win"): bad.append(tag + ": قُبلت خربشة")
+                    pg.wait_for_timeout(400); pg.tap(".wipe"); pg.wait_for_timeout(400)
+                    if pg.query_selector(".ink"): bad.append(tag + ": امسح لم تمسح")
+                args = (.8, 6, -3) if st == 2 else (1, 0, 0)
+                if write(pg, cdp, dots_map, *args): bad.append(f"{tag} ح{li}: نجح قبل وضع النقاط")
+                if pg.query_selector(".board").bounding_box() != box0: bad.append(tag + ": السبورة تحركت")
+                if not pg.query_selector(".play.win"): bad.append(f"{tag} ح{li} م{st+1}: لم تكتمل: " + pg.inner_text(".msg")); break
+                pg.wait_for_selector(".play.win", state="detached")
+            if pg.query_selector(".cert"):
+                check(pg, tag + " cert")
+                if li == 1: pg.wait_for_timeout(2500); pg.screenshot(path=str(out / f"{tag}-5-cert.png"))
+                pg.tap(".cert .alt")
+            else: pg.tap(".back")
+            pg.wait_for_selector(".grid")
+        pg.screenshot(path=str(out / f"{tag}-6-home-done.png"))
         bad += [f"{tag}: {e}" for e in errs]; ctx.close()
     br.close()
-text = "\n".join(bad) or "نجح: %d مقاسات، 3 مراحل لكل مقاس" % len(SIZES)
+text = "\n".join(bad) or "نجح: %d مقاسات، الحروف الـ28 على الجوال والآيباد" % len(SIZES)
 (out / "report.txt").write_text(text, encoding="utf-8"); print(text); sys.exit(1 if bad else 0)

@@ -43,3 +43,11 @@ nav{display:flex;gap:12px;width:100%;max-width:640px;padding-top:6px}
   .play header{grid-column:1/-1}.play .msg{grid-column:1/-1;height:1.5em;font-size:17px}.play .ic,.play .buddy{width:48px;height:48px}.play .stars{display:inline;margin-inline-start:10px}
   .play .board{height:100%}.play nav{flex-direction:column;gap:8px;height:100%}.play .tool{min-height:0;flex-direction:row;gap:6px}
 }
+.home{justify-content:flex-start;gap:6px}
+.top-row{display:flex;align-items:center;gap:12px}.home .owl{height:min(15vh,150px)}
+.grid{flex:1;min-height:0;width:100%;max-width:760px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:6px;padding-bottom:5px}
+.grid button{background:#fff;border-radius:16px;box-shadow:0 4px 0 #D9CEF8;font-size:clamp(20px,5.5vmin,44px);font-weight:700;line-height:1}
+.grid button.done{background:#22B45E;color:#fff;box-shadow:0 4px 0 #178A46}
+.num{font-size:5px;font-weight:700;fill:#fff;text-anchor:middle;pointer-events:none}
+.two{display:flex;gap:10px;width:min(560px,100%)}.two .big{flex:1;width:auto}.big.alt{background:#fff;color:#39209C;box-shadow:0 5px 0 #D9CEF8}
+@media (orientation:landscape) and (max-height:520px){.home .owl{height:44px}.home .hint,.age{font-size:11px}.home input{padding:1px;font-size:16px}.home{gap:2px}.grid{gap:4px}}
