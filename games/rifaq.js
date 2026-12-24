@@ -66,9 +66,9 @@ function merge(rows) {
 let on = LIVE;
 try { const q = new URLSearchParams(location.search).get("rifaq"); if (q !== null) sessionStorage.setItem("rifaq", q); const v = sessionStorage.getItem("rifaq"); if (v !== null) on = v === "1"; } catch (e) {}
 
-/* معاينة التبسيط: ?zrs=1 (الزوار لا يتغير عندهم شيء) */
-let slim = false;
-try { const q = new URLSearchParams(location.search).get("zrs"); if (q !== null) sessionStorage.setItem("zrs", q); slim = sessionStorage.getItem("zrs") === "1"; } catch (e) {}
+/* الصفحة المختصرة منشورة؛ ?zrs=0 = الصفحة السابقة في متصفح واحد */
+let slim = true;
+try { const q = new URLSearchParams(location.search).get("zrs"); if (q !== null) sessionStorage.setItem("zrs", q); slim = sessionStorage.getItem("zrs") !== "0"; } catch (e) {}
 
 let ROWS = [];
 try { ROWS = JSON.parse(localStorage.getItem("zrif_cfg") || "[]"); } catch (e) {}

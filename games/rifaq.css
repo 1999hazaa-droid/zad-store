@@ -19,7 +19,7 @@ button.rf-c{cursor:pointer}
 @media(min-width:700px){.rf-g{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:1000px){.rf{max-width:920px}.rf-g{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:340px){.rf-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* الصفحة المختصرة (?zrs=1) */
+/* الصفحة المختصرة */
 .rf-line{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:6px 12px;margin-top:8px;min-height:56px;box-shadow:0 3px 12px #2b1b4f12}
 .rf-line img{width:44px;height:44px;object-fit:contain;flex:none}.rf-line h1{margin:0;font-size:17px;color:#4c1d95}.rf-line p{margin:0;font-size:13px;font-weight:700;color:#5d5480}
 .slim .rf-g{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
