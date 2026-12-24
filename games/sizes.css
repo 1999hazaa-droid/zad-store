@@ -75,9 +75,9 @@
   :root:root body #stage{min-height:0;margin-bottom:0;padding-top:6px;padding-bottom:6px}
   /* رقم السؤال والرفيق في سطر واحد */
   :root:root body #app:has(>#stage){display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;align-items:center;column-gap:8px}
-  :root:root body #app:has(>#stage)>*{grid-column:1/-1;min-width:0}
+  :root:root body #app:has(>#stage)>*{grid-column:1/-1;min-width:0;justify-self:stretch;width:100%}
   :root:root body #app:has(>#stage)>.dots{grid-column:1}
-  :root:root body #app:has(>#stage)>.buddy{grid-column:2;justify-self:end}
+  :root:root body #app:has(>#stage)>.buddy{grid-column:2;justify-self:end;width:auto;max-width:340px}
   /* المحقق العلمي: البطاقات الأربع في صف واحد */
   :root:root body #stage .z6det .z6sus{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:80px}
   :root:root body #stage .z6det .z6sus .z6card{height:80px}
