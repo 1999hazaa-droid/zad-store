@@ -1,7 +1,7 @@
-/* تبسيط صفحة ألعاب الطفل (بعد اختيار العمر). منشور: ?zhm=0 يعرض الصفحة القديمة في متصفح واحد. لا يحذف شيئًا: ينقل العناصر بين ثلاثة تبويبات. */
+/* تبسيط صفحة ألعاب الطفل (بعد اختيار العمر). معاينة فقط (أعادها صاحب الموقع للقديمة): ?zhm=1 يعرض الصفحة الجديدة. لا يحذف شيئًا: ينقل العناصر بين ثلاثة تبويبات. */
 (function () {
 "use strict";
-var LIVE = true, on = LIVE;
+var LIVE = false, on = LIVE;
 try { var q = new URLSearchParams(location.search).get("zhm"); if (q !== null) sessionStorage.setItem("zhm", q); var v = sessionStorage.getItem("zhm"); if (v !== null) on = v === "1"; } catch (e) {}
 if (!on) return;
 var app = document.getElementById("app"), tab = 0, open = {};
