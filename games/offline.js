@@ -4,6 +4,8 @@
   "use strict";
   const PACK = "zad-pack-", LS = "zad_off";
   const SECTIONS = [["a2", "🍼", "سنة إلى سنتين", 6], ["a3", "🧸", "3 سنوات", 7], ["a4", "🎈", "4 سنوات", 7], ["a5", "✏️", "5 سنوات", 8], ["a6", "🎒", "6 سنوات", 9], ["g1", "1️⃣", "الصف الأول", 13], ["g2", "2️⃣", "الصف الثاني", 14], ["g3", "3️⃣", "الصف الثالث", 14], ["g4", "4️⃣", "الصف الرابع", 12]];
+  // معاينة التصميم المبسّط لصفحة «ألعابي المحمّلة» (?zdl=1). بدون العلم لا يتغيّر شيء للزوار.
+  const V2 = /[?&]zdl=1\b/.test(location.search);
   const $ = (s, r = document) => r.querySelector(s);
   const AD = (n) => String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
   const mb = (b) => AD((b / 1048576).toFixed(b < 1048576 ? 2 : 1)).replace(".", "٫") + " ميجابايت";
@@ -124,11 +126,11 @@
     if (h && !$("#zo-banner", app)) { const b = document.createElement("button"); b.id = "zo-banner"; b.type = "button"; b.onclick = openPanel; bannerFill(b); h.insertAdjacentElement("afterend", b); }
   }
   function openPanel() {
-    if ($("#zo-panel")) return; const d = document.createElement("div"); d.id = "zo-panel"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "ألعابي المحمّلة"); document.body.appendChild(d); document.body.style.overflow = "hidden";
+    if ($("#zo-panel")) return; const d = document.createElement("div"); d.id = "zo-panel"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "ألعابي المحمّلة"); if (V2) d.className = "v2"; document.body.appendChild(d); document.body.style.overflow = "hidden";
     panelFill(); fetchManifest().then(() => { render(); });
   }
-  function closePanel() { const d = $("#zo-panel"); d && d.remove(); document.body.style.overflow = ""; }
-  let confirmDel = false;
+  function closePanel() { const d = $("#zo-panel"); d && d.remove(); document.body.style.overflow = ""; sheet = confirmDel = false; }
+  let confirmDel = false, sheet = false;
   async function checkUpd() {
     if (!navigator.onLine) { toast("نحتاج إنترنت للبحث عن تحديث 🌐"); return; }
     await fetchManifest(); render();
@@ -136,7 +138,7 @@
   }
   const COLS = ["#F472B6", "#FB923C", "#14B8A6", "#8B5CF6", "#3B82F6", "#8B5CF6", "#10B981", "#F59E0B", "#3B82F6"];
   function panelFill() {
-    const d = $("#zo-panel"); if (!d) return; const s = summary(), size = S.man ? S.man.total : (conf().size || 0), ready = S.state === "ready", busy = S.state === "busy", part = S.state === "partial";
+    const d = $("#zo-panel"); if (!d) return; if (V2) return panelFill2(d); const s = summary(), size = S.man ? S.man.total : (conf().size || 0), ready = S.state === "ready", busy = S.state === "busy", part = S.state === "partial";
     const pct = Math.round(S.done / Math.max(1, S.total) * 100), off = S.online ? "" : "disabled";
     const main = busy ? "" : ready ? `<button class="zo-b" id="zo-do" ${off}>🔄 تحديث الألعاب</button><button class="zo-b g" id="zo-re" ${off}>🔁 إعادة التنزيل</button>` : `<button class="zo-b" id="zo-do" ${off}>${part ? "📥 أكمل التنزيل" : "📥 نزّل الألعاب"}</button>`;
     const del = (ready || part) && !busy ? `<button class="zo-b d" id="zo-del">🗑️ حذف الألعاب المحمّلة</button>` : "";
@@ -156,6 +158,38 @@
     const q = (id, fn) => { const b = $(id, d); b && (b.onclick = fn); };
     q("#zo-do", () => (ready && !updAvail() ? checkUpd() : download(updAvail()))); q("#zo-re", () => download(false));
     q("#zo-del", () => { confirmDel = true; panelFill(); }); q("#zo-no", () => { confirmDel = false; panelFill(); }); q("#zo-del2", () => { confirmDel = false; remove(); });
+    d.querySelectorAll("[data-p]").forEach((b) => (b.onclick = () => play(b.dataset.p)));
+  }
+  /* ---------- التصميم المبسّط ---------- */
+  const PIC = { a2: "a2_stack", a3: "a3_shapes", a4: "a4_letters", a5: "a5_think", a6: "a6_math", g1: "g1_arabic", g2: "g1_math", g3: "g1_science", g4: "g1_think" };
+  const games = (c) => c === 1 ? "لعبة واحدة" : c === 2 ? "لعبتان" : c + (c > 10 ? " لعبة" : " ألعاب");
+  const mb2 = (b) => (b / 1048576).toFixed(b < 1048576 ? 2 : 1) + " ميجابايت";
+  // تأكيد ولي الأمر: نفس بوابة «منطقة ولي الأمر» المستخدمة في الألعاب (رمز أو عملية ضرب)
+  function parentGate(go) { if (typeof window.zpdGate === "function") window.zpdGate(go); else go(); }
+  function panelFill2(d) {
+    const s = summary(), size = S.man ? S.man.total : (conf().size || 0), ready = S.state === "ready", busy = S.state === "busy", part = S.state === "partial";
+    const pct = Math.round(S.done / Math.max(1, S.total) * 100), off = S.online ? "" : "disabled", upd = updAvail() && S.online;
+    const strip = busy ? `<div class="v2-strip col"><small class="zo-note">${pct}% · لا تغلق الصفحة</small><div class="zo-bar"><i style="width:${pct}%"></i></div></div>`
+      : upd ? `<div class="v2-strip"><span>يوجد تحديث</span><button data-a="dl">حدّث</button></div>`
+      : !ready && supported ? `<div class="v2-strip"><span>${part ? "التنزيل لم يكتمل" : S.online ? "الألعاب غير منزّلة" : "لا يوجد إنترنت للتنزيل"}</span><button data-a="dl" ${off}>${part ? "أكمل" : "نزّل"}</button></div>` : "";
+    const main = busy ? "" : ready ? `<button class="zo-b" data-a="check" ${off}>تحديث الألعاب</button><button class="zo-b g" data-a="re" ${off}>إعادة التنزيل</button>` : `<button class="zo-b" data-a="dl" ${off}>${part ? "أكمل التنزيل" : "نزّل الألعاب"}</button>`;
+    const del = (ready || part) && !busy ? `<button class="zo-b d" data-a="del">حذف الألعاب المحمّلة</button>` : "";
+    const sheetHtml = !sheet ? "" : `<div class="v2-veil" data-a="shut"></div><section class="v2-sheet" role="dialog" aria-label="للوالدين"><div class="v2-sh"><h2>للوالدين</h2><button class="v2-btn" data-a="shut">إغلاق</button></div>
+      <p class="v2-st"><b>${s.t}</b><br>${s.d}</p>${S.err ? `<p class="v2-st">${S.err}</p>` : ""}
+      <p class="v2-st">حجم الملفات: ${size ? mb2(size) : "حزمة صغيرة"}</p>
+      ${confirmDel ? `<div class="zo-confirm">سنحذف ملفات الألعاب (${mb2(size)}) من هذا الجهاز. نجومك وتقدّمك لن تُحذف.<div class="zo-btns"><button class="zo-b d" data-a="del2">نعم، احذفها</button><button class="zo-b g" data-a="no">لا، ابقِها</button></div></div>` : `<div class="zo-btns">${main}${del}</div>`}
+      <p class="v2-st sm">• الملفات مشتركة بين كل الأعمار، فتُنزَّل وتُحذف معاً.<br>• النجوم والتقدّم محفوظة حتى بعد الحذف.<br>• أضف الموقع إلى الشاشة الرئيسية لتجربة أفضل.<br>• التحديثات لا تُنزَّل إلا بموافقتك.</p></section>`;
+    const owl = document.getElementById("zas-btn") ? `<button class="v2-owl" data-a="owl" aria-label="مساعد بومة زاد"><img src="../images/zad/1f989.webp" alt="" width="30" height="30"></button>` : "";
+    const mark = ready ? `<i class="v2-ok" role="img" aria-label="جاهزة بدون إنترنت">✓</i>` : `<i class="v2-ok no" role="img" aria-label="تحتاج تنزيل">↓</i>`;
+    d.innerHTML = `<div class="zo-in"><header class="v2-top"><button class="v2-btn" data-a="back">‹ رجوع</button><h1>ألعابي المحمّلة</h1>${owl}<button class="v2-btn" data-a="par">للوالدين</button></header>${strip}
+      <div class="v2-grid">${SECTIONS.map(([id, , n, c], i) => `<button class="v2-card" data-p="${id}" style="--c:${COLS[i % COLS.length]}">${mark}<img src="../images/zad/h/${PIC[id]}.webp" alt="" width="52" height="52"><b>${n}</b><small>${games(c)}</small></button>`).join("")}</div></div>${sheetHtml}`;
+    const act = {
+      back: closePanel, par: () => { sheet = true; panelFill(); }, shut: () => { sheet = confirmDel = false; panelFill(); },
+      owl: () => { const b = document.getElementById("zas-btn"); b && b.click(); },
+      dl: () => download(updAvail()), check: () => (updAvail() ? download(true) : checkUpd()), re: () => download(false),
+      del: () => parentGate(() => { confirmDel = true; panelFill(); }), no: () => { confirmDel = false; panelFill(); }, del2: () => { confirmDel = false; remove(); }
+    };
+    d.querySelectorAll("[data-a]").forEach((b) => (b.onclick = () => act[b.dataset.a]()));
     d.querySelectorAll("[data-p]").forEach((b) => (b.onclick = () => play(b.dataset.p)));
   }
   async function play(id) {
@@ -188,7 +222,7 @@
     if (supported) {
       try { await navigator.serviceWorker.register("sw.js"); await navigator.serviceWorker.ready; } catch {}
     }
-    await readStatus(); render();
+    await readStatus(); render(); if (V2) openPanel();
     new MutationObserver(() => { injectBanner(); render(); }).observe($("#app"), { childList: true }); injectBanner();
     if (navigator.onLine) { await fetchManifest(); await readStatus(); render(); setTimeout(autoPrepare, 1500); }
     window.__zo = { S, download, remove, readStatus, render, openPanel };

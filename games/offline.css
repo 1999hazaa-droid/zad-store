@@ -53,3 +53,29 @@
 #zo-strip span{flex:1;min-width:0}
 #zo-strip b{flex:none;background:#5426C7;color:#fff;border-radius:99px;padding:4px 14px;font-size:13px}
 .zo-toast.zo-inl{position:static;inset:auto;bottom:auto;max-width:none;margin:0 0 10px;border-radius:14px;padding:9px 14px;font-size:14px;box-shadow:none;background:#351477}
+
+/* «ألعابي المحمّلة» المبسّطة (معاينة ?zdl=1) */
+#zo-panel.v2 .zo-in{max-width:520px;padding:calc(8px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))}
+.v2-top{display:flex;align-items:center;gap:6px;margin-bottom:8px;color:#fff}
+.v2-top h1{flex:1;margin:0;font-size:clamp(15px,4.6vw,20px);line-height:1.5;white-space:nowrap;text-align:center}
+.v2-btn{flex:none;border:0;border-radius:99px;min-height:40px;padding:0 12px;background:#fff;color:var(--zo-ink);font:800 13.5px Cairo,system-ui,sans-serif;cursor:pointer}
+.v2-owl{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:#fff;padding:4px;cursor:pointer}.v2-owl img{display:block;width:100%;height:100%}
+.v2-strip{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;padding:4px 6px 4px 12px;border-radius:12px;background:#F4F0FF;color:#351477;font-weight:800;font-size:13.5px}
+.v2-strip button{flex:none;border:0;border-radius:99px;min-height:34px;padding:0 20px;background:#5426C7;color:#fff;font:800 13.5px Cairo,system-ui,sans-serif;cursor:pointer}
+.v2-strip button[disabled]{opacity:.5}
+.v2-strip.col{display:block;padding:6px 12px 10px}.v2-strip.col .zo-note{margin:0;display:block}.v2-strip.col .zo-bar{margin:4px 0 0;height:8px}
+.v2-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.v2-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;height:clamp(100px,calc((100dvh - 160px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) / 5),128px);border:0;border-bottom:5px solid var(--c);border-radius:18px;background:#fff;color:#2A1F4D;font-family:Cairo,system-ui,sans-serif;cursor:pointer;padding:4px}
+.v2-card:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 4px);justify-self:center}
+.v2-card:active{transform:scale(.96)}
+.v2-card img{width:52px;height:52px;object-fit:contain}
+.v2-card b{font-size:15px;line-height:1.5}.v2-card small{font-size:12px;font-weight:700;color:#6B5F8E;line-height:1.3}
+.v2-ok{position:absolute;top:6px;inset-inline-end:8px;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#12A26B;color:#fff;font:800 12px/1 system-ui;font-style:normal}
+.v2-ok.no{background:#E8890C}
+.v2-veil{position:fixed;inset:0;background:#1b103899;z-index:1}
+.v2-sheet{position:fixed;z-index:2;inset-inline:0;bottom:0;margin:auto;max-width:520px;max-height:85dvh;overflow:auto;background:#fff;border-radius:22px 22px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom))}
+.v2-sh{display:flex;justify-content:space-between;align-items:center}.v2-sh h2{margin:0;font-size:18px;color:#39209C}.v2-sh .v2-btn{background:#F1ECFF}
+.v2-st{margin:8px 0;font-size:14px;font-weight:600;color:#4a3f6b;line-height:1.7}.v2-st.sm{font-size:12.5px;color:#6B5F8E}
+/* البومة العائمة لا تغطي البطاقات: تنتقل أيقونتها إلى رأس الصفحة */
+html:has(#zo-panel.v2) #zas-btn{display:none!important}
+body:has(#zo-panel.v2) .zpd-gate{z-index:100}
