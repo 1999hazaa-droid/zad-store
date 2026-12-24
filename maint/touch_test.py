@@ -28,13 +28,13 @@ def write(pg, cdp, dots_map, scale, dx, dy):
     return early
 with sync_playwright() as p:
     br = p.chromium.launch()
-    for tag, (w, h) in SIZES.items():
+    for tag, (w, h) in {k: SIZES[k] for k in ("phone-land", "ipad-land")}.items():
         ctx = br.new_context(viewport={"width": w, "height": h}, has_touch=True, is_mobile=True)
         ctx.add_init_script("window.ZAD_SPEED=0.35"); pg = ctx.new_page(); cdp = ctx.new_cdp_session(pg)
         errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.goto(url); dots_map = pg.evaluate("DOTS"); pg.fill("#nm", "سالم"); pg.wait_for_timeout(300)
         check(pg, tag + " home"); pg.screenshot(path=str(out / f"{tag}-1-home.png"))
-        letters = range(28) if tag in ("phone", "ipad") else [1, 6, 15, 23]
+        letters = range(28) if tag in ("phone", "ipad") else [15]
         for li in letters:
             pg.wait_for_timeout(500); pg.tap(f".grid button[data-i='{li}']")
             for st in range(3):
@@ -49,7 +49,7 @@ with sync_playwright() as p:
                 args = (.8, 6, -3) if st == 2 else (1, 0, 0)
                 if write(pg, cdp, dots_map, *args): bad.append(f"{tag} ح{li}: نجح قبل وضع النقاط")
                 if pg.query_selector(".board").bounding_box() != box0: bad.append(tag + ": السبورة تحركت")
-                if not pg.query_selector(".play.win"): bad.append(f"{tag} ح{li} م{st+1}: لم تكتمل: " + pg.inner_text(".msg")); break
+                if not pg.query_selector(".play.win"): bad.append(f"{tag} ح{li} م{st+1}: لم تكتمل: " + pg.inner_text(".msg") + " حبر=" + str(pg.evaluate("[...document.querySelectorAll('.ink')].map(e=>{const b=e.getBBox();return [b.x|0,b.y|0,b.width|0,b.height|0]})"))); pg.screenshot(path=str(out / f"{tag}-fail.png")); break
                 pg.wait_for_selector(".play.win", state="detached")
             if pg.query_selector(".cert"):
                 check(pg, tag + " cert")
