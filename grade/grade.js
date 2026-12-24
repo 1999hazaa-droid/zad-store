@@ -2,6 +2,8 @@
 (function () {
 "use strict";
 const Z = window.ZFIND, D = document, B = D.body, g = B.dataset.g, num = g.slice(1);
+/* js/zsections.js: اسم بطاقة «انتقل إلى القسم» بعد إخفاء الاختبارات */
+if (window.ZOFF && window.ZOFF.on) D.querySelectorAll('.glinks a[href="#quiz"] b').forEach((b) => { b.textContent = "الأنشطة التفاعلية"; });
 const $ = (s) => D.querySelector(s), esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const NAMES = { g1: "الصف الأول", g2: "الصف الثاني", g3: "الصف الثالث", g4: "الصف الرابع" };
 const GROUPS = [

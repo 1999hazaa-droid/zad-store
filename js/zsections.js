@@ -29,13 +29,15 @@
   }
 
   var st = D.createElement("style");
-  st.textContent = "[data-zoff]{display:none!important}.zm-chip.c2{display:none!important}";
+  st.textContent = "[data-zoff]{display:none!important}.zm-chip.c2,.glinks a[href=\"#files\"],.glinks a[href=\"#lib\"]{display:none!important}.zm-grid.zm-short{grid-template-columns:minmax(0,440px)!important;justify-content:center}";
   D.documentElement.appendChild(st);
 
   function mark(a) {
     var h = a.getAttribute("href");
     if (h === null || h.charAt(0) === "#") return;
-    if (!off(a.href)) { a.removeAttribute("data-zoff"); return; }
+    /* بعض الأشرطة المكتوبة في الصفحات يشير تبويب «المكتبة» فيها إلى الصفحة نفسها، فنعرفه من اسمه */
+    var tab = a.parentElement && a.parentElement.className === "ztab" && /^(المكتبة|الملفات|اختبارات)$/.test(a.textContent.trim());
+    if (!tab && !off(a.href)) { a.removeAttribute("data-zoff"); return; }
     a.setAttribute("data-zoff", "");
     var li = a.parentElement;
     if (li && li.tagName === "LI" && li.children.length === 1) li.setAttribute("data-zoff", "");
