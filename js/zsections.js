@@ -1,6 +1,6 @@
-/* إخفاء مؤقت لأقسام «الملفات التعليمية» و«المكتبة التعليمية» و«الاختبارات والتقييمات».
-   المفتاح الوحيد: HIDE. اجعله false ليعود كل شيء كما كان (ثم ارفع ?v= لهذا الملف في الصفحات).
-   لا يحذف ملفًا ولا بيانات ولا يمسّ تقدّم الطلاب: يخفي الروابط ويحوّل صفحات الأقسام إلى الألعاب. */
+/* إغلاق مؤقت لأقسام «الملفات التعليمية» و«المكتبة التعليمية» و«الاختبارات والتقييمات».
+   المفتاح الوحيد: HIDE. اجعله false ليُفتح كل شيء كما كان (ثم ارفع ?v= لهذا الملف في الصفحات).
+   لا يحذف ملفًا ولا بيانات ولا يمسّ تقدّم الطلاب: تبقى الأقسام ظاهرة بقفل «مغلق» ولا تُفتح للزوار. */
 (function () {
   "use strict";
   var HIDE = true;
@@ -28,21 +28,54 @@
     return;
   }
 
+  var LOCK = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E\")";
   var st = D.createElement("style");
-  st.textContent = "[data-zoff]{display:none!important}.zm-chip.c2,.glinks a[href=\"#files\"],.glinks a[href=\"#lib\"]{display:none!important}.zm-grid.zm-short{grid-template-columns:minmax(0,440px)!important;justify-content:center}";
-  /* عنوان مجموعة في القائمة اختفت كل روابطها */
-  st.textContent += ".menu-label:has(+ .mgroup):not(:has(+ .mgroup > :not([data-zoff]))){display:none!important}";
+  st.textContent =
+    "[data-zlock]{cursor:not-allowed!important}" +
+    "[data-zlock] img,[data-zlock] svg{filter:grayscale(.55)}" +
+    "[data-zlock]::after,.zm-chip.c2::after{content:\"مغلق\";display:inline-block;margin-inline-start:6px;padding:1px 8px 1px 8px;padding-inline-start:22px;border-radius:99px;background:#2b1b5e " + LOCK + " no-repeat right 7px center/12px 12px;color:#fff;font:800 11px/1.7 Cairo,system-ui,sans-serif;white-space:nowrap;opacity:1;width:auto;height:auto;vertical-align:middle;box-shadow:0 0 0 1px #ffffff55}" +
+    "html[dir=ltr] [data-zlock]::after{background-position:left 7px center}" +
+    /* البطاقات: الشارة في زاويتها بدل «ادخل» */
+    ".zm-card[data-zlock],.glinks a[data-zlock]{position:relative}" +
+    ".zm-card[data-zlock]::after,.glinks a[data-zlock]::after{position:absolute;bottom:8px;left:8px;margin:0}" +
+    ".zm-card[data-zlock] .zm-go{visibility:hidden}" +
+    ".ab-card[data-zlock] span{display:none}.ab-card[data-zlock]::after{align-self:flex-start;margin:0}" +
+    /* الشريط السفلي */
+    ".ztab a[data-zlock]{position:relative}" +
+    ".ztab a[data-zlock]::after{position:absolute;top:-6px;left:50%;transform:translateX(-50%);margin:0;font-size:9px;line-height:1.6;padding:0 5px;padding-inline-start:16px;background-size:9px 9px;background-position:right 5px center;z-index:2}" +
+    /* أزرار الأيقونات (السلة): قفل صغير دون كلمة */
+    ".ztb-cart[data-zlock],.cart-btn[data-zlock],.wa-float[data-zlock]{position:relative}" +
+    ".ztb-cart[data-zlock]::after,.cart-btn[data-zlock]::after{content:\"\";position:absolute;bottom:-3px;left:-3px;width:18px;height:18px;padding:0;margin:0;background-position:center;background-size:11px 11px}" +
+    ".zlock-msg{position:fixed;inset-inline:16px;bottom:96px;margin-inline:auto;max-width:320px;padding:12px 16px;border-radius:14px;background:#2b1b5e;color:#fff;font:800 15px/1.7 Cairo,system-ui,sans-serif;text-align:center;z-index:100001;box-shadow:0 8px 24px #0004}";
   D.documentElement.appendChild(st);
+
+  /* النقر على المغلق لا يفتح شيئًا */
+  var msgT = 0;
+  function block(e) {
+    var a = e.target && e.target.closest ? e.target.closest("[data-zlock]") : null;
+    if (!a) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    var m = D.querySelector(".zlock-msg");
+    if (!m) { m = D.createElement("div"); m.className = "zlock-msg"; m.setAttribute("role", "status"); D.body.appendChild(m); }
+    m.textContent = "هذا القسم مغلق حاليًا";
+    clearTimeout(msgT); msgT = setTimeout(function () { m.remove(); }, 2000);
+  }
+  window.addEventListener("click", block, true);
+  window.addEventListener("auxclick", block, true);
 
   function mark(a) {
     var h = a.getAttribute("href");
-    if (h === null || h.charAt(0) === "#") return;
-    /* بعض الأشرطة المكتوبة في الصفحات يشير تبويب «المكتبة» فيها إلى الصفحة نفسها، فنعرفه من اسمه */
-    var tab = a.parentElement && a.parentElement.className === "ztab" && /^(المكتبة|الملفات|اختبارات)$/.test(a.textContent.trim());
-    if (!tab && !off(a.href)) { a.removeAttribute("data-zoff"); return; }
-    a.setAttribute("data-zoff", "");
-    var li = a.parentElement;
-    if (li && li.tagName === "LI" && li.children.length === 1) li.setAttribute("data-zoff", "");
+    if (h === null) return;
+    var lock;
+    /* بطاقات «انتقل إلى القسم» في صفحات الصفوف روابط داخلية */
+    if (h.charAt(0) === "#") lock = !!(a.parentElement && a.parentElement.className === "glinks" && /^#(files|lib|quiz)$/.test(h));
+    else {
+      /* بعض الأشرطة المكتوبة في الصفحات يشير تبويب «المكتبة» فيها إلى الصفحة نفسها، فنعرفه من اسمه */
+      var tab = a.parentElement && a.parentElement.className === "ztab" && /^(المكتبة|الملفات|اختبارات)$/.test(a.textContent.trim());
+      lock = tab || off(a.href);
+    }
+    if (lock) { a.setAttribute("data-zlock", ""); a.setAttribute("aria-disabled", "true"); }
+    else if (a.hasAttribute("data-zlock")) { a.removeAttribute("data-zlock"); a.removeAttribute("aria-disabled"); }
   }
   function scan(n) {
     if (n.nodeType !== 1) return;
