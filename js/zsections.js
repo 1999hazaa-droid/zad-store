@@ -18,6 +18,26 @@
     } catch (e) { return false; }
   }
   window.ZOFF = { on: HIDE, url: off };
+
+  var MSG_CSS = ".zlock-msg{position:fixed;inset-inline:16px;bottom:96px;margin-inline:auto;max-width:320px;padding:12px 16px;border-radius:14px;background:#2b1b5e;color:#fff;font:800 15px/1.7 Cairo,system-ui,sans-serif;text-align:center;z-index:100001;box-shadow:0 8px 24px #0004}";
+  var msgT = 0;
+  function say() {
+    if (!D.getElementById("zlock-css")) { var c = D.createElement("style"); c.id = "zlock-css"; c.textContent = MSG_CSS; D.documentElement.appendChild(c); }
+    var m = D.querySelector(".zlock-msg");
+    if (!m) { m = D.createElement("div"); m.className = "zlock-msg"; m.setAttribute("role", "status"); D.body.appendChild(m); }
+    m.textContent = "هذا القسم مغلق حاليًا";
+    clearTimeout(msgT); msgT = setTimeout(function () { m.remove(); }, 2000);
+  }
+
+  /* «تعلّم والعب مع بومة زاد» مغلق للزوار دائمًا (لا يتبع HIDE): نفس رسالة بقية المغلقة.
+     من عنده جلسة دخول محفوظة يمرّ، والصفحة نفسها تتحقق أنه المالك. الرابط المباشر يبقى لدخول المالك. */
+  window.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a || a.origin !== location.origin || a.pathname.replace(/index\.html$/, "") !== BASE + "learn/") return;
+    try { if (localStorage.getItem("zad-sess") || localStorage.getItem("zad-admin-auth")) return; } catch (x) { /* */ }
+    e.preventDefault(); e.stopImmediatePropagation();
+    say();
+  }, true);
   if (!HIDE) return;
 
   /* فتح صفحة مخفيّة مباشرة: نحوّل إلى الألعاب (والبحث إلى بحث المنصة) */
@@ -45,20 +65,15 @@
     ".ztab a[data-zlock]::after{position:absolute;top:-6px;left:50%;transform:translateX(-50%);margin:0;font-size:9px;line-height:1.6;padding:0 5px;padding-inline-start:16px;background-size:9px 9px;background-position:right 5px center;z-index:2}" +
     /* أزرار الأيقونات (السلة): قفل صغير دون كلمة */
     ".ztb-cart[data-zlock],.cart-btn[data-zlock],.wa-float[data-zlock]{position:relative}" +
-    ".ztb-cart[data-zlock]::after,.cart-btn[data-zlock]::after{content:\"\";position:absolute;bottom:-3px;left:-3px;width:18px;height:18px;padding:0;margin:0;background-position:center;background-size:11px 11px}" +
-    ".zlock-msg{position:fixed;inset-inline:16px;bottom:96px;margin-inline:auto;max-width:320px;padding:12px 16px;border-radius:14px;background:#2b1b5e;color:#fff;font:800 15px/1.7 Cairo,system-ui,sans-serif;text-align:center;z-index:100001;box-shadow:0 8px 24px #0004}";
+    ".ztb-cart[data-zlock]::after,.cart-btn[data-zlock]::after{content:\"\";position:absolute;bottom:-3px;left:-3px;width:18px;height:18px;padding:0;margin:0;background-position:center;background-size:11px 11px}";
   D.documentElement.appendChild(st);
 
   /* النقر على المغلق لا يفتح شيئًا */
-  var msgT = 0;
   function block(e) {
     var a = e.target && e.target.closest ? e.target.closest("[data-zlock]") : null;
     if (!a) return;
     e.preventDefault(); e.stopImmediatePropagation();
-    var m = D.querySelector(".zlock-msg");
-    if (!m) { m = D.createElement("div"); m.className = "zlock-msg"; m.setAttribute("role", "status"); D.body.appendChild(m); }
-    m.textContent = "هذا القسم مغلق حاليًا";
-    clearTimeout(msgT); msgT = setTimeout(function () { m.remove(); }, 2000);
+    say();
   }
   window.addEventListener("click", block, true);
   window.addEventListener("auxclick", block, true);

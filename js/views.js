@@ -598,4 +598,4 @@ if(!s||!s.rt)return false;
 if(!s.exp||s.exp-6e4<Date.now()){var r=await fetch(SB+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{apikey:K,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:s.rt})});if(!r.ok)return false;var j=await r.json();s={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1e3,email:j.user&&j.user.email};try{localStorage.setItem("zad-sess",JSON.stringify(s))}catch(e){}}
 var q=await fetch(SB+"/rest/v1/rpc/is_admin",{method:"POST",headers:{apikey:K,Authorization:"Bearer "+s.at,"Content-Type":"application/json"},body:"{}"});return q.ok&&(await q.json())===true}
 document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a[data-zk]");if(!a)return;e.preventDefault();var h=a.href;
-owner().then(function(ok){if(ok)location.href=h;else toast("هذا القسم خاص بمالك المنصة")},function(){toast("هذا القسم خاص بمالك المنصة")})},true)})();
+owner().then(function(ok){if(ok)location.href=h;else toast("هذا القسم مغلق حاليًا")},function(){toast("هذا القسم مغلق حاليًا")})},true)})();
