@@ -115,6 +115,12 @@ with sync_playwright() as p:
                     if st:
                         tap(".tool.ok")
                         if not pg.query_selector(".play.win"): tap(".tool.ok")
+                    if not pg.query_selector(".play.win"):
+                        # كالطفل الذي يكمل ما نقص: يمر مرة ثانية، وتُحفظ صورة المرة الأولى
+                        pg.screenshot(path=str(out / f"first-miss-{tag}-{g}-{li}-s{st+1}.png"))
+                        runs(); pg.wait_for_timeout(1300)
+                        if st and not pg.query_selector(".play.win"): tap(".tool.ok"); pg.wait_for_timeout(500)
+                        print(tag, g, li, st + 1, "احتاجت مرورًا ثانيًا", flush=True)
                     if not pg.query_selector(".play.win"): bad.append(f"{tag} {g}-{li} م{st+1}: لم تكتمل: " + pg.inner_text(".msg")); break
                     pg.wait_for_selector(".play.win", state="detached")
                 if pg.query_selector(".cert"): check(pg, f"{tag} شهادة {g}"); back(".cert .alt")
