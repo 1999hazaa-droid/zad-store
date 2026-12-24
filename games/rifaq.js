@@ -66,6 +66,10 @@ function merge(rows) {
 let on = LIVE;
 try { const q = new URLSearchParams(location.search).get("rifaq"); if (q !== null) sessionStorage.setItem("rifaq", q); const v = sessionStorage.getItem("rifaq"); if (v !== null) on = v === "1"; } catch (e) {}
 
+/* معاينة التبسيط: ?zrs=1 (الزوار لا يتغير عندهم شيء) */
+let slim = false;
+try { const q = new URLSearchParams(location.search).get("zrs"); if (q !== null) sessionStorage.setItem("zrs", q); slim = sessionStorage.getItem("zrs") === "1"; } catch (e) {}
+
 let ROWS = [];
 try { ROWS = JSON.parse(localStorage.getItem("zrif_cfg") || "[]"); } catch (e) {}
 let LIST = merge(ROWS), C = null, showAll = false;
@@ -109,6 +113,7 @@ function page(el) {
   const free = !k._free, mine = vis.filter((d) => k[d.id]), pick = free ? vis.filter((d) => d.starter && !k[d.id] && !d.hidden) : [];
   const left = (d) => Math.min(1, (m[d.cond_type] || 0) / d.cond_n);
   const locked = vis.filter((d) => !k[d.id] && !pick.includes(d)).sort((a, b) => left(b) - left(a) || a.sort - b.sort);
+  if (slim) return slimPage(el, { m, sel, vis, free, mine, pick, locked, left });
   const open = (d) => card(d, sel && sel.id === d.id ? "on" : "", `<small>${esc(d.descr)}</small>${sel && sel.id === d.id ? '<i class="rf-tag">معي الآن ✓</i>' : ""}`, `data-c="${d.id}" aria-pressed="${!!(sel && sel.id === d.id)}"`);
   const lock = (d) => card(d, "off", `<small>🔒 ${esc(COND[d.cond_type][1](d.cond_n))}</small><span class="rf-bar" role="img" aria-label="${Math.min(m[d.cond_type] || 0, d.cond_n)} من ${d.cond_n}"><i style="width:${Math.round(left(d) * 100)}%"></i></span>`);
   el.innerHTML = `<div class="rf">
@@ -118,10 +123,29 @@ function page(el) {
   ${mine.length ? `<h2>رفاقي <small>${mine.length} من ${vis.length}</small></h2><div class="rf-g">${mine.map(open).join("")}</div>` : ""}
   ${locked.length ? `<h2>${pick.length ? "تفتحهم بإنجازاتك" : "الأقرب إليك"}</h2><div class="rf-g">${(showAll ? locked : locked.slice(0, 6)).map(lock).join("")}</div>${locked.length > 6 ? `<button class="rf-more" data-more="1">${showAll ? "عرض أقل" : `عرض كل المقفلين (${locked.length})`}</button>` : ""}` : ""}
   </div>`;
+  bind(el);
+}
+function bind(el) {
   el.querySelector("[data-back]").onclick = () => C.back();
   el.querySelectorAll("[data-c]").forEach((b) => (b.onclick = () => { const y = scrollY; if (choose(b.dataset.c)) { C.cheer(b); page(el); scrollTo(0, y); } }));
   const more = el.querySelector("[data-more]");
   if (more) more.onclick = () => { const y = scrollY; showAll = !showAll; page(el); scrollTo(0, y); };
+}
+/* الصفحة المختصرة: صورة واسم، أربعة في الصف، وأقرب ثلاثة مقفلين */
+function slimPage(el, { m, sel, vis, free, mine, pick, locked, left }) {
+  const has = (d) => !!(sel && sel.id === d.id);
+  const open = (d) => card(d, has(d) ? "on" : "", has(d) ? '<i class="rf-tag" aria-hidden="true">✓</i>' : "", `data-c="${d.id}" aria-pressed="${has(d)}"`);
+  const lock = (d) => card(d, "off", `<small>${esc(COND[d.cond_type][1](d.cond_n))}</small><span class="rf-bar" role="img" aria-label="${Math.min(m[d.cond_type] || 0, d.cond_n)} من ${d.cond_n}"><i style="width:${Math.round(left(d) * 100)}%"></i></span>`);
+  const grid = (list, f, cls) => `<div class="rf-g ${cls || ""}">${list.map(f).join("")}</div>`;
+  const line = sel ? `<img src="${esc(src(sel.img))}" alt="" width="44" height="44"><h1>رفيقي: ${esc(sel.name)}</h1>` : `<h1>رفاق زاد</h1><p>${free ? "اختر رفيقًا هدية" : "المس رفيقًا ليرافقك"}</p>`;
+  el.innerHTML = `<div class="rf slim">
+  <div class="top"><button class="pill btn" data-back="1">رجوع</button></div>
+  <header class="rf-line">${line}</header>
+  ${pick.length ? `<h2>اختر رفيقك الأول <small>مجانًا</small></h2>${grid(pick, open)}` : ""}
+  ${mine.length ? `<h2>رفاقي <small>${mine.length} من ${vis.length}</small></h2>${grid(mine, open)}` : ""}
+  ${locked.length ? `<h2>${showAll ? "المقفلون" : "الأقرب إليك"}</h2>${showAll ? grid(locked, lock) : grid(locked.slice(0, 3), lock, "rf-near")}${locked.length > 3 ? `<button class="rf-more" data-more="1">${showAll ? "عرض أقل" : `عرض الكل (${locked.length})`}</button>` : ""}` : ""}
+  </div>`;
+  bind(el);
 }
 /* أثناء اللعب: الرفيق المختار يأخذ مكان الرسمة الصغيرة، بلا أي تأثير على اللعبة */
 function buddy() {
@@ -162,6 +186,6 @@ function state() {
 }
 window.ZRIF = { state, choose: (id) => { if (!on || !C || !evaluate().k[id] || !choose(id)) return false; return true; }, get on() { return on; }, DEF, COND, IMG_OK, src, merge, init(ctx, db) { C = ctx; if (on && db) fetchRows(db); }, hubHTML, page, buddy, winHTML, announce };
 if (on && typeof document !== "undefined" && !document.getElementById("rf-css")) {
-  const l = document.createElement("link"); l.id = "rf-css"; l.rel = "stylesheet"; l.href = "rifaq.css?v=1"; if (!/\/manage\//.test(location.pathname)) document.head.appendChild(l);
+  const l = document.createElement("link"); l.id = "rf-css"; l.rel = "stylesheet"; l.href = "rifaq.css?v=2"; if (!/\/manage\//.test(location.pathname)) document.head.appendChild(l);
 }
 })();

@@ -19,3 +19,13 @@ button.rf-c{cursor:pointer}
 @media(min-width:700px){.rf-g{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:1000px){.rf{max-width:920px}.rf-g{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:340px){.rf-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* الصفحة المختصرة (?zrs=1) */
+.rf-line{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:6px 12px;margin-top:8px;min-height:56px;box-shadow:0 3px 12px #2b1b4f12}
+.rf-line img{width:44px;height:44px;object-fit:contain;flex:none}.rf-line h1{margin:0;font-size:17px;color:#4c1d95}.rf-line p{margin:0;font-size:13px;font-weight:700;color:#5d5480}
+.slim .rf-g{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.slim .rf-g.rf-near{grid-template-columns:repeat(3,minmax(0,1fr))}
+.slim .rf-c{position:relative;justify-content:flex-start;gap:3px;padding:8px 3px;border-radius:15px}
+.slim .rf-c img{width:52px;height:52px}.slim .rf-c b{font-size:12.5px;line-height:1.35}.slim .rf-c small{font-size:11px;line-height:1.4}
+.slim .rf-tag{position:absolute;top:3px;inset-inline-end:3px;width:18px;height:18px;line-height:18px;padding:0;border-radius:50%;font-size:11px}
+.slim .rf-bar{margin-top:auto}
+@media(min-width:1000px){.slim .rf-g{grid-template-columns:repeat(6,minmax(0,1fr))}.slim .rf-g.rf-near{grid-template-columns:repeat(3,minmax(0,1fr))}}
