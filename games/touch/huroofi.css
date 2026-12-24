@@ -66,3 +66,10 @@ nav{display:flex;gap:12px;width:100%;max-width:640px;padding-top:6px}
 .tabs{display:flex;gap:10px}.tabs button{min-height:48px;min-width:120px;border-radius:18px;background:#fff;box-shadow:0 4px 0 #D9CEF8;font-weight:700}.tabs button.on{background:#FFC93C}
 .grid.g6.t1{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));max-height:460px}
 @media (orientation:landscape) and (max-height:520px){.ages{grid-template-columns:repeat(3,1fr)}.ages button{min-height:52px}.tabs button{min-height:34px}}
+.ages{grid-template-columns:repeat(3,1fr)}.ages button{font-size:clamp(17px,4.5vmin,24px)}
+.text canvas{width:100%;height:100%;display:block;touch-action:none}
+.text.win .board{animation:pop .6s}
+.grid.words{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));max-height:560px}
+.grid.lines{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(6,minmax(0,1fr));max-height:560px}
+.grid.words button{font-family:Amiri,serif;font-size:clamp(20px,5vmin,36px)}.grid.lines button{font-family:Amiri,serif;font-size:clamp(15px,3.6vmin,28px)}
+@media (orientation:landscape) and (max-height:520px){.ages{grid-template-columns:repeat(5,1fr)}.grid.words{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}.grid.lines{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}}

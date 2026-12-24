@@ -109,6 +109,11 @@ var AGES = {
   "6": {label:"6 سنوات", ruled:true, tabs:[["الحروف",0,28],["الأرقام",28,39]], pick:"اختر:", all:"كل الحروف والأرقام", word:"الخط", did:"كتب", ease:0, items:ISO.concat(NUMS)},
   "g1": {label:"الصف 1", ruled:true, grouped:true, pick:"اختر حرفًا:", all:"كل الحروف", word:"الحرف", did:"كتب", ease:0, items:G1}
 };
+/* الصفوف 2–4: كلمات وجمل على السطر */
+function texts(list) { return list.map(function (t) { return {n:t, text:t, body:[], dots:[]}; }); }
+AGES.g2 = {label:"الصف 2", text:true, pick:"اختر كلمة:", all:"كل الكلمات", word:"الكلمة", did:"كتب كلمة", items:texts(["باب","قلم","بيت","قمر","شمس","كتاب","زهرة","سمكة","عصفور","مدرسة"])};
+AGES.g3 = {label:"الصف 3", text:true, list:true, pick:"اختر جملة:", all:"كل الجمل", word:"الجملة", did:"كتب جملة", items:texts(["العلمُ نورٌ.","أحبُّ مدرستي.","قرأتُ قصةً جميلةً.","تشرقُ الشمسُ صباحًا.","أساعدُ أمي في البيت.","أغسلُ يديَّ قبل الأكل."])};
+AGES.g4 = {label:"الصف 4", text:true, list:true, pick:"اختر جملة:", all:"كل الجمل", word:"الجملة", did:"كتب جملة", items:texts(["هل قرأتَ قصةَ اليوم؟","ما أجملَ البحرَ في الصباح!","كم أحبُّ وطني عُمان!","في الحديقة أشجارٌ، وأزهارٌ، وعصافير.","أستيقظُ مبكرًا، ثم أذهبُ إلى مدرستي.","قال أبي: «النظافةُ من الإيمان»."])};
 var COLORS = [["red","#EF4444","pop"],["orange","#F97316","boing"],["yellow","#FACC15","sparkle"],["green","#22C55E","chime"],["blue","#3B82F6","pop"],["purple","#7C3AED","sparkle"]];
 var NS = "http://www.w3.org/2000/svg";
 
@@ -139,10 +144,10 @@ window.ZadHuroofi = function (root, A) {
   try { got = JSON.parse(localStorage.getItem("zad_huroofi_done") || "{}") || {}; } catch (e) {}
   function pickAge() {
     var s = show('<section class="scr home center"><img class="owl" src="' + A.welcome + '" alt="بومة زاد"><h1>حروفي مع زاد</h1><p>كم عمر طفلك؟ أو في أي صف؟</p><div class="ages">' +
-      ["2","3","4","5","6","g1"].map(function (k) { return '<button data-a="' + k + '">' + AGES[k].label + '</button>'; }).join("") + '</div></section>');
+      ["2","3","4","5","6","g1","g2","g3","g4"].map(function (k) { return '<button data-a="' + k + '">' + AGES[k].label + '</button>'; }).join("") + '</div></section>');
     s.querySelectorAll(".ages button").forEach(function (b) { b.onclick = function () { age = b.dataset.a; try { localStorage.setItem("zad_child_age", age); } catch (e) {} home(); }; });
   }
-  function icon(l) { return l.c || '<svg viewBox="6 12 88 82"><path d="' + l.body[0] + '"/></svg>'; }
+  function icon(l) { return l.text || l.c || '<svg viewBox="6 12 88 82"><path d="' + l.body[0] + '"/></svg>'; }
   var tab = 0;
   function tiles() {
     var from = G.tabs ? G.tabs[tab][1] : 0, to = G.tabs ? G.tabs[tab][2] : G.items.length;
@@ -158,7 +163,7 @@ window.ZadHuroofi = function (root, A) {
     var s = show('<section class="scr home' + (G.free ? " center" : "") + '"><div class="top-row"><img class="owl" src="' + A.welcome + '" alt="بومة زاد"><div><h1>حروفي مع زاد</h1><button class="age">' + G.label + ' ✎</button></div></div>' +
       (G.free ? '<button class="big go2">ابدأ الرسم</button>' :
       '<input id="nm" maxlength="20" placeholder="اسم الطفل" autocomplete="off" aria-label="اسم الطفل"><p class="hint">الاسم يبقى على هذا الجهاز فقط. ' + G.pick + '</p>' + (G.tabs ? '<div class="tabs">' + G.tabs.map(function (t, k) { return '<button data-t="' + k + '" class="' + (k === tab ? "on" : "") + '">' + t[0] + '</button>'; }).join("") + '</div>' : "") +
-      '<div class="grid g' + age + (G.tabs ? " t" + tab : "") + '">' + tiles() + '</div>') + '</section>');
+      '<div class="grid g' + age + (G.text ? (G.list ? " lines" : " words") : "") + (G.tabs ? " t" + tab : "") + '">' + tiles() + '</div>') + '</section>');
     s.querySelector(".age").onclick = pickAge;
     if (G.free) { s.querySelector(".go2").onclick = free; return; }
     var inp = s.querySelector("#nm"); inp.value = name;
@@ -166,7 +171,96 @@ window.ZadHuroofi = function (root, A) {
     s.querySelectorAll(".grid button").forEach(function (b) { b.onclick = function () { open(+b.dataset.i); }; });
     s.querySelectorAll(".tabs button").forEach(function (b) { b.onclick = function () { tab = +b.dataset.t; home(); }; });
   }
-  function open(i) { idx = i; LETTER = G.items[i]; stage = 0; stars = 0; board(); }
+  function open(i) { idx = i; LETTER = G.items[i]; stage = 0; stars = 0; if (G.text) textBoard(); else board(); }
+
+  /* الصفوف 2–4: المساعدة تقل: فوق الكلمة ← نقطة البداية ← كتابة حرة من نموذج صغير */
+  var TSTAGES = ["اكتب فوق الخط المنقّط", "ابدأ من النقطة الخضراء ثم اضغط ✓", "الآن اكتب وحدك ثم اضغط ✓"];
+  function textBoard() {
+    var st = stage, item = LETTER, done = false, strokes = [], cur = null, pid = null, lay = null;
+    var s = show('<section class="scr play text"><header><button class="ic back" aria-label="رجوع">➜</button><div class="who"><b>' + G.label + '</b><div class="stars">' + starRow() + '</div></div><img class="buddy" src="' + A.face + '" alt="بومة زاد"></header>' +
+      '<p class="msg">' + TSTAGES[st] + '</p><div class="board"><canvas aria-label="' + item.text + '"></canvas></div>' +
+      '<nav><button class="tool wipe"><i>🧽</i>امسح</button><button class="tool again"><i>🔁</i>أعد</button>' + (st ? '<button class="tool ok"><i>✅</i>انتهيت</button>' : "") + '</nav></section>');
+    var cv = s.querySelector("canvas"), box = s.querySelector(".board"), msg = s.querySelector(".msg"), buddy = s.querySelector(".buddy"), c = cv.getContext("2d");
+    function font(ctx, fs) { ctx.font = fs + "px Amiri, serif"; ctx.direction = "rtl"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic"; }
+    function layout(W, H) {
+      var words = item.text.split(" "), top = st ? H * .2 : 0, fs, lines;
+      for (fs = Math.min(170, H * .45); fs > 18; fs -= 2) {
+        font(c, fs); lines = [""];
+        words.forEach(function (w) { var l = lines[lines.length - 1], t = l ? l + " " + w : w; if (c.measureText(t).width <= W * .9 || !l) lines[lines.length - 1] = t; else lines.push(w); });
+        if (lines.every(function (l) { return c.measureText(l).width <= W * .9; }) && lines.length * fs * 1.9 <= H - top) break;
+      }
+      var lh = fs * 1.9, y0 = top + (H - top - lines.length * lh) / 2;
+      return {W:W, H:H, fs:fs, r:fs * .13, top:top, lines:lines.map(function (t, i) { var w = c.measureText(t).width; return {t:t, w:w, x0:(W - w) / 2, x1:(W + w) / 2, y:y0 + i * lh + fs * 1.2, a:y0 + i * lh, b:y0 + (i + 1) * lh}; })};
+    }
+    function draw() {
+      var W = lay.W, H = lay.H, fs = lay.fs; c.clearRect(0, 0, W, H);
+      lay.lines.forEach(function (l) {
+        c.lineWidth = 1.5; c.setLineDash([]); c.strokeStyle = "#8B5CF6"; c.beginPath(); c.moveTo(0, l.y); c.lineTo(W, l.y); c.stroke();
+        c.strokeStyle = "#D9CEF8"; c.setLineDash([6, 6]); c.beginPath(); c.moveTo(0, l.y - fs * .6); c.lineTo(W, l.y - fs * .6); c.stroke(); c.setLineDash([]);
+        font(c, fs);
+        if (st === 0) { c.fillStyle = "#ECE6FF"; c.fillText(l.t, W / 2, l.y); c.strokeStyle = "#39209C"; c.lineWidth = 1; c.setLineDash([2, 4]); c.strokeText(l.t, W / 2, l.y); c.setLineDash([]); }
+        if (st < 2) { var x = Math.min(W - 9, l.x1 + 6), y = l.y - fs * .35; c.fillStyle = "#22B45E"; c.beginPath(); c.arc(x, y, 7, 0, 7); c.fill(); c.fillStyle = "#FF7A59"; c.beginPath(); c.moveTo(x - 24, y); c.lineTo(x - 13, y - 6); c.lineTo(x - 13, y + 6); c.fill(); }
+      });
+      if (st) { var mf = Math.min(lay.top * .42, 34); font(c, mf); while (c.measureText(item.text).width > W * .94 && mf > 12) font(c, --mf); c.fillStyle = "#5427D5"; c.fillText(item.text, W / 2, lay.top * .65); }
+      c.lineCap = "round"; c.lineJoin = "round"; c.lineWidth = Math.max(4, fs * .085); c.strokeStyle = done ? "#22B45E" : "#7C3AED";
+      strokes.forEach(line(c));
+    }
+    function line(ctx) { return function (k) { ctx.beginPath(); ctx.moveTo(k[0].x, k[0].y); k.forEach(function (p) { ctx.lineTo(p.x + .01, p.y); }); ctx.stroke(); }; }
+    function size() {
+      var r = box.getBoundingClientRect(), W = cv.clientWidth, H = cv.clientHeight, d = window.devicePixelRatio || 1;
+      if (!W || !H || (lay && lay.W === W && lay.H === H)) return;
+      cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0); strokes = []; lay = layout(W, H); draw();
+    }
+    /* قناع الحروف: fat لقياس خروج الحبر، وإلا لقياس التغطية */
+    function mask(paint) { var m = document.createElement("canvas"); m.width = lay.W; m.height = lay.H; var x = m.getContext("2d", {willReadFrequently:true}); paint(x); return x.getImageData(0, 0, m.width, m.height).data; }
+    function glyphs(fat) { return mask(function (x) { font(x, lay.fs); lay.lines.forEach(function (l) { x.fillText(l.t, lay.W / 2, l.y); if (fat) { x.lineWidth = lay.r * 2.4; x.lineJoin = "round"; x.strokeText(l.t, lay.W / 2, l.y); } }); }); }
+    function judge() {
+      var pts = [].concat.apply([], strokes); if (!pts.length) return "more";
+      if (st === 0) {
+        var g = glyphs(), f = glyphs(true), ink = mask(function (x) { x.lineCap = "round"; x.lineJoin = "round"; x.lineWidth = lay.r * 2; strokes.forEach(line(x)); });
+        var covered = lay.lines.every(function (l) {
+          var all = 0, hit = 0;
+          for (var y = Math.max(0, l.a | 0); y < Math.min(lay.H, l.b); y += 2) for (var x = 0; x < lay.W; x += 2) { var i = (y * lay.W + x) * 4 + 3; if (g[i] > 128) { all++; if (ink[i] > 0) hit++; } }
+          return all && hit / all >= .68;
+        });
+        if (!covered) return "more";
+        var on = pts.filter(function (p) { return f[((p.y | 0) * lay.W + (p.x | 0)) * 4 + 3] > 0; }).length;
+        return on / pts.length >= .6 ? "ok" : "extra";
+      }
+      /* الكتابة من النموذج: لا نصحّح الحروف، نتأكد أن كل سطر كُتب بطوله */
+      return lay.lines.every(function (l) {
+        var xs = [], len = 0;
+        strokes.forEach(function (k) { k.forEach(function (p, i) { if (p.y < l.a || p.y > l.b) return; xs.push(p.x); if (i) len += Math.hypot(p.x - k[i-1].x, p.y - k[i-1].y); }); });
+        return xs.length && Math.max.apply(null, xs) - Math.min.apply(null, xs) >= l.w * .6 && len >= l.w * 1.1;
+      }) ? "ok" : "more";
+    }
+    function result(asked) {
+      var r = judge();
+      if (r === "more") { if (asked || st === 0) msg.textContent = "جميل! أكمل " + G.word; return; }
+      if (r === "extra") { msg.textContent = "محاولة جميلة! امسح واكتب فوق الخط"; return; }
+      done = true; stars++; s.querySelector(".stars").innerHTML = starRow(); draw();
+      msg.textContent = "أحسنت! نجمة لك"; s.classList.add("win"); buddy.src = A.success; confetti(s); say("good");
+      later(function () { if (++stage < 3) textBoard(); else { got[key(idx)] = 1; try { localStorage.setItem("zad_huroofi_done", JSON.stringify(got)); } catch (e) {} cert(); } }, 2400);
+    }
+    function at(e) { var r = cv.getBoundingClientRect(); return {x:Math.max(0, Math.min(lay.W - 1, e.clientX - r.left)), y:Math.max(0, Math.min(lay.H - 1, e.clientY - r.top))}; }
+    cv.addEventListener("pointerdown", function (e) { if (done || !lay || pid !== null) return; e.preventDefault(); pid = e.pointerId; try { cv.setPointerCapture(pid); } catch (x) {} cur = [at(e)]; strokes.push(cur); draw(); });
+    cv.addEventListener("pointermove", function (e) { if (e.pointerId !== pid) return; e.preventDefault(); var p = at(e), q = cur[cur.length - 1], n = Math.ceil(Math.hypot(p.x - q.x, p.y - q.y) / 4); for (var i = 1; i <= n; i++) cur.push({x:q.x + (p.x - q.x) * i / n, y:q.y + (p.y - q.y) * i / n}); draw(); });
+    function up(e) { if (e.pointerId !== pid) return; pid = null; if (!done && st === 0) result(); }
+    cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+    function wipe() { if (done) return; strokes = []; pid = null; msg.textContent = TSTAGES[st]; draw(); }
+    s.querySelector(".wipe").onclick = wipe;
+    s.querySelector(".again").onclick = function () { if (done) return; if (st) { stage = 0; stars = 0; textBoard(); } else wipe(); };
+    if (st) s.querySelector(".ok").onclick = function () { if (!done) result(true); };
+    s.querySelector(".back").onclick = home;
+    /* للاختبار: مقاطع أفقية من داخل الحروف بإحداثيات الشاشة */
+    window.ZAD_RUNS = function () {
+      var g = glyphs(), o = cv.getBoundingClientRect(), out = [], step = Math.max(3, Math.round(lay.r * 1.1));
+      for (var y = 1; y < lay.H; y += step) for (var x = 0, a = -1; x <= lay.W; x++) { var on = x < lay.W && g[(y * lay.W + x) * 4 + 3] > 128; if (on && a < 0) a = x; if (!on && a >= 0) { out.push([[o.left + a, o.top + y], [o.left + x - 1, o.top + y]]); a = -1; } }
+      return out;
+    };
+    var ready = function () { if (!s.isConnected) return; size(); later(function watch() { if (s.isConnected) { size(); later(watch, 500); } }, 500); };
+    if (document.fonts && document.fonts.load) document.fonts.load("40px Amiri", item.text).then(ready, ready); else ready();
+  }
 
   /* 1–2 سنة: رسم حر بالإصبع مع ألوان وأصوات */
   function free() {
