@@ -167,8 +167,13 @@ function play(t, id, lists, make) {
 function fit(box) {
   function set() {
     if (!box.isConnected) return window.removeEventListener("resize", set);
+    var floor = window.innerHeight <= 500 ? 200 : 290;
     var top = box.getBoundingClientRect().top + (window.scrollY || 0);
-    box.style.height = Math.max(window.innerHeight <= 500 ? 210 : 340, window.innerHeight - top - 14) + "px";
+    var h = Math.max(floor, window.innerHeight - top - 8);
+    box.style.height = h + "px";
+    /* ما تحت اللعبة من هوامش الصفحة يُطرح من ارتفاعها */
+    var over = document.documentElement.scrollHeight - window.innerHeight;
+    if (over > 0) box.style.height = Math.max(floor, h - over) + "px";
   }
   window.scrollTo(0, 0); set(); requestAnimationFrame(set); setTimeout(set, 350);
   window.addEventListener("resize", set);

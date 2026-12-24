@@ -42,7 +42,7 @@ def answer(pg, game, row, wrong):
         for s in range(len(letters)):
             if pg.locator(".zt-slot").nth(s).inner_text().strip():
                 pg.locator(".zt-slot").nth(s).click()
-        order = letters[::-1] if wrong else letters
+        order = letters[1:] + letters[:1] if wrong else letters  # «باب» معكوسها نفسها
         for s, c in enumerate(order):
             tile = pg.locator(".zt-tile:not(.used)", has_text=c).first
             drag(pg, center(tile), center(pg.locator(".zt-slot").nth(s)))
