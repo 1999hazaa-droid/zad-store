@@ -30,6 +30,8 @@
 
   var st = D.createElement("style");
   st.textContent = "[data-zoff]{display:none!important}.zm-chip.c2,.glinks a[href=\"#files\"],.glinks a[href=\"#lib\"]{display:none!important}.zm-grid.zm-short{grid-template-columns:minmax(0,440px)!important;justify-content:center}";
+  /* عنوان مجموعة في القائمة اختفت كل روابطها */
+  st.textContent += ".menu-label:has(+ .mgroup):not(:has(+ .mgroup > :not([data-zoff]))){display:none!important}";
   D.documentElement.appendChild(st);
 
   function mark(a) {
