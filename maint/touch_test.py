@@ -86,7 +86,11 @@ with sync_playwright() as p:
         check(pg, tag + " رسم"); pg.screenshot(path=str(out / f"{tag}-A2.png"))
         if len(pg.query_selector_all(".paint")) != 6: bad.append(tag + ": الرسم الحر لم يسجل 6 خطوط")
         tap(".dot.wipe"); pg.wait_for_timeout(300)
-        if pg.query_selector(".paint"): bad.append(tag + ": امسح لم تمسح الرسم")
+        if pg.query_selector(".paint"):
+            pg.evaluate("window.__ev=[];['pointerdown','pointerup','pointercancel','click'].forEach(t=>addEventListener(t,e=>__ev.push(t+':'+String(e.target.className.baseVal??e.target.className)),true))")
+            tap(".dot.wipe"); pg.wait_for_timeout(300)
+            if pg.query_selector(".paint"): bad.append(tag + ": امسح لم تمسح الرسم حتى باللمسة الثانية " + str(pg.evaluate("__ev")))
+            else: print(tag, "امسح استجابت للمسة الثانية", pg.evaluate("__ev"))
         bad += [f"{tag}: {e}" for e in errs]; ctx.close()
     br.close()
 text = "\n".join(bad) or "نجح: %d مقاسات، الأعمار 1–5" % len(SIZES)
