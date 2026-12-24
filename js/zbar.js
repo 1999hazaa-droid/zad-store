@@ -159,6 +159,8 @@
     var c = $(".ztb-cart i", bar), n = $("#cartCount"); if (c) { text(c, n && !n.hidden ? n.textContent : ""); }
     var h = $("header.ztop");
     if (h) { var nav = $("nav", h), seen = !!(nav && nav.getClientRects().length); h.classList.toggle("ztb-none", !seen && innerWidth < 900); }
+    var t = $("header.top");
+    if (t) t.classList.toggle("ztb-none", ![].some.call(t.querySelectorAll(".top-row>*,.bars>*"), function (e) { return !e.hidden && getComputedStyle(e).display !== "none" && (e.textContent.trim() || e.children.length); }));
     if (H.classList.contains("ztb-so") && playing) closeSearch();
     flags();
   }

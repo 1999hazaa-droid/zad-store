@@ -35,7 +35,7 @@ html.ztb-on body #app .top.top,html.ztb-on body #app .zhub .zhd .top,html.ztb-on
 html.ztb-on body #app .bar>#back,html.ztb-on body #app .bar>.title,html.ztb-on body #app .bar>.zdock,html.ztb-on body #app .bar>#vmute,html.ztb-on body #app .bar>#mute,html.ztb-on body #app .bar.ztb-empty{display:none!important}
 html.ztb-on body .h3snd.h3snd{display:none!important}
 html.ztb-on body #zbk{display:none!important}
-html.ztb-on header.ztop .zlogo,html.ztb-on header.ztop .zn-search,html.ztb-on header.ztop.ztb-none{display:none!important}
+html.ztb-on header.ztop .zlogo,html.ztb-on header.ztop .zn-search,html.ztb-on header.ztop.ztb-none,html.ztb-on header.top.ztb-none{display:none!important}
 html.ztb-on header.top .top-row>#menuBtn,html.ztb-on header.top .top-row>.brand,html.ztb-on header.top .top-row>.search,html.ztb-on header.top .top-row>.srch-btn,html.ztb-on header.top .top-row>.zx-srch,html.ztb-on header.top .top-row>.cart-btn{display:none!important}
 html.ztb-on header.top{position:static;padding-top:0;margin-top:-12px}
 html.ztb-on header.top .top-row{display:flex;justify-content:flex-end;padding:0}
