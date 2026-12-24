@@ -16,7 +16,7 @@ def touch(cdp, pts):
     for p in pts[1:]: ev("touchMove", p)
     ev("touchEnd")
 JS = """([scale,dx,dy])=>{const s=document.querySelector('.board svg'),m=s.getScreenCTM(),ps=[...s.querySelectorAll('.model')];
- const boxes=ps.map(p=>p.getBBox()),x0=Math.min(...boxes.map(b=>b.x)),x1=Math.max(...boxes.map(b=>b.x+b.width)),y0=Math.min(...boxes.map(b=>b.y)),y1=Math.max(...boxes.map(b=>b.y+b.height)),cx=(x0+x1)/2,cy=(y0+y1)/2;
+ const boxes=ps.map(p=>{const L=p.getTotalLength(),q=Array.from({length:41},(_,i)=>p.getPointAtLength(L*i/40)),xs=q.map(a=>a.x),ys=q.map(a=>a.y);return {x:Math.min(...xs),y:Math.min(...ys),width:Math.max(...xs)-Math.min(...xs),height:Math.max(...ys)-Math.min(...ys)}}),x0=Math.min(...boxes.map(b=>b.x)),x1=Math.max(...boxes.map(b=>b.x+b.width)),y0=Math.min(...boxes.map(b=>b.y)),y1=Math.max(...boxes.map(b=>b.y+b.height)),cx=(x0+x1)/2,cy=(y0+y1)/2;
  const sc=q=>{const t=s.createSVGPoint();t.x=cx+(q.x-cx)*scale+dx;t.y=cy+(q.y-cy)*scale+dy;const r=t.matrixTransform(m);return [r.x,r.y]};
  const letter=LETTERS_[document.querySelector('.who b').textContent.replace('حرف ','')];
  return {body:ps.map(p=>{const L=p.getTotalLength();return Array.from({length:41},(_,i)=>sc(p.getPointAtLength(L*i/40)))}),dots:letter.map(d=>sc({x:d[0],y:d[1]}))}}"""
@@ -29,13 +29,13 @@ def write(pg, cdp, dots_map, scale, dx, dy):
     return early
 with sync_playwright() as p:
     br = p.chromium.launch()
-    for tag, (w, h) in {k: SIZES[k] for k in ("phone-land", "ipad-land")}.items():
+    for tag, (w, h) in SIZES.items():
         ctx = br.new_context(viewport={"width": w, "height": h}, has_touch=True, is_mobile=True)
-        ctx.add_init_script('window.ZAD_SPEED=1;window.__ev=[];["pointerdown","pointerup","pointercancel"].forEach(t=>addEventListener(t,e=>__ev.push([t,String(e.target.className.baseVal??e.target.className),e.pointerId,e.clientX|0,e.clientY|0]),true))'); pg = ctx.new_page(); cdp = ctx.new_cdp_session(pg)
+        ctx.add_init_script("window.ZAD_SPEED=0.6"); pg = ctx.new_page(); cdp = ctx.new_cdp_session(pg)
         errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.goto(url); dots_map = pg.evaluate("DOTS"); pg.fill("#nm", "سالم"); pg.wait_for_timeout(300)
         check(pg, tag + " home"); pg.screenshot(path=str(out / f"{tag}-1-home.png"))
-        letters = range(28) if tag in ("phone", "ipad") else [15]
+        letters = range(28) if tag in ("phone", "ipad") else [1, 6, 15, 23]
         for li in letters:
             pg.wait_for_timeout(500); pg.tap(f".grid button[data-i='{li}']")
             for st in range(3):
@@ -50,7 +50,7 @@ with sync_playwright() as p:
                 args = (.8, 6, -3) if st == 2 else (1, 0, 0)
                 if write(pg, cdp, dots_map, *args): bad.append(f"{tag} ح{li}: نجح قبل وضع النقاط")
                 if pg.query_selector(".board").bounding_box() != box0: bad.append(tag + ": السبورة تحركت")
-                if not pg.query_selector(".play.win"): bad.append(f"{tag} ح{li} م{st+1}: لم تكتمل: " + pg.inner_text(".msg") + " حبر=" + str(pg.evaluate("[...document.querySelectorAll('.ink')].map(e=>{const b=e.getBBox();return [b.x|0,b.y|0,b.width|0,b.height|0]})")) + " أحداث=" + str(pg.evaluate("__ev.slice(-6)")) + " سبورة=" + str(pg.query_selector(".board svg").bounding_box())); pg.screenshot(path=str(out / f"{tag}-fail.png")); break
+                if not pg.query_selector(".play.win"): bad.append(f"{tag} ح{li} م{st+1}: لم تكتمل: " + pg.inner_text(".msg")); break
                 pg.wait_for_selector(".play.win", state="detached")
             if pg.query_selector(".cert"):
                 check(pg, tag + " cert")
