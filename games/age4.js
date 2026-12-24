@@ -149,8 +149,44 @@ if (!on) return;
   /* صوت المتصفح المجاني (لا يولّد تسجيلات مدفوعة). تسجيلات «هلا» تُضاف لاحقًا بموافقة صاحب المنصة. */
   /* كل نداء ينتهي دائمًا حتى لا تتعلّق اللعبة */
   const muted = () => { try { return localStorage.getItem("hg_mute") === "1"; } catch { return false; } };
+  /* تسجيلات «هلا» للعبة «تحدي الكنز» — معاينة فقط: ‎?zhk=1 (و ‎?zhk=0 للإيقاف). للنشر: LIVE = true */
+  const HALA = (() => {
+    const LIVE = false;
+    let on = LIVE;
+    try {
+      const q = /[?&]zhk=([01])/.exec(location.search);
+      if (q) sessionStorage.setItem("zhk", q[1]);
+      const v = sessionStorage.getItem("zhk"); if (v) on = v === "1";
+    } catch {}
+    if (!on) return null;
+    const clips = {"أي سلة فيها أقل؟":"2e22d4a6cb5a9aac9b96eb03","أي سلة فيها أكثر؟":"ea41e822b9c8664d536581f3","وصلت إلى الكنز! المس الصندوق لتفتحه":"08fde1ccab7bb8501823ec10","المفتاح فوق. حرّك البومة إلى فوق":"10bdafd8456cdd18ef71efb0","المفتاح تحت. حرّك البومة إلى تحت":"743fd173837ccb5bd644100b","المفتاح على اليمين. حرّك البومة إلى اليمين":"a2f319855c000324bd4d3c0e","المفتاح على اليسار. حرّك البومة إلى اليسار":"7f6f2326ac3b694f4b291859","عُدّ كم من تفاحات تراها؟":"e4fef4d62d5367f9fba89e26","عُدّ كم من موزات تراها؟":"6039f396a8f0430264df5fe3","عُدّ كم من كرات تراها؟":"a30021fda099195c132ae2b1","عُدّ كم من مفاتيح تراها؟":"b94d9b0442053ea9180aa665","عُدّ كم من زهرات تراها؟":"c63f336f5f3a5ae7620ca91d","عُدّ كم من حبات فراولة تراها؟":"6912d0bd75e6b6e0479e9e3f","مبروك! وجدت الكنز":"f14716c08eb83b30748ab928","انظر إلى هذه السلة":"0db69170415c22338c00e0e6","عُدّ ما في كل سلة":"c2e78f9396b9e2ede30c0ca5","المس الأشياء وعُدّها واحدًا واحدًا":"ed7b7e1b125393dd2e992bca","واحد":"599377677d5e856b9dc3b0dd","اثنان":"cc47475665369e66d9f329ba","ثلاثة":"c822a0dd4ac9d9b648517fd1","أربعة":"c05b5b617198ef9750366726","خمسة":"0cecd2c9258ca551d1912513","ستة":"d049dd29432fb11ad0c11ca5","سبعة":"184c6cbc9d766eff2e39fcb0","تسعة":"8e8544fd2d76bb1c6b8595a3","فوق":"dcaacdd0911cb2b5ee1b5d79","تحت":"8fbdf762e25b25e144e055b6","اليمين":"ae2da3409b7dd9fed6eb6e9e","اليسار":"d5f55c70497ff6c17aa45ad5","هذا هو فوق":"ac491add8a7341cc07717ad0","هذا هو تحت":"80de5b551555cb206dcb7b64","هذا هو اليمين":"77a56a1c4d139132be266239","هذا هو اليسار":"858e3fc7ecb812c8e113625e","فوق، أحسنت":"eba7a6ad09c1ed84fb471013","تحت، أحسنت":"cc769174247c038ec4ea17cb","اليمين، أحسنت":"a2d9b2e4f202a26fb05b850b","اليسار، أحسنت":"42baca2d01790ff334d25ccd","صحيح، اثنان":"7ec56022db7298b896383c31","صحيح، ثلاثة":"1748c707720e668b48790903","صحيح، أربعة":"eb94a60f1a1f7830bcb27387"};
+    /* جملتان مسجّلتان من قبل في مخزن أصوات المنصة */
+    const cached = { "أحسنت": "efcac63a98bf1e032cbd7148", "ثمانية": "8deb2ff5fa7fdc4271cef114" };
+    const norm = (s) => String(s).replace(/<[^>]*>/g, " ").replace(/[«»"“”:؛;…+=*/()\[\]{}<>|_~^%$#@&`\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, " ").replace(/[^\u0600-\u06ff0-9a-zA-Z\s،؟.!?,'-]/g, " ").replace(/\s+/g, " ").trim();
+    const au = new Audio(); let finish = null;
+    const unlock = () => { if (au.src) return; au.src = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA="; const r = au.play(); r && r.catch && r.catch(() => {}); };
+    document.addEventListener("pointerdown", unlock, { once: true, capture: true });
+    /* تُرجع null إن لم يوجد تسجيل، فتبقى الجملة صامتة ولا تقطع ما قبلها */
+    return (text) => {
+      const k = norm(text);
+      const url = clips[k] ? "hala/" + clips[k] + ".mp3" : cached[k] && db && db.url ? db.url + "/storage/v1/object/public/wiam/" + cached[k] + ".mp3" : "";
+      if (!url) return null;
+      finish && finish();
+      return new Promise((done) => {
+        let timer = 0;
+        const end = () => { if (finish !== end) return; finish = null; clearTimeout(timer); done(); };
+        finish = end; timer = setTimeout(end, 8000);
+        au.onended = au.onerror = end; au.src = url;
+        const r = au.play(); r && r.catch && r.catch(() => setTimeout(end, 600));
+      });
+    };
+  })();
   const say = (...a) => {
     const text = a.filter(Boolean).join(". "), sy = window.speechSynthesis;
+    if (HALA) {
+      let hushed = muted(); try { hushed = hushed || localStorage.getItem("hg_vmute") === "1"; } catch {}
+      return (!hushed && text && HALA(text)) || new Promise((done) => setTimeout(done, 600));
+    }
     return new Promise((done) => {
       if (!text || !sy || muted()) return setTimeout(done, 600);
       const u = new SpeechSynthesisUtterance(text), v = sy.getVoices().find((x) => /^ar/i.test(x.lang));
