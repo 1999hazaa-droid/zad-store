@@ -1,0 +1,3 @@
+[['MAIN.', 70, 677], ['SECTION.zm-hero', 70, 142], ['SECTION.zm-sec zm-top', 212, 180], ['SECTION.zm-sec zm-shorts', 392, 355], ['SECTION.zm-sec zrwrap', 346, 0], ['FOOTER.footer', 767, 422]]
+40 صفحة×مقاس، 8 رابط، إخفاقات: 0
+
