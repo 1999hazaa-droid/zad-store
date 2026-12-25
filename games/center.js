@@ -29,7 +29,7 @@ function decorate() {
   });
 }
 function points() {
-  return A.all().reduce((n, id) => n + (A.played(id) ? 10 + 5 * A.stars(id) : 0), 0);
+  return A.all().filter((id) => id !== "huroofi").reduce((n, id) => n + (A.played(id) ? 10 + 5 * A.stars(id) : 0), 0);
 }
 function results(box) {
   const stg = A.stage(), ids = stg.games.filter((id) => A.game(id));
