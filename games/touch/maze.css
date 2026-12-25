@@ -50,3 +50,4 @@ nav{display:flex;gap:12px;width:100%;max-width:640px;padding-top:6px}
 .tool:disabled{opacity:.45}
 @media (orientation:landscape) and (max-height:520px){.owl{height:16vh}.home,.cert{gap:3px}.home h1,.cert h1{font-size:20px}.big{min-height:48px}.paper img{display:none}.paper p{font-size:13px}.paper h2{font-size:22px}.home input{padding:2px;font-size:16px}.lv button{min-height:84px}.lv b{font-size:24px}
 .play{gap:2px}.play .msg{height:1.6em;font-size:17px}.play .ic,.play .buddy{width:44px;height:44px}.play .stars{font-size:18px}.play .tool{min-height:52px;flex-direction:row;gap:6px}}
+@media (orientation:landscape) and (max-height:520px){.play header{position:absolute;left:12px;top:8px;width:22%;flex-direction:column;gap:6px}.play .msg{position:absolute;right:12px;top:38%;width:22%;height:auto;font-size:17px}.board{width:54%}}
