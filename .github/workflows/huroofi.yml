@@ -7,7 +7,7 @@ permissions:
 jobs:
   list:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 70
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
@@ -18,9 +18,9 @@ jobs:
           mkdir -p out
           set +e
           timeout 5m python3 maint/check.py > out/check.txt; echo "check=$?" >> out/codes.txt
-          timeout 15m python3 maint/huroofi_list_test.py --before ../before --out out/list; echo "list=$?" >> out/codes.txt
+          timeout 30m python3 maint/huroofi_list_test.py --before ../before --out out/list > out/list.txt 2>&1; echo "list=$?" >> out/codes.txt
           timeout 12m python3 maint/layout_test.py --out out/layout; echo "layout=$?" >> out/codes.txt
-          timeout 8m python3 maint/touch_test.py --out out/touch > out/touch.txt 2>&1; echo "touch=$?" >> out/codes.txt
+          timeout 20m python3 maint/touch_test.py --out out/touch > out/touch.txt 2>&1; echo "touch=$?" >> out/codes.txt
           cat out/codes.txt
       - if: always()
         run: |

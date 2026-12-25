@@ -28,7 +28,7 @@ def open_page(br, base, kid, size, done=None):
     k = dict(kid, ch="boy", name="سالم", n="سالم", u=1)
     ctx.add_init_script("if(!localStorage.getItem('zlt')){localStorage.setItem('zlt','1');localStorage.setItem('hg_profiles','[\"t\"]');localStorage.setItem('hg_cur','t');localStorage.setItem('hg_kid:t',%s);localStorage.setItem('hg_mute','1');localStorage.setItem('hg_vmute','1');%s}"
                         % (json.dumps(json.dumps(k)), "localStorage.setItem('zad_huroofi_done',%s)" % json.dumps(done) if done else ""))
-    pg = ctx.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)[:160]))
+    pg = ctx.new_page(); pg.set_default_timeout(8000); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)[:160]))
     pg.goto(base + "games/"); pg.locator(".zcat").first.wait_for(timeout=20000); pg.wait_for_timeout(1500)
     return ctx, pg, errs
 def js_click(pg, sel): pg.evaluate("s=>document.querySelector(s).click()", sel); pg.wait_for_timeout(350)
@@ -70,7 +70,7 @@ with sync_playwright() as p:
             tick = pg.locator(".gcard[data-g=huroofi] ~ .zplc").count()
             if tick != (1 if done else 0): bad.append(f"{name}: علامة «لعبتها» {tick}")
             js_click(pg, "#zcback")
-            pg.fill(".zcq", "حروفي"); pg.wait_for_timeout(400)
+            pg.click(".ztb-src"); pg.fill(".zcq", "حروفي"); pg.wait_for_timeout(400)
             hits = pg.evaluate("[...document.querySelectorAll('.zcg [data-p]')].map(x=>x.dataset.p)")
             if hits != ["huroofi"]: bad.append(f"{name}: البحث أعطى {hits}")
             js_click(pg, '.zcg [data-p="huroofi"]'); pg.wait_for_url("**/games/huroofi/**", timeout=10000); pg.locator("#zt .home").wait_for(timeout=10000)
@@ -79,16 +79,15 @@ with sync_playwright() as p:
             if pg.evaluate("localStorage.getItem('zad_huroofi_done')") != done: bad.append(f"{name}: تغيّر التقدم المحفوظ")
             pg.go_back(); pg.locator(".zhub").wait_for(timeout=10000); pg.wait_for_timeout(800)
             if not pg.locator(".zhub .zcat").count(): bad.append(f"{name}: زر الرجوع في المتصفح ترك صفحة فارغة")
-            sel = pg.locator('.zcx select').first
-            if "اللغة العربية" in sel.inner_text():
-                sel.select_option("اللغة العربية"); pg.wait_for_timeout(500)
+            if pg.evaluate("[...document.querySelector('.zcx select').options].some(o=>o.value==='اللغة العربية')"):
+                pg.evaluate("()=>{const i=document.querySelector('.zcq');i.value='';i.dispatchEvent(new Event('input'));const s=document.querySelector('.zcx select');s.value='اللغة العربية';s.dispatchEvent(new Event('change'))}"); pg.wait_for_timeout(500)
                 if pg.locator('.zcg [data-p="huroofi"]').count() != 1: bad.append(f"{name}: لا تظهر في تصنيف اللغة العربية")
             else: bad.append(f"{name}: لا يوجد تصنيف اللغة العربية")
             if errs: bad.append(f"{name}: JS {errs[0]}")
             log.append(f"{name}: قسم {cat}، {len(S)} أقسام، العدادات {sa}")
-            ctx.close()
+            ctx.close(); print("ok", name, bad[-3:], flush=True)
         except Exception as e:
-            bad.append(f"{name}: " + str(e).split("\n")[0][:200])
+            print(name, e, flush=True); bad.append(f"{name}: " + str(e).split("\n")[0][:200])
     for tag, size in SIZES.items():
         for name in ("عمر4", "صف2"):
             kid, lv, label = KIDS[name]; k = "age4" if name == "عمر4" else "g2"
@@ -99,11 +98,11 @@ with sync_playwright() as p:
                     cat = "letters" if name == "عمر4" else "arabic"
                     js_click(pg, f'.zcat[data-c="{cat}"]'); pg.evaluate("scrollTo(0,0)"); shot(pg, f"{side}-{tag}-{k}-2-cat")
                     if side == "after":
-                        js_click(pg, "#zcback"); pg.fill(".zcq", "حروفي"); pg.wait_for_timeout(400); pg.evaluate("scrollTo(0,0)"); shot(pg, f"after-{tag}-{k}-3-search")
+                        js_click(pg, "#zcback"); pg.click(".ztb-src"); pg.fill(".zcq", "حروفي"); pg.wait_for_timeout(400); pg.evaluate("scrollTo(0,0)"); shot(pg, f"after-{tag}-{k}-3-search")
                         js_click(pg, '.zcg [data-p="huroofi"]'); pg.locator("#zt .home").wait_for(timeout=10000); shot(pg, f"after-{tag}-{k}-4-game")
                         pg.locator(".home .out").click(); pg.locator(".zcat").first.wait_for(timeout=15000)
                         if pg.evaluate("document.documentElement.scrollWidth-innerWidth") > 1: bad.append(f"{tag} {name}: تمرير أفقي")
-                    ctx.close()
+                    ctx.close(); print(side, tag, name, flush=True)
                 except Exception as e:
                     bad.append(f"{side} {tag} {name}: " + str(e).split("\n")[0][:200])
     br.close()
