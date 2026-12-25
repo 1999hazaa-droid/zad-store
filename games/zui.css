@@ -1977,6 +1977,6 @@ html.zv-mute body .rep .zx,html.zv-mute body .zrp .zx{display:inline}
 @keyframes zmzBlink{to{background:#FFF6D9}}
 @keyframes zmzGlow{to{transform:scale(1.12) rotate(8deg)}}
 @keyframes zmzSpin{to{transform:scale(1.7) rotate(360deg)}}
-@media (max-height:700px){:root body .zmz-board{height:270px}:root body .zmz .zak-msg{font-size:18px;margin:0}}
+@media (max-height:700px){:root body .zmz-board{height:240px}:root body .zmz .zak-msg{font-size:18px;margin:0}}
 @media (orientation:landscape) and (max-height:520px){:root body .zmz{flex-direction:row;direction:rtl}:root body .zmz .zak-msg{flex:0 0 28%}:root body .zmz-board{flex:1;min-width:0;height:190px}}
 @media (orientation:landscape) and (min-width:1000px) and (max-height:900px){:root body .zmz-board{height:clamp(260px,46vh,520px)}}
