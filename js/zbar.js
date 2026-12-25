@@ -166,7 +166,7 @@
     show(r2, !playing && !!name && !$("#view .zm-hero"));
     text($("b", r2), name); text($("span", r2), sub);
     var av = $("img", r2), ch = INGAMES && k && k.ch;
-    r2.classList.toggle("card", !!ch);
+    r2.classList.toggle("ztb-kidcard", !!ch);
     if (ch) {
       if (!av) { av = D.createElement("img"); av.alt = ""; av.width = av.height = 60; r2.insertBefore(av, r2.firstChild); }
       var src = BASE + "games/chars/" + ch + "-160.png";

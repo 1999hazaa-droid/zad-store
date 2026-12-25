@@ -61,7 +61,7 @@ def main():
                             g = pg.evaluate("""() => { const v = e => !!(e && e.getClientRects().length), q = s => document.querySelector(s);
                               const back = q('#ztb .ztb-back');
                               const o = { snd: v(q('#ztb .ztb-snd')), mus: v(q('#ztb .ztb-mus')), r2: v(q('#ztb .ztb-r2')),
-                                card: v(q('#ztb .ztb-r2.card img')) && q('#ztb .ztb-r2.card img').naturalWidth > 0,
+                                card: v(q('#ztb .ztb-r2 img')) && q('#ztb .ztb-r2 img').naturalWidth > 0, cardH: Math.round(q('#ztb .ztb-r2')?.getBoundingClientRect().height || 0),
                                 greet: [...document.querySelectorAll('body *')].filter(e => !e.children.length && /^أهل/.test(e.textContent.trim()) && v(e)).length };
                               if (v(back)) { const s = back.querySelector('svg').getBoundingClientRect(), t = back.querySelector('span').getBoundingClientRect(), b = back.getBoundingClientRect();
                                 const hit = (x, y) => back.contains(document.elementFromPoint(x, y));
@@ -70,7 +70,7 @@ def main():
                               return o; }""")
                             notes.append(f"{tag}: {g}")
                             if pname == "store" and not (not g["snd"] and not g["mus"] and not g["r2"] and g["greet"] == 0): fails.append(f"{tag} الرئيسية: {g}")
-                            if pname == "games" and not g["card"]: fails.append(f"{tag} بطاقة الترحيب: {g}")
+                            if pname == "games" and not (g["card"] and g["cardH"] <= 90): fails.append(f"{tag} بطاقة الترحيب: {g}")
                             if pname in ("games", "play") and not (g["snd"] and g["mus"]): fails.append(f"{tag} أزرار الصوت في الألعاب: {g}")
                             if pname != "store" and not (g.get("back") and g["back"]["textLeft"] and g["back"]["touch"] and g["back"]["w"] >= 40): fails.append(f"{tag} زر الرجوع: {g}")
                             if errs: notes.append(f"{tag} JS: {errs[0]}")
