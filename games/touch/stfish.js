@@ -4,18 +4,19 @@ window.ZadFish = function (root, A) {
   /* كل مرحلة: ثلاثة مستويات. v = الأرقام بترتيب الصيد */
   function seq(from, n, step) { var a = []; for (var i = 0; i < n; i++) a.push(from + i * step); return a; }
   function pick(lo, hi, n, desc) { var a = []; while (a.length < n) { var x = lo + Math.floor(Math.random() * (hi - lo + 1)); if (a.indexOf(x) < 0) a.push(x); } return a.sort(function (p, q) { return desc ? q - p : p - q; }); }
-  function L(t, d, v, sway, sec, hint) { return { t: t, d: d, v: v, sway: sway, sec: sec, hint: hint }; }
+  function L(t, d, v, sway, sec, hint, q) { return { t: t, d: d, v: v, sway: sway, sec: sec, hint: hint, q: q }; }
+  var UP = "اصطد من الأصغر إلى الأكبر", DN = "اصطد من الأكبر إلى الأصغر";
   var ST = [
     ["a1", "عمر 1", [L("سهل", "سمكة واحدة", [1], 0, 3, true), L("وسط", "من 1 إلى 2", [1, 2], 0, 3, true), L("أقوى", "سمكتان تسبحان", [1, 2], .4, 3.4, true)]],
     ["a2", "عمر 2", [L("سهل", "من 1 إلى 2", [1, 2], 0, 3, true), L("وسط", "من 1 إلى 3", [1, 2, 3], 0, 3, true), L("أقوى", "سمك يسبح", [1, 2, 3], .5, 3, true)]],
     ["a3", "عمر 3", [L("سهل", "من 1 إلى 3", [1, 2, 3], 0, 3, true), L("وسط", "من 1 إلى 4", seq(1, 4, 1), .5, 3, true), L("أقوى", "من 1 إلى 5", seq(1, 5, 1), .7, 2.6, true)]],
     ["a4", "عمر 4", [L("سهل", "من 1 إلى 5", seq(1, 5, 1), 0, 3, true), L("وسط", "من 1 إلى 6", seq(1, 6, 1), .5, 3, true), L("أقوى", "سمك أسرع", seq(1, 6, 1), 1, 1.7, false)]],
-    ["a5", "عمر 5", [L("سهل", "من 5 إلى 10", seq(5, 6, 1), .5, 3, true), L("وسط", "تنازلي من 6 إلى 1", seq(6, 6, -1), .5, 3, true), L("أقوى", "تنازلي من 10 إلى 5", seq(10, 6, -1), 1, 1.9, false)]],
-    ["a6", "عمر 6", [L("سهل", "من 11 إلى 16", seq(11, 6, 1), .5, 3, true), L("وسط", "العشرات إلى 60", seq(10, 6, 10), .5, 3, true), L("أقوى", "قفز باثنين", seq(2, 6, 2), 1, 1.9, false)]],
-    ["g1", "الصف 1", [L("سهل", "أعداد إلى 20", function () { return pick(1, 20, 5); }, .5, 3, false), L("وسط", "تنازلي إلى 20", function () { return pick(1, 20, 6, true); }, .7, 2.6, false), L("أقوى", "قفز بخمسة", seq(25, 6, 5), 1, 1.9, false)]],
-    ["g2", "الصف 2", [L("سهل", "أعداد إلى 100", function () { return pick(10, 99, 5); }, .5, 3, false), L("وسط", "تنازلي إلى 100", function () { return pick(10, 99, 6, true); }, .7, 2.6, false), L("أقوى", "أعداد من ثلاث منازل", function () { return pick(100, 999, 6); }, 1, 2, false)]],
-    ["g3", "الصف 3", [L("سهل", "مضاعفات 3", seq(3, 6, 3), .5, 3, false), L("وسط", "مضاعفات 4", seq(4, 6, 4), .7, 2.6, false), L("أقوى", "تنازلي إلى 9999", function () { return pick(1000, 9999, 6, true); }, 1, 2, false)]],
-    ["g4", "الصف 4", [L("سهل", "مضاعفات 6", seq(6, 6, 6), .5, 3, false), L("وسط", "مضاعفات 7", seq(7, 6, 7), .7, 2.6, false), L("أقوى", "أعداد إلى 99999", function () { return pick(10000, 99999, 6); }, 1, 2.2, false)]]
+    ["a5", "عمر 5", [L("سهل", "من 5 إلى 10", seq(5, 6, 1), .5, 3, true), L("وسط", "تنازلي من 6 إلى 1", seq(6, 6, -1), .5, 3, true), L("أقوى", "تنازلي من 10 إلى 5", seq(10, 6, -1), 1, 1.9, false, DN)]],
+    ["a6", "عمر 6", [L("سهل", "من 11 إلى 16", seq(11, 6, 1), .5, 3, true), L("وسط", "العشرات إلى 60", seq(10, 6, 10), .5, 3, true), L("أقوى", "قفز باثنين", seq(2, 6, 2), 1, 1.9, false, "ابدأ بـ 2 واقفز 2")]],
+    ["g1", "الصف 1", [L("سهل", "أعداد إلى 20", function () { return pick(1, 20, 5); }, .5, 3, false, UP), L("وسط", "تنازلي إلى 20", function () { return pick(1, 20, 6, true); }, .7, 2.6, false, DN), L("أقوى", "قفز بخمسة", seq(25, 6, 5), 1, 1.9, false, "ابدأ بـ 25 واقفز 5")]],
+    ["g2", "الصف 2", [L("سهل", "أعداد إلى 100", function () { return pick(10, 99, 5); }, .5, 3, false, UP), L("وسط", "تنازلي إلى 100", function () { return pick(10, 99, 6, true); }, .7, 2.6, false, DN), L("أقوى", "أعداد من ثلاث منازل", function () { return pick(100, 999, 6); }, 1, 2, false, UP)]],
+    ["g3", "الصف 3", [L("سهل", "مضاعفات 3", seq(3, 6, 3), .5, 3, false, "مضاعفات 3 بالترتيب"), L("وسط", "مضاعفات 4", seq(4, 6, 4), .7, 2.6, false, "مضاعفات 4 بالترتيب"), L("أقوى", "تنازلي إلى 9999", function () { return pick(1000, 9999, 6, true); }, 1, 2, false, DN)]],
+    ["g4", "الصف 4", [L("سهل", "مضاعفات 6", seq(6, 6, 6), .5, 3, false, "مضاعفات 6 بالترتيب"), L("وسط", "مضاعفات 7", seq(7, 6, 7), .7, 2.6, false, "مضاعفات 7 بالترتيب"), L("أقوى", "أعداد إلى 99999", function () { return pick(10000, 99999, 6); }, 1, 2.2, false, UP)]]
   ];
   var stage = 3;
   var COLORS = ["#EF4444", "#F97316", "#FACC15", "#22C55E", "#8B5CF6", "#EC4899"];
@@ -41,12 +42,12 @@ window.ZadFish = function (root, A) {
   }
   function level(li) {
     var L = ST[stage][2][li], V = [], round = 0, next = 1, wrong = 0;
-    var s = show('<section class="scr play"><header><button class="ic back" aria-label="رجوع">➜</button><div class="who"><b>' + ST[stage][1] + ' · المستوى ' + (li + 1) + '</b><div class="stars"><span>★</span><span>★</span></div></div><img class="buddy" src="' + A.face + '" alt=""></header><p class="msg" role="status"></p><div class="slots"></div><div class="pond"></div><nav><button class="tool hear"><i>🔊</i>ما الرقم التالي؟</button></nav></section>');
+    var s = show('<section class="scr play"><header><button class="ic back" aria-label="رجوع">➜</button><div class="who"><b>' + ST[stage][1] + ' · المستوى ' + (li + 1) + '</b><div class="stars"><span>★</span><span>★</span></div></div><img class="buddy" src="' + A.face + '" alt=""></header><p class="msg" role="status"></p><div class="slots"></div><div class="pond"></div><nav><button class="tool hear">' + (L.q ? "<i>💡</i>ساعدني" : "<i>🔊</i>ما الرقم التالي؟") + '</button></nav></section>');
     var pond = s.querySelector(".pond"), msg = s.querySelector(".msg"), slots = s.querySelector(".slots"), fish = [], line, hook, down = false, busy = false;
     s.querySelector(".back").onclick = function () { if (cur) cur.pause(); home(); };
-    s.querySelector(".hear").onclick = function () { if (next <= V.length) { play("n" + V[next - 1]); mark(); } };
+    s.querySelector(".hear").onclick = function () { if (next <= V.length) { if (L.q) wrong = Math.max(wrong, 2); play("n" + V[next - 1]); mark(); } };
     function mark() { fish.forEach(function (f) { f.classList.toggle("hint", +f.dataset.n === next && (L.hint || wrong > 1)); }); }
-    function ask(sound) { msg.textContent = V.length === 1 ? "المس السمكة" : next === 1 ? "اصطد بالترتيب. ابدأ بـ " + V[0] : "الآن اصطد " + V[next - 1]; if (sound) play("n" + V[next - 1]); mark(); }
+    function ask(sound) { msg.textContent = L.q ? L.q : V.length === 1 ? "المس السمكة" : next === 1 ? "اصطد بالترتيب. ابدأ بـ " + V[0] : "الآن اصطد " + V[next - 1]; if (sound) play("n" + V[next - 1]); mark(); }
     function layout() {
       var W = pond.clientWidth, H = pond.clientHeight, cols = W > H * 1.25 ? 3 : 2, count = V.length, rows = Math.ceil(count / cols);
       if (count <= 3 && cols === 2) { cols = 1; rows = count; } else if (count <= 2) { cols = count; rows = 1; }
@@ -59,7 +60,7 @@ window.ZadFish = function (root, A) {
     }
     function start() {
       next = 1; wrong = 0; busy = false; V = typeof L.v === "function" ? L.v() : L.v;
-      slots.innerHTML = ""; V.forEach(function (x) { slots.appendChild(document.createElement("span")).textContent = x; }); slots.classList.toggle("wide", Math.max.apply(null, V) > 99);
+      slots.innerHTML = ""; V.forEach(function (x) { slots.appendChild(document.createElement("span")).textContent = L.q ? "" : x; }); slots.classList.toggle("wide", Math.max.apply(null, V) > 99);
       pond.innerHTML = '<svg class="rod" aria-hidden="true"><line></line><path></path></svg>'; line = pond.querySelector("line"); hook = pond.querySelector("path");
       var cells = shuffle([0, 1, 2, 3, 4, 5].slice(0, V.length <= 4 ? V.length : 6)).slice(0, V.length), colors = shuffle(COLORS.slice());
       fish = [];
@@ -83,13 +84,13 @@ window.ZadFish = function (root, A) {
       if (!hit || busy) return;
       if (+hit.dataset.n === next) {
         wrong = 0; hit.style.transform = getComputedStyle(hit).transform; hit.classList.remove("hint"); void hit.offsetWidth; hit.classList.add("got");
-        slots.children[next - 1].className = "on"; play("n" + V[next - 1]); next++;
+        slots.children[next - 1].className = "on"; slots.children[next - 1].textContent = V[next - 1]; play("n" + V[next - 1]); next++;
         if (next <= V.length) { ask(false); return; }
         busy = true; msg.textContent = "أحسنت! اصطدتها كلها بالترتيب"; s.querySelectorAll(".stars span")[round].className = "on"; confetti(s);
         later(1100, function () { play("good"); });
         later(3000, function () { if (++round < 2) start(); else { done[ST[stage][0] + li] = 1; try { localStorage.setItem("zad_stfish_done", JSON.stringify(done)); } catch (er) {} cert(li); } });
       } else {
-        wrong++; hit.classList.remove("no"); void hit.offsetWidth; hit.classList.add("no"); play("retry"); msg.textContent = "ليست هذه. ابحث عن " + V[next - 1];
+        wrong++; hit.classList.remove("no"); void hit.offsetWidth; hit.classList.add("no"); play("retry"); msg.textContent = L.q ? "ليست هذه. " + L.q : "ليست هذه. ابحث عن " + V[next - 1];
         later(550, function () { hit.classList.remove("no"); }); mark();
       }
     };

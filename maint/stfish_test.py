@@ -36,7 +36,7 @@ with sync_playwright() as p:
                         check(pg, t); n = pg.locator(".fish").count()
                         vals = pg.evaluate("[...document.querySelectorAll('.slots span')].map(e=>+e.textContent)")
                         labs = pg.evaluate("[...document.querySelectorAll('.fish')].sort((a,b)=>a.dataset.n-b.dataset.n).map(e=>+e.textContent)")
-                        if vals != labs or len(vals) != n: bad.append(f"{t}: الأرقام {vals} {labs}")
+                        if len(vals) != n or any(v and v != x for v, x in zip(vals, labs)): bad.append(f"{t}: الأرقام {vals} {labs}")
                         if pg.evaluate("[...document.querySelectorAll('.fish b,.slots span')].some(e=>e.scrollWidth>e.clientWidth+1)"): bad.append(t + ": رقم لا يتسع")
                         boxes = [pg.locator(f".fish[data-n='{k}']").bounding_box() for k in range(1, n+1)]
                         low = min(x["width"] for x in boxes)
@@ -49,6 +49,8 @@ with sync_playwright() as p:
                         for k in range(1, n+1):
                             touch(cdp, pg, k, drag=(k % 2 == 0)); pg.wait_for_timeout(200)
                             if pg.locator(".slots .on").count() != k: bad.append(f"{t}: لم تُصطد {k}"); touch(cdp, pg, k, False); pg.wait_for_timeout(300)
+                        got = pg.evaluate("[...document.querySelectorAll('.slots span')].map(e=>+e.textContent)")
+                        if got != labs: bad.append(f"{t}: الخانات لا تمتلئ {got} {labs}")
                         if rnd == 0: pg.wait_for_selector(".slots .on", state="detached")
                     pg.wait_for_selector(".cert"); pg.wait_for_timeout(200); check(pg, t + " شهادة")
                     if s == 7 and li == 2: pg.screenshot(path=str(out / f"{tag}-cert.png"))

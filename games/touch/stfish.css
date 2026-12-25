@@ -58,3 +58,5 @@ nav{display:flex;gap:12px;width:100%;max-width:640px;padding-top:6px}
 .slots.wide{gap:4px;flex-wrap:wrap}
 @media (max-height:700px){.owl{height:12vh}.home{gap:4px}.home h1{font-size:22px}.home input{padding:3px;font-size:17px}.lv button{min-height:84px}.sts button{min-height:44px}}
 @media (orientation:landscape) and (max-height:520px){.owl{display:none}.home input{display:none}.sts{grid-template-columns:repeat(10,1fr);width:100%}.sts button{font-size:12px;min-height:44px}.lv button{min-height:72px}}
+.slots span:empty{min-width:36px;min-height:30px}
+@media (orientation:landscape) and (max-height:520px){.lv{margin-top:4px}.lv button{min-height:96px}.lv b{font-size:22px;line-height:1.1}.lv span{font-size:16px;line-height:1.3}.sts button{min-height:40px}}
