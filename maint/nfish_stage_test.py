@@ -19,7 +19,7 @@ def check(pg, tag):
     if s[1] > 1: bad.append(f"{tag}: تمرير رأسي {s[1]}")
 def start(pg):
     pg.goto("about:blank"); pg.goto(url); pg.wait_for_timeout(1200)
-    if pg.locator("#zstgo").count(): pg.tap("#zstgo")
+    if pg.locator("#zstgo").count(): pg.tap("#zstgo", force=True)
     pg.wait_for_selector(".zak-lv", timeout=20000)
 def tap(pg, k):
     loc = pg.locator(f".zfs-fish[data-n='{k}']"); loc.scroll_into_view_if_needed(); b = loc.bounding_box()
