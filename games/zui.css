@@ -440,12 +440,6 @@
 :root body .tg-stage2.closed .tg-curt{transform:none}
 
 /* تذكّر المكان: الأكواب */
-:root body .tg-cupw{padding-top:clamp(56px,16vw,84px)}
-:root body .tg-ch.tg-cups{row-gap:clamp(60px,17vw,90px)}
-:root body .tg-opt.cupo{aspect-ratio:.86}
-:root body .tg-hidc{position:absolute;left:14%;right:14%;bottom:3%;aspect-ratio:1}
-:root body .tg-cup{position:absolute;inset:4% 3% 0 3%;clip-path:polygon(17% 0,83% 0,100% 100%,0 100%);background:linear-gradient(180deg,#ffffff66 0 10%,#0000 10% 78%,#00000026 78%),var(--c);transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
-:root body .tg-cups.show .tg-cup,:root body .cupo.ok .tg-cup,:root body .cupo.lift .tg-cup{transform:translateY(-58%) rotate(-7deg)}
 
 /* صيد الألوان */
 :root body .tg-pondw{background:linear-gradient(180deg,#9FE3FF,#4FB3E8 60%,#2E8FCC)}
@@ -1897,3 +1891,30 @@ html.zv-mute body .rep .zx,html.zv-mute body .zrp .zx{display:inline}
 :root[data-zsp][data-zsp] body .zv2.zhome .zhb>.zkgo{position:static;width:100%;max-width:560px;margin-top:14px;scroll-margin-bottom:96px}
 :root[data-zsp][data-zsp] body .zv2.zhome .zhb{padding-bottom:110px}
 :root[data-zsp][data-zsp] body .zv2 .zkbt .zkbi img{aspect-ratio:260/150!important;height:auto;object-fit:contain;-webkit-mask-image:none;mask-image:none;background:#fff}
+
+/* أين اختبأ؟ (k_cup) */
+:root body .zak{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+:root body .zak-msg{margin:0;font-size:clamp(18px,3.6vmin,26px);font-weight:800;text-align:center;min-height:1.6em;color:#241A45}
+:root body .zak-table{position:relative;direction:ltr;width:100%;max-width:640px;height:clamp(170px,40vh,360px)}
+:root body .zak-cup{position:absolute;top:40%;width:clamp(92px,26vmin,170px);aspect-ratio:10/11;transform:translateX(-50%);background:none;border:0;padding:0;cursor:pointer;z-index:2;transition:left ease-in-out,top .2s;touch-action:manipulation}
+:root body .zak-cup.front{z-index:3;top:46%}
+:root body .zak-cup.behind{z-index:1;top:34%}
+:root body .zak-shell{position:absolute;inset:0;z-index:1;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+:root body .zak-shell svg{display:block;width:100%;height:100%;filter:drop-shadow(0 8px 6px #2a0e6633)}
+:root body .zak-cup.up .zak-shell{transform:translateY(-78%)}
+:root body .zak-cup .zak-pet{position:absolute;left:14%;bottom:2%;width:72%;height:72%;object-fit:contain;visibility:hidden}
+:root body .zak-cup.up .zak-pet{visibility:visible}
+:root body .zak-again,:root body .zak-go{min-height:56px;width:min(320px,100%);border:0;border-radius:22px;font:800 19px Cairo,sans-serif;cursor:pointer}
+:root body .zak-again{background:#fff;color:#39209C;box-shadow:0 4px 0 #D9CEF8}
+:root body .zak-again:disabled{opacity:.45}
+:root body .zak-go{background:#5427D5;color:#fff;box-shadow:0 5px 0 #39209C}
+:root body .zak-lv{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(560px,100%)}
+:root body .zak-l{min-height:130px;border:0;border-radius:22px;background:#fff;box-shadow:0 5px 0 #D9CEF8;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Cairo,sans-serif;color:#241A45;cursor:pointer}
+:root body .zak-l b{font-size:34px;color:#5427D5;line-height:1.2}:root body .zak-l span{font-size:19px;font-weight:800}:root body .zak-l small{font-size:12px;color:#6B5D99}
+:root body .zak-l.done{background:#FFF1C9}
+:root body .zak-cert{box-sizing:border-box;width:min(520px,100%);display:flex;flex-direction:column;align-items:center;text-align:center;background:#FFF6E5;border:6px double #E3B04B;border-radius:24px;padding:12px;color:#241A45}
+:root body .zak-cert img{height:min(14vh,130px);object-fit:contain}
+:root body .zak-cert h3{margin:0;font-size:clamp(20px,5vmin,30px);color:#39209C}:root body .zak-cert p{margin:0}
+:root body .zak-cert b{font-size:clamp(24px,6vmin,38px);color:#8F1C39;border-bottom:2px solid #E3B04B;padding:0 24px}
+:root body .zak-hint{margin:0;font-size:13px;color:#6B5D99}
+@media (orientation:landscape) and (max-height:520px){:root body .zak{gap:4px}:root body .zak-table{height:150px}:root body .zak-cup{width:92px}:root body .zak-again,:root body .zak-go{min-height:44px}:root body .zak-l{min-height:90px}:root body .zak-cert img{display:none}:root body .zak-cert{padding:4px}}
