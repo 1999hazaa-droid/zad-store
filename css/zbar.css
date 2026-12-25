@@ -36,11 +36,13 @@
 #ztb .ztb-b.ztb-back::before{content:"";position:absolute;inset:-6px -2px}
 #ztb .ztb-back svg{width:15px;height:15px;stroke-width:2.4}
 @media (max-width:429px){#ztb .ztb-r1{gap:4px}#ztb .ztb-b.ztb-back{padding:0 8px 0 5px;font-size:11.5px}}
-/* عبارة الترحيب أسفل المستطيل البنفسجي في الصفحة الرئيسية */
-#ztb-hi{background:#fff;font-family:Cairo,Tajawal,system-ui,sans-serif;text-align:start;padding-top:12px;line-height:1.45}
-#ztb-hi b{display:block;font-size:18px;font-weight:800;color:#2A0E6B;overflow-wrap:anywhere}
-#ztb-hi span{display:block;font-size:13px;color:#5F5780}
-@media (max-height:500px) and (orientation:landscape){#ztb-hi{padding-top:6px}#ztb-hi>div{display:flex;gap:10px;align-items:baseline}}
+/* بطاقة الترحيب في قسم الألعاب: صورة الطفل ثم الاسم */
+#ztb .ztb-r2.card{display:flex;align-items:center;gap:12px;margin-top:10px;padding:8px 10px;background:#fff;border-radius:18px;box-shadow:0 8px 20px #14053a40;max-width:420px}
+#ztb .ztb-r2.card>div{min-width:0}
+#ztb .ztb-r2.card img{flex:none;width:60px;height:60px;border-radius:16px;background:linear-gradient(160deg,#EFE9FF,#D9CCFF);border:2px solid #FFC83A;object-fit:cover;object-position:50% 0}
+#ztb .ztb-r2.card b{color:#2A0E6B;font-size:18px;font-weight:800}
+#ztb .ztb-r2.card span{color:#5F5780;opacity:1}
+@media (max-height:500px) and (orientation:landscape){#ztb .ztb-r2.card{margin-top:4px;padding:4px 8px;border-radius:14px}#ztb .ztb-r2.card img{width:42px;height:42px;border-radius:12px}#ztb .ztb-r2.card>div{display:flex;gap:10px;align-items:baseline}}
 #ztb-cap{display:none}
 @media (hover:none) and (pointer:coarse){#ztb-cap{display:block;position:fixed;top:0;left:0;right:0;height:max(6px,env(safe-area-inset-top));background:#2a0e66;z-index:2147483000;pointer-events:none}}
 html.ztb-on #zsb,html.ztb-on body.zh3 #zsb{background-color:#2a0e66}

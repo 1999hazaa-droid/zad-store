@@ -53,7 +53,7 @@
       var k = JSON.parse(get("hg_kid:" + id) || "null"); if (!k) return null;
       var g = ["", "الأول", "الثاني", "الثالث", "الرابع"][k.grade || 0];
       var a = k.age ? (k.age === 1 ? "سنة" : k.age === 2 ? "سنتين" : k.age + " سنوات") : "";
-      return { n: k.n || k.name || "", s: g ? "ألعاب الصف " + g : a ? "ألعاب عمر " + a : "" };
+      return { n: k.n || k.name || "", ch: /^(boy|girl1|girl2)$/.test(k.ch) ? k.ch : "", s: g ? "ألعاب الصف " + g : a ? "ألعاب عمر " + a : "" };
     } catch (e) { return null; }
   }
 
@@ -108,7 +108,7 @@
       btn("ztb-src", "البحث", "search") + btn("ztb-snd", "الصوت", "sound") + btn("ztb-mus", "الموسيقى", "music") +
       btn("ztb-me", "الملف الشخصي", "user") +
       '<button type="button" class="ztb-b ztb-back" aria-label="رجوع" title="رجوع">' + svg(IC.back) + "<span>رجوع</span></button>" +
-      '</div><div class="ztb-r2" hidden><b></b><span></span></div>' +
+      '</div><div class="ztb-r2" hidden><div><b></b><span></span></div></div>' +
       '<form class="ztb-search" role="search" hidden><input type="search" name="q" enterkeyhint="search" autocomplete="off" placeholder="ابحث في زاد" aria-label="البحث">' +
       '<button type="submit" class="ztb-go">بحث وتصفية</button><button type="button" class="ztb-x">' + svg(IC.x) + "<span>إغلاق</span></button></form></div>";
     searchBox = $(".ztb-search", bar);
@@ -162,15 +162,16 @@
     var k = kid(), who = $(".zhub .h3who b"), r2 = $(".ztb-r2", bar);
     var name = who && who.textContent ? who.textContent : k && k.n ? "أهلًا يا " + k.n : "";
     var sub = ($(".zhub .h3who span") || {}).textContent || (k && k.s) || "";
-    /* في الصفحة الرئيسية تظهر عبارة الترحيب أسفل المستطيل البنفسجي لا داخل الشريط */
-    var hero = $("#view .zm-hero"), hi = $("#ztb-hi");
-    show(r2, !playing && !!name && !hero);
+    /* الترحيب لا يظهر في الصفحة الرئيسية، وفي قسم الألعاب يظهر داخل بطاقة وبجانبه صورة الطفل */
+    show(r2, !playing && !!name && !$("#view .zm-hero"));
     text($("b", r2), name); text($("span", r2), sub);
-    if (hero && name) {
-      if (!hi) { hi = D.createElement("div"); hi.id = "ztb-hi"; hi.dir = "rtl"; hi.innerHTML = '<div class="wrap"><b></b><span></span></div>'; }
-      if (hero.nextElementSibling !== hi) hero.parentNode.insertBefore(hi, hero.nextSibling);
-      text($("b", hi), name); text($("span", hi), sub);
-    } else if (hi) hi.remove();
+    var av = $("img", r2), ch = INGAMES && k && k.ch;
+    r2.classList.toggle("card", !!ch);
+    if (ch) {
+      if (!av) { av = D.createElement("img"); av.alt = ""; av.width = av.height = 60; r2.insertBefore(av, r2.firstChild); }
+      var src = BASE + "games/chars/" + ch + "-160.png";
+      if (av.getAttribute("src") !== src) av.setAttribute("src", src);
+    } else if (av) av.remove();
     var h = $("header.ztop");
     if (h) { var nav = $("nav", h), seen = !!(nav && nav.getClientRects().length); h.classList.toggle("ztb-none", !seen && innerWidth < 900); }
     var t = $("header.top");
