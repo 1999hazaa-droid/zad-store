@@ -31,6 +31,16 @@
 @media (max-width:599px){#ztb .ztb-logo{gap:5px}#ztb .ztb-name{font-size:12.5px;line-height:1.35;text-align:center}#ztb .ztb-name span{display:block}}
 @media (max-width:359px){#ztb .ztb-r1{gap:3px}#ztb .ztb-b{width:31px;height:31px}#ztb.store .ztb-b{width:31px;height:31px}#ztb.store .ztb-r1{gap:3px}#ztb .ztb-logo{gap:4px}#ztb .ztb-logo img,#ztb.store .ztb-logo img{width:32px;height:32px}#ztb .ztb-name{font-size:11px}#ztb svg{width:19px;height:19px}}
 @media (max-width:899px){#ztb.play .ztb-name{display:none}}
+/* زر الرجوع: صغير، السهم ثم كلمة «رجوع» إلى يساره، ومساحة لمس 44px */
+#ztb .ztb-b.ztb-back{display:inline-flex;align-items:center;justify-content:center;gap:2px;width:auto;height:32px;padding:0 11px 0 7px;border-radius:999px;font:700 12px/1 Cairo,Tajawal,system-ui,sans-serif;white-space:nowrap}
+#ztb .ztb-b.ztb-back::before{content:"";position:absolute;inset:-6px -2px}
+#ztb .ztb-back svg{width:15px;height:15px;stroke-width:2.4}
+@media (max-width:429px){#ztb .ztb-r1{gap:4px}#ztb .ztb-b.ztb-back{padding:0 8px 0 5px;font-size:11.5px}}
+/* عبارة الترحيب أسفل المستطيل البنفسجي في الصفحة الرئيسية */
+#ztb-hi{background:#fff;font-family:Cairo,Tajawal,system-ui,sans-serif;text-align:start;padding-top:12px;line-height:1.45}
+#ztb-hi b{display:block;font-size:18px;font-weight:800;color:#2A0E6B;overflow-wrap:anywhere}
+#ztb-hi span{display:block;font-size:13px;color:#5F5780}
+@media (max-height:500px) and (orientation:landscape){#ztb-hi{padding-top:6px}#ztb-hi>div{display:flex;gap:10px;align-items:baseline}}
 #ztb-cap{display:none}
 @media (hover:none) and (pointer:coarse){#ztb-cap{display:block;position:fixed;top:0;left:0;right:0;height:max(6px,env(safe-area-inset-top));background:#2a0e66;z-index:2147483000;pointer-events:none}}
 html.ztb-on #zsb,html.ztb-on body.zh3 #zsb{background-color:#2a0e66}

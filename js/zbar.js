@@ -12,9 +12,10 @@
   var REL = PATH.indexOf(BASE) === 0 ? PATH.slice(BASE.length) : PATH.replace(/^\//, "");
   if (/^(manage|maint)\/|^admin|^upload-files|^learn\/admin\/|^games\/(identity|status)/.test(REL)) return;
   var GAMES = REL === "games/";
+  var INGAMES = /^games\//.test(REL); /* زرا الصوت والموسيقى يظهران داخل قسم الألعاب فقط */
 
   H.classList.add("ztb-on");
-  var l = D.createElement("link"); l.rel = "stylesheet"; l.href = BASE + "css/zbar.css?v=4"; l.setAttribute("blocking", "render"); D.head.appendChild(l);
+  var l = D.createElement("link"); l.rel = "stylesheet"; l.href = BASE + "css/zbar.css?v=5"; l.setAttribute("blocking", "render"); D.head.appendChild(l);
 
   /* لون أعلى الشاشة (شريط حالة الآيفون) بلون الشريط نفسه، فلا تظهر طبقة فاتحة ضبابية فوقه */
   var tc = D.querySelector('meta[name="theme-color"]') || D.head.appendChild(D.createElement("meta"));
@@ -105,7 +106,8 @@
       '<a class="ztb-logo" href="' + BASE + '" aria-label="منصة زاد التعليمية — الرئيسية"><img src="' + BASE + 'images/logo-zad-s.png" alt="زاد" width="42" height="42"><b class="ztb-name">منصة زاد <span>التعليمية</span></b></a>' +
       '<b class="ztb-title"></b>' +
       btn("ztb-src", "البحث", "search") + btn("ztb-snd", "الصوت", "sound") + btn("ztb-mus", "الموسيقى", "music") +
-      btn("ztb-me", "الملف الشخصي", "user") + btn("ztb-back", "رجوع", "back") +
+      btn("ztb-me", "الملف الشخصي", "user") +
+      '<button type="button" class="ztb-b ztb-back" aria-label="رجوع" title="رجوع">' + svg(IC.back) + "<span>رجوع</span></button>" +
       '</div><div class="ztb-r2" hidden><b></b><span></span></div>' +
       '<form class="ztb-search" role="search" hidden><input type="search" name="q" enterkeyhint="search" autocomplete="off" placeholder="ابحث في زاد" aria-label="البحث">' +
       '<button type="submit" class="ztb-go">بحث وتصفية</button><button type="button" class="ztb-x">' + svg(IC.x) + "<span>إغلاق</span></button></form></div>";
@@ -119,6 +121,7 @@
     $(".ztb-me", bar).onclick = function () { location.href = BASE + "games/#profile"; if (GAMES) location.reload(); };
     var mn = $(".ztb-menu", bar); if (mn) mn.onclick = function () { var o = $("#menuBtn"); o && o.click(); };
     $(".ztb-back", bar).hidden = REL === "";
+    $(".ztb-snd", bar).hidden = $(".ztb-mus", bar).hidden = !INGAMES;
     D.body.insertBefore(bar, D.body.firstChild);
     if (!$("#zsb")) { var cap = D.createElement("div"); cap.id = "ztb-cap"; cap.setAttribute("aria-hidden", "true"); D.body.appendChild(cap); }
     flags(); sync(); fit();
@@ -159,8 +162,15 @@
     var k = kid(), who = $(".zhub .h3who b"), r2 = $(".ztb-r2", bar);
     var name = who && who.textContent ? who.textContent : k && k.n ? "أهلًا يا " + k.n : "";
     var sub = ($(".zhub .h3who span") || {}).textContent || (k && k.s) || "";
-    show(r2, !playing && !!name);
+    /* في الصفحة الرئيسية تظهر عبارة الترحيب أسفل المستطيل البنفسجي لا داخل الشريط */
+    var hero = $("#view .zm-hero"), hi = $("#ztb-hi");
+    show(r2, !playing && !!name && !hero);
     text($("b", r2), name); text($("span", r2), sub);
+    if (hero && name) {
+      if (!hi) { hi = D.createElement("div"); hi.id = "ztb-hi"; hi.dir = "rtl"; hi.innerHTML = '<div class="wrap"><b></b><span></span></div>'; }
+      if (hero.nextElementSibling !== hi) hero.parentNode.insertBefore(hi, hero.nextSibling);
+      text($("b", hi), name); text($("span", hi), sub);
+    } else if (hi) hi.remove();
     var h = $("header.ztop");
     if (h) { var nav = $("nav", h), seen = !!(nav && nav.getClientRects().length); h.classList.toggle("ztb-none", !seen && innerWidth < 900); }
     var t = $("header.top");

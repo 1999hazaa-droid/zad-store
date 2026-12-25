@@ -58,6 +58,20 @@ def main():
                             if not r: fails.append(f"{tag}: الشريط لم يظهر")
                             elif r["bars"] != 1 or abs(r["left"]) > 1 or abs(r["width"] - r["vw"]) > 1 or r["over"] > 1 or r["out"] or r["rows"] > 1 or r["old"] or r["cart"] or r["name"]:
                                 fails.append(f"{tag}: {r}")
+                            g = pg.evaluate("""() => { const v = e => !!(e && e.getClientRects().length), q = s => document.querySelector(s);
+                              const hero = q('#view .zm-hero'), hi = q('#ztb-hi'), back = q('#ztb .ztb-back');
+                              const o = { snd: v(q('#ztb .ztb-snd')), mus: v(q('#ztb .ztb-mus')), r2: v(q('#ztb .ztb-r2')),
+                                greet: [...document.querySelectorAll('body *')].filter(e => !e.children.length && /^أهل/.test(e.textContent.trim()) && v(e)).length };
+                              if (v(hi) && hero) o.gap = Math.round(hi.getBoundingClientRect().top - hero.getBoundingClientRect().bottom);
+                              if (v(back)) { const s = back.querySelector('svg').getBoundingClientRect(), t = back.querySelector('span').getBoundingClientRect(), b = back.getBoundingClientRect();
+                                const hit = (x, y) => back.contains(document.elementFromPoint(x, y));
+                                o.back = { text: back.querySelector('span').textContent, textLeft: t.right <= s.left + 1, w: Math.round(b.width), h: Math.round(b.height),
+                                  touch: hit(b.left + b.width / 2, b.top - 4) && hit(b.left + b.width / 2, b.bottom + 4) }; }
+                              return o; }""")
+                            notes.append(f"{tag}: {g}")
+                            if pname == "store" and not (not g["snd"] and not g["mus"] and not g["r2"] and g["greet"] == 1 and g.get("gap") == 0): fails.append(f"{tag} الرئيسية: {g}")
+                            if pname in ("games", "play") and not (g["snd"] and g["mus"]): fails.append(f"{tag} أزرار الصوت في الألعاب: {g}")
+                            if pname != "store" and not (g.get("back") and g["back"]["textLeft"] and g["back"]["touch"] and g["back"]["w"] >= 40): fails.append(f"{tag} زر الرجوع: {g}")
                             if errs: notes.append(f"{tag} JS: {errs[0]}")
                     except Exception as e:
                         fails.append(f"{side} {tag}: {str(e).splitlines()[0][:200]}")
