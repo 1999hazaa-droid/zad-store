@@ -16,20 +16,46 @@
 
   function el(tag, attrs, html) { var e = D.createElement(tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; }
 
+  /* الأقسام المغلقة (js/zsections.js) لا تُعرض: لا في الشريط ولا في «المزيد» ولا في التذييل. تعود وحدها عند فتحها. */
+  function open(path) { return !(window.ZOFF && window.ZOFF.url(BASE + path)); }
   var TABS = [
     ["", "home.svg", "الرئيسية", /^$/],
-    ["free/", "blocks.svg", "ألعاب", /^(free|games|adventures|paths|my)\//],
-    ["library/", "books.svg", "المكتبة", /^(library|stories|cards|activities|media|guides|wiki|experiments|arts|language|values|explore|life|digital|ready|songs|videos|bank|projects|dict|summaries|packs)\//],
-    ["learning-files/", "notebook.svg", "الملفات", /^(learning-files|c|p|d|cart|checkout|done|fav|shipping|custom)\//],
-    ["tests/", "target.svg", "اختبارات", /^(tests|quizzes|eval|skp|review)\//],
-    ["learn/", "star.svg", "تعلّم", /^learn\//]
+    ["games/", "blocks.svg", "الألعاب", /^(free|games|adventures|my)\//],
+    ["paths/", "map.svg", "المسارات", /^(paths|series)\//],
+    ["achievements/", "trophy.svg", "الإنجازات", /^(achievements|portfolio)\//],
+    ["help/", "more.svg", "المزيد", /^(about|help|privacy|terms|updates)\//]
   ];
+  var MORE = TABS.length - 1;
+  var MORE_LINKS = [["library/", "المكتبة التعليمية"], ["learning-files/", "الملفات التعليمية"], ["tests/", "الاختبارات"], ["about/", "عن زاد"], ["https://wa.me/96877058066", "تواصل معنا"], ["help/", "المساعدة"], ["privacy/", "سياسة الخصوصية"], ["terms/", "شروط الاستخدام"]];
 
   function tabLinks(hit) {
     return TABS.map(function (t, i) {
-      return '<a href="' + BASE + t[0] + '"' + (i === hit ? ' class="on" aria-current="page"' : "") + '><b><img src="' + BASE + "images/ill/" + t[1] + '" alt="" width="26" height="26"></b>' + t[2] + "</a>";
+      return '<a href="' + BASE + t[0] + '"' + (i === MORE ? ' data-zmore aria-haspopup="dialog" aria-expanded="false"' : "") + (i === hit ? ' class="on" aria-current="page"' : "") + '><b><img src="' + BASE + "images/ill/" + t[1] + '" alt="" width="26" height="26"></b><span>' + t[2] + "</span></a>";
     }).join("");
   }
+
+  /* لوحة «المزيد»: تفتح فوق الشريط، وتُغلق بالضغط خارجها أو بزر Esc */
+  function moreSheet(btn) {
+    var old = D.getElementById("zmore");
+    function close() { var m = D.getElementById("zmore"); if (m) m.remove(); btn.setAttribute("aria-expanded", "false"); D.removeEventListener("keydown", esc); }
+    function esc(e) { if (e.key === "Escape") { close(); btn.focus(); } }
+    if (old) { close(); return; }
+    var links = MORE_LINKS.filter(function (x) { return /^https:/.test(x[0]) || open(x[0]); }).map(function (x) {
+      var out = /^https:/.test(x[0]);
+      return '<a href="' + (out ? x[0] : BASE + x[0]) + '"' + (out ? ' target="_blank" rel="noopener"' : "") + ">" + x[1] + "</a>";
+    }).join("");
+    var m = el("div", { id: "zmore", "class": "zmore" }, '<div class="zmore-p" role="dialog" aria-label="المزيد"><h2>المزيد</h2><nav>' + links + "</nav></div>");
+    m.addEventListener("click", function (e) { if (e.target === m) close(); });
+    D.body.appendChild(m);
+    btn.setAttribute("aria-expanded", "true");
+    D.addEventListener("keydown", esc);
+    var first = m.querySelector("a"); if (first) first.focus({ preventScroll: true });
+  }
+  D.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest ? e.target.closest(".ztab a[data-zmore]") : null;
+    if (!b) return;
+    e.preventDefault(); moreSheet(b);
+  });
 
   /* الشريط السفلي: نبنيه إن لم يكن في الصفحة. وإن كان مكتوبًا في الصفحة نفسها نتركه كما هو إذا كان بالأقسام الستة
      ورسوماتها، وإلا (نسخ قديمة بالرموز أو بأقسام ناقصة) نستبدل محتواه بالأقسام الستة نفسها وروابطها. */
@@ -39,7 +65,7 @@
     var n = D.querySelector(".ztab");
     if (n) {
       var a = n.querySelectorAll("a"), ok = a.length === TABS.length;
-      for (var i = 0; ok && i < a.length; i++) if (!a[i].querySelector("img") || a[i].textContent.trim() !== TABS[i][2]) ok = false;
+      for (var i = 0; ok && i < a.length; i++) if (!a[i].querySelector("img") || !a[i].querySelector("span") || a[i].textContent.trim() !== TABS[i][2]) ok = false;
       if (!ok) {
         var was = n.querySelector("a.on,a[aria-current=page]"), wl = was ? was.textContent.trim() : "";
         TABS.forEach(function (t, j) { if (t[2] === wl) hit = j; });
@@ -73,12 +99,13 @@
      نفس التذييل يبنيه js/views.js (a.footer) في صفحات المتجر والرئيسية. */
   var FOOT_LIVE = true, FOOT_NEW = FOOT_LIVE;
   try { if (/[?&]zfo=1\b/.test(location.search)) localStorage.setItem("zad-zfo", "1"); if (/[?&]zfo=0\b/.test(location.search)) localStorage.removeItem("zad-zfo"); FOOT_NEW = FOOT_LIVE || localStorage.getItem("zad-zfo") === "1"; } catch (x) { /* */ }
-  var FL = [["", "الرئيسية", /^$/], ["games/", "الألعاب", /^(games|free)\//], ["library/", "المكتبة", /^library\//], ["tests/", "الاختبارات", /^tests\//], ["about/", "عن زاد", /^about\//]];
+  var FL = [["", "الرئيسية", /^$/], ["games/", "الألعاب", /^(games|free)\//], ["paths/", "المسارات", /^paths\//], ["achievements/", "الإنجازات", /^achievements\//], ["library/", "المكتبة", /^library\//], ["tests/", "الاختبارات", /^tests\//]];
+  var FS = [["about/", "عن زاد"], ["https://wa.me/96877058066", "تواصل معنا"], ["privacy/", "الخصوصية"], ["terms/", "الشروط"]];
   function footerNew() {
-    var nav = FL.map(function (x) { return '<a href="' + BASE + x[0] + '"' + (x[2].test(REL) ? ' aria-current="page"' : "") + ">" + x[1] + "</a>"; }).join("") +
-      '<a href="https://wa.me/96877058066" target="_blank" rel="noopener">تواصل معنا</a>';
-    return '<div class="zfo"><a class="zfo-b" href="' + BASE + '"><img src="' + BASE + 'images/logo-zad-s.png" alt="" width="40" height="40" loading="lazy" decoding="async"><span><b>منصة زاد التعليمية</b><small>نتعلّم ونكتشف ونستمتع</small></span></a>' +
-      '<nav class="zfo-n" aria-label="روابط المنصة">' + nav + "</nav>" +
+    var nav = FL.filter(function (x) { return open(x[0]); }).map(function (x) { return '<a href="' + BASE + x[0] + '"' + (x[2].test(REL) ? ' aria-current="page"' : "") + ">" + x[1] + "</a>"; }).join("");
+    var sm = FS.map(function (x) { return /^https:/.test(x[0]) ? '<a href="' + x[0] + '" target="_blank" rel="noopener">' + x[1] + "</a>" : '<a href="' + BASE + x[0] + '">' + x[1] + "</a>"; }).join("");
+    return '<div class="zfo"><a class="zfo-b" href="' + BASE + '"><img src="' + BASE + 'images/logo-zad-s.png" alt="" width="44" height="44" loading="lazy" decoding="async"><span><b>منصة زاد التعليمية</b><small>نتعلّم ونكتشف ونستمتع</small></span></a>' +
+      '<nav class="zfo-n" aria-label="روابط المنصة">' + nav + '</nav><nav class="zfo-s" aria-label="عن المنصة">' + sm + "</nav>" +
       '<p class="zfo-x">© ' + new Date().getFullYear() + " منصة زاد التعليمية – جميع الحقوق محفوظة.</p></div>";
   }
 

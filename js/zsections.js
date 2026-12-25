@@ -1,6 +1,6 @@
 /* إغلاق مؤقت لأقسام «الملفات التعليمية» و«المكتبة التعليمية» و«الاختبارات والتقييمات».
    المفتاح الوحيد: HIDE. اجعله false ليُفتح كل شيء كما كان (ثم ارفع ?v= لهذا الملف في الصفحات).
-   لا يحذف ملفًا ولا بيانات ولا يمسّ تقدّم الطلاب: تبقى الأقسام ظاهرة بقفل «مغلق» ولا تُفتح للزوار. */
+   لا يحذف ملفًا ولا بيانات ولا يمسّ تقدّم الطلاب: المغلق يختفي من الشريط السفلي والتذييل وروابط أعلى الصفحة وبطاقات الرئيسية، ويظهر بقفل «مغلق» في بقية الصفحات، ولا يُفتح للزوار. */
 (function () {
   "use strict";
   var HIDE = true;
@@ -53,7 +53,7 @@
   st.textContent =
     "[data-zlock]{cursor:not-allowed!important}" +
     "[data-zlock] img,[data-zlock] svg{filter:grayscale(.55)}" +
-    "[data-zlock]::after,.zm-chip.c2::after{content:\"مغلق\";display:inline-block;margin-inline-start:6px;padding:1px 8px 1px 8px;padding-inline-start:22px;border-radius:99px;background:#2b1b5e " + LOCK + " no-repeat right 7px center/12px 12px;color:#fff;font:800 11px/1.7 Cairo,system-ui,sans-serif;white-space:nowrap;opacity:1;width:auto;height:auto;vertical-align:middle;box-shadow:0 0 0 1px #ffffff55}" +
+    "[data-zlock]::after{content:\"مغلق\";display:inline-block;margin-inline-start:6px;padding:1px 8px 1px 8px;padding-inline-start:22px;border-radius:99px;background:#2b1b5e " + LOCK + " no-repeat right 7px center/12px 12px;color:#fff;font:800 11px/1.7 Cairo,system-ui,sans-serif;white-space:nowrap;opacity:1;width:auto;height:auto;vertical-align:middle;box-shadow:0 0 0 1px #ffffff55}" +
     "html[dir=ltr] [data-zlock]::after{background-position:left 7px center}" +
     /* البطاقات: الشارة في زاويتها بدل «ادخل» */
     ".zm-card[data-zlock],.glinks a[data-zlock]{position:relative}" +
@@ -61,8 +61,9 @@
     ".zm-card[data-zlock] .zm-go{visibility:hidden}" +
     ".ab-card[data-zlock] span{display:none}.ab-card[data-zlock]::after{align-self:flex-start;justify-self:start;width:fit-content;margin:0}" +
     /* الشريط السفلي */
-    ".ztab a[data-zlock]{position:relative}" +
-    ".ztab a[data-zlock]::after{position:absolute;top:-6px;left:50%;transform:translateX(-50%);margin:0;font-size:9px;line-height:1.6;padding:0 5px;padding-inline-start:16px;background-size:9px 9px;background-position:right 5px center;z-index:2}" +
+        /* الشريط السفلي والتذييل وروابط أعلى الصفحة وبطاقات الرئيسية: المغلق يختفي تمامًا بلا فراغ */
+    ".ztab a[data-zlock],.ztab a[href$=\"learn/\"],.zfo a[data-zlock],.ztop nav a[data-zlock],.ztop nav a[href$=\"learn/\"],.zm-short>.zm-card[data-zlock],.zm-short>.zm-card.zm-lk,.zm-chip.c2{display:none!important}" +
+    ".zm-short:not(:has(>.zm-card:not([data-zlock]):not(.zm-lk))),.zm-shorts .wrap:not(:has(.zm-card:not([data-zlock]):not(.zm-lk)))>.zm-head{display:none!important}" +
     /* أزرار الأيقونات (السلة): قفل صغير دون كلمة */
     ".ztb-cart[data-zlock],.cart-btn[data-zlock],.wa-float[data-zlock]{position:relative}" +
     ".ztb-cart[data-zlock]::after,.cart-btn[data-zlock]::after{content:\"\";position:absolute;bottom:-3px;left:-3px;width:18px;height:18px;padding:0;margin:0;background-position:center;background-size:11px 11px}";
