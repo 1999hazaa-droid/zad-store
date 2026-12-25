@@ -157,10 +157,16 @@ function mount(t, o) {
   function fit(box, pics) {
     function set() {
       if (!box.isConnected) return window.removeEventListener("resize", set);
-      var w = box.clientWidth, top = pics.getBoundingClientRect().top + (window.scrollY || 0), h = Math.max(260, window.innerHeight - top - 10), gap = 8;
-      var row = Math.min((w - gap) / 2, h), col = Math.min(w, (h - gap) / 2), wide = row > col;
-      pics.classList.toggle("wide", wide);
-      pics.style.setProperty("--s", Math.floor(wide ? row : col) + "px");
+      var w = box.clientWidth, top = pics.getBoundingClientRect().top + (window.scrollY || 0), h = window.innerHeight - top - 10;
+      function size(h) {
+        var row = Math.min((w - 8) / 2, h), col = Math.min(w, (h - 8) / 2), wide = row > col;
+        pics.classList.toggle("wide", wide);
+        pics.style.setProperty("--s", Math.max(120, Math.floor(wide ? row : col)) + "px");
+      }
+      size(h);
+      /* في المنصة هوامش تحت اللعبة: نصغّر بقدر ما زاد عن الشاشة */
+      var over = document.documentElement.scrollHeight - window.innerHeight;
+      if (over > 0) size(h - over);
     }
     window.scrollTo(0, 0); set(); requestAnimationFrame(set); setTimeout(set, 350);
     window.addEventListener("resize", set);

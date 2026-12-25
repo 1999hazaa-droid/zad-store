@@ -11,8 +11,8 @@
 .zd-pics.wide{flex-direction:row}
 .zd-pic{position:relative;width:var(--s);height:var(--s);flex:none;border-radius:20px;overflow:hidden;border:4px solid #6D3FE0;background:#ede9fe}
 .zd-pic[data-side="b"]{border-color:#FFC62B}
-.zd .zd-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;pointer-events:none}
-.zd.pre .zd-bg{opacity:.3}
+.zd .zd-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35;pointer-events:none}
+.zd.pre .zd-bg{opacity:.22}
 .zd-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));grid-template-rows:repeat(var(--r),minmax(0,1fr));gap:3px;padding:4px}
 .zd .zd-cell{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;margin:0;padding:4%;border:0;background:transparent;border-radius:16px;cursor:pointer;touch-action:manipulation}
 .zd .zd-cell img{width:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 3px 3px rgba(40,20,90,.35))}
