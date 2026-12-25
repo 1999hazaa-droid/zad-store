@@ -534,7 +534,7 @@ const ZFLW=(()=>{const L=(n,m,k,d)=>[n,m,k,d],one=L(1,0,0,"زهرة واحدة")
 g1:[L(3,3,"add10","الجمع حتى 10"),L(3,3,"add20","الجمع حتى 20"),L(3,3,"sub20","الطرح حتى 20")],g2:[L(3,3,"add100","الجمع حتى 100"),L(3,3,"sub100","الطرح حتى 100"),L(4,3,"m2510","ضرب 2 و5 و10")],
 g3:[L(3,3,"m5","جدول الضرب حتى 5"),L(4,3,"m10","جدول الضرب"),L(4,3,"div","القسمة")],g4:[L(3,3,"m12","الضرب حتى 12"),L(4,3,"div","القسمة"),L(4,3,"two","خطوتان")]}})();
 /* ١٢) أين اختبأ؟ الأكواب تتبدل أمام الطفل، ثلاثة مستويات ثم شهادة باسمه */
-function tgCup(t){const PN={cat:"القطة",dog:"الكلب",rabbit:"الأرنب",duck:"البطة",frog:"الضفدع",sheep:"الخروف"},[SK,LV]=ZLS(ZCUP),CL=["#5427D5","#F59E0B","#16A34A","#DB2777"],KY=vt("hg_cup");tgpre("chime","boing","pop");
+function tgCup(t){const PN={cat:"القطة",dog:"الكلب",rabbit:"الأرنب",duck:"البطة",frog:"الضفدع",sheep:"الخروف"},[SK,LV]=ZLS(ZCUP),CL=Array(4).fill("#5427D5"),KY=vt("hg_cup");tgpre("chime","boing","pop");
 /* تُحمَّل الصور قبل اللعب، وتُعاد المحاولة مرة إن تعثّر التحميل */
 Object.keys(PN).forEach(k=>{new Image().src=`../images/zad/${TGI[k]}.webp`});
 const done=()=>{try{return JSON.parse(localStorage.getItem(KY)||"{}")}catch{return{}}};
