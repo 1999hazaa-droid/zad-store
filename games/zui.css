@@ -2014,5 +2014,5 @@ html.zv-mute body .rep .zx,html.zv-mute body .zrp .zx{display:inline}
 @media (orientation:portrait) and (max-height:700px){:root body .zfm-scene.n8,:root body .zfm-scene.q.n8{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}}
 @media (orientation:landscape) and (max-height:520px){:root body .zfm-scene.n2{grid-template-columns:repeat(2,minmax(0,1fr))}:root body .zfm-scene.n3{grid-template-columns:repeat(3,minmax(0,1fr))}:root body .zfm-scene.n8{grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:minmax(0,1fr)}}
 :root body .zak-table.n4 .zak-cup{width:clamp(70px,20vmin,150px)}
-@media (orientation:portrait) and (max-height:700px){:root body .zmz.big .zmz-board{height:284px}}
+@media (orientation:portrait) and (max-height:700px){:root body .zmz.big .zmz-board{height:278px}}
 :root body .zak-table.n4 .zak-cup{width:min(23%,clamp(70px,20vmin,150px))}
