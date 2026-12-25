@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 from PIL import Image, ImageDraw
 import layout_test as L
 
-SIZES = [("phone", 390, 844), ("phone-land", 844, 390), ("small", 375, 667), ("ipad", 820, 1180), ("ipad-land", 1180, 820), ("desk", 1440, 900), ("desk-port", 1080, 1920)]
+SIZES = [("tiny", 320, 568), ("phone", 390, 844), ("phone-land", 844, 390), ("small", 375, 667), ("ipad", 820, 1180), ("ipad-land", 1180, 820), ("desk", 1440, 900), ("desk-port", 1080, 1920)]
 PAGES = [("games", "games/", None), ("play", "games/", "play0"), ("library", "library/", None), ("store", "", None), ("grades", "grades/", None)]
 
 
@@ -50,9 +50,13 @@ def main():
                               const bs = [...b.querySelectorAll('.ztb-logo,.ztb-b')].filter(e => e.getClientRects().length).map(e => e.getBoundingClientRect());
                               return {bars: document.querySelectorAll('#ztb').length, left: x.left, width: x.width, vw: v, over: document.documentElement.scrollWidth - v,
                                 out: bs.filter(r => r.left < -1 || r.right > v + 1).length, rows: new Set(bs.map(r => Math.round((r.top + r.bottom) / 8))).size,
+                                cart: b.querySelectorAll('.ztb-cart').length,
+                                name: (() => { const n = b.querySelector('.ztb-name'), t = b.classList.contains('play') && innerWidth < 900; if (t) return 0;
+                                  const q = n.getBoundingClientRect(); if (q.width < 20 || q.left < 0 || q.right > v + 1) return 1;
+                                  return [...b.querySelectorAll('.ztb-b,.ztb-logo img')].filter(e => e.getClientRects().length).some(e => { const r = e.getBoundingClientRect(); return r.left < q.right - 1 && r.right > q.left + 1 && r.top < q.bottom && r.bottom > q.top; }) ? 1 : 0; })(),
                                 old: [...document.querySelectorAll('header.ztop .zlogo, header.top .brand, .zhd .top, #app .bar>#back, #app .bar>#mute, #app .bar>#vmute')].filter(e => e.getClientRects().length).length}; }""")
                             if not r: fails.append(f"{tag}: الشريط لم يظهر")
-                            elif r["bars"] != 1 or abs(r["left"]) > 1 or abs(r["width"] - r["vw"]) > 1 or r["over"] > 1 or r["out"] or r["rows"] > 1 or r["old"]:
+                            elif r["bars"] != 1 or abs(r["left"]) > 1 or abs(r["width"] - r["vw"]) > 1 or r["over"] > 1 or r["out"] or r["rows"] > 1 or r["old"] or r["cart"] or r["name"]:
                                 fails.append(f"{tag}: {r}")
                             if errs: notes.append(f"{tag} JS: {errs[0]}")
                     except Exception as e:

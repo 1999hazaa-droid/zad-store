@@ -14,7 +14,11 @@
   var GAMES = REL === "games/";
 
   H.classList.add("ztb-on");
-  var l = D.createElement("link"); l.rel = "stylesheet"; l.href = BASE + "css/zbar.css?v=1"; l.setAttribute("blocking", "render"); D.head.appendChild(l);
+  var l = D.createElement("link"); l.rel = "stylesheet"; l.href = BASE + "css/zbar.css?v=2"; l.setAttribute("blocking", "render"); D.head.appendChild(l);
+
+  /* لون أعلى الشاشة (شريط حالة الآيفون) بلون الشريط نفسه، فلا تظهر طبقة فاتحة ضبابية فوقه */
+  var tc = D.querySelector('meta[name="theme-color"]') || D.head.appendChild(D.createElement("meta"));
+  tc.name = "theme-color"; tc.content = "#2a0e66";
 
   var $ = function (s, r) { return (r || D).querySelector(s); };
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -36,7 +40,6 @@
     user: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-5 7-5s6 1 7 5"/>',
     back: '<path d="m9 6 6 6-6 6"/>',
     menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
-    cart: '<path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
     x: '<path d="M6 6l12 12M18 6 6 18"/>'
   };
 
@@ -98,11 +101,10 @@
     var store = !!$("header.top .top-row");
     bar = D.createElement("div"); bar.id = "ztb"; bar.dir = "rtl"; if (store) bar.className = "store";
     bar.innerHTML = '<div class="ztb-in"><div class="ztb-r1">' +
-      '<a class="ztb-logo" href="' + BASE + '" aria-label="زاد — الرئيسية"><img src="' + BASE + 'images/logo-zad-s.png" alt="زاد" width="42" height="42"></a>' +
+      '<a class="ztb-logo" href="' + BASE + '" aria-label="منصة زاد التعليمية — الرئيسية"><b class="ztb-name">منصة زاد <span>التعليمية</span></b><img src="' + BASE + 'images/logo-zad-s.png" alt="زاد" width="42" height="42"></a>' +
       (store ? btn("ztb-menu", "القائمة", "menu") : "") +
       '<b class="ztb-title"></b>' +
       btn("ztb-src", "البحث", "search") + btn("ztb-snd", "الصوت", "sound") + btn("ztb-mus", "الموسيقى", "music") +
-      (store ? '<a class="ztb-b ztb-cart" href="' + BASE + 'cart/" aria-label="السلة">' + svg(IC.cart) + "<i></i></a>" : "") +
       btn("ztb-me", "الملف الشخصي", "user") + btn("ztb-back", "رجوع", "back") +
       '</div><div class="ztb-r2" hidden><b></b><span></span></div>' +
       '<form class="ztb-search" role="search" hidden><input type="search" name="q" enterkeyhint="search" autocomplete="off" placeholder="ابحث في زاد" aria-label="البحث">' +
@@ -118,6 +120,7 @@
     var mn = $(".ztb-menu", bar); if (mn) mn.onclick = function () { var o = $("#menuBtn"); o && o.click(); };
     $(".ztb-back", bar).hidden = REL === "";
     D.body.insertBefore(bar, D.body.firstChild);
+    if (!$("#zsb")) { var cap = D.createElement("div"); cap.id = "ztb-cap"; cap.setAttribute("aria-hidden", "true"); D.body.appendChild(cap); }
     flags(); sync(); fit();
     var queued = false;
     new MutationObserver(function () { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; sync(); }); })
@@ -158,7 +161,6 @@
     var sub = ($(".zhub .h3who span") || {}).textContent || (k && k.s) || "";
     show(r2, !playing && !!name);
     text($("b", r2), name); text($("span", r2), sub);
-    var c = $(".ztb-cart i", bar), n = $("#cartCount"); if (c) { text(c, n && !n.hidden ? n.textContent : ""); }
     var h = $("header.ztop");
     if (h) { var nav = $("nav", h), seen = !!(nav && nav.getClientRects().length); h.classList.toggle("ztb-none", !seen && innerWidth < 900); }
     var t = $("header.top");
