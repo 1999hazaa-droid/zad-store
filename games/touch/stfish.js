@@ -61,7 +61,7 @@ window.ZadFish = function (root, A) {
       next = 1; wrong = 0; busy = false; V = typeof L.v === "function" ? L.v() : L.v;
       slots.innerHTML = ""; V.forEach(function (x) { slots.appendChild(document.createElement("span")).textContent = x; }); slots.classList.toggle("wide", Math.max.apply(null, V) > 99);
       pond.innerHTML = '<svg class="rod" aria-hidden="true"><line></line><path></path></svg>'; line = pond.querySelector("line"); hook = pond.querySelector("path");
-      var cells = shuffle([0, 1, 2, 3, 4, 5].slice(0, V.length <= 3 ? V.length : 6)).slice(0, V.length), colors = shuffle(COLORS.slice());
+      var cells = shuffle([0, 1, 2, 3, 4, 5].slice(0, V.length <= 4 ? V.length : 6)).slice(0, V.length), colors = shuffle(COLORS.slice());
       fish = [];
       for (var n = 1; n <= V.length; n++) {
         var b = document.createElement("button"); b.className = "fish" + (Math.random() < .5 ? " flip" : ""); b.dataset.n = n; b.dataset.cell = cells[n - 1];
