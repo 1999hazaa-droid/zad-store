@@ -1066,7 +1066,7 @@ busy=!0;down=!1;hit<=1&&fc++;mz.classList.add("win");msg.textContent="أحسنت
 /* الكرة تتبع الإصبع في الممرات المفتوحة فقط، ولا تقفز فوق الجدران */
 const follow=e=>{if(busy)return;const r=mz.getBoundingClientRect(),x=Math.floor((e.clientX-r.left-5)/size),y=Math.floor((e.clientY-r.top-5)/size);if(x<0||y<0||x>=n||y>=n)return;const c=y*n+x;if(c===at){last=-1;return}
 const way=path(at,c);if(way.length<=3){const before=at;way.forEach(q=>{busy||go(q)});before!==at&&zfx("pop",.25);return}
-if(Math.abs(x-at%n)+Math.abs(y-(at/n|0))===1&&c!==last){last=c;bumps++;hit++;tgno(ball.firstChild);$.bad();msg.textContent="هنا جدار. جرّب طريقًا آخر";bumps>1&&cells[path(at,goal)[0]].classList.add("hint")}};
+if(Math.abs(x-at%n)+Math.abs(y-(at/n|0))===1&&c!==last){last=c;bumps++;hit++;tgno(ball.firstChild);$.bad();msg.textContent="هنا جدار!";bumps>1&&cells[path(at,goal)[0]].classList.add("hint")}};
 board.onpointerdown=e=>{down=!0;last=-1;Ft();try{board.setPointerCapture(e.pointerId)}catch{}follow(e)};board.onpointermove=e=>{down&&follow(e)};board.onpointerup=board.onpointercancel=()=>{down=!1};
 const rs=()=>{alive()?layout():removeEventListener("resize",rs)};addEventListener("resize",rs);
 ball.style.transition="none";layout();ball.offsetWidth;ball.style.transition=""}
