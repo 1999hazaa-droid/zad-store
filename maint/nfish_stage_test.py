@@ -63,9 +63,10 @@ with sync_playwright() as p:
                     pg.wait_for_selector(".zak-cert", timeout=30000); check(pg, t + " شهادة")
                 if tag == "phone":
                     pg.goto("about:blank"); pg.goto(url.split("#")[0]); pg.wait_for_timeout(2500)
-                    name = {"age1": "الترتيب", "age2": "الترتيب", "age3": "الأعداد", "age4": "الأعداد", "age5": "الأعداد"}.get(st, "الرياضيات")
+                    name = {"age1": "الترتيب", "age2": "الترتيب", "age3": "الأعداد", "age4": "الأعداد", "age5": "الأعداد", "age6": "الأعداد"}.get(st, "الرياضيات")
                     card = pg.locator(".zcat", has_text=name).first
                     pg.screenshot(path=str(out / f"{st}-home.png"))
+                    pg.get_by_text("عرض الكل").first.click(); pg.wait_for_timeout(800)
                     card.scroll_into_view_if_needed(); card.tap(); pg.wait_for_timeout(1500)
                     g = pg.locator("[data-g='k_nfish']")
                     if not g.count(): bad.append(t0 + ": اللعبة لا تظهر في القسم " + name)
