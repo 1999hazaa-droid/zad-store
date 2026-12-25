@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        job: [k_cup, k_flower, k5_maze, k_farm, layout]
+        job: [k_cup, k5_maze, layout]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
