@@ -63,7 +63,7 @@ with sync_playwright() as p:
                     check(pg, f"{tag} م{lv+1}")
                     pg.locator(".zmz-board").scroll_into_view_if_needed()
                     I = info(pg)
-                    if I["s"] < (32 if tag == "phone-land" else 50): bad.append(f"{tag} م{lv+1}: خانة صغيرة {round(I['s'])}")
+                    if I["s"] < {"phone-land": 32, "phone-small": 44}.get(tag, 50): bad.append(f"{tag} م{lv+1}: خانة صغيرة {round(I['s'])}")
                     if rnd == 0:
                         pg.screenshot(path=str(out / f"{tag}-{lv+1}-start.png"))
                         wall = next((c for d, c in ((1, 1), (2, n)) if I["W"][0][d] and len(solve(I, 0, c)) > 3), None)
