@@ -18,11 +18,14 @@ def check(pg, tag):
     if s[0] > 1: bad.append(f"{tag}: تمرير أفقي {s}")
     if s[1] > 1: bad.append(f"{tag}: تمرير رأسي {s[1]}")
 def start(pg):
-    pg.goto("about:blank"); pg.goto(url); pg.wait_for_timeout(1200)
-    if pg.locator("#zstgo").count(): pg.tap("#zstgo", force=True)
-    pg.wait_for_selector(".zak-lv", timeout=20000)
+    pg.goto("about:blank"); pg.goto(url); pg.wait_for_timeout(1500)
+    for i in range(6):
+        if pg.locator(".zak-lv").count(): break
+        if pg.locator("#zstgo").count(): pg.tap("#zstgo", force=True)
+        pg.wait_for_timeout(1500)
+    pg.wait_for_selector(".zak-lv", timeout=15000)
 def tap(pg, k):
-    loc = pg.locator(f".zfs-fish[data-n='{k}']"); loc.scroll_into_view_if_needed(); b = loc.bounding_box()
+    b = pg.locator(f".zfs-fish[data-n='{k}']").bounding_box()
     pg.touchscreen.tap(b["x"] + b["width"] / 2, b["y"] + b["height"] / 2)
 STAGES = [("age1", 1, 0), ("age2", 2, 0), ("age3", 3, 0), ("age4", 4, 0), ("age5", 5, 0), ("age6", 6, 0), ("g1", 0, 1), ("g2", 0, 2), ("g3", 0, 3), ("g4", 0, 4)]
 with sync_playwright() as p:
