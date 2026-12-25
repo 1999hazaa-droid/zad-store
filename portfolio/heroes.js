@@ -1,4 +1,4 @@
-/* تحكم ولي الأمر في «أبطال زاد»: المشاركة مطفأة حتى يشغّلها، وتشغيلها يحتاج كلمة المرور. الإخفاء بضغطة. */
+/* تحكم صاحب الحساب في «أبطال زاد»: المشاركة مطفأة حتى يشغّلها، وتشغيلها يحتاج كلمة المرور. الإخفاء بضغطة. */
 (function () {
 "use strict";
 const H = window.ZHERO; if (!H || !H.on) return;
@@ -15,7 +15,7 @@ async function draw(msg) {
     return `<form class="pfrm" data-i="${i}" data-k="${k}"><h3>${esc(p)} <small>${state}</small></h3>${m ? `<p class="hint">اسمه في اللوحة: <b>${esc(H.name(m))}</b> · ${m.pts} نقطة</p>` : ""}
       <label>الاسم المستعار <select name="w1">${opt(H.W1, m ? m.w1 : 0)}</select> <select name="w2">${opt(H.W2, m ? m.w2 : 0)}</select></label>
       <fieldset><legend>الرمز</legend><div class="pchk">${H.AV.map((a, n) => `<label><input type="radio" name="av" value="${n}"${n === (m ? m.avatar : 0) ? " checked" : ""}> <img src="${H.base}${a}" alt="رمز ${n + 1}" width="40" height="40"></label>`).join("")}</div></fieldset>
-      <label>كلمة مرور حسابك (للتأكد أنك ولي الأمر)<input class="nm" type="password" name="pw" autocomplete="current-password" dir="ltr"></label>
+      <label>كلمة مرور حسابك (للتأكد أنك صاحب الحساب)<input class="nm" type="password" name="pw" autocomplete="current-password" dir="ltr"></label>
       <div class="btns"><button class="abtn go" type="submit">${!m ? "تشغيل المشاركة" : m.visible ? "حفظ" : "إظهار وحفظ"}</button>${m && m.visible ? '<button class="abtn" type="button" data-act="hide">إخفاء من اللوحة</button>' : ""}${m ? '<button class="abtn qzdanger" type="button" data-act="del">حذف مشاركته ونقاطه</button>' : ""}</div></form>`;
   }).join("");
   el.innerHTML = `<h2>أبطال زاد</h2><p class="hint">لوحة تعرض أفضل الأطفال تقدمًا للمسجلين. يظهر فيها اسم مستعار من قائمة ثابتة ورمز ونقاط فقط. لا يظهر الاسم الحقيقي ولا الصورة ولا العمر ولا المدرسة. تُحسب النقاط من وقت تشغيل المشاركة.</p>${cards || '<p class="hint">لا يوجد ملف لاعب بعد. أنشئ ملف طفلك من صفحة الألعاب وأنت مسجّل الدخول.</p>'}<p class="hint" role="status">${esc(msg || "")}</p>`;
