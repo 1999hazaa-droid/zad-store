@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        job: [k5_maze]
+        job: [sections]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -17,7 +17,7 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji fonts-noto-core
       - run: pip install playwright && playwright install --with-deps chromium
       - if: matrix.job != 'layout'
-        run: timeout 1600 python3 maint/stages4_test.py ${{ matrix.job }}
+        run: timeout 1600 python3 maint/stages4_sections.py
       - if: matrix.job == 'layout'
         run: python3 maint/layout_test.py --out touch-shots
       - if: always()
