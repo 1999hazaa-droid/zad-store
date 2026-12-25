@@ -20,7 +20,7 @@ def check(pg, tag):
 def ready(pg): pg.wait_for_selector(".zak-table.zak-ready", timeout=30000); pg.wait_for_timeout(200)
 def target(pg): return pg.query_selector(".zak-cup:has(.zak-pet)")
 def start(pg):
-    pg.goto(url); pg.wait_for_timeout(1500)
+    pg.goto(url.split("#")[0]); pg.wait_for_timeout(2500); pg.evaluate("location.hash='g=k_cup'"); pg.wait_for_timeout(1500)
     if pg.locator("#zstgo").count(): pg.tap("#zstgo")
     pg.wait_for_selector(".zak-lv", timeout=20000)
 with sync_playwright() as p:
@@ -33,7 +33,7 @@ with sync_playwright() as p:
         try:
             start(pg); pg.wait_for_timeout(500); check(pg, tag + " اختيار"); pg.screenshot(path=str(out / f"{tag}-0.png"))
             for li in range(3 if tag in ("phone", "ipad") else 1):
-                if li: pg.reload(); start(pg)
+                if li: start(pg)
                 pg.tap(f".zak-l[data-l='{li}']")
                 for rnd in range(3):
                     pg.wait_for_selector(".zak-cup.up")
@@ -52,7 +52,7 @@ with sync_playwright() as p:
                     if rnd == 1: pg.wait_for_timeout(500); pg.screenshot(path=str(out / f"{tag}-{li+1}-win.png"))
                     if rnd < 2: pg.wait_for_selector(".zak-table.zak-ready", state="detached", timeout=30000)
                 pg.wait_for_selector(".zak-cert", timeout=30000); pg.wait_for_timeout(400); check(pg, f"{tag} شهادة{li+1}")
-                if pg.inner_text(".zak-cert b") != "سالم": bad.append(tag + ": الاسم لا يظهر")
+                if pg.inner_text(".zak-cert b") != "سالم": bad.append(tag + ": الاسم لا يظهر: " + pg.inner_text(".zak-cert b"))
                 pg.screenshot(path=str(out / f"{tag}-{li+1}-cert.png")); pg.tap(".zak-go")
                 pg.wait_for_selector("#stage .win", timeout=15000); pg.screenshot(path=str(out / f"{tag}-{li+1}-end.png"))
         except Exception as e:

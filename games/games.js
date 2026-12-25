@@ -534,7 +534,7 @@ const A=slots[a],B=slots[b];slots[a]=B;slots[b]=A;A.classList.add("front");B.cla
 open=!0;again.disabled=!1;tb.classList.add("zak-ready");last="q.cupf";msg.textContent=`أين اختبأ ${PN[k]}؟`;tgs(()=>S("q.cupf"))}
 start()}
 function cert(li){const d=done();d[li]=1;try{localStorage.setItem(KY,JSON.stringify(d))}catch{}X(3,3);let day="";try{day=new Date().toLocaleDateString("ar-OM-u-nu-latn")}catch{}
-t.innerHTML=`<div class="tg zak zak-end"><div class="zak-cert"><img src="../images/owl/owl-success.webp" alt="بومة زاد"><small>منصة زاد التعليمية</small><h3>شهادة أين اختبأ؟</h3><p>تُمنح إلى</p><b>${zk&&zk.n?Ht(zk.n):"بطل زاد"}</b><p>تقديرًا للانتباه القوي في المستوى ${li+1}</p><time>${day}</time></div><p class="zak-hint">صوّر الشاشة للاحتفاظ بالشهادة</p><button class="zak-go">متابعة</button></div>`;tgboom(t.querySelector(".zak-cert"),24);
+t.innerHTML=`<div class="tg zak zak-end"><div class="zak-cert"><img src="../images/owl/owl-success.webp" alt="بومة زاد"><small>منصة زاد التعليمية</small><h3>شهادة أين اختبأ؟</h3><p>تُمنح إلى</p><b>${zk?Ht(zdn()):"بطل زاد"}</b><p>تقديرًا للانتباه القوي في المستوى ${li+1}</p><time>${day}</time></div><p class="zak-hint">صوّر الشاشة للاحتفاظ بالشهادة</p><button class="zak-go">متابعة</button></div>`;tgboom(t.querySelector(".zak-cert"),24);
 t.querySelector(".zak-go").onclick=()=>{Ft();tgend(t,3,"تذكّرت كل الأماكن!",0)}}
 menu()}
 
