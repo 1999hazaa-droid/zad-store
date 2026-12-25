@@ -59,9 +59,7 @@ function build(hub) {
   $("button", head).onclick = function () { all = !all; var m = q1("#zcmore"); if (m && (m.getAttribute("aria-expanded") === "true") !== all) m.click(); else arrange(); };
   var chips = el("div", "h3chips");
   var cats = el("div", "h3cats"), paths = el("div", "h3paths"), today = el("div", "h3today", '<div class="h3h"><h2>لك اليوم</h2></div>');
-  var write = el("a", "h3card h3write", '<img src="../images/owl/owl-learning.webp" alt="" width="56" height="56"><span><b>حروفي مع زاد</b><small>سبورة الكتابة بإصبعك</small></span>' + svg(IC.chev));
-  write.href = "huroofi/index.html";
-  [hero, st, write, head, chips, cats, paths, today].forEach(function (n) { zhb.appendChild(n); });
+[hero, st, head, chips, cats, paths, today].forEach(function (n) { zhb.appendChild(n); });
   today.appendChild(row(img("i_palette"), "المزيد من الألعاب", "مغامرات وتحديات وأقسام أخرى", function () { q1("#zkm").click(); }));
 
   var sheet = el("div", "h3sheet", '<div class="h3bg"></div><section><b></b><div data-s="par"></div><div data-s="more"></div></section>'); sheet.hidden = true;
@@ -188,7 +186,7 @@ function arrange() {
   $(".h3rf", hub).hidden = !$(".rf-hub", hub);
 }
 
-var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "home2.css?v=6"; document.head.appendChild(css);
+var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "home2.css?v=7"; document.head.appendChild(css);
 var busy = false;
 new MutationObserver(function () {
   if (busy) return; busy = true;

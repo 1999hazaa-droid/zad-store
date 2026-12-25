@@ -73,11 +73,3 @@ html body.zh3 .zhub .h3paths .zsugh{margin-bottom:8px}
 /* إصلاح (?zhf=1): رأس بعرض الشاشة وزر رجوع من نتائج البحث */
 html body.zh3.h3fx #app{padding:0!important}
 .h3clear{display:block;margin:14px 0 0;min-height:38px;padding:0 16px;border:1px solid #e4e0f2;border-radius:99px;background:#fff;color:#4a1fae;font:700 13px Cairo,sans-serif;cursor:pointer}
-
-/* بطاقة «حروفي مع زاد» */
-.zh3 .zhub a.h3write{display:flex;align-items:center;gap:12px;text-decoration:none;color:#241A45;text-align:start}
-.zh3 .zhub a.h3write img{width:56px;height:56px;object-fit:contain;flex:none}
-.zh3 .zhub a.h3write span{flex:1;display:flex;flex-direction:column;line-height:1.5}
-.zh3 .zhub a.h3write b{font-size:17px}.zh3 .zhub a.h3write small{font-size:13px;color:#6B5D99}
-.zh3 .zhub a.h3write svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;flex:none}
-.zh3 .zhub.h3cat a.h3write{display:none}

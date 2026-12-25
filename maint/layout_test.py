@@ -127,7 +127,7 @@ def step_to(pg, step):
             cat.click(); return
         pg.locator(".zcat").nth(int(step[4:])).click()
         pg.wait_for_timeout(500)
-        pg.locator(".grid.zkg .gcard").first.click()
+        pg.locator(".grid.zkg .gcard:not([data-g=huroofi])").first.click()
     pg.wait_for_timeout(900)
     lv = pg.locator(".lvpick button:visible")
     if lv.count(): lv.first.click()
