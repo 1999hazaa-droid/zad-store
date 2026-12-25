@@ -1962,3 +1962,21 @@ html.zv-mute body .rep .zx,html.zv-mute body .zrp .zx{display:inline}
 @media (max-height:700px){:root body .zfl-garden{height:228px}:root body .zfl-slots span{width:32px;font-size:15px}}
 @media (orientation:landscape) and (max-height:520px){:root body .zfl-garden{height:170px}:root body .zfl-slots{display:none}}
 @media (orientation:landscape) and (min-width:1000px) and (max-height:900px){:root body .zfl-garden{height:clamp(240px,42vh,480px)}}
+/* المتاهة بالسحب (k5_maze) */
+:root body .zmz{display:flex;flex-direction:column;align-items:center;gap:8px}
+:root body .zmz-board{width:100%;max-width:760px;height:clamp(260px,52vh,520px);display:grid;place-items:center;touch-action:none}
+:root body .zmz-mz{position:relative;direction:ltr;box-sizing:content-box;background:#fff;border:5px solid #5427D5;border-radius:16px;box-shadow:0 8px 0 #D9CEF8;touch-action:none}
+:root body .zmz-c{position:absolute;box-sizing:border-box;border:0 solid #5427D5;border-radius:3px}
+:root body .zmz-c.vis::after{content:"";position:absolute;left:50%;top:50%;width:16%;aspect-ratio:1;margin:-8%;border-radius:50%;background:#C9BBFA}
+:root body .zmz-c.hint{background:#FFE9A8;animation:zmzBlink 1s ease-in-out infinite alternate}
+:root body .zmz-ball{position:absolute;left:0;top:0;pointer-events:none;z-index:4;transition:transform .12s linear}
+:root body .zmz-ball i{position:absolute;inset:13%;border-radius:50%;background:radial-gradient(circle at 34% 30%,#FFF3C4 0 9%,#FF9B6B 30%,#E5484D 72%,#B4232A);box-shadow:0 5px 6px #0000003d}
+:root body .zmz-ball i.tg-no{animation:zfsNo .4s}
+:root body .zmz-star{position:absolute;margin:0;max-width:none;pointer-events:none;z-index:3;object-fit:contain;animation:zmzGlow 1.1s ease-in-out infinite alternate}
+:root body .zmz-mz.win .zmz-star{animation:zmzSpin 1s ease both;z-index:5}
+@keyframes zmzBlink{to{background:#FFF6D9}}
+@keyframes zmzGlow{to{transform:scale(1.12) rotate(8deg)}}
+@keyframes zmzSpin{to{transform:scale(1.7) rotate(360deg)}}
+@media (max-height:700px){:root body .zmz-board{height:290px}}
+@media (orientation:landscape) and (max-height:520px){:root body .zmz-board{height:190px}}
+@media (orientation:landscape) and (min-width:1000px) and (max-height:900px){:root body .zmz-board{height:clamp(260px,46vh,520px)}}
