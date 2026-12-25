@@ -512,16 +512,37 @@ return{cls:"tg-gone",hide:1,top:`<div class="tg-stage2" id="tgst">${sh.map(k=>`<
 pre:async()=>{const s=y("#tgst");await tgs(()=>S("q.look"),()=>G(1900));if(!s.isConnected)return;s.classList.add("closed");zfx("creak",.3);await G(750);if(!s.isConnected)return;s.querySelector(`[data-k="${g}"]`).classList.add("out");await G(250);s.classList.remove("closed");await G(450);s.isConnected&&tgs(()=>S("q.gone"))},
 say:[()=>S("q.gone")],onok:()=>{const e=t.querySelector(".tg-si.out");e&&(e.classList.remove("out"),tgok(t,e))},after:[tgnm(g)]}})}
 
+/* مرحلة الطفل لمستويات ألعاب اللمس: a1..a6 للأعمار و g1..g4 للصفوف */
+const ZLS=T=>{let k="";try{k=zk&&!zk.grade&&zk.age===1?"a1":ZSID()}catch{}return T[k]?[k,T[k]]:["",T[""]]};
+const ZLN=["سهل","وسط","أقوى"];
+/* الكؤوس: [عدد الأكواب، عدد التبديلات، سرعة التبديل] */
+const ZCUP={"":[[2,2,900],[3,3,750],[3,6,500]],a1:[[2,0,900],[2,1,1100],[2,2,1000]],a2:[[2,1,1000],[2,2,900],[2,3,850]],a3:[[2,2,900],[3,3,750],[3,4,650]],a4:[[2,3,800],[3,4,700],[3,6,500]],a5:[[3,5,600],[3,6,500],[3,8,420]],a6:[[3,6,500],[3,8,420],[4,6,500]],g1:[[3,7,450],[4,6,500],[4,8,420]],g2:[[3,8,420],[4,8,400],[4,10,360]],g3:[[4,8,380],[4,10,340],[4,12,300]],g4:[[4,10,340],[4,12,300],[4,14,260]]};
+/* المتاهة: [طول الضلع، عدد الجولات] */
+const ZMAZE={"":[[3,3],[4,3],[5,3]],a1:[[2,2],[2,3],[3,2]],a2:[[2,2],[3,2],[3,3]],a3:[[3,2],[3,3],[4,2]],a4:[[3,3],[4,3],[5,3]],a5:[[4,3],[5,3],[6,2]],a6:[[5,3],[6,2],[7,2]],g1:[[5,3],[6,3],[7,2]],g2:[[6,2],[7,2],[8,2]],g3:[[7,2],[8,2],[9,2]],g4:[[8,2],[9,2],[10,2]]};
+/* المزرعة: [عدد الحيوانات، عدد الجولات، عدد الأصوات المطلوبة (0 = المس واسمع)] */
+const ZFRM={"":[[4,2,0],[4,4,1],[6,3,2]],a1:[[2,2,0],[3,2,0],[4,2,0]],a2:[[3,2,0],[4,2,0],[3,3,1]],a3:[[4,2,0],[3,3,1],[4,4,1]],a4:[[4,2,0],[4,4,1],[6,3,2]],a5:[[4,3,1],[6,4,1],[6,3,2]],a6:[[6,3,1],[6,3,2],[8,3,2]],g1:[[6,4,1],[6,3,2],[8,3,3]],g2:[[6,3,2],[8,3,2],[8,3,3]],g3:[[8,3,2],[6,3,3],[8,3,3]],g4:[[8,3,3],[8,3,4],[8,4,4]]};
+/* الزهرة: [عدد الأصص، النمط، نوع المسألة، الوصف]. النمط: 0 زهرة، 1 العطشانة، 2 اللون، 3 العدد */
+const ZFLQ=(kind,n)=>{const r=(a,b)=>a+p(b-a+1),out=[],seen=new Set;for(let g=0;out.length<n&&g<300;g++){let q,v,a,b,c;
+if(kind==="num"){v=r(1,20);q="اسقِ الأصيص رقم "+v}else{
+if(kind==="add10"){a=r(1,5);b=r(1,5);v=a+b;q=a+" + "+b}else if(kind==="add20"){a=r(3,12);b=r(2,8);v=a+b;q=a+" + "+b}else if(kind==="sub20"){a=r(8,20);b=r(2,7);v=a-b;q=a+" − "+b}
+else if(kind==="add100"){a=r(12,60);b=r(11,39);v=a+b;q=a+" + "+b}else if(kind==="sub100"){a=r(40,99);b=r(11,39);v=a-b;q=a+" − "+b}else if(kind==="m2510"){a=[2,5,10][p(3)];b=r(2,9);v=a*b;q=b+" × "+a}
+else if(kind==="m5"){a=r(2,5);b=r(2,9);v=a*b;q=b+" × "+a}else if(kind==="m10"){a=r(3,10);b=r(3,10);v=a*b;q=a+" × "+b}else if(kind==="m12"){a=r(6,12);b=r(6,12);v=a*b;q=a+" × "+b}
+else if(kind==="div"){b=r(2,9);v=r(2,10);q=b*v+" ÷ "+b}else{a=r(3,9);b=r(3,9);c=r(2,20);v=a*b+c;q=a+" × "+b+" + "+c}}
+if(!seen.has(v)){seen.add(v);out.push([q,v])}}return out};
+const ZFLW=(()=>{const L=(n,m,k,d)=>[n,m,k,d],one=L(1,0,0,"زهرة واحدة"),th=n=>L(n,1,0,"من العطشانة؟"),co=n=>L(n,2,0,"حسب اللون");return{
+"":[one,th(3),co(3)],a1:[one,L(2,0,0,"زهرتان"),th(2)],a2:[one,th(2),th(3)],a3:[one,th(3),co(2)],a4:[one,th(3),co(3)],a5:[th(3),co(3),co(4)],a6:[co(3),co(4),L(3,3,"num","حسب العدد")],
+g1:[L(3,3,"add10","الجمع حتى 10"),L(3,3,"add20","الجمع حتى 20"),L(3,3,"sub20","الطرح حتى 20")],g2:[L(3,3,"add100","الجمع حتى 100"),L(3,3,"sub100","الطرح حتى 100"),L(4,3,"m2510","ضرب 2 و5 و10")],
+g3:[L(3,3,"m5","جدول الضرب حتى 5"),L(4,3,"m10","جدول الضرب"),L(4,3,"div","القسمة")],g4:[L(3,3,"m12","الضرب حتى 12"),L(4,3,"div","القسمة"),L(4,3,"two","خطوتان")]}})();
 /* ١٢) أين اختبأ؟ الأكواب تتبدل أمام الطفل، ثلاثة مستويات ثم شهادة باسمه */
-function tgCup(t){const PN={cat:"القطة",dog:"الكلب",rabbit:"الأرنب",duck:"البطة",frog:"الضفدع",sheep:"الخروف"},LV=[[2,2,900,"سهل","كوبان"],[3,3,750,"وسط","٣ أكواب"],[3,6,500,"أقوى","٣ أكواب أسرع"]],CL=["#5427D5","#F59E0B","#16A34A"],KY=vt("hg_cup");tgpre("chime","boing","pop");
+function tgCup(t){const PN={cat:"القطة",dog:"الكلب",rabbit:"الأرنب",duck:"البطة",frog:"الضفدع",sheep:"الخروف"},[SK,LV]=ZLS(ZCUP),CL=["#5427D5","#F59E0B","#16A34A","#DB2777"],KY=vt("hg_cup");tgpre("chime","boing","pop");
 /* تُحمَّل الصور قبل اللعب، وتُعاد المحاولة مرة إن تعثّر التحميل */
 Object.keys(PN).forEach(k=>{new Image().src=`../images/zad/${TGI[k]}.webp`});
 const done=()=>{try{return JSON.parse(localStorage.getItem(KY)||"{}")}catch{return{}}};
 const cup=c=>`<svg viewBox="0 0 100 110" aria-hidden="true"><path d="M20 8h60q6 0 7 7l9 82H4l9-82q1-7 7-7z" fill="${c}"/><path d="M26 14h10L27 90H17z" fill="#fff" opacity=".35"/><rect x="1" y="94" width="98" height="13" rx="6" fill="${c}"/><rect x="1" y="94" width="98" height="13" rx="6" fill="#000" opacity=".18"/></svg>`;
-function menu(){const d=done();X(0,0);t.innerHTML=`<div class="tg zak zak-menu"><p class="zak-msg">اختر المستوى</p><div class="zak-lv">${LV.map((l,i)=>`<button class="zak-l${d[i]?" done":""}" data-l="${i}"><b>${i+1}</b><span>${l[3]}</span><small>${l[4]}</small></button>`).join("")}</div></div>`;t.querySelectorAll(".zak-l").forEach(b=>b.onclick=()=>{Ft();level(+b.dataset.l)})}
+function menu(){const d=done();X(0,0);t.innerHTML=`<div class="tg zak zak-menu"><p class="zak-msg">اختر المستوى</p><div class="zak-lv">${LV.map((l,i)=>`<button class="zak-l${d[SK+i]?" done":""}" data-l="${i}"><b>${i+1}</b><span>${ZLN[i]}</span><small>${l[0]===2?"كوبان":l[0]+" أكواب"}${i===2&&l[0]<4?" أسرع":""}</small></button>`).join("")}</div></div>`;t.querySelectorAll(".zak-l").forEach(b=>b.onclick=()=>{Ft();level(+b.dataset.l)})}
 function level(li){const[n,sw,ms]=LV[li],pets=m(Object.keys(PN),3);let round=0;
 async function start(){if(round>=3)return cert(li);X(round,3);const k=pets[round];let open=!1,last="q.cup";
-t.innerHTML=`${R}<div class="tg zak"><p class="zak-msg" role="status">راقب ${PN[k]} جيدًا</p><div class="zak-table">${Array.from({length:n},(_,j)=>`<button class="zak-cup" aria-label="كوب"><span class="zak-shell">${cup(CL[j])}</span></button>`).join("")}</div><button class="zak-again" disabled>أرني من جديد</button></div>`;
+t.innerHTML=`${R}<div class="tg zak"><p class="zak-msg" role="status">راقب ${PN[k]} جيدًا</p><div class="zak-table${n>3?" n4":""}">${Array.from({length:n},(_,j)=>`<button class="zak-cup" aria-label="كوب"><span class="zak-shell">${cup(CL[j])}</span></button>`).join("")}</div><button class="zak-again" disabled>أرني من جديد</button></div>`;
 const tb=t.querySelector(".zak-table"),msg=t.querySelector(".zak-msg"),again=t.querySelector(".zak-again"),slots=[...tb.children],target=slots[p(n)],alive=()=>tb.isConnected;
 target.insertAdjacentHTML("afterbegin",tgim(k,"zak-pet"));{const im=target.querySelector(".zak-pet");im.onerror=()=>{im.onerror=null;im.src=im.getAttribute("src")+"?r=1"}}O(()=>tgs(()=>S(last)));
 const place=d=>slots.forEach((c,i)=>{c.style.transitionDuration=d+"ms";c.style.left=(100/n*i+50/n)+"%"});place(0);
@@ -535,7 +556,7 @@ let prev="";for(let s=0;s<sw;s++){let a,b;do{a=p(n);b=p(n)}while(a===b||n>2&&[a,
 const A=slots[a],B=slots[b];slots[a]=B;slots[b]=A;A.classList.add("front");B.classList.add("behind");place(ms);await G(ms+120);if(!alive())return;A.classList.remove("front");B.classList.remove("behind")}
 open=!0;again.disabled=!1;tb.classList.add("zak-ready");last="q.cupf";msg.textContent=`أين اختبأ ${PN[k]}؟`;tgs(()=>S("q.cupf"))}
 start()}
-function cert(li){const d=done();d[li]=1;try{localStorage.setItem(KY,JSON.stringify(d))}catch{}X(3,3);let day="";try{day=new Date().toLocaleDateString("ar-OM-u-nu-latn")}catch{}
+function cert(li){const d=done();d[SK+li]=1;try{localStorage.setItem(KY,JSON.stringify(d))}catch{}X(3,3);let day="";try{day=new Date().toLocaleDateString("ar-OM-u-nu-latn")}catch{}
 t.innerHTML=`<div class="tg zak zak-end"><div class="zak-cert"><img src="../images/owl/owl-success.webp" alt="بومة زاد"><small>منصة زاد التعليمية</small><h3>شهادة أين اختبأ؟</h3><p>تُمنح إلى</p><b>${zk?Ht(zdn()):"بطل زاد"}</b><p>تقديرًا للانتباه القوي في المستوى ${li+1}</p><time>${day}</time></div><p class="zak-hint">صوّر الشاشة للاحتفاظ بالشهادة</p><button class="zak-go">متابعة</button></div>`;tgboom(t.querySelector(".zak-cert"),24);
 t.querySelector(".zak-go").onclick=()=>{Ft();tgend(t,3,"تذكّرت كل الأماكن!",0)}}
 menu()}
@@ -583,18 +604,18 @@ t.querySelector(".zak-go").onclick=()=>{Ft();tgend(t,2,"رتّبت الأرقا�
 menu()}
 
 /* ١٢ج) اسقِ الزهرة: يضغط الطفل ويسحب الإبريق فوق الأصيص فتكبر الزهرة، ثلاثة مستويات ثم شهادة */
-function tgFlower(t){const LV=[[1,0,"سهل","زهرة واحدة"],[3,1,"وسط","من العطشانة؟"],[3,2,"أقوى","حسب اللون"]],C=[["الأحمر","#EF4444","#B91C1C"],["الأزرق","#3B82F6","#1D4ED8"],["الأصفر","#FACC15","#CA8A04"]],PT=["#F472B6","#A78BFA","#FB923C"],KY=vt("hg_flower");tgpre("chime","boing","sparkle");
+function tgFlower(t){const [SK,LV]=ZLS(ZFLW),C=[["الأحمر","#EF4444","#B91C1C"],["الأزرق","#3B82F6","#1D4ED8"],["الأصفر","#FACC15","#CA8A04"],["البنفسجي","#A855F7","#7E22CE"]],PT=["#F472B6","#A78BFA","#FB923C"],KY=vt("hg_flower");tgpre("chime","boing","sparkle");
 const done=()=>{try{return JSON.parse(localStorage.getItem(KY)||"{}")}catch{return{}}};
 const pot=(body,rim,petal,eye)=>`<svg viewBox="0 0 100 180" aria-hidden="true"><path class="st" d="" stroke="#3F9E33" stroke-width="6" fill="none" stroke-linecap="round"/><g class="ll"><path d="M0 0q-24 4-30-14q22-8 30 14z" fill="#5CC24A"/></g><g class="lr"><path d="M0 0q24 4 30-14q-22-8-30 14z" fill="#4CB43C"/></g><g class="hd">${[0,1,2,3,4,5].map(i=>`<ellipse cx="0" cy="-19" rx="11" ry="17" fill="${petal}" transform="rotate(${i*60})"/>`).join("")}<circle r="12" fill="${eye}"/><circle cx="-4" cy="-2" r="2" fill="#5B3A1E"/><circle cx="4" cy="-2" r="2" fill="#5B3A1E"/><path d="M-5 4q5 5 10 0" stroke="#5B3A1E" stroke-width="1.8" fill="none" stroke-linecap="round"/></g><g class="bd"><path d="M0 4q-11-8 0-20q11 12 0 20z" fill="#5CC24A"/></g><path d="M22 128h56l-8 48H30z" fill="${body}"/><rect x="16" y="120" width="68" height="14" rx="6" fill="${rim}"/><ellipse cx="50" cy="121" rx="29" ry="3.5" fill="#6B4423"/><g class="nd"><path d="M84 66q14 18 0 26q-14-8 0-26z" fill="#2196F3" stroke="#fff" stroke-width="3"/></g></svg>`;
 const grow=(el,g)=>{const h=14+78*g,top=120-h,leaf=.35+.65*Math.min(1,g*1.6),y=120-h*.45,a=(q,v)=>el.querySelector(q).setAttribute("transform",v);el.querySelector(".st").setAttribute("d","M50 120Q"+(50+7*g)+" "+(120-h/2)+" 50 "+top);a(".ll","translate(52 "+y+") scale("+leaf+")");a(".lr","translate(52 "+(y-6)+") scale("+leaf+")");a(".hd","translate(50 "+top+") scale("+Math.max(0,(g-.6)/.4)+")");a(".bd","translate(50 "+top+") scale("+(g>.25&&g<.75?.5+g:0)+")");el.dataset.g=g};
-function menu(){const d=done();X(0,0);t.innerHTML=`<div class="tg zak zak-menu"><p class="zak-msg">اختر المستوى</p><div class="zak-lv">${LV.map((l,i)=>`<button class="zak-l${d[i]?" done":""}" data-l="${i}"><b>${i+1}</b><span>${l[2]}</span><small>${l[3]}</small></button>`).join("")}</div></div>`;t.querySelectorAll(".zak-l").forEach(b=>b.onclick=()=>{Ft();level(+b.dataset.l)})}
-function level(li){const[n,mode]=LV[li];let round=0;
+function menu(){const d=done();X(0,0);t.innerHTML=`<div class="tg zak zak-menu"><p class="zak-msg">اختر المستوى</p><div class="zak-lv">${LV.map((l,i)=>`<button class="zak-l${d[SK+i]?" done":""}" data-l="${i}"><b>${i+1}</b><span>${ZLN[i]}</span><small>${l[3]}</small></button>`).join("")}</div></div>`;t.querySelectorAll(".zak-l").forEach(b=>b.onclick=()=>{Ft();level(+b.dataset.l)})}
+function level(li){const[n,mode,kind]=LV[li];let round=0;
 function start(){X(round,2);let step=0,wrong=0,down=!1,busy=!1,bad=null,badFor=0,dropAt=0,last=0,size=0,cw=0;const pos={x:0,y:0};
 t.innerHTML=`${R}<div class="tg zak zfl"><p class="zak-msg" role="status"></p><div class="zfl-slots">${"<span>✿</span>".repeat(n)}</div><div class="zfl-garden"><div class="zfl-can"><img src="../images/zad/x_wcan.webp" alt="إبريق" draggable="false"></div></div></div>`;
 const G1=t.querySelector(".zfl-garden"),can=G1.querySelector(".zfl-can"),msg=t.querySelector(".zak-msg"),slots=t.querySelector(".zfl-slots"),alive=()=>G1.isConnected;
-const colors=w([0,1,2]),petals=w(PT.slice()),pots=Array.from({length:n},(_,i)=>{const el=document.createElement("div"),c=colors[i];el.className="zfl-pot";el.dataset.c=c;el.innerHTML=mode===2?pot(C[c][1],C[c][2],C[c][1],c===2?"#F97316":"#FFC93C"):pot("#D9713C","#C45F2C",petals[i],"#FFC93C");G1.appendChild(el);grow(el,0);return el}),order=w(pots.map((_,i)=>i)),target=()=>pots[order[step]];
-const mark=()=>pots.forEach(el=>el.classList.toggle("ask",!busy&&el===target()&&(mode!==2||wrong>1)));
-const ask=()=>{if(mode===2){const c=C[+target().dataset.c];msg.innerHTML=`<span>اسقِ الأصيص <i class="zfl-sw" style="background:${c[1]}"></i>${c[0]}</span>`}else msg.textContent=mode?"اسقِ الزهرة العطشانة":"اسحب الإبريق واسقِ الزهرة";mark()};
+const Q=mode===3?ZFLQ(kind,n):[],colors=w([0,1,2,3]),petals=w(PT.slice()),pots=Array.from({length:n},(_,i)=>{const el=document.createElement("div"),c=colors[i];el.className="zfl-pot";el.dataset.c=c;el.innerHTML=mode===2?pot(C[c][1],C[c][2],C[c][1],c===2?"#F97316":"#FFC93C"):pot("#D9713C","#C45F2C",petals[i],"#FFC93C");G1.appendChild(el);grow(el,0);mode===3&&el.insertAdjacentHTML("beforeend",`<b class="zfl-n">${Q[i][1]}</b>`);return el}),order=w(pots.map((_,i)=>i)),target=()=>pots[order[step]];
+const mark=()=>pots.forEach(el=>el.classList.toggle("ask",!busy&&el===target()&&(mode<2||wrong>1)));
+const ask=()=>{if(mode===3){const q=Q[order[step]][0];msg.innerHTML=`<span>${kind==="num"?q:'اسقِ ناتج <bdi dir="ltr">'+q+"</bdi>"}</span>`}else if(mode===2){const c=C[+target().dataset.c];msg.innerHTML=`<span>اسقِ الأصيص <i class="zfl-sw" style="background:${c[1]}"></i>${c[0]}</span>`}else msg.textContent=mode?"اسقِ الزهرة العطشانة":"اسحب الإبريق واسقِ الزهرة";mark()};
 const move=(x,y)=>{const W=G1.clientWidth,H=G1.clientHeight;pos.x=Math.max(size*.5,Math.min(W,x));pos.y=Math.max(size*.5,Math.min(H-size*.4,y));can.style.transform=`translate(${pos.x-size/2}px,${pos.y-size/2}px)`};
 const layout=()=>{const W=G1.clientWidth,H=G1.clientHeight;size=Math.max(90,Math.min(W*.34,H*.34,210));can.style.width=can.style.height=size+"px";cw=(n>1?W-size*.45:W)/n;const h=Math.min(H*.82,cw*2.15,440),wd=h*100/180;pots.forEach((el,i)=>{el.style.width=wd+"px";el.style.height=h+"px";el.style.left=i*cw+(cw-wd)/2+"px"});move(W-size*.6,size*.65)};
 const tip=()=>({x:pos.x-size*.395,y:pos.y+size*.052});
@@ -607,7 +628,7 @@ const frame=now=>{if(!alive())return;const dt=Math.min(80,now-last||16);last=now
 if(down&&!busy){const u=under(),el=u.el;if(now-dropAt>70){drop(u.fall);dropAt=now}
 if(el&&el===target()){bad=null;const g=Math.min(1,+el.dataset.g+dt/1800);grow(el,g);g>=1&&filled(el)}
 else if(el&&+el.dataset.g<1){/* المرور العابر ليس خطأ */if(el!==bad){bad=el;badFor=0}const was=badFor;badFor+=dt;
-if(was<500&&badFor>=500){wrong++;tgno(el);$.bad();msg.textContent=mode===2?"ليس هذا. ابحث عن "+C[+target().dataset.c][0]:"ليست هذه. ابحث عن العطشانة";mark()}}else bad=null}
+if(was<500&&badFor>=500){wrong++;tgno(el);$.bad();if(mode===3){ask();msg.firstChild.insertAdjacentText("afterbegin","ليس هذا. ")}else msg.textContent=mode===2?"ليس هذا. ابحث عن "+C[+target().dataset.c][0]:n>1&&mode?"ليست هذه. ابحث عن العطشانة":"ليست هذه";mark()}}else bad=null}
 requestAnimationFrame(frame)};
 const at=e=>{const r=G1.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]},up=()=>{down=!1;bad=null;can.classList.remove("pour")};
 G1.onpointerdown=e=>{if(busy)return;down=!0;Ft();try{G1.setPointerCapture(e.pointerId)}catch{}move(...at(e));can.classList.add("pour")};
@@ -615,33 +636,33 @@ G1.onpointermove=e=>{down&&move(...at(e))};G1.onpointerup=up;G1.onpointercancel=
 const rs=()=>{alive()?layout():removeEventListener("resize",rs)};addEventListener("resize",rs);
 O(ask);layout();ask();requestAnimationFrame(frame)}
 start()}
-function cert(li){const d=done();d[li]=1;try{localStorage.setItem(KY,JSON.stringify(d))}catch{}X(2,2);let day="";try{day=new Date().toLocaleDateString("ar-OM-u-nu-latn")}catch{}
+function cert(li){const d=done();d[SK+li]=1;try{localStorage.setItem(KY,JSON.stringify(d))}catch{}X(2,2);let day="";try{day=new Date().toLocaleDateString("ar-OM-u-nu-latn")}catch{}
 t.innerHTML=`<div class="tg zak zak-end"><div class="zak-cert"><img src="../images/owl/owl-success.webp" alt="بومة زاد"><small>منصة زاد التعليمية</small><h3>شهادة اسقِ الزهرة</h3><p>تُمنح إلى</p><b>${zk?Ht(zdn()):"بطل زاد"}</b><p>تقديرًا للعناية بالزهور في المستوى ${li+1}</p><time>${day}</time></div><p class="zak-hint">صوّر الشاشة للاحتفاظ بالشهادة</p><button class="zak-go">متابعة</button></div>`;tgboom(t.querySelector(".zak-cert"),24);
 t.querySelector(".zak-go").onclick=()=>{Ft();tgend(t,2,"سقيت الزهور بنجاح!",0)}}
 menu()}
 
 /* المزرعة: يلمس الطفل الحيوان فيتحرك ويصدر صوته المسجّل، ثلاثة مستويات ثم شهادة */
-function tgFarm(t){const IMG={cow:"1f404",sheep:"1f411",horse:"1f434",rooster:"1f413",hen:"1f414",duck:"1f986",cat:"1f431",dog:"1f436"},NM={cow:"البقرة",sheep:"الخروف",horse:"الحصان",rooster:"الديك",hen:"الدجاجة",duck:"البطة",cat:"القطة",dog:"الكلب"},KEYS=Object.keys(IMG),LV=[[4,2,"سهل","المس واسمع"],[4,4,"وسط","من صاحب الصوت؟"],[6,3,"أقوى","صوتان بالترتيب"]],KY=vt("hg_farm");tgpre("chime","boing");
+function tgFarm(t){const IMG={cow:"1f404",sheep:"1f411",horse:"1f434",rooster:"1f413",hen:"1f414",duck:"1f986",cat:"1f431",dog:"1f436"},NM={cow:"البقرة",sheep:"الخروف",horse:"الحصان",rooster:"الديك",hen:"الدجاجة",duck:"البطة",cat:"القطة",dog:"الكلب"},KEYS=Object.keys(IMG),[SK,LV]=ZLS(ZFRM),KY=vt("hg_farm");tgpre("chime","boing");
 const done=()=>{try{return JSON.parse(localStorage.getItem(KY)||"{}")}catch{return{}}};
-function menu(){const d=done();X(0,0);t.innerHTML=`<div class="tg zak zak-menu"><p class="zak-msg">اختر المستوى</p><div class="zak-lv">${LV.map((l,i)=>`<button class="zak-l${d[i]?" done":""}" data-l="${i}"><b>${i+1}</b><span>${l[2]}</span><small>${l[3]}</small></button>`).join("")}</div></div>`;t.querySelectorAll(".zak-l").forEach(b=>b.onclick=()=>{Ft();level(+b.dataset.l)})}
-function level(li){const[n,RN]=LV[li];let round=0,fc=0,prev=null;
-function start(){X(round,RN);const keys=m(KEYS,n),ask=li?m(keys.filter(k=>k!==prev),li):[],heard=new Set;prev=ask[0];let step=0,wrong=0,busy=!1;
-t.innerHTML=`${R}<div class="tg zak zfm"><p class="zak-msg" role="status"></p><div class="zfm-scene n${n}${li?" q":""}" data-ask="${ask.join(",")}">${keys.map((k,i)=>`<button class="zfm-an m${i%3}" data-a="${k}" aria-label="${NM[k]}"><img src="../images/zad/${IMG[k]}.webp" alt="" draggable="false"><i aria-hidden="true">🎵</i></button>`).join("")}</div>${li?'<button class="zfm-hear">🔊 اسمع مرة أخرى</button>':""}</div>`;
+function menu(){const d=done();X(0,0);t.innerHTML=`<div class="tg zak zak-menu"><p class="zak-msg">اختر المستوى</p><div class="zak-lv">${LV.map((l,i)=>`<button class="zak-l${d[SK+i]?" done":""}" data-l="${i}"><b>${i+1}</b><span>${ZLN[i]}</span><small>${["المس واسمع","من صاحب الصوت؟","صوتان بالترتيب","3 أصوات بالترتيب","4 أصوات بالترتيب"][l[2]]}</small></button>`).join("")}</div></div>`;t.querySelectorAll(".zak-l").forEach(b=>b.onclick=()=>{Ft();level(+b.dataset.l)})}
+function level(li){const[n,RN,A]=LV[li];let round=0,fc=0,prev=null;
+function start(){X(round,RN);const keys=m(KEYS,n),ask=A?m(keys.filter(k=>k!==prev),A):[],heard=new Set;prev=ask[0];let step=0,wrong=0,busy=!1;
+t.innerHTML=`${R}<div class="tg zak zfm"><p class="zak-msg" role="status"></p><div class="zfm-scene n${n}${A?" q":""}" data-ask="${ask.join(",")}">${keys.map((k,i)=>`<button class="zfm-an m${i%3}" data-a="${k}" aria-label="${NM[k]}"><img src="../images/zad/${IMG[k]}.webp" alt="" draggable="false"><i aria-hidden="true">🎵</i></button>`).join("")}</div>${A?'<button class="zfm-hear">🔊 اسمع مرة أخرى</button>':""}</div>`;
 const sc=t.querySelector(".zfm-scene"),msg=t.querySelector(".zak-msg"),el=k=>sc.querySelector(`[data-a="${k}"]`),alive=()=>sc.isConnected;
 const move=k=>{const b=el(k);b&&(b.classList.remove("say"),b.offsetWidth,b.classList.add("say"))},voice=k=>()=>(move(k),Vt(k));
 /* في السؤال يُسمع الصوت دون أن يتحرك صاحبه */
 const asks=from=>ask.slice(from).flatMap(k=>[()=>Vt(k),()=>G(250)]),play=intro=>tgs(intro?()=>S("q.who"):null,...asks(step));
 const win=async(text,snd)=>{busy=!0;msg.textContent=text;zfx("chime");$.ok();tgboom(msg,24);await tgs(...snd,()=>G(300),tgpr(1));await G(1200);alive()&&(++round<RN?start():cert(li,fc))};
 sc.querySelectorAll(".zfm-an").forEach(b=>b.onclick=()=>{if(busy)return;Ft();const k=b.dataset.a,snd=[voice(k),()=>S("nm."+k)];
-if(!li){heard.add(k);b.classList.add("ok");msg.textContent=NM[k];if(heard.size===n){fc++;win("أحسنت! تعرّفت على حيوانات المزرعة",snd)}else tgs(...snd);return}
+if(!A){heard.add(k);b.classList.add("ok");msg.textContent=NM[k];if(heard.size===n){fc++;win("أحسنت! تعرّفت على حيوانات المزرعة",snd)}else tgs(...snd);return}
 if(b.classList.contains("ok"))return;
-if(k===ask[step]){b.classList.remove("hint");b.classList.add("ok");step++;if(step===ask.length){wrong||fc++;win(li>1?"أحسنت! الترتيب صحيح":"أحسنت! إنه "+NM[k],snd)}else{msg.textContent="صحيح! والآن الثاني";tgs(...snd)}return}
+if(k===ask[step]){b.classList.remove("hint");b.classList.add("ok");step++;if(step===ask.length){wrong||fc++;win(A>1?"أحسنت! الترتيب صحيح":"أحسنت! إنه "+NM[k],snd)}else{msg.textContent=A>2?"صحيح! والآن التالي":"صحيح! والآن الثاني";tgs(...snd)}return}
 wrong++;tgno(b);$.bad();msg.textContent="ليس هذا. اسمع!";tgs(()=>G(500),...asks(step));wrong>1&&el(ask[step]).classList.add("hint")});
 const hear=t.querySelector(".zfm-hear");hear&&(hear.onclick=()=>{if(!busy){Ft();play(!1)}});
-msg.textContent=li?li>1?"المس صاحبَي الصوتين بالترتيب":"من صاحب هذا الصوت؟":"المس كل حيوان واسمع صوته";
-O(()=>li?play(!1):tgs(()=>S("farm.q")));setTimeout(()=>{alive()&&!heard.size&&!step&&!wrong&&(li?play(round===0&&li===1):tgs(()=>S("farm.q")))},300)}
+msg.textContent=A?A>2?"المس أصحاب الأصوات بالترتيب":A>1?"المس صاحبَي الصوتين بالترتيب":"من صاحب هذا الصوت؟":"المس كل حيوان واسمع صوته";
+O(()=>A?play(!1):tgs(()=>S("farm.q")));setTimeout(()=>{alive()&&!heard.size&&!step&&!wrong&&(A?play(round===0&&A===1):tgs(()=>S("farm.q")))},300)}
 start()}
-function cert(li,fc){const d=done();d[li]=1;try{localStorage.setItem(KY,JSON.stringify(d))}catch{}X(LV[li][1],LV[li][1]);let day="";try{day=new Date().toLocaleDateString("ar-OM-u-nu-latn")}catch{}
+function cert(li,fc){const d=done();d[SK+li]=1;try{localStorage.setItem(KY,JSON.stringify(d))}catch{}X(LV[li][1],LV[li][1]);let day="";try{day=new Date().toLocaleDateString("ar-OM-u-nu-latn")}catch{}
 t.innerHTML=`<div class="tg zak zak-end"><div class="zak-cert"><img src="../images/owl/owl-success.webp" alt="بومة زاد"><small>منصة زاد التعليمية</small><h3>شهادة المزرعة</h3><p>تُمنح إلى</p><b>${zk?Ht(zdn()):"بطل زاد"}</b><p>تقديرًا لمعرفة أصوات الحيوانات في المستوى ${li+1}</p><time>${day}</time></div><p class="zak-hint">صوّر الشاشة للاحتفاظ بالشهادة</p><button class="zak-go">متابعة</button></div>`;tgboom(t.querySelector(".zak-cert"),24);
 t.querySelector(".zak-go").onclick=()=>{Ft();tgend(t,LV[li][1],"تعرّفت على أصوات المزرعة!",0,fc)}}
 menu()}
@@ -1088,11 +1109,11 @@ const TGNC=[["egg","hatch","chick","hen"],["seed","sprout","plant","flowerpot"],
 function tgNext(t){const P0=TGNC.flatMap((c,ci)=>c.slice(0,-1).map((a,j)=>[a,c[j+1],ci])),e=w(P0);
 tgRounds(t,5,"تعرف ماذا يحدث بعد ذلك!",(i,L)=>{const[a,b,ci]=e[i],o=w([b,...m(TGNC.filter((_,j)=>j!==ci).flat(),tgo(i,2,3)-1)]);return{cls:"tg-use tg-nxq",top:`<div class="tg-relq"><span class="tg-top">${tgim(a)}</span><b class="tg-arr"></b><span class="tg-top q" id="tgq">?</span></div>`,opts:o.map(x=>({h:tgim(x),ok:x===b,al:"صورة"})),say:[tgsay("q5.next")],onok:()=>{const q=y("#tgq");q&&(q.classList.remove("q"),q.innerHTML=tgim(b))}}})}
 /* المتاهة: يسحب الطفل الكرة بإصبعه إلى النجمة، ثلاثة مستويات ثم شهادة */
-function tgMaze(t){const LV=[[3,"سهل","متاهة صغيرة"],[4,"وسط","طريق أطول"],[5,"أقوى","متاهة كبيرة"]],RN=3,KY=vt("hg_maze");tgpre("pop","chime","boing");
+function tgMaze(t){const[SK,LV]=ZLS(ZMAZE);let RN=3;const KY=vt("hg_maze");tgpre("pop","chime","boing");
 const done=()=>{try{return JSON.parse(localStorage.getItem(KY)||"{}")}catch{return{}}};
 const gen=N=>{const W=Array.from({length:N*N},()=>[1,1,1,1]),seen=new Set([0]),st=[0];while(st.length){const c=st[st.length-1],x=c%N,y0=c/N|0,nb=[[0,-1,0,2],[1,0,1,3],[0,1,2,0],[-1,0,3,1]].map(([dx,dy,a,b])=>[x+dx,y0+dy,a,b]).filter(([a,b])=>a>=0&&b>=0&&a<N&&b<N&&!seen.has(b*N+a));if(!nb.length){st.pop();continue}const[a,b,d1,d2]=nb[p(nb.length)],n2=b*N+a;W[c][d1]=0;W[n2][d2]=0;seen.add(n2);st.push(n2)}return W};
-function menu(){const d=done();X(0,0);t.innerHTML=`<div class="tg zak zak-menu"><p class="zak-msg">اختر المستوى</p><div class="zak-lv">${LV.map((l,i)=>`<button class="zak-l${d[i]?" done":""}" data-l="${i}"><b>${i+1}</b><span>${l[1]}</span><small>${l[2]}</small></button>`).join("")}</div></div>`;t.querySelectorAll(".zak-l").forEach(b=>b.onclick=()=>{Ft();level(+b.dataset.l)})}
-function level(li){const n=LV[li][0],goal=n*n-1;let round=0,fc=0;
+function menu(){const d=done();X(0,0);t.innerHTML=`<div class="tg zak zak-menu"><p class="zak-msg">اختر المستوى</p><div class="zak-lv">${LV.map((l,i)=>`<button class="zak-l${d[SK+i]?" done":""}" data-l="${i}"><b>${i+1}</b><span>${ZLN[i]}</span><small>متاهة ${l[0]} × ${l[0]}</small></button>`).join("")}</div></div>`;t.querySelectorAll(".zak-l").forEach(b=>b.onclick=()=>{Ft();level(+b.dataset.l)})}
+function level(li){const[n,rounds]=LV[li],goal=n*n-1;RN=rounds;let round=0,fc=0;
 function start(){X(round,RN);const W=gen(n);let at=0,size=0,down=!1,busy=!1,bumps=0,last=-1,hit=0;
 t.innerHTML=`${R}<div class="tg zak zmz"><p class="zak-msg" role="status">اسحب الكرة إلى النجمة</p><div class="zmz-board"><div class="zmz-mz"></div></div></div>`;
 const board=t.querySelector(".zmz-board"),mz=board.firstChild,msg=t.querySelector(".zak-msg"),alive=()=>mz.isConnected;
@@ -1111,7 +1132,7 @@ board.onpointerdown=e=>{down=!0;last=-1;Ft();try{board.setPointerCapture(e.point
 const rs=()=>{alive()?layout():removeEventListener("resize",rs)};addEventListener("resize",rs);
 ball.style.transition="none";layout();ball.offsetWidth;ball.style.transition=""}
 start()}
-function cert(li,fc){const d=done();d[li]=1;try{localStorage.setItem(KY,JSON.stringify(d))}catch{}X(RN,RN);let day="";try{day=new Date().toLocaleDateString("ar-OM-u-nu-latn")}catch{}
+function cert(li,fc){const d=done();d[SK+li]=1;try{localStorage.setItem(KY,JSON.stringify(d))}catch{}X(RN,RN);let day="";try{day=new Date().toLocaleDateString("ar-OM-u-nu-latn")}catch{}
 t.innerHTML=`<div class="tg zak zak-end"><div class="zak-cert"><img src="../images/owl/owl-success.webp" alt="بومة زاد"><small>منصة زاد التعليمية</small><h3>شهادة المتاهة</h3><p>تُمنح إلى</p><b>${zk?Ht(zdn()):"بطل زاد"}</b><p>تقديرًا لإيجاد الطريق في المستوى ${li+1}</p><time>${day}</time></div><p class="zak-hint">صوّر الشاشة للاحتفاظ بالشهادة</p><button class="zak-go">متابعة</button></div>`;tgboom(t.querySelector(".zak-cert"),24);
 t.querySelector(".zak-go").onclick=()=>{Ft();tgend(t,RN,"خرجت من كل المتاهات!",0,fc)}}
 menu()}
@@ -2418,6 +2439,8 @@ ex("g4",["k6_g4place", "k6_g4numw", "k6_g4big", "k6_g4ord", "k6_g4add", "k6_g4su
 {const c=ZCAT.g4.cats,f=i=>{const x=c.find(y=>y[0]===i);return x?x[4]:[]};f("arabic").push("k6_g4kinds","k6_g4end");f("science").push("k6_g4exs");f("math").push("k6_g4pop")}
 /* «اصطد السمك» لكل الأعمار والصفوف */
 {const put=(sid,cat)=>{const Z=ZCAT[sid],c=Z&&Z.cats.find(c=>c[0]===cat),x=st.find(a=>a.id===sid);c&&!c[4].includes("k_nfish")&&c[4].unshift("k_nfish");x&&!x.games.includes("k_nfish")&&x.games.push("k_nfish")};put("a2","stack");put("a3","nums");put("a4","nums");put("a5","nums");put("a6","math");["g1","g2","g3","g4"].forEach(g=>put(g,"math"))}
+/* بقية ألعاب اللمس في كل الأعمار والصفوف */
+{const put=(sid,id,cats)=>{const Z=ZCAT[sid],x=st.find(a=>a.id===sid);if(!Z||!x)return;!x.games.includes(id)&&x.games.push(id);if(Z.cats.some(c=>c[4].includes(id)))return;const c=cats.map(n=>Z.cats.find(c=>c[0]===n)).find(Boolean)||Z.cats[0];c[4].unshift(id)};["a2","a3","a4","a5","a6","g1","g2","g3","g4"].forEach(g=>{put(g,"k_cup",["memory","think"]);put(g,"k_flower",["science","nature","colors"]);put(g,"k5_maze",["maze","discover","think","stack"]);put(g,"k_farm",["animals","farm"])})}
 /* لا نعرض قسمًا فارغًا */
 Object.values(ZCAT).forEach(Z=>{Z.cats=Z.cats.map(c=>[c[0],c[1],c[2],c[3],c[4].filter(i=>K.some(a=>a.id===i))]).filter(c=>c[4].length)})})();
 const ZHT={a2:["ألعاب عمر","","سنة إلى سنتين","استكشف • العب • تعلم","cottage"],a3:["ألعاب عمر","3","سنوات","تعلّم • استكشف • العب","castle"],a4:["ألعاب عمر","4","سنوات","تعلّم باللعب والمرح","castle"],a5:["ألعاب عمر","5","سنوات","تعلّم • اكتشف • العب","castle"],a6:["ألعاب عمر","6","سنوات","تعلّم • اكتشف • فكّر • العب","castle"],g1:["ألعاب","الصف الأول","","تعلّم • تدرّب • العب","school"],g2:["ألعاب","الصف الثاني","","تعلم • تدرب • اكتشف • تحدَّ","school"],g3:["ألعاب","الصف الثالث","","تعلم • اكتشف • فكّر • تحدَّ","school"],g4:["ألعاب","الصف الرابع","","تعلم • اكتشف • فكّر • تحدَّ","school"]},
@@ -2439,7 +2462,7 @@ ZCK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.500 12.500 10 17l8.
 function zgc(n,i){const f=zfavs().includes(n.id);return`<div class="zgw"><button class="gcard zc${i%6}" data-g="${n.id}" style="--c:${He(n)}"><span class="ic em zgi">${zgi(n)}</span><b>${n.t}</b><small>${n.s}</small><span class="zgtg"><i>مجانية</i>${zk?`<i>${zk.grade?zkgl(zk.grade):zka(zk.age||5)}</i>`:""}</span>${ZOFF.has(n.id)?zpo():""}</button><button class="zfv${f?" on":""}" data-f="${n.id}" aria-label="${f?"إزالة من المفضلة":"أضف إلى المفضلة"}" aria-pressed="${f}">${ZHI}</button>${zpl(n.id)?`<i class="zplc" aria-label="لعبتها">${ZCK}</i>`:""}</div>`}
 function zcatImg(c){return`<span class="zci n${c[3].length}">${c[3].map(x=>x[0]==="L"&&x[1]===":"?`<span class="zcl">${x.slice(2)}</span>`:x[0]==="S"&&x[1]===":"?`<span class="zcs">${tgshape(x.slice(2),["#8B5CF6","#F59E0B","#22C55E"][c[3].indexOf(x)%3])}</span>`:`<img src="../images/${x}" alt="" width="80" height="80" decoding="async">`).join("")}</span>`}
 Object.keys(ZCAT).forEach(k=>{const Z=ZCAT[k];if(!Z||!Z.cats)return;const seen=new Set();Z.cats=Z.cats.map(c=>{const l=[...new Set(c[4])].filter(i=>!seen.has(i));l.forEach(i=>seen.add(i));return[c[0],c[1],c[2],c[3],l]}).filter(c=>c[4].length||c[0]==="all")});
-const ZA1=new Set(["k_nfish","k_meet","k_farm","k_feed","k_yum","k_fish","k_col","k_bubble","k_fly","k_bal","k_snd","k_birds","k_wild","k_peek","k_open","k_basket","k_fruit"]),zia1=()=>!!(zk&&!zk.grade&&(zk.age||5)<=1);
+const ZA1=new Set(["k_nfish","k_cup","k_flower","k5_maze","k_meet","k_farm","k_feed","k_yum","k_fish","k_col","k_bubble","k_fly","k_bal","k_snd","k_birds","k_wild","k_peek","k_open","k_basket","k_fruit"]),zia1=()=>!!(zk&&!zk.grade&&(zk.age||5)<=1);
 function zkbody(gs,s){const A1=s.id==="a2"&&zia1();if(A1)gs=gs.filter(g=>ZA1.has(g.id));const Z=A1?{...ZCAT.a2,cats:ZCAT.a2.cats.map(c=>[c[0],c[1],c[2],c[3],c[4].filter(i=>ZA1.has(i))]).filter(c=>c[4].some(i=>K.some(a=>a.id===i)))}:ZCAT[s.id],fv=zfavs().map(i=>K.find(a=>a.id===i)).filter(Boolean),fvs=fv.length&&!zkcat&&!zretOn()?`<div class="zgh"><h2 class="zht">ألعابي المفضلة</h2><p class="zhs">ألعاب اخترتها بالقلب</p></div><div class="grid zkg zfavg">${fv.map(zgc).join("")}</div>`:"";
 if(!Z)return fvs+`<div class="zgh"><h2 class="zht">ألعاب زاد</h2><p class="zhs">اختر لعبتك وانطلق في التعلم</p></div><div class="grid zkg">${gs.map(zgc).join("")}</div>`;
 const cats=Z.cats,c=zkcat==="all"?["all","كل الألعاب","جميع ألعاب عمرك في مكان واحد",["zad/1f3ae.webp"],gs.map(g=>g.id)]:zkcat&&cats.find(x=>x[0]===zkcat);
