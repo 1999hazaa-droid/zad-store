@@ -25,7 +25,7 @@
 #ztb .ztb-search.hub input,#ztb .ztb-search.hub .ztb-go{display:none}
 @media (min-width:600px){#ztb .ztb-b{width:44px;height:44px}#ztb .ztb-r1{gap:10px}#ztb .ztb-search input{flex:1 1 0}}
 @media (max-width:389px){#ztb .ztb-r1{gap:5px}#ztb .ztb-b{width:36px;height:36px}#ztb .ztb-logo img{width:38px;height:38px}}
-@media (max-width:480px){#ztb.store .ztb-r1{gap:4px}#ztb.store .ztb-b{width:34px;height:34px}#ztb.store .ztb-logo,#ztb.store .ztb-logo img{width:36px;height:36px}}
+@media (max-width:480px){#ztb.store .ztb-r1{gap:4px}#ztb.store .ztb-b{width:34px;height:34px}#ztb.store .ztb-logo img{width:36px;height:36px}}
 #ztb:not(.play) .ztb-title{visibility:hidden}
 /* اسم المنصة: سطران في الشاشات الضيقة، ويترك المكان لاسم اللعبة أثناء اللعب على الجوال والآيباد العمودي */
 @media (max-width:599px){#ztb .ztb-logo{gap:5px}#ztb .ztb-name{font-size:12.5px;line-height:1.35;text-align:center}#ztb .ztb-name span{display:block}}
