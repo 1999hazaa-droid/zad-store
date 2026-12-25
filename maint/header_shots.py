@@ -24,6 +24,8 @@ def context(br, w, h, kid=True):
                          service_workers="block", reduced_motion="reduce", locale="ar-OM")
     ctx.route("**/*", L.route)
     if kid: ctx.add_init_script(L.KID)
+    # تقدّم تجريبي (9 نجوم) للتحقق أن أرقام البطاقة من بيانات الطفل لا ثابتة
+    if kid: ctx.add_init_script("localStorage.getItem('hg_prog:سالم') || localStorage.setItem('hg_prog:سالم', JSON.stringify({k_nfish:3, k_cup:3, k_flower:3}))")
     return ctx
 
 
@@ -73,7 +75,7 @@ def main():
                               return o; }""")
                             notes.append(f"{tag}: {g}")
                             if pname == "store" and not (not g["snd"] and not g["mus"] and not g["r2"] and g["greet"] == 0): fails.append(f"{tag} الرئيسية: {g}")
-                            if pname == "games" and not (g["card"] and g["cardH"] <= 185 and len(g["stats"]) == 3 and g["statBoxes"] == 1 and not g["r2v"] and g["gapBar"] is not None and g["gapBar"] <= 16 and [x for x in g["stats"][:2]] == [c.strip().split()[0] for c in g["chips"][:2]]): fails.append(f"{tag} بطاقة الترحيب: {g}")
+                            if pname == "games" and not (g["card"] and g["cardH"] <= 185 and len(g["stats"]) == 3 and g["statBoxes"] == 1 and not g["r2v"] and g["gapBar"] is not None and g["gapBar"] <= 16 and g["stats"][0] != "0" and [x for x in g["stats"][:2]] == [c.strip().split()[0] for c in g["chips"][:2]]): fails.append(f"{tag} بطاقة الترحيب: {g}")
                             if pname in ("games", "play") and not (g["snd"] and g["mus"]): fails.append(f"{tag} أزرار الصوت في الألعاب: {g}")
                             if pname != "store" and not (g.get("back") and g["back"]["textLeft"] and g["back"]["touch"] and g["back"]["w"] >= 40): fails.append(f"{tag} زر الرجوع: {g}")
                             if errs: notes.append(f"{tag} JS: {errs[0]}")
