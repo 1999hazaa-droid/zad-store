@@ -1940,3 +1940,4 @@ html.zv-mute body .rep .zx,html.zv-mute body .zrp .zx{display:inline}
 :root body .zfs-rod line{stroke:#5B3A1E;stroke-width:3}:root body .zfs-rod path{fill:none;stroke:#334155;stroke-width:5;stroke-linecap:round}
 @media (max-height:700px){:root body .zfs-pond{height:240px}:root body .zfs-slots span{width:32px;font-size:15px}}
 @media (orientation:landscape) and (max-height:520px){:root body .zfs-pond{height:138px}:root body .zfs-slots span{width:28px;border-width:2px;font-size:13px}}
+@media (orientation:landscape) and (min-width:1000px) and (max-height:900px){:root body .zfs-pond{height:clamp(240px,42vh,480px)}}
