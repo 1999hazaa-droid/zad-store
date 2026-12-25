@@ -14,7 +14,7 @@
   var GAMES = REL === "games/";
 
   H.classList.add("ztb-on");
-  var l = D.createElement("link"); l.rel = "stylesheet"; l.href = BASE + "css/zbar.css?v=2"; l.setAttribute("blocking", "render"); D.head.appendChild(l);
+  var l = D.createElement("link"); l.rel = "stylesheet"; l.href = BASE + "css/zbar.css?v=3"; l.setAttribute("blocking", "render"); D.head.appendChild(l);
 
   /* لون أعلى الشاشة (شريط حالة الآيفون) بلون الشريط نفسه، فلا تظهر طبقة فاتحة ضبابية فوقه */
   var tc = D.querySelector('meta[name="theme-color"]') || D.head.appendChild(D.createElement("meta"));
@@ -101,7 +101,7 @@
     var store = !!$("header.top .top-row");
     bar = D.createElement("div"); bar.id = "ztb"; bar.dir = "rtl"; if (store) bar.className = "store";
     bar.innerHTML = '<div class="ztb-in"><div class="ztb-r1">' +
-      '<a class="ztb-logo" href="' + BASE + '" aria-label="منصة زاد التعليمية — الرئيسية"><b class="ztb-name">منصة زاد <span>التعليمية</span></b><img src="' + BASE + 'images/logo-zad-s.png" alt="زاد" width="42" height="42"></a>' +
+      '<a class="ztb-logo" href="' + BASE + '" aria-label="منصة زاد التعليمية — الرئيسية"><img src="' + BASE + 'images/logo-zad-s.png" alt="زاد" width="42" height="42"><b class="ztb-name">منصة زاد <span>التعليمية</span></b></a>' +
       (store ? btn("ztb-menu", "القائمة", "menu") : "") +
       '<b class="ztb-title"></b>' +
       btn("ztb-src", "البحث", "search") + btn("ztb-snd", "الصوت", "sound") + btn("ztb-mus", "الموسيقى", "music") +
