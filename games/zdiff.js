@@ -1,10 +1,10 @@
 /* ===== «ابحث عن الفروقات» — صورتان فيهما فروق، يلمسها الطفل.
-   معاينة مخفية: games/?zdf=1 تظهرها في متصفح واحد و?zdf=0 تخفيها. لا يتغيّر شيء عند الزوار (LIVE=false).
+   منشورة للجميع. ?zdf=0 تخفيها في متصفح واحد و?zdf=1 تعيدها؛ للتراجع الكامل: LIVE=false.
    المحرّك (ZDiff.mount) مستقل، فتستعمله المنصة وصفحة التجربة معًا.
    رسومات زاد ثلاثية الأبعاد فقط، بلا صوت جهاز ولا تسجيل ولا توليد صوت. ===== */
 (function () {
 "use strict";
-var LIVE = false, on = LIVE;
+var LIVE = true, on = LIVE;
 try {
   var m = location.search.match(/[?&]zdf=([01])/);
   if (m) sessionStorage.setItem("zdf", m[1]);

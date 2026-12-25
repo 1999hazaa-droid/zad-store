@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """اختبار «ابحث عن الفروقات»: يلعب كل فئة وكل مستوى في صفحة التجربة (باللمس ومع خطأ)،
-على 8 مقاسات، ثم يتأكد من ربط المنصة وحفظ النجوم، ومن أن اللعبة لا تظهر دون ?zdf=1.
+على 8 مقاسات، ثم يتأكد من ربط المنصة وحفظ النجوم، ومن أن ?zdf=0 يخفيها.
   python3 maint/diff_test.py [--out diff-shots]   (يفشل برمز 1 عند أي مشكلة)"""
 import argparse, json, os, subprocess, sys
 from playwright.sync_api import sync_playwright
@@ -91,7 +91,7 @@ def main():
                 pg = ctx.new_page(); errors = []
                 pg.on("pageerror", lambda e: errors.append(str(e)))
                 try:
-                    pg.goto(base + "games/" + ("?zdf=1" if flag else "") + "#g=zd_spot")
+                    pg.goto(base + "games/" + ("" if flag else "?zdf=0") + "#g=zd_spot")
                     pg.wait_for_timeout(2500)
                     if not flag:
                         if pg.evaluate("() => document.body.innerText.includes('ابحث عن الفروقات') || !!document.querySelector('.zd')"): bad.append("اللعبة ظاهرة دون العلم")
