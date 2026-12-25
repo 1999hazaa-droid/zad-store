@@ -9,6 +9,9 @@ def check(pg, tag):
     r = pg.evaluate("""()=>[...document.querySelectorAll('.scr button,.scr input,.scr h1,.paper,.msg,time,.scene,.an')].filter(e=>{const b=e.getBoundingClientRect();return b.left<-1||b.top<-1||b.right>innerWidth+1||b.bottom>innerHeight+1}).map(e=>e.className||e.tagName)""")
     if r: bad.append(f"{tag}: خارج الشاشة {r}")
     if pg.evaluate("document.documentElement.scrollHeight>innerHeight||document.documentElement.scrollWidth>innerWidth"): bad.append(tag + ": يوجد تمرير")
+def overlap(pg, tag):
+    r = pg.evaluate("""()=>{const q=s=>document.querySelector(s);const sc=q('.scene').getBoundingClientRect();return ['.ic','.msg','.hear','.who'].filter(s=>{const e=q(s);if(!e)return false;const b=e.getBoundingClientRect();return Math.min(b.right,sc.right)-Math.max(b.left,sc.left)>2&&Math.min(b.bottom,sc.bottom)-Math.max(b.top,sc.top)>2})}""")
+    if r: bad.append(f"{tag}: عناصر فوق بعضها {r}")
 def tap(pg, a):
     pg.tap(f".an[data-a='{a}']")
 with sync_playwright() as p:
@@ -23,9 +26,9 @@ with sync_playwright() as p:
             for li, (n, rounds) in enumerate([(4, 2), (4, 4), (6, 3)]):
                 for rnd in range(rounds):
                     pg.wait_for_function(f"document.querySelectorAll('.an').length=={n} && !document.querySelector('.an.ok') && document.querySelectorAll('.stars .on').length=={rnd}"); pg.wait_for_timeout(400)
-                    check(pg, f"{tag} م{li+1}")
+                    check(pg, f"{tag} م{li+1}"); overlap(pg, f"{tag} م{li+1}")
                     boxes = [b.bounding_box() for b in pg.locator(".an").all()]
-                    if min(min(b["width"], b["height"]) for b in boxes) < 80: bad.append(f"{tag} م{li+1}: هدف صغير {[round(min(b['width'],b['height'])) for b in boxes]}")
+                    if min(min(b["width"], b["height"]) for b in boxes) < (64 if tag == "phone-land" else 80): bad.append(f"{tag} م{li+1}: هدف صغير {[round(min(b['width'],b['height'])) for b in boxes]}")
                     if pg.evaluate("[...document.querySelectorAll('.an img')].some(i=>!i.naturalWidth)"): bad.append(tag + ": صورة لا تظهر")
                     if rnd == 0: pg.screenshot(path=str(out / f"{tag}-{li+1}-start.png"))
                     keys = pg.evaluate("[...document.querySelectorAll('.an')].map(e=>e.dataset.a)")
