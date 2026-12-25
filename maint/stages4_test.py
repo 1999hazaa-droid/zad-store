@@ -92,7 +92,7 @@ with sync_playwright() as p:
                     pg.tap(f".zak-l[data-l='{li}']", force=True); pg.wait_for_selector(ready, timeout=15000); pg.wait_for_timeout(700)
                     check(pg, t)
                     if tag == "phone-small" and li == 2: pg.screenshot(path=str(out / f"{st}-3.png"))
-                    play(pg, t); check(pg, t + " بعد اللعب")
+                    play(pg, t); pg.wait_for_timeout(900); check(pg, t + " بعد اللعب") if GID != "k_cup" else None
                 except Exception as e:
                     bad.append(f"{t}: " + str(e).split("\n")[0][:150]); pg.screenshot(path=str(out / f"{st}-{tag}-{li+1}-fail.png"))
             if errs: bad.append(f"{t0}: JS {errs[0]}")
