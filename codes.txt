@@ -1,0 +1,2 @@
+scoring=0
+huroofi=0
