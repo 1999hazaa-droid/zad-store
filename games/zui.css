@@ -1995,10 +1995,12 @@ html.zv-mute body .rep .zx,html.zv-mute body .zrp .zx{display:inline}
 :root body .zfm-an.tg-no{animation:zfsNo .5s}
 :root body .zfm-an.hint{box-shadow:0 0 0 6px #FFC93C;background:#FFF1C9}
 :root body .zfm-hear{width:100%;max-width:520px;min-height:64px;border:0;border-radius:22px;background:#5427D5;color:#fff;font:inherit;font-weight:800;font-size:20px;box-shadow:0 5px 0 #39209C;cursor:pointer}
+@media (orientation:portrait){:root body .zfm-scene.q{height:clamp(240px,42vh,460px)}}
 @keyframes zfmNote{30%{opacity:1}100%{opacity:0;transform:translateY(-20px)}}
 @keyframes zfmJump{20%{transform:scale(1.08,.9)}45%{transform:translateY(-22%) scale(.95,1.08)}70%{transform:translateY(0) scale(1.05,.94)}85%{transform:translateY(-6%)}}
 @keyframes zfmWig{20%{transform:rotate(-12deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(8deg)}}
 @keyframes zfmNod{25%{transform:scale(1.15) rotate(-6deg)}50%{transform:scale(.95)}75%{transform:scale(1.12) rotate(6deg)}}
 @media (max-height:700px){:root body .zfm-scene{height:250px;gap:8px;padding:8px}:root body .zfm .zak-msg{font-size:18px;margin:0}:root body .zfm-hear{min-height:52px;font-size:18px}}
+@media (orientation:portrait) and (max-height:700px){:root body .zfm-scene.q{height:210px}:root body .zfm-scene.q.n6{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}}
 @media (orientation:landscape) and (max-height:520px){:root body .zfm{gap:4px}:root body .zfm-scene,:root body .zfm-scene.n6{height:150px;grid-template-rows:minmax(0,1fr);grid-template-columns:repeat(4,minmax(0,1fr));padding:6px;gap:8px}:root body .zfm-scene.n6{grid-template-columns:repeat(6,minmax(0,1fr))}:root body .zfm .zak-msg{font-size:16px;margin:0}:root body .zfm-hear{min-height:40px;font-size:16px}}
 @media (orientation:landscape) and (min-width:1000px) and (max-height:900px){:root body .zfm-scene{height:clamp(260px,42vh,500px)}}

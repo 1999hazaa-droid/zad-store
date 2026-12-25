@@ -613,7 +613,7 @@ const done=()=>{try{return JSON.parse(localStorage.getItem(KY)||"{}")}catch{retu
 function menu(){const d=done();X(0,0);t.innerHTML=`<div class="tg zak zak-menu"><p class="zak-msg">اختر المستوى</p><div class="zak-lv">${LV.map((l,i)=>`<button class="zak-l${d[i]?" done":""}" data-l="${i}"><b>${i+1}</b><span>${l[2]}</span><small>${l[3]}</small></button>`).join("")}</div></div>`;t.querySelectorAll(".zak-l").forEach(b=>b.onclick=()=>{Ft();level(+b.dataset.l)})}
 function level(li){const[n,RN]=LV[li];let round=0,fc=0,prev=null;
 function start(){X(round,RN);const keys=m(KEYS,n),ask=li?m(keys.filter(k=>k!==prev),li):[],heard=new Set;prev=ask[0];let step=0,wrong=0,busy=!1;
-t.innerHTML=`${R}<div class="tg zak zfm"><p class="zak-msg" role="status"></p><div class="zfm-scene n${n}" data-ask="${ask.join(",")}">${keys.map((k,i)=>`<button class="zfm-an m${i%3}" data-a="${k}" aria-label="${NM[k]}"><img src="../images/zad/${IMG[k]}.webp" alt="" draggable="false"><i aria-hidden="true">🎵</i></button>`).join("")}</div>${li?'<button class="zfm-hear">🔊 اسمع مرة أخرى</button>':""}</div>`;
+t.innerHTML=`${R}<div class="tg zak zfm"><p class="zak-msg" role="status"></p><div class="zfm-scene n${n}${li?" q":""}" data-ask="${ask.join(",")}">${keys.map((k,i)=>`<button class="zfm-an m${i%3}" data-a="${k}" aria-label="${NM[k]}"><img src="../images/zad/${IMG[k]}.webp" alt="" draggable="false"><i aria-hidden="true">🎵</i></button>`).join("")}</div>${li?'<button class="zfm-hear">🔊 اسمع مرة أخرى</button>':""}</div>`;
 const sc=t.querySelector(".zfm-scene"),msg=t.querySelector(".zak-msg"),el=k=>sc.querySelector(`[data-a="${k}"]`),alive=()=>sc.isConnected;
 const move=k=>{const b=el(k);b&&(b.classList.remove("say"),b.offsetWidth,b.classList.add("say"))},voice=k=>()=>(move(k),Vt(k));
 /* في السؤال يُسمع الصوت دون أن يتحرك صاحبه */
@@ -623,9 +623,9 @@ sc.querySelectorAll(".zfm-an").forEach(b=>b.onclick=()=>{if(busy)return;Ft();con
 if(!li){heard.add(k);b.classList.add("ok");msg.textContent=NM[k];if(heard.size===n){fc++;win("أحسنت! تعرّفت على حيوانات المزرعة",snd)}else tgs(...snd);return}
 if(b.classList.contains("ok"))return;
 if(k===ask[step]){b.classList.remove("hint");b.classList.add("ok");step++;if(step===ask.length){wrong||fc++;win(li>1?"أحسنت! الترتيب صحيح":"أحسنت! إنه "+NM[k],snd)}else{msg.textContent="صحيح! والآن الثاني";tgs(...snd)}return}
-wrong++;tgno(b);$.bad();msg.textContent="ليس هذا. اسمع مرة أخرى";tgs(()=>G(500),...asks(step));wrong>1&&el(ask[step]).classList.add("hint")});
+wrong++;tgno(b);$.bad();msg.textContent="ليس هذا. اسمع!";tgs(()=>G(500),...asks(step));wrong>1&&el(ask[step]).classList.add("hint")});
 const hear=t.querySelector(".zfm-hear");hear&&(hear.onclick=()=>{if(!busy){Ft();play(!1)}});
-msg.textContent=li?li>1?"اسمع الصوتين، ثم المسهما بالترتيب":"من صاحب هذا الصوت؟":"المس كل حيوان واسمع صوته";
+msg.textContent=li?li>1?"المس صاحبَي الصوتين بالترتيب":"من صاحب هذا الصوت؟":"المس كل حيوان واسمع صوته";
 O(()=>li?play(!1):tgs(()=>S("farm.q")));setTimeout(()=>{alive()&&!heard.size&&!step&&!wrong&&(li?play(round===0&&li===1):tgs(()=>S("farm.q")))},300)}
 start()}
 function cert(li,fc){const d=done();d[li]=1;try{localStorage.setItem(KY,JSON.stringify(d))}catch{}X(LV[li][1],LV[li][1]);let day="";try{day=new Date().toLocaleDateString("ar-OM-u-nu-latn")}catch{}
