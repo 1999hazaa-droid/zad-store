@@ -86,7 +86,7 @@ def main():
             p2.goto(base + "games/", wait_until="load"); p2.wait_for_timeout(7000)
             check("test_game" in (p2.evaluate("localStorage.getItem('hg_prog:سالم')") or ""), "الألعاب: لم يعد التقدم من الحساب"); ctx2.close()
             # صفحة الإنجازات داخل الألعاب وحذف اللاعب
-            pg.goto(base + "games/#profile", wait_until="load"); pg.wait_for_timeout(2500)
+            pg.goto(base + "games/#profile", wait_until="load"); pg.reload(wait_until="load"); pg.wait_for_timeout(2500)
             check(pg.query_selector("#zkdel") is not None, "لا يوجد زر حذف بيانات اللاعب")
             if pg.query_selector("#zkdel"):
                 pg.eval_on_selector("#zkdel", "e => e.click()"); pg.wait_for_selector("#zpdcn", timeout=5000); pg.click("#zpdno")

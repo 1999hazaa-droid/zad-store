@@ -15,7 +15,8 @@ jobs:
       - run: git worktree add ../before origin/main
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji fonts-noto-core
       - run: pip install playwright pillow && playwright install --with-deps chromium
-      - run: python3 maint/noparent_test.py --before ../before --out noparent-shots 2>&1 | tee noparent-log.txt
+      - shell: bash
+        run: python3 maint/noparent_test.py --before ../before --out noparent-shots 2>&1 | tee noparent-log.txt
       - if: always()
         run: |
           mkdir -p noparent-shots && cp noparent-log.txt noparent-shots/ || true
