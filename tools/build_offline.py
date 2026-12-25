@@ -37,7 +37,7 @@ add("zui.css", "core")
 add("compact.css", "core")
 add("ill.js", "core")
 add("emo.js", "core")
-add("home2.css?v=6", "core")
+add("home2.css?v=7", "core")
 for u in ["huroofi/index.html", "huroofi/huroofi.js?v=1", "huroofi/huroofi.css?v=1", "../js/zbar.js?v=1", "../fonts/amiri-regular.woff",
           "../images/owl/owl-welcome.webp", "../images/owl/owl-success.webp", "../images/owl/owl-face.webp", "../images/owl/owl-learning.webp"]: add(u, "core")
 add("ipad.css?v=2", "core")

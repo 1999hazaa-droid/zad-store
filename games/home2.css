@@ -33,9 +33,14 @@ html body.zh3 .zhub.h3cat .zhd .top{padding-bottom:14px!important;margin-bottom:
 .h3hero em{font-style:normal;width:68px;height:68px;border-radius:16px;background:#f0ebff;display:grid;place-items:center;font-size:36px;flex:none;overflow:hidden}.h3hero em img{width:48px;height:48px;object-fit:contain}
 .h3hero>div{flex:1;min-width:0;text-align:start}.h3hero small{font-size:11.5px;font-weight:700;color:#7a6fa3}.h3hero b{display:block;font-size:18px;line-height:1.4}
 .h3hero button{border:0;background:#ffbe2e;color:#2a1600;border-radius:14px;min-height:44px;padding:0 16px;font:900 15px Cairo,sans-serif;cursor:pointer;flex:none}
-.h3stats{display:grid;grid-template-columns:repeat(3,1fr);padding:10px 0;margin-top:12px;cursor:pointer}
-.h3stats>span{display:flex;align-items:center;justify-content:center;gap:8px;border-inline-start:1px solid #ece9f6}.h3stats>span:first-child{border:0}
-.h3stats img{width:26px;height:26px}.h3stats b{display:block;font-size:17px;line-height:1.3}.h3stats small{display:block;font-size:11px;color:#7a6fa3;line-height:1.3}
+.h3kid{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px;margin-bottom:12px;box-sizing:border-box}
+.h3kh{flex:1 1 210px;min-width:0;display:flex;align-items:center;gap:12px;text-align:start}
+.h3kh img{width:72px;height:72px;flex:none;border-radius:20px;background:linear-gradient(160deg,#EFE9FF,#D9CCFF);border:2px solid #FFC83A;object-fit:cover;object-position:50% 0}
+.h3kh>div{min-width:0}.h3kh b{display:block;font-size:20px;line-height:1.45;color:#2a0e66;overflow-wrap:anywhere}.h3kh small{display:block;font-size:13px;color:#7a6fa3}
+.h3stats{flex:3 1 330px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0;margin:0;border:0;background:none;font-family:Cairo,sans-serif;color:#1d1240;cursor:pointer}
+.h3stats>span{display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:4px;border-radius:14px;background:#f6f3ff;border:1px solid #ece6fb}
+.h3stats img{width:24px;height:24px;flex:none}.h3stats b{display:block;font-size:17px;line-height:1.3}.h3stats small{display:block;font-size:10.5px;color:#7a6fa3;line-height:1.3}
+@media (max-height:500px) and (orientation:landscape){.h3kid{padding:8px}.h3kh img{width:52px;height:52px;border-radius:15px}.h3kh b{font-size:17px}.h3stats>span{min-height:44px}}
 .h3h{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 10px}.h3h h2{margin:0!important;font-size:17px!important;color:#1d1240!important}
 .h3h button{border:0;background:none;color:#6b3fe0;font:700 13px Cairo,sans-serif;cursor:pointer;padding:6px}
 .h3chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -14px 12px;padding:0 14px}.h3chips::-webkit-scrollbar{display:none}
@@ -68,7 +73,7 @@ html body.zh3 .zhub .h3paths .zpth>*{flex:0 0 160px!important;background:#fff!im
 .h3bg{position:absolute;inset:0;background:#1a084066}
 .h3sheet section{position:relative;max-height:85%;overflow:auto;background:#f6f5fb;border-radius:24px 24px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom));color:#1d1240}.h3sheet section>b{display:block;text-align:center;margin-bottom:12px;font-size:17px}
 .h3snd{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#2a0e66;color:#fff;border-radius:18px;font-weight:700;font-size:14px}
-html body.zh3 .zhub.h3cat .h3hero,html body.zh3 .zhub.h3cat .h3stats,html body.zh3 .zhub.h3cat .zhb>.h3h,html body.zh3 .zhub.h3cat .h3chips,html body.zh3 .zhub.h3cat .h3cats,html body.zh3 .zhub.h3cat .h3paths,html body.zh3 .zhub.h3cat .h3today,html body.zh3 .zhub.h3cat .h3fav,html body.zh3 .zhub.h3cat .zhb>.rf-hub,html body.zh3 .zhub.h3cat .zhb>.zchal{display:none!important}
+html body.zh3 .zhub.h3cat .h3hero,html body.zh3 .zhub.h3cat .h3kid,html body.zh3 .zhub.h3cat .zhb>.h3h,html body.zh3 .zhub.h3cat .h3chips,html body.zh3 .zhub.h3cat .h3cats,html body.zh3 .zhub.h3cat .h3paths,html body.zh3 .zhub.h3cat .h3today,html body.zh3 .zhub.h3cat .h3fav,html body.zh3 .zhub.h3cat .zhb>.rf-hub,html body.zh3 .zhub.h3cat .zhb>.zchal{display:none!important}
 html body.zh3 .zhub .h3paths .zsugh{margin-bottom:8px}
 /* إصلاح (?zhf=1): رأس بعرض الشاشة وزر رجوع من نتائج البحث */
 html body.zh3.h3fx #app{padding:0!important}

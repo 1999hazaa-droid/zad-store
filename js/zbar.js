@@ -163,7 +163,8 @@
     var name = who && who.textContent ? who.textContent : k && k.n ? "أهلًا يا " + k.n : "";
     var sub = ($(".zhub .h3who span") || {}).textContent || (k && k.s) || "";
     /* الترحيب لا يظهر في الصفحة الرئيسية، وفي قسم الألعاب يظهر داخل بطاقة وبجانبه صورة الطفل */
-    show(r2, !playing && !!name && !$("#view .zm-hero"));
+    /* في رئيسية الألعاب تنتقل العبارة إلى بطاقة الطفل تحت الشريط (games/home2.js) */
+    show(r2, !playing && !!name && !$("#view .zm-hero") && !$(".zhub:not(.h3cat) .h3kid:not([hidden])"));
     text($("b", r2), name); text($("span", r2), sub);
     var av = $("img", r2), ch = INGAMES && k && k.ch;
     r2.classList.toggle("ztb-kidcard", !!ch);

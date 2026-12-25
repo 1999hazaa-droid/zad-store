@@ -53,15 +53,18 @@ function build(hub) {
 
   var hero = el("div", "h3card h3hero", '<em></em><div><small></small><b></b></div><button type="button"></button>');
   $("button", hero).onclick = function () { var g = q1(".zcont [data-zrec]") || q1(".zrec [data-zrec]") || q1(".zcats .zcat"); g && g.click(); };
-  var st = el("button", "h3card h3stats", [["i_star", "نجوم"], ["i_trophy", "أوسمة"], ["i_target", "ألعاب"]].map(function (x) { return "<span>" + img(x[0]) + "<span><b>0</b><small>" + x[1] + "</small></span></span>"; }).join(""));
+  var st = el("button", "h3stats", [["i_star", "نجوم"], ["i_trophy", "أوسمة"], ["i_target", "ألعاب مكتملة"]].map(function (x) { return "<span>" + img(x[0]) + "<span><b>0</b><small>" + x[1] + "</small></span></span>"; }).join(""));
   st.type = "button"; st.onclick = function () { q1("#zka2").click(); };
+  /* بطاقة الترحيب: صورة الطفل واسمه ومرحلته، ومعها نجومه وأوسمته وألعابه */
+  var kidc = el("section", "h3card h3kid", '<div class="h3kh"><img alt="" width="72" height="72"><div><b></b><small></small></div></div>');
+  kidc.hidden = true; kidc.appendChild(st);
   var head = el("div", "h3h", '<h2>الأقسام</h2><button type="button">عرض الكل</button>');
   $("button", head).onclick = function () { all = !all; var m = q1("#zcmore"); if (m && (m.getAttribute("aria-expanded") === "true") !== all) m.click(); else arrange(); };
   var chips = el("div", "h3chips");
   var cats = el("div", "h3cats"), paths = el("div", "h3paths"), today = el("div", "h3today", '<div class="h3h"><h2>لك اليوم</h2></div>');
   var write = el("a", "h3card h3write", '<img src="../images/owl/owl-learning.webp" alt="" width="56" height="56"><span><b>حروفي مع زاد</b><small>سبورة الكتابة بإصبعك</small></span>' + svg(IC.chev));
   write.href = "huroofi/index.html";
-  [hero, st, write, head, chips, cats, paths, today].forEach(function (n) { zhb.appendChild(n); });
+  [kidc, hero, write, head, chips, cats, paths, today].forEach(function (n) { zhb.appendChild(n); });
   today.appendChild(row(img("i_palette"), "المزيد من الألعاب", "مغامرات وتحديات وأقسام أخرى", function () { q1("#zkm").click(); }));
 
   var sheet = el("div", "h3sheet", '<div class="h3bg"></div><section><b></b><div data-s="par"></div><div data-s="more"></div></section>'); sheet.hidden = true;
@@ -94,6 +97,16 @@ function build(hub) {
     nav.appendChild(b);
   });
   hub.appendChild(nav);
+}
+
+/* بيانات الطفل الحالي من جهازه فقط */
+function kidInfo() {
+  try {
+    var k = JSON.parse(localStorage.getItem("hg_kid:" + localStorage.getItem("hg_cur"))) || {};
+    var g = ["", "الأول", "الثاني", "الثالث", "الرابع"][k.grade || 0];
+    var a = k.age ? (k.age === 1 ? "سنة" : k.age === 2 ? "سنتين" : k.age + " سنوات") : "";
+    return { ch: /^(boy|girl1|girl2)$/.test(k.ch) ? k.ch : "boy", s: g ? "ألعاب الصف " + g : a ? "ألعاب عمر " + a : "" };
+  } catch (e) { return { ch: "boy", s: "" }; }
 }
 
 /* الأقسام العلوية (المواد) تستعمل فلتر المادة الأصلي في مركز الألعاب */
@@ -155,8 +168,14 @@ function arrange() {
   /* العدّادات */
   var nums = function (x) { return latin(x).match(/\d+/g) || ["0"]; };
   var chipsN = $$("#zprog .zpgc i", hub).map(function (i) { return nums(i.textContent); }), b = $$(".h3stats b", hub);
-  $(".h3stats", hub).hidden = chipsN.length !== 3;
+  var kidc = $(".h3kid", hub), kid = kidInfo();
+  kidc.hidden = chipsN.length !== 3;
   if (chipsN.length === 3) { text(b[0], chipsN[0][0]); text(b[1], chipsN[1][0]); text(b[2], chipsN[2][0] + "/" + (chipsN[2][1] || 0)); }
+
+  var av = $(".h3kh img", kidc), src = "chars/" + kid.ch + "-160.png";
+  if (av.getAttribute("src") !== src) av.setAttribute("src", src);
+  text($(".h3kh b", kidc), name);
+  text($(".h3kh small", kidc), ($(".h3who span", top) || {}).textContent || kid.s);
 
   /* الأقسام */
   var cats = $(".h3cats", hub);
@@ -188,7 +207,7 @@ function arrange() {
   $(".h3rf", hub).hidden = !$(".rf-hub", hub);
 }
 
-var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "home2.css?v=6"; document.head.appendChild(css);
+var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "home2.css?v=7"; document.head.appendChild(css);
 var busy = false;
 new MutationObserver(function () {
   if (busy) return; busy = true;

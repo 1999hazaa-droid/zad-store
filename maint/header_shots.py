@@ -59,9 +59,12 @@ def main():
                             elif r["bars"] != 1 or abs(r["left"]) > 1 or abs(r["width"] - r["vw"]) > 1 or r["over"] > 1 or r["out"] or r["rows"] > 1 or r["old"] or r["cart"] or r["name"]:
                                 fails.append(f"{tag}: {r}")
                             g = pg.evaluate("""() => { const v = e => !!(e && e.getClientRects().length), q = s => document.querySelector(s);
+                              const kc = q('.zhub .h3kid');
                               const back = q('#ztb .ztb-back');
                               const o = { snd: v(q('#ztb .ztb-snd')), mus: v(q('#ztb .ztb-mus')), r2: v(q('#ztb .ztb-r2')),
-                                card: v(q('#ztb .ztb-r2 img')) && q('#ztb .ztb-r2 img').naturalWidth > 0, cardH: Math.round(q('#ztb .ztb-r2')?.getBoundingClientRect().height || 0),
+                                card: v(q('.h3kh img')) && q('.h3kh img').naturalWidth > 0, cardH: Math.round(kc?.getBoundingClientRect().height || 0),
+                                gapBar: kc && v(kc) ? Math.round(kc.getBoundingClientRect().top - q('#ztb').getBoundingClientRect().bottom) : null,
+                                stats: [...document.querySelectorAll('.h3kid .h3stats b')].map(e => e.textContent), chips: [...document.querySelectorAll('#zprog .zpgc i')].map(e => e.textContent), statBoxes: document.querySelectorAll('.h3stats').length, r2v: v(q('#ztb .ztb-r2')),
                                 greet: [...document.querySelectorAll('body *')].filter(e => !e.children.length && /^أهل/.test(e.textContent.trim()) && v(e)).length };
                               if (v(back)) { const s = back.querySelector('svg').getBoundingClientRect(), t = back.querySelector('span').getBoundingClientRect(), b = back.getBoundingClientRect();
                                 const hit = (x, y) => back.contains(document.elementFromPoint(x, y));
@@ -70,7 +73,7 @@ def main():
                               return o; }""")
                             notes.append(f"{tag}: {g}")
                             if pname == "store" and not (not g["snd"] and not g["mus"] and not g["r2"] and g["greet"] == 0): fails.append(f"{tag} الرئيسية: {g}")
-                            if pname == "games" and not (g["card"] and g["cardH"] <= 90): fails.append(f"{tag} بطاقة الترحيب: {g}")
+                            if pname == "games" and not (g["card"] and g["cardH"] <= 185 and len(g["stats"]) == 3 and g["statBoxes"] == 1 and not g["r2v"] and g["gapBar"] is not None and g["gapBar"] <= 16 and [x for x in g["stats"][:2]] == [c.strip().split()[0] for c in g["chips"][:2]]): fails.append(f"{tag} بطاقة الترحيب: {g}")
                             if pname in ("games", "play") and not (g["snd"] and g["mus"]): fails.append(f"{tag} أزرار الصوت في الألعاب: {g}")
                             if pname != "store" and not (g.get("back") and g["back"]["textLeft"] and g["back"]["touch"] and g["back"]["w"] >= 40): fails.append(f"{tag} زر الرجوع: {g}")
                             if errs: notes.append(f"{tag} JS: {errs[0]}")
