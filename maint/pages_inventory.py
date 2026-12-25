@@ -15,7 +15,7 @@ TYPES = [
   ("الملفات والمتجر", ["learning-files/", "c/", "p/", "d/", "cart/", "checkout/", "done/", "fav/", "shipping/", "custom/"]),
   ("الاختبارات والتقييم", ["tests/", "quizzes/", "eval/", "skp/", "review/"]),
   ("المقترحات والخطط", ["recommend/", "next/", "plan/", "calendar/", "week/", "daily/", "tasks/", "goals/", "skills/", "map/", "series/", "integrated/", "support/", "gallery/"]),
-  ("الحساب والمتابعة", ["parent/", "portfolio/", "achievements/", "saved/", "recent/", "reports/"]),
+  ("الحساب والمتابعة", ["portfolio/", "achievements/", "saved/", "recent/", "reports/"]),
   ("البحث والمساعدة والسياسات", ["find/", "search/", "help/", "about/", "updates/", "privacy/", "terms/", "plans/"]),
   ("الإدارة", ["admin.html", "upload-files.html", "manage/", "learn/admin"]),
   ("أدوات الصيانة", ["maint/"]),

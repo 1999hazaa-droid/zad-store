@@ -46,8 +46,8 @@ function build(hub) {
   var top = $(".zhd .top", hub), zhb = $(".zhb", hub), q1 = function (s) { return $(s, hub); };
   var close = function () { q1(".h3sheet").hidden = true; };
   var who = el("div", "h3who", "<b></b><span></span>");
-  var par = el("button", "h3ib h3par", svg(IC.user) + "<i></i>"); par.type = "button"; par.setAttribute("aria-label", "للوالدين");
-  par.onclick = function () { open("للوالدين", "par"); };
+  var par = el("button", "h3ib h3par", svg(IC.user) + "<i></i>"); par.type = "button"; par.setAttribute("aria-label", "ألعابي المحمّلة");
+  par.onclick = function () { open("ألعابي المحمّلة", "par"); };
   var logo = el("img", "h3logo"); logo.src = "../images/logo-zad-s.png"; logo.alt = "زاد";
   top.appendChild(who); top.appendChild(par); top.appendChild(logo);
 
@@ -70,7 +70,6 @@ function build(hub) {
   var sheet = el("div", "h3sheet", '<div class="h3bg"></div><section><b></b><div data-s="par"></div><div data-s="more"></div></section>'); sheet.hidden = true;
   $(".h3bg", sheet).onclick = close;
   var P = $('[data-s="par"]', sheet), M = $('[data-s="more"]', sheet);
-  P.appendChild(row(img("i_chart"), "لوحة ولي الأمر", "متابعة تقدّم طفلك", function () { close(); q1("#zkpd").click(); }));
   var off = row(img("i_cloud"), "ألعابي المحمّلة", "", function () { close(); window.__zo && window.__zo.openPanel(); }); off.classList.add("h3off"); P.appendChild(off);
   M.appendChild(row(img("i_cap"), "ملفي الشخصي", "", function () { close(); q1("#zkp").click(); }));
   M.appendChild(row(img("i_star"), "ألعابي المفضلة", "", function () { close(); if (FIX) reset(); scrollToEl(q1(".h3fav")); })).className += " h3favr";

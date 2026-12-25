@@ -1,7 +1,7 @@
 /* ===== لوحة «أبطال زاد» (داخل «إنجازاتي») =====
    منشورة للزوار. لإطفائها في متصفح واحد: games/?zh=0 ، وإعادتها: ?zh=1
    الترتيب والنقاط من الخادم فقط (maint/sql/2026-12-23_zad_heroes.sql). المتصفح يطلب الاحتساب ولا يرسل نقاطًا.
-   لا يُرسل اسم الطفل: بصمة داخل حساب ولي الأمر فقط، والاسم المستعار من قائمتين ثابتتين. */
+   لا يُرسل اسم الطفل: بصمة داخل الحساب فقط، والاسم المستعار من قائمتين ثابتتين. */
 (function () {
   "use strict";
   var LIVE = true, on = LIVE;
@@ -86,7 +86,7 @@
   /* ===== العرض ===== */
   var per = "";
   var head = '<div class="zh-h"><h2><img src="' + BASE + 'images/zad/i_trophy.webp" alt="" width="28" height="28"> أبطال زاد</h2></div>';
-  var parentLink = function (t) { return '<a class="zh-link" href="' + BASE + "parent/" + (LIVE ? "" : "?zh=1") + '#heroes">' + t + "</a>"; };
+  var accLink = function (t) { return '<a class="zh-link" href="' + BASE + "portfolio/" + (LIVE ? "" : "?zh=1") + '#heroes">' + t + "</a>"; };
   function view(b, mine) {
     var rows = b.rows || [], top = rows.slice(0, 3), rest = rows.slice(3);
     var tabs = (b.periods || []).length > 1 ? '<div class="zh-tabs" role="tablist">' + ["week", "month", "all"].filter(function (k) { return b.periods.indexOf(k) >= 0; }).map(function (k) { return '<button type="button" role="tab" data-per="' + k + '" aria-selected="' + (k === b.period) + '">' + PER[k] + "</button>"; }).join("") + "</div>" : "";
@@ -96,11 +96,11 @@
     }).join("");
     var list = rest.map(function (r) { return '<li class="' + (r.me ? "me" : "") + '"><i>' + r.rank + "</i>" + av(r, 28) + "<b>" + esc(name(r)) + "</b><em>" + r.pts + "</em></li>"; }).join("");
     var me = "";
-    if (mine && mine.blocked) me = "<p>مشاركتك متوقفة حاليًا، اسأل ولي أمرك.</p>";
+    if (mine && mine.blocked) me = "<p>مشاركتك متوقفة حاليًا، اسأل أحد الكبار في أسرتك.</p>";
     else if (mine && !mine.visible) me = "<p>أنت مخفي من اللوحة، ونقاطك محفوظة.</p>";
     else if (mine && b.me) me = "<p><b>أنت في المركز " + b.me.rank + "</b> برصيد " + b.me.pts + " نقطة، " + (b.me.rank === 1 ? "حافظ على تقدمك!" : "وواصل التعلم لتتقدم أكثر") + "</p>";
     else if (mine) me = "<p>أكمل لعبة لتجمع أول نقاطك وتظهر في الترتيب 🌱</p>";
-    else me = "<p>لتشارك في الترتيب، اطلب من ولي أمرك تشغيل مشاركتك.</p>" + parentLink("لولي الأمر ‹");
+    else me = "<p>لتشارك في الترتيب، اطلب من أحد الكبار في أسرتك تشغيل مشاركتك.</p>" + accLink("تشغيل المشاركة ‹");
     return head + tabs + (rows.length ? '<ol class="zh-pod">' + pod + "</ol>" + (list ? '<ol class="zh-list">' + list + "</ol>" : "") : '<p class="zh-note">لا أبطال بعد في هذه الفترة، كن أول بطل!</p>') +
       '<div class="zh-me">' + me + "</div>" +
       '<p class="zh-note">لعبة جديدة 10 · إتقانها 5 · مغامرة 30 · هدف أسبوعي 15 · يوم تعلّم 5</p>';
@@ -108,7 +108,7 @@
   async function mount(el) {
     if (!on || !el) return;
     var show = function (h) { el.innerHTML = h; el.hidden = !h; };
-    if (!sess()) return show(head + '<p class="zh-note">تظهر لوحة الأبطال للطلاب المسجلين بحساب الأسرة.</p>' + parentLink("لولي الأمر: التسجيل ‹"));
+    if (!sess()) return show(head + '<p class="zh-note">تظهر لوحة الأبطال للطلاب المسجلين بحساب الأسرة.</p>' + accLink("تسجيل الدخول ‹"));
     try {
       await sync();
       var kid = await kidHash(player());
@@ -119,7 +119,7 @@
       show(view(b, mine));
       el.onclick = function (e) { var t = e.target.closest("[data-per]"); if (t) { per = t.dataset.per; mount(el); } };
     } catch (e) {
-      if (e.status === 401) return show(head + parentLink("سجّل الدخول من جديد ‹"));
+      if (e.status === 401) return show(head + accLink("سجّل الدخول من جديد ‹"));
       show(LIVE ? "" : head + '<p class="zh-note">معاينة: اللوحة تنتظر تجهيز قاعدة البيانات.</p>');
     }
   }
