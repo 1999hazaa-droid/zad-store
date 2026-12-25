@@ -11,12 +11,12 @@ window.ZadFlower = function (root, A) {
   function play(k) { if (cur) cur.pause(); var a = new Audio(A[k]); cur = a; var p = a.play(); if (p) p.catch(function () {}); }
   function show(html) { run++; cancelAnimationFrame(raf); root.innerHTML = html; return root.firstChild; }
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  function potSvg(pot, rim, petal) {
+  function potSvg(pot, rim, petal, eye) {
     var petals = "";
     for (var i = 0; i < 6; i++) petals += '<ellipse cx="0" cy="-19" rx="11" ry="17" fill="' + petal + '" transform="rotate(' + i * 60 + ')"/>';
     return '<svg viewBox="0 0 100 180" aria-hidden="true"><path class="stem" d="" stroke="#3F9E33" stroke-width="6" fill="none" stroke-linecap="round"/>' +
       '<g class="leafL"><path d="M0 0q-24 4-30-14q22-8 30 14z" fill="#5CC24A"/></g><g class="leafR"><path d="M0 0q24 4 30-14q-22-8-30 14z" fill="#4CB43C"/></g>' +
-      '<g class="head">' + petals + '<circle r="12" fill="#FFC93C"/><circle cx="-4" cy="-2" r="2" fill="#5B3A1E"/><circle cx="4" cy="-2" r="2" fill="#5B3A1E"/><path d="M-5 4q5 5 10 0" stroke="#5B3A1E" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>' +
+      '<g class="head">' + petals + '<circle r="12" fill="' + (eye || "#FFC93C") + '"/><circle cx="-4" cy="-2" r="2" fill="#5B3A1E"/><circle cx="4" cy="-2" r="2" fill="#5B3A1E"/><path d="M-5 4q5 5 10 0" stroke="#5B3A1E" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>' +
       '<g class="bud"><path d="M0 4q-11-8 0-20q11 12 0 20z" fill="#5CC24A"/></g>' +
       '<path d="M22 128h56l-8 48H30z" fill="' + pot + '"/><rect x="16" y="120" width="68" height="14" rx="6" fill="' + rim + '"/><ellipse cx="50" cy="121" rx="29" ry="3.5" fill="#6B4423"/>' +
       '<g class="need"><path d="M84 66q14 18 0 26q-14-8 0-26z" fill="#2196F3" stroke="#fff" stroke-width="3"/></g></svg>';
@@ -67,7 +67,7 @@ window.ZadFlower = function (root, A) {
       var W = G.clientWidth, H = G.clientHeight;
       size = Math.max(96, Math.min(W * .34, H * .3, 210)); can.style.width = can.style.height = size + "px";
       var area = L.n > 1 ? W - size * .45 : W; cw = area / L.n;
-      var h = Math.min(H * .62, cw * 1.75, 380), w = h * 100 / 180;
+      var h = Math.min(H * .82, cw * 2.15, 440), w = h * 100 / 180;
       pots.forEach(function (p, i) { p.style.width = w + "px"; p.style.height = h + "px"; p.style.left = i * cw + (cw - w) / 2 + "px"; });
       moveCan(W - size * .6, size * .65);
     }
@@ -121,7 +121,7 @@ window.ZadFlower = function (root, A) {
       var colors = shuffle([0, 1, 2]), petals = shuffle(PETALS.slice());
       for (var i = 0; i < L.n; i++) {
         var p = document.createElement("div"), c = colors[i]; p.className = "pot"; p.dataset.c = c; p.dataset.i = i;
-        p.innerHTML = L.mode === "color" ? potSvg(C[c][1], C[c][2], "#fff") : potSvg("#D9713C", "#C45F2C", petals[i]);
+        p.innerHTML = L.mode === "color" ? potSvg(C[c][1], C[c][2], C[c][1], c === 2 ? "#F97316" : "#FFC93C") : potSvg("#D9713C", "#C45F2C", petals[i]);
         G.appendChild(p); pots.push(p); p.dataset.g = 0; grow(p, 0); slots.appendChild(document.createElement("span")).textContent = "✿";
       }
       order = shuffle(pots.map(function (p, i) { return i; }));
