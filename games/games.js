@@ -541,7 +541,7 @@ const done=()=>{try{return JSON.parse(localStorage.getItem(KY)||"{}")}catch{retu
 const cup=c=>`<svg viewBox="0 0 100 110" aria-hidden="true"><path d="M20 8h60q6 0 7 7l9 82H4l9-82q1-7 7-7z" fill="${c}"/><path d="M26 14h10L27 90H17z" fill="#fff" opacity=".35"/><rect x="1" y="94" width="98" height="13" rx="6" fill="${c}"/><rect x="1" y="94" width="98" height="13" rx="6" fill="#000" opacity=".18"/></svg>`;
 function menu(){const d=done();X(0,0);t.innerHTML=`<div class="tg zak zak-menu"><p class="zak-msg">اختر المستوى</p><div class="zak-lv">${LV.map((l,i)=>`<button class="zak-l${d[SK+i]?" done":""}" data-l="${i}"><b>${i+1}</b><span>${ZLN[i]}</span><small>${l[0]===2?"كوبان":l[0]+" أكواب"}${i===2&&l[0]<4?" أسرع":""}</small></button>`).join("")}</div></div>`;t.querySelectorAll(".zak-l").forEach(b=>b.onclick=()=>{Ft();level(+b.dataset.l)})}
 function level(li){const[n,sw,ms]=LV[li],pets=m(Object.keys(PN),3);let round=0;
-async function start(){if(round>=3)return cert(li);X(round,3);const k=pets[round];let open=!1,last="q.cup";
+async function start(){if(round>=3)return cert(li);X(round,3);const k=pets[round],fem=k==="cat"||k==="duck";let open=!1,last="q.cup";
 t.innerHTML=`${R}<div class="tg zak"><p class="zak-msg" role="status">راقب ${PN[k]} جيدًا</p><div class="zak-table${n>3?" n4":""}">${Array.from({length:n},(_,j)=>`<button class="zak-cup" aria-label="كوب"><span class="zak-shell">${cup(CL[j])}</span></button>`).join("")}</div><button class="zak-again" disabled>أرني من جديد</button></div>`;
 const tb=t.querySelector(".zak-table"),msg=t.querySelector(".zak-msg"),again=t.querySelector(".zak-again"),slots=[...tb.children],target=slots[p(n)],alive=()=>tb.isConnected;
 target.insertAdjacentHTML("afterbegin",tgim(k,"zak-pet"));{const im=target.querySelector(".zak-pet");im.onerror=()=>{im.onerror=null;im.src=im.getAttribute("src")+"?r=1"}}O(()=>tgs(()=>S(last)));
@@ -549,12 +549,12 @@ const place=d=>slots.forEach((c,i)=>{c.style.transitionDuration=d+"ms";c.style.l
 again.onclick=()=>{if(open){Ft();start()}};
 const pick=async c=>{if(!open)return;open=!1;Ft();again.disabled=!0;tb.classList.remove("zak-ready");c.classList.add("up");
 if(c===target){tgok(t,c);zfx("chime");$.ok();tgboom(c);msg.textContent=`أحسنت! وجدت ${PN[k]}`;await tgs(()=>G(250),tgsd(k),tgnm(k),tgpr(1));await G(600);alive()&&(round++,start())}
-else{tgno(c);$.bad();msg.textContent="ليس هنا. انظر أين كان";await G(700);if(!alive())return;target.classList.add("up");await G(1300);alive()&&start()}};
+else{tgno(c);$.bad();msg.textContent="ليس هنا. انظر أين كان"+(fem?"ت":"");await G(700);if(!alive())return;target.classList.add("up");await G(1300);alive()&&start()}};
 slots.slice().forEach(c=>c.onclick=()=>pick(c));
 await G(300);if(!alive())return;target.classList.add("up");await tgs(()=>S("q.cup"),()=>G(500));await G(500);if(!alive())return;target.classList.remove("up");zfx("pop",.4);await G(650);if(!alive())return;msg.textContent="الأكواب تتحرك…";
 let prev="";for(let s=0;s<sw;s++){let a,b;do{a=p(n);b=p(n)}while(a===b||n>2&&[a,b].sort().join()===prev);if(s===0){a=slots.indexOf(target);b=(a+1+p(n-1))%n}prev=[a,b].sort().join();
 const A=slots[a],B=slots[b];slots[a]=B;slots[b]=A;A.classList.add("front");B.classList.add("behind");place(ms);await G(ms+120);if(!alive())return;A.classList.remove("front");B.classList.remove("behind")}
-open=!0;again.disabled=!1;tb.classList.add("zak-ready");last="q.cupf";msg.textContent=`أين اختبأ ${PN[k]}؟`;tgs(()=>S("q.cupf"))}
+open=!0;again.disabled=!1;tb.classList.add("zak-ready");last="q.cupf";msg.textContent=`أين اختبأ${fem?"ت":""} ${PN[k]}؟`;tgs(()=>S("q.cupf"))}
 start()}
 function cert(li){const d=done();d[SK+li]=1;try{localStorage.setItem(KY,JSON.stringify(d))}catch{}X(3,3);let day="";try{day=new Date().toLocaleDateString("ar-OM-u-nu-latn")}catch{}
 t.innerHTML=`<div class="tg zak zak-end"><div class="zak-cert"><img src="../images/owl/owl-success.webp" alt="بومة زاد"><small>منصة زاد التعليمية</small><h3>شهادة أين اختبأ؟</h3><p>تُمنح إلى</p><b>${zk?Ht(zdn()):"بطل زاد"}</b><p>تقديرًا للانتباه القوي في المستوى ${li+1}</p><time>${day}</time></div><p class="zak-hint">صوّر الشاشة للاحتفاظ بالشهادة</p><button class="zak-go">متابعة</button></div>`;tgboom(t.querySelector(".zak-cert"),24);
