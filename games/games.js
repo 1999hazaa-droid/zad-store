@@ -514,6 +514,8 @@ say:[()=>S("q.gone")],onok:()=>{const e=t.querySelector(".tg-si.out");e&&(e.clas
 
 /* ١٢) أين اختبأ؟ الأكواب تتبدل أمام الطفل، ثلاثة مستويات ثم شهادة باسمه */
 function tgCup(t){const PN={cat:"القطة",dog:"الكلب",rabbit:"الأرنب",duck:"البطة",frog:"الضفدع",sheep:"الخروف"},LV=[[2,2,900,"سهل","كوبان"],[3,3,750,"وسط","٣ أكواب"],[3,6,500,"أقوى","٣ أكواب أسرع"]],CL=["#5427D5","#F59E0B","#16A34A"],KY=vt("hg_cup");tgpre("chime","boing","pop");
+/* تُحمَّل الصور قبل اللعب، وتُعاد المحاولة مرة إن تعثّر التحميل */
+Object.keys(PN).forEach(k=>{new Image().src=`../images/zad/${TGI[k]}.webp`});
 const done=()=>{try{return JSON.parse(localStorage.getItem(KY)||"{}")}catch{return{}}};
 const cup=c=>`<svg viewBox="0 0 100 110" aria-hidden="true"><path d="M20 8h60q6 0 7 7l9 82H4l9-82q1-7 7-7z" fill="${c}"/><path d="M26 14h10L27 90H17z" fill="#fff" opacity=".35"/><rect x="1" y="94" width="98" height="13" rx="6" fill="${c}"/><rect x="1" y="94" width="98" height="13" rx="6" fill="#000" opacity=".18"/></svg>`;
 function menu(){const d=done();X(0,0);t.innerHTML=`<div class="tg zak zak-menu"><p class="zak-msg">اختر المستوى</p><div class="zak-lv">${LV.map((l,i)=>`<button class="zak-l${d[i]?" done":""}" data-l="${i}"><b>${i+1}</b><span>${l[3]}</span><small>${l[4]}</small></button>`).join("")}</div></div>`;t.querySelectorAll(".zak-l").forEach(b=>b.onclick=()=>{Ft();level(+b.dataset.l)})}
@@ -521,7 +523,7 @@ function level(li){const[n,sw,ms]=LV[li],pets=m(Object.keys(PN),3);let round=0;
 async function start(){if(round>=3)return cert(li);X(round,3);const k=pets[round];let open=!1,last="q.cup";
 t.innerHTML=`${R}<div class="tg zak"><p class="zak-msg" role="status">راقب ${PN[k]} جيدًا</p><div class="zak-table">${Array.from({length:n},(_,j)=>`<button class="zak-cup" aria-label="كوب"><span class="zak-shell">${cup(CL[j])}</span></button>`).join("")}</div><button class="zak-again" disabled>أرني من جديد</button></div>`;
 const tb=t.querySelector(".zak-table"),msg=t.querySelector(".zak-msg"),again=t.querySelector(".zak-again"),slots=[...tb.children],target=slots[p(n)],alive=()=>tb.isConnected;
-target.insertAdjacentHTML("afterbegin",tgim(k,"zak-pet"));O(()=>tgs(()=>S(last)));
+target.insertAdjacentHTML("afterbegin",tgim(k,"zak-pet"));{const im=target.querySelector(".zak-pet");im.onerror=()=>{im.onerror=null;im.src=im.getAttribute("src")+"?r=1"}}O(()=>tgs(()=>S(last)));
 const place=d=>slots.forEach((c,i)=>{c.style.transitionDuration=d+"ms";c.style.left=(100/n*i+50/n)+"%"});place(0);
 again.onclick=()=>{if(open){Ft();start()}};
 const pick=async c=>{if(!open)return;open=!1;Ft();again.disabled=!0;tb.classList.remove("zak-ready");c.classList.add("up");
