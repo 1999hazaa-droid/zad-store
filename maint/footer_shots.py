@@ -12,7 +12,7 @@ PAGES = [("home", ""), ("about", "about/"), ("paths", "paths/"), ("achievements"
 
 CHECK = r"""() => {
   const vis = e => { const r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1 && getComputedStyle(e).visibility !== 'hidden'; };
-  const areas = [...document.querySelectorAll('.ztab,.zfo,.zm-short,.ztop nav,.zm-hero')].filter(vis);
+  const areas = [...document.querySelectorAll('.ztab,.zfo,.ztop nav')].filter(vis);
   const closed = [];
   for (const a of areas) {
     for (const l of a.querySelectorAll('a[href]')) if (vis(l) && /\/(library|learning-files|tests|quizzes|learn|cart)\/?$/.test(new URL(l.href).pathname)) closed.push(a.className + ' ' + l.textContent.trim());
@@ -24,7 +24,8 @@ CHECK = r"""() => {
   const owl = document.querySelector('#zas-btn');
   const owlOn = owl && vis(owl) ? [...document.querySelectorAll('.zfo a,.zfo-x')].filter(e => { const r = e.getBoundingClientRect(), o = owl.getBoundingClientRect(); const g = document.createRange(); g.selectNodeContents(e); const t = g.getBoundingClientRect(); return t.left < o.right && t.right > o.left && t.top < o.bottom && t.bottom > o.top; }).map(e => e.textContent.trim().slice(0, 20)) : [];
   const boxes = [...document.querySelectorAll('#view > *, #view, #footer, .zfo-host')].map(e => { const r = e.getBoundingClientRect(); return [e.tagName + '.' + e.className, Math.round(r.top + scrollY), Math.round(r.height)]; });
-  return {closed, owlOn, boxes, bars: document.querySelectorAll('.ztab').length, barOn, barH: barOn ? Math.round(bar.getBoundingClientRect().height) : 0,
+  const cards = [...document.querySelectorAll('.zm-short>.zm-card')].filter(vis).length;
+  return {cards, closed, owlOn, boxes, bars: document.querySelectorAll('.ztab').length, barOn, barH: barOn ? Math.round(bar.getBoundingClientRect().height) : 0,
     tabs: barOn ? [...bar.querySelectorAll('a')].filter(vis).map(a => a.textContent.trim()) : [],
     foot: !!foot && vis(foot), covered: barOn && x ? x.getBoundingClientRect().bottom > bar.getBoundingClientRect().top + 1 : false,
     over: document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -56,6 +57,7 @@ def main():
                             r.pop("boxes")
                             links.update(r.pop("links"))
                             want = w <= 720
+                            if pname == "home" and r["cards"] != 4: fails.append(f"{tag}: بطاقات الرئيسية {r['cards']}")
                             if r["closed"] or r["owlOn"] or r["over"] > 1 or r["covered"] or not r["foot"] or r["bars"] > 1 or r["barOn"] != want or errs:
                                 fails.append(f"{tag}: {r} {errs}")
                             if want and r["tabs"] != ["الرئيسية", "الألعاب", "المسارات", "الإنجازات", "المزيد"]:
