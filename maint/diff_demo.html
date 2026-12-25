@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ابحث عن الفروقات: تجربة زاد</title>
+<style>
+html,body{margin:0;background:#faf8ff;color:#2b1b5e;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+#app{box-sizing:border-box;max-width:1120px;margin:0 auto;padding:8px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px}
+.bar b{font-size:17px}
+.bar button,.pick button{font:inherit;font-weight:800;border:0;cursor:pointer;color:#2b1b5e}
+.bar button{min-height:38px;padding:0 16px;border-radius:14px;background:#ede9fe}
+.dots{font-size:13px;color:#6d5bb0;min-width:60px;text-align:left}
+h1{font-size:22px;margin:8px 0 2px;text-align:center}
+.sub{margin:0 0 10px;text-align:center;color:#6d5bb0;font-size:14px}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.pick button{min-height:64px;border-radius:18px;background:#fff;box-shadow:0 4px 0 #c4b5fd;border:2px solid #ede9fe;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:17px}
+.pick small{font-size:13px;color:#b45309;letter-spacing:1px}
+.end{text-align:center;padding-top:6vh}
+.end img{width:150px;height:150px}
+.stars{font-size:44px;color:#f59e0b;margin:6px 0}
+.end .pick{max-width:420px;margin:12px auto}
+/*CSS*/
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+window.ZDIFF_DEMO = true;
+var IMG = /*IMG*/;
+</script>
+<script>
+/*JS*/
+</script>
+<script>
+(function () {
+  var app = document.getElementById("app"), Z = window.ZDiff, mem = {};
+  try { mem = JSON.parse(localStorage.getItem("zdd") || "{}"); } catch (e) {}
+  var save = function () { try { localStorage.setItem("zdd", JSON.stringify(mem)); } catch (e) {} };
+  var stars = function (n) { return n ? "★★★".slice(0, n) + "☆☆☆".slice(n) : "☆☆☆"; };
+  var ac = null;
+  function tone(fs, type, len) {
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume && ac.resume();
+      fs.forEach(function (f, i) {
+        var o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * 0.09;
+        o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.18, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+        o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + len);
+      });
+    } catch (e) {}
+  }
+  var snd = { ok: function () { tone([659, 784, 1047], "sine", 0.28); }, pop: function () { tone([420], "triangle", 0.12); } };
+  function home() {
+    scrollTo(0, 0);
+    app.innerHTML = '<h1>ابحث عن الفروقات</h1><p class="sub">اختر العمر أو الصف (صفحة تجربة، لم تُنشر في المنصة)</p><div class="pick"></div>';
+    var p = app.querySelector(".pick");
+    Z.stages.forEach(function (s) {
+      var b = document.createElement("button"); b.dataset.s = s[0];
+      var sum = [1, 2, 3].reduce(function (a, l) { return a + (mem[s[0] + l] || 0); }, 0);
+      b.innerHTML = s[1] + "<small>★ " + sum + " / 9</small>"; b.onclick = function () { levels(s); }; p.appendChild(b);
+    });
+  }
+  function levels(s) {
+    scrollTo(0, 0);
+    app.innerHTML = '<div class="bar"><button>رجوع</button><b>' + s[1] + '</b><span class="dots"></span></div><h1>اختر المستوى</h1><div class="pick"></div>';
+    app.querySelector(".bar button").onclick = home;
+    ["سهل", "وسط", "أقوى"].forEach(function (n, i) {
+      var b = document.createElement("button"); b.dataset.l = i + 1; b.innerHTML = n + "<small>" + stars(mem[s[0] + (i + 1)]) + "</small>";
+      b.onclick = function () { play(s, i + 1); }; app.querySelector(".pick").appendChild(b);
+    });
+  }
+  function play(s, level) {
+    app.innerHTML = '<div class="bar"><button>رجوع</button><b>' + s[1] + '</b><span class="dots"></span></div><div id="stage"></div>';
+    app.querySelector(".bar button").onclick = function () { levels(s); };
+    var dots = app.querySelector(".dots"), stage = app.querySelector("#stage");
+    Z.mount(stage, {
+      stage: s[0], level: level, base: function (c) { return IMG[c]; }, owl: function (c) { return IMG[c]; }, snd: snd,
+      progress: function (q, n) { dots.textContent = q + " / " + n; dots.dir = "ltr"; },
+      end: function (first, total) {
+        var r = first / total, st = r >= 0.9 || s[0] === "a1" || s[0] === "a2" ? 3 : r >= 0.65 ? 2 : 1, k = s[0] + level;
+        mem[k] = Math.max(mem[k] || 0, st); save(); snd.ok();
+        stage.innerHTML = '<div class="end"><img alt="بومة زاد" src="' + IMG["owl-success"] + '"><h1>أحسنت!</h1><div class="stars">' + stars(st) + '</div><div class="pick"></div></div>';
+        var p = stage.querySelector(".pick");
+        var add = function (t, f) { var b = document.createElement("button"); b.textContent = t; b.onclick = f; p.appendChild(b); };
+        if (level < 3) add("المستوى التالي", function () { play(s, level + 1); });
+        add("مرة أخرى", function () { play(s, level); });
+        add("كل الأعمار", home);
+      }
+    });
+  }
+  home();
+})();
+</script>
+</body>
+</html>

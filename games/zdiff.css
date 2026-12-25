@@ -1,0 +1,35 @@
+/* «ابحث عن الفروقات» — كل الأنماط تحت .zd */
+.zd{display:flex;flex-direction:column;gap:8px;width:100%;box-sizing:border-box;user-select:none;-webkit-user-select:none}
+.zd *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.zd-head{display:flex;align-items:center;gap:8px;min-height:44px}
+.zd .zd-owl{width:44px;height:44px;flex:none;object-fit:contain}
+.zd-msg{flex:1;margin:0;font-weight:800;font-size:clamp(15px,4vw,21px);color:#351078;line-height:1.3}
+.zd-dots{display:flex;gap:4px;flex:none;flex-wrap:wrap;justify-content:flex-end;max-width:45%}
+.zd-dots i{width:14px;height:14px;border-radius:50%;background:#ede9fe;border:2px solid #c4b5fd}
+.zd-dots i.on{background:#FFC62B;border-color:#f59e0b}
+.zd-pics{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;--s:300px}
+.zd-pics.wide{flex-direction:row}
+.zd-pic{position:relative;width:var(--s);height:var(--s);flex:none;border-radius:20px;overflow:hidden;border:4px solid #6D3FE0;background:#ede9fe}
+.zd-pic[data-side="b"]{border-color:#FFC62B}
+.zd .zd-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;pointer-events:none}
+.zd.pre .zd-bg{opacity:.3}
+.zd-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));grid-template-rows:repeat(var(--r),minmax(0,1fr));gap:3px;padding:4px}
+.zd .zd-cell{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;margin:0;padding:4%;border:0;background:transparent;border-radius:16px;cursor:pointer;touch-action:manipulation}
+.zd .zd-cell img{width:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 3px 3px rgba(40,20,90,.35))}
+.zd .zd-cell img.small{transform:scale(.55)}
+.zd .zd-cell img.flip{transform:scaleX(-1)}
+.zd .zd-cell.found::after{content:"";position:absolute;inset:2px;border:4px solid #16a34a;border-radius:50%;box-shadow:0 0 0 2px #fff;animation:zdPop .5s}
+.zd .zd-cell.hint::after{content:"";position:absolute;inset:2px;border:4px dashed #f59e0b;border-radius:50%;animation:zdPulse 1s ease-in-out infinite}
+.zd .zd-cell.no{animation:zdNo .45s}
+.zd.done .zd-owl{animation:zdJump .6s 2}
+@media (max-height:500px){
+  .zd{gap:4px}
+  .zd-head{min-height:30px}
+  .zd .zd-owl{width:30px;height:30px}
+  .zd-msg{font-size:14px}
+}
+@keyframes zdPop{from{transform:scale(1.6);opacity:0}}
+@keyframes zdPulse{50%{transform:scale(.85);opacity:.6}}
+@keyframes zdNo{25%{transform:translateX(-5px)}60%{transform:translateX(5px)}}
+@keyframes zdJump{30%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.zd *,.zd *::after{animation:none!important}}

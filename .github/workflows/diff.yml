@@ -1,0 +1,24 @@
+name: اختبار الفروقات
+on:
+  push:
+    branches: ['layout/diff-**']
+permissions:
+  contents: write
+jobs:
+  diff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji fonts-noto-core
+      - run: pip install playwright && playwright install --with-deps chromium
+      - run: python3 maint/diff_test.py --out diff-shots 2>&1 | tee run.log; code=${PIPESTATUS[0]}; mkdir -p diff-shots; cp run.log diff-shots/; exit $code
+        shell: bash
+      - if: always()
+        name: حفظ الصور في فرع diff-shots
+        run: |
+          cd diff-shots
+          git init -q -b diff-shots
+          git config user.name "diff-test" && git config user.email "diff-test@users.noreply.github.com"
+          git add . && git commit -qm "صور ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" diff-shots
