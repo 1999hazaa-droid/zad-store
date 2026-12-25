@@ -1918,3 +1918,5 @@ html.zv-mute body .rep .zx,html.zv-mute body .zrp .zx{display:inline}
 :root body .zak-cert b{font-size:clamp(24px,6vmin,38px);color:#8F1C39;border-bottom:2px solid #E3B04B;padding:0 24px}
 :root body .zak-hint{margin:0;font-size:13px;color:#6B5D99}
 @media (orientation:landscape) and (max-height:520px){:root body .zak{gap:4px}:root body .zak-table{height:150px}:root body .zak-cup{width:92px}:root body .zak-again,:root body .zak-go{min-height:44px}:root body .zak-l{min-height:90px}:root body .zak-cert img{display:none}:root body .zak-cert{padding:4px}}
+@media (max-height:700px){:root body .zak{gap:4px}:root body .zak-table{height:170px}:root body .zak-again,:root body .zak-go{min-height:46px}:root body .zak-cert{padding:4px}:root body .zak-cert img,:root body .zak-hint{display:none}:root body .zak-cert b{font-size:24px}:root body .zak-cert h3{font-size:19px}}
+@media (orientation:landscape) and (max-height:520px){:root body .zak-table{height:140px}:root body .zak-table .zak-cup{width:100px;top:32%}:root body .zak-table .zak-cup.front{top:40%}:root body .zak-table .zak-cup.behind{top:24%}}

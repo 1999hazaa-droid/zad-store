@@ -27,13 +27,13 @@ with sync_playwright() as p:
     br = p.chromium.launch()
     for tag, (w, h) in SIZES.items():
         ctx = br.new_context(viewport={"width": w, "height": h}, has_touch=True, is_mobile=True, service_workers="block", locale="ar-OM")
-        ctx.add_init_script("localStorage.setItem('hg_cur','t');localStorage.setItem('hg_kid:t',%s);localStorage.setItem('hg_kids',JSON.stringify(['t']))" % json.dumps(json.dumps(kid)))
+        ctx.add_init_script("""if(!localStorage.getItem('zlt')){localStorage.setItem('zlt','1');localStorage.setItem('hg_profiles',JSON.stringify(['سالم']));localStorage.setItem('hg_cur','سالم');localStorage.setItem('hg_kid:سالم',JSON.stringify({ch:'boy',age:4,name:'سالم',u:Date.now()}))}""")
         pg = ctx.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.set_default_timeout(20000)
         try:
             start(pg); pg.wait_for_timeout(500); check(pg, tag + " اختيار"); pg.screenshot(path=str(out / f"{tag}-0.png"))
             for li in range(3 if tag in ("phone", "ipad") else 1):
-                if li: start(pg)
+                if li: pg.reload(); start(pg)
                 pg.tap(f".zak-l[data-l='{li}']")
                 for rnd in range(3):
                     pg.wait_for_selector(".zak-cup.up")
@@ -41,7 +41,7 @@ with sync_playwright() as p:
                     ready(pg); boxes = [c.bounding_box() for c in pg.query_selector_all(".zak-cup")]
                     xs = sorted((b["x"], b["x"] + b["width"]) for b in boxes)
                     if any(xs[i][1] > xs[i+1][0] + 1 for i in range(len(xs)-1)): bad.append(f"{tag} م{li+1}: أكواب متداخلة")
-                    if min(b["width"] for b in boxes) < 88: bad.append(f"{tag} م{li+1}: هدف لمس صغير")
+                    if min(b["width"] for b in boxes) < 88: bad.append(f"{tag} م{li+1}: هدف لمس صغير {[round(b['width']) for b in boxes]}")
                     check(pg, f"{tag} م{li+1} سؤال")
                     if rnd == 0:
                         pg.screenshot(path=str(out / f"{tag}-{li+1}-ask.png"))
