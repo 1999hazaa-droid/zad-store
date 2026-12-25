@@ -64,6 +64,7 @@
         /* الشريط السفلي والتذييل وروابط أعلى الصفحة وبطاقات الرئيسية: المغلق يختفي تمامًا بلا فراغ */
     ".ztab a[data-zlock],.ztab a[href$=\"learn/\"],.zfo a[data-zlock],.ztop nav a[data-zlock],.ztop nav a[href$=\"learn/\"],.zm-short>.zm-card[data-zlock],.zm-short>.zm-card.zm-lk,.zm-chip.c2{display:none!important}" +
     ".zm-short:not(:has(>.zm-card:not([data-zlock]):not(.zm-lk))),.zm-shorts .wrap:not(:has(.zm-card:not([data-zlock]):not(.zm-lk)))>.zm-head{display:none!important}" +
+    "html body:has(.zm-top) main#view{min-height:0!important}" +
     /* أزرار الأيقونات (السلة): قفل صغير دون كلمة */
     ".ztb-cart[data-zlock],.cart-btn[data-zlock],.wa-float[data-zlock]{position:relative}" +
     ".ztb-cart[data-zlock]::after,.cart-btn[data-zlock]::after{content:\"\";position:absolute;bottom:-3px;left:-3px;width:18px;height:18px;padding:0;margin:0;background-position:center;background-size:11px 11px}";
