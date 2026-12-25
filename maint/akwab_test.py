@@ -20,7 +20,7 @@ def check(pg, tag):
 def ready(pg): pg.wait_for_selector(".zak-table.zak-ready", timeout=30000); pg.wait_for_timeout(200)
 def target(pg): return pg.query_selector(".zak-cup:has(.zak-pet)")
 def start(pg):
-    pg.goto(url.split("#")[0]); pg.wait_for_timeout(2500); pg.evaluate("location.hash='g=k_cup'"); pg.wait_for_timeout(1500)
+    pg.goto(url); pg.wait_for_timeout(1500)
     if pg.locator("#zstgo").count(): pg.tap("#zstgo")
     pg.wait_for_selector(".zak-lv", timeout=20000)
 with sync_playwright() as p:
@@ -33,7 +33,7 @@ with sync_playwright() as p:
         try:
             start(pg); pg.wait_for_timeout(500); check(pg, tag + " اختيار"); pg.screenshot(path=str(out / f"{tag}-0.png"))
             for li in range(3 if tag in ("phone", "ipad") else 1):
-                if li: start(pg)
+                if li: pg.goto("about:blank"); start(pg)
                 pg.tap(f".zak-l[data-l='{li}']")
                 for rnd in range(3):
                     pg.wait_for_selector(".zak-cup.up")
