@@ -1,9 +1,9 @@
 /* ===== «اكتشف وطابق مع زاد» — اللعبة الخامسة: «الأعداد والكميات». تستعمل محرّك zmatch.js نفسه.
-   معاينة مخفية: games/?zdq=1 تظهرها في متصفح واحد و?zdq=0 تخفيها. لا يتغيّر شيء عند الزوار (LIVE=false).
+   منشورة للجميع. ?zdq=0 تخفيها في متصفح واحد و?zdq=1 تعيدها؛ للتراجع الكامل: LIVE=false.
    رسومات زاد ثلاثية الأبعاد ورسم هندسي للمكعبات، بلا صوت جهاز ولا تسجيل ولا توليد صوت. ===== */
 (function () {
 "use strict";
-var LIVE = false, on = LIVE;
+var LIVE = true, on = LIVE;
 try {
   var m = location.search.match(/[?&]zdq=([01])/);
   if (m) sessionStorage.setItem("zdq", m[1]);
