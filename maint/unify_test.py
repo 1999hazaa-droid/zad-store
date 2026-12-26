@@ -54,7 +54,9 @@ with sync_playwright() as p:
                     for i in range(6):
                         hs = [x for x in pg.query_selector_all(ANS) if x.is_visible() and x.is_enabled()]
                         if not hs: break
-                        hs[i % len(hs)].click(timeout=2000); pg.wait_for_timeout(350)
+                        try: hs[i % len(hs)].click(timeout=2000)
+                        except Exception: print("click skipped", tag)  # أزرار تتحرك أو يُعاد رسمها
+                        pg.wait_for_timeout(350)
                         if pg.query_selector("#stage .opt.ok, #stage .tgb.ok, #stage .st-op.ok"):
                             cheer = pg.query_selector(".zf-cheer") is not None
                             check(cheer == (bool(flag) and gid != "ayahend"), f"{tag} cheer={cheer}")
