@@ -8,9 +8,10 @@ from layout_test import SIZES, serve, route, ROOT
 
 HOMES = os.environ.get("GAME") == "homes"
 FOOD = os.environ.get("GAME") == "food"
-GID = "zm_food" if FOOD else "zm_homes" if HOMES else "zm_jobs"
-TITLE = "الحيوانات وطعامها" if FOOD else "الحيوانات وبيوتها" if HOMES else "من يعمل بماذا"
-STORE = "zfd" if FOOD else "zhd" if HOMES else "zmd"
+FUNC = os.environ.get("GAME") == "func"
+GID = "zm_func" if FUNC else "zm_food" if FOOD else "zm_homes" if HOMES else "zm_jobs"
+TITLE = "الأشياء ووظائفها" if FUNC else "الحيوانات وطعامها" if FOOD else "الحيوانات وبيوتها" if HOMES else "من يعمل بماذا"
+STORE = "zud" if FUNC else "zfd" if FOOD else "zhd" if HOMES else "zmd"
 
 FIT = """() => { const vw = document.documentElement.clientWidth, vh = innerHeight, out = [];
   if (document.documentElement.scrollHeight - vh > 2) out.push('تمرير رأسي ' + (document.documentElement.scrollHeight - vh));
@@ -120,7 +121,7 @@ def main():
                 pg = ctx.new_page(); errors = []
                 pg.on("pageerror", lambda e: errors.append(str(e)))
                 try:
-                    pg.goto(base + "games/" + (("" if flag else "?zde=0") if FOOD else ("" if flag else ("?zdh=0" if HOMES else "?zdm=0"))) + "#g=" + GID)
+                    pg.goto(base + "games/" + (("?zdo=1" if flag else "") if FUNC else ("" if flag else "?zde=0") if FOOD else ("" if flag else ("?zdh=0" if HOMES else "?zdm=0"))) + "#g=" + GID)
                     pg.wait_for_timeout(2500)
                     if not flag:
                         if pg.evaluate("() => document.body.innerText.includes('%s') || !!document.querySelector('.zm')" % TITLE): bad.append("اللعبة ظاهرة وهي مخفية")
