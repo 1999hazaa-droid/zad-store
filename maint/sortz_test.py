@@ -8,7 +8,7 @@ class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Q, directory=d))
 threading.Thread(target=srv.serve_forever, daemon=True).start()
-url = "http://127.0.0.1:%d/zad-store/games/#g=zs_hotcold" % srv.server_address[1]
+url = "http://127.0.0.1:%d/zad-store/games/#g=%s" % (srv.server_address[1], os.environ.get("GAME", "zs_hotcold"))
 SIZES = {"phone": (390, 844), "phone-small": (360, 640), "phone-land": (844, 390), "ipad": (820, 1180), "ipad-land": (1180, 820), "desktop": (1440, 813)}
 STAGES = [("a1", 1, 0), ("a2", 2, 0), ("a3", 3, 0), ("a4", 4, 0), ("a5", 5, 0), ("a6", 6, 0), ("g1", 0, 1), ("g2", 0, 2), ("g3", 0, 3), ("g4", 0, 4)]
 exe = os.environ.get("CHROME")
@@ -51,7 +51,7 @@ with sync_playwright() as p:
                         pg.screenshot(path=str(out / f"{st}-{tag}-menu.png"))
                     # العب المستوى المطلوب مباشرة بالمحرّك داخل صفحة المنصة
                     pg.wait_for_function("window.ZSORT && document.querySelector('#stage')")
-                    pg.evaluate("""([st,l])=>{const s=document.querySelector('#stage');window.ZSORT.play(s,{stage:st,level:l,img:n=>n.indexOf('owl:')===0?'../images/owl/sm/owl-'+n.slice(4)+'.webp':'../images/zad/'+n+'.webp',sound:p=>'audio/'+p,done:(f,n)=>{window.__done=[f,n]}})}""", [st, level])
+                    pg.evaluate("""([st,l])=>{const s=document.querySelector('#stage');window.ZSORT.play(s,{stages:location.hash.indexOf('zs_life')>0?window.ZSORT.LIFE:null,stage:st,level:l,img:n=>n.indexOf('owl:')===0?'../images/owl/sm/owl-'+n.slice(4)+'.webp':'../images/zad/'+n+'.webp',sound:p=>'audio/'+p,done:(f,n)=>{window.__done=[f,n]}})}""", [st, level])
                     pg.wait_for_timeout(700)
                     res = pg.evaluate(CHECK)
                     if res["r"]: bad.append(f"{t}: {res['r']}")

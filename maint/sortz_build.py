@@ -1,13 +1,16 @@
 """يبني صفحة تجربة واحدة قائمة بذاتها لـ«الساخن والبارد» (الصور والأصوات داخلها): python3 maint/sortz_build.py . out.html"""
 import base64, json, pathlib, re, sys
 root, out = pathlib.Path(sys.argv[1]), sys.argv[2]
+GAME = sys.argv[3] if len(sys.argv) > 3 else "hotcold"
+TITLE = "الكائنات الحية وغير الحية" if GAME == "life" else "الساخن والبارد"
 js = (root / "games/sortz.js").read_text(encoding="utf-8")
-names = set(re.findall(r'"((?:x_|1f|26|2b)[0-9a-z_]+)"', js)) | {"2b50"}
+if GAME == "life": js += (root / "games/sortz_life.js").read_text(encoding="utf-8")
+names = set(re.findall(r'"((?:x_|i_|1f|26|27|2b)[0-9a-z_]+)"', js)) | {"2b50"}
 uri = lambda p, m: "data:%s;base64,%s" % (m, base64.b64encode(p.read_bytes()).decode())
 img = {n: uri(root / f"images/zad/{n}.webp", "image/webp") for n in sorted(names) if (root / f"images/zad/{n}.webp").exists()}
 for o in ("welcome", "success", "encouraging"):
     img["owl:" + o] = uri(root / f"images/owl/sm/owl-{o}.webp", "image/webp")
-says = set(re.findall(r'"((?:cl|fr)\.[a-z]+)"', js))
+says = set(re.findall(r'"((?:cl|fr|nm|ob|tn)\.[a-z]+)"', js))
 files = ["s/chime.mp3", "s/boing.mp3", "gen_mumtaz.mp3", "gen_ahsanta.mp3", "gen_raee.mp3"] + [f"v/{s}.mp3" for s in sorted(says)]
 snd = {f: uri(root / "games/audio" / f, "audio/mpeg") for f in files}
 shell = """<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -39,6 +42,9 @@ function go(k,l){home.hidden=false;ZSORT.play(stage,{stage:k,level:l,img:functio
   var box=stage.querySelector(".zso");box.style.flexDirection="column";box.innerHTML="";box.appendChild(w);var bs=w.querySelectorAll("button");bs[0].onclick=function(){l<3?go(k,l+1):menu()};bs[1].onclick=function(){go(k,l)}}})}
 home.onclick=menu;menu();
 })();</script></body></html>"""
+if GAME == "life": shell = shell.replace("zs_hotcold_demo", "zs_life_demo").replace("S=ZSORT.STAGES", "S=ZSORT.LIFE").replace("ZSORT.STAGES[k]", "ZSORT.LIFE[k]").replace("ZSORT.play(stage,{", "ZSORT.play(stage,{stages:ZSORT.LIFE,")
+shell = shell.replace("الساخن والبارد", TITLE)
+if GAME == "life": shell = shell.replace("مجموعة الساخن أو البارد", "مجموعة الحي أو غير الحي").replace("hot and cold", "living and non-living")
 html = shell.replace("__IMG__", json.dumps(img)).replace("__SND__", json.dumps(snd)).replace("__JS__", js.replace("</script", "<\\/script"))
 pathlib.Path(out).write_text(html, encoding="utf-8")
 print(out, len(html), len(img), "صورة", len(snd), "صوت")

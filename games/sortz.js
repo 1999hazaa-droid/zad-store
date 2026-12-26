@@ -95,7 +95,7 @@ var CSS = "" +
 ".zso-got.tiny{padding:2px}.zso-got.tiny img+b{display:none}" +
 ".zso-got img{flex:1;min-height:0;width:100%;object-fit:contain}.zso-got b{line-height:1.2;max-width:100%}" +
 ".zso-tray{flex:1 1 0;min-height:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:8px}" +
-".zso .zso-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px;border:3px solid #ddd6fe;border-radius:20px;background:#fff;color:#2b1b5e;box-shadow:0 5px 0 rgba(43,27,94,.14);overflow:hidden;touch-action:none}" +
+".zso .zso-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 4px 7px;border:3px solid #ddd6fe;border-radius:20px;background:#fff;color:#2b1b5e;box-shadow:0 5px 0 rgba(43,27,94,.14);overflow:hidden;touch-action:none}" +
 ".zso-card b.sum,.zso-got b.sum{direction:ltr;unicode-bidi:isolate;white-space:nowrap}" +
 ".zso-card img{flex:1;min-height:0;width:100%;object-fit:contain;pointer-events:none}.zso-card b{line-height:1.3;max-width:100%}.zso-card b.num{font-size:1.5em;direction:ltr;unicode-bidi:isolate}" +
 ".zso .zso-card.sel{border-color:#7c3aed;background:#f5f3ff;transform:translateY(-4px) scale(1.04)}" +
@@ -138,7 +138,7 @@ var styled = false;
 /* o = {stage, level 1..3, img(اسم)، sound(مسار داخل audio)، done(صحيح_من_أول_مرة، العدد)} */
 function play(box, o) {
   if (!styled) { styled = true; document.head.appendChild(el("style", "", CSS)); }
-  var S = STAGES[o.stage], L = S.lv[Math.max(0, Math.min(2, (o.level || 1) - 1))];
+  var S = (o.stages || STAGES)[o.stage], L = S.lv[Math.max(0, Math.min(2, (o.level || 1) - 1))];
   var one = !!S.one, baby = o.stage === "a1" || o.stage === "a2";
   /* نختار البطاقات بحيث لا تخلو مجموعة */
   var pool = mix(L.items), chosen = [];
@@ -158,7 +158,7 @@ function play(box, o) {
   var head = el("div", "zso-head"), owl = el("img", "zso-owl"), txt = el("div", "zso-txt");
   owl.alt = "بومة زاد"; owl.src = o.img("owl:welcome");
   var q = el("div", "zso-q"), fb = el("div", "zso-fb"), dots = el("div", "zso-dots");
-  q.textContent = S.read ? (L.q || "حارّ أم بارد؟") : "";
+  q.textContent = S.read ? (L.q || o.q || "حارّ أم بارد؟") : "";
   fb.setAttribute("aria-live", "polite");
   for (var i = 0; i < n; i++) dots.appendChild(el("i"));
   txt.appendChild(q); txt.appendChild(fb); txt.appendChild(dots); head.appendChild(owl); head.appendChild(txt);
@@ -304,12 +304,11 @@ function play(box, o) {
   window.addEventListener("resize", fit);
 }
 
-window.ZSORT = { play: play, STAGES: STAGES };
-
-/* ---------- الربط بمنصة الألعاب ---------- */
-var ID = "zs_hotcold";
+/* ---------- الربط بمنصة الألعاب (لكل ألعاب السلسلة) ---------- */
+/* g = {id، ic، title، img، colors، stages، q، done} */
+function register(g) {
 (window.ZEXT = window.ZEXT || []).push(function (A) {
-  var zl = A.zl;
+  var zl = A.zl, ID = g.id, all = g.stages;
   function stage() {
     try {
       var k = JSON.parse(localStorage.getItem("hg_kid:" + localStorage.getItem("hg_cur")));
@@ -327,16 +326,16 @@ var ID = "zs_hotcold";
     /* الصغار دون قوائم: يبدأ من أول مستوى لم يكتمل */
     if (baby && !zl.done) { var v = A.zget(ID); zl.l = !v[1] ? 1 : !v[2] ? 2 : 3; zl.m = 0; zl.done = true; }
     if (!zl.done) return A.zpick(t, function () { run(t, st); });
-    play(t, { stage: st, level: zl.m ? 3 : zl.l, img: img, sound: snd, done: function (first, n) { A.T(t, first, n, "صنّفت الساخن والبارد!"); } });
+    play(t, { stage: st, stages: all, q: g.q, level: zl.m ? 3 : zl.l, img: img, sound: snd, done: function (first, n) { A.T(t, first, n, g.done); } });
   }
   /* دون ملف طفل: يختار العمر أو الصف */
   function ask(t) {
     t.innerHTML = '<div class="row" style="flex-wrap:wrap;gap:10px;justify-content:center"></div>';
     var row = t.firstChild;
-    Object.keys(STAGES).forEach(function (k) { var b = el("button", "btn-big alt", STAGES[k].name); b.onclick = function () { run(t, k); }; row.appendChild(b); });
+    Object.keys(all).forEach(function (k) { var b = el("button", "btn-big alt", all[k].name); b.onclick = function () { run(t, k); }; row.appendChild(b); });
   }
-  if (!A.reg({ id: ID, ic: "🔥", t: "الساخن والبارد", s: "صنّف واكتشف مع زاد", c: "linear-gradient(135deg,#F97316,#2563EB)", run: function (t) { run(t); } }, "a2")) return;
-  A.ZGI[ID] = "zad/1f525.webp";
+  if (!A.reg({ id: ID, ic: g.ic, t: g.title, s: "صنّف واكتشف مع زاد", c: g.colors, run: function (t) { run(t); } }, "a2")) return;
+  A.ZGI[ID] = "zad/" + g.img + ".webp";
   A.ZA1.add(ID);
   ["a2", "a3", "a4", "a5", "a6", "g1", "g2", "g3", "g4"].forEach(function (sid) {
     var Z = A.ZCAT[sid], x = A.st.find(function (s) { return s.id === sid; });
@@ -346,4 +345,8 @@ var ID = "zs_hotcold";
     if (x && x.games.indexOf(ID) < 0) x.games.push(ID);
   });
 });
+}
+
+window.ZSORT = { play: play, STAGES: STAGES, register: register };
+register({ id: "zs_hotcold", ic: "🔥", title: "الساخن والبارد", img: "1f525", colors: "linear-gradient(135deg,#F97316,#2563EB)", stages: STAGES, q: "حارّ أم بارد؟", done: "صنّفت الساخن والبارد!" });
 })();
