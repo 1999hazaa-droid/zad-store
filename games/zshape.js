@@ -1,9 +1,9 @@
 /* ===== «اكتشف وطابق مع زاد» — اللعبة السابعة: «الأشكال وظلالها». تستعمل محرّك zmatch.js نفسه.
-   معاينة مخفية: ‎?zds=1 تظهرها في متصفح واحد؛ للنشر: LIVE=true.
+   منشورة للجميع. ?zds=0 تخفيها في متصفح واحد و?zds=1 تعيدها؛ للتراجع الكامل: LIVE=false.
    رسومات زاد ثلاثية الأبعاد ورسم هندسي للأشكال، بلا صوت جهاز ولا تسجيل ولا توليد صوت. ===== */
 (function () {
 "use strict";
-var LIVE = false, on = LIVE;
+var LIVE = true, on = LIVE;
 try {
   var m = location.search.match(/[?&]zds=([01])/);
   if (m) sessionStorage.setItem("zds", m[1]);
