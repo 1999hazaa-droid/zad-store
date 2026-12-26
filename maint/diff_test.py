@@ -39,7 +39,9 @@ def play(pg, bad, shot=None, fit=True, expect=None):
         if same:
             pg.locator('.zd-pic[data-side="a"] .zd-cell').nth(same[0]).click(force=True)
             if pg.locator(".zd-cell.found").count(): bad.append("خانة متطابقة حُسبت فرقًا")
-            if fit: bad += ["بعد لمسة خاطئة: " + x for x in pg.evaluate(FIT)]
+            if fit:
+                pg.wait_for_timeout(500)  # صورة البومة تتبدل بعد اللمسة
+                bad += ["بعد لمسة خاطئة: " + x for x in pg.evaluate(FIT)]
         for n, i in enumerate(diff):
             side = "a" if n % 2 else "b"
             pg.locator(f'.zd-pic[data-side="{side}"] .zd-cell').nth(i).click(force=True)
