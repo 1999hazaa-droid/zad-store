@@ -30,7 +30,9 @@ with sync_playwright() as p:
                 try:
                     pg.goto(f"{base}?zlk={flag}#g={gid}"); pg.wait_for_timeout(1500)
                     if pg.query_selector("#stage .lvpick button"): pg.click("#stage .lvpick button:not([disabled])")
-                    pg.wait_for_selector(ANS + ", #stage .zm-piece, #stage .zso-bin, #stage .tg-bin", timeout=15000); pg.wait_for_timeout(1500)
+                    for sel in ("#zstgo", '.lvcard[data-l="1"]'):
+                        if pg.locator(sel).count(): pg.locator(sel).first.click(force=True); pg.wait_for_timeout(900)
+                    pg.wait_for_selector(ANS + ", #stage .zm-piece, #stage .zso, #stage .tg-bin", timeout=15000); pg.wait_for_timeout(1500)
                     pg.screenshot(path=f"{OUT}/{tag}.jpg", type="jpeg", quality=80)
                     n = pg.evaluate("document.querySelectorAll('#dots .zf-stars img').length")
                     total = pg.evaluate("+((document.querySelector('#dots .hq')||{}).textContent||'').split(' ').pop()||0")
