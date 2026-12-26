@@ -78,7 +78,7 @@ def real(b, base_url, out, bad):
     for i, (w, h) in enumerate(((390, 844), (820, 1180))):
         pg = b.new_context(viewport={"width": w, "height": h}).new_page()
         pg.on("pageerror", lambda e: bad.append(str(e)))
-        pg.on("websocket", lambda ws, i=i: ws.on("framereceived", lambda f: '"ping"' in str(f) and pings.append(i)))
+        pg.on("websocket", lambda ws, i=i: ws.on("framereceived", lambda f: 'zc:' in str(f) and 'ping' in str(f) and pings.append(i)))
         pg.goto(base_url + "live/"); pg.fill("#code", code); pg.click("#go")
         pg.locator(".av").nth(i).click(); pg.click("#go")
         pg.wait_for_selector("text=انتظر موافقة", timeout=20000)
