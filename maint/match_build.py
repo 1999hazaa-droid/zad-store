@@ -8,7 +8,8 @@ FOOD = os.environ.get("GAME") == "food"
 FUNC = os.environ.get("GAME") == "func"
 NUM = os.environ.get("GAME") == "num"
 ABC = os.environ.get("GAME") == "abc"
-js = rd("games/zmatch.js") + ("\n" + rd("games/zhome.js") if HOMES else "") + ("\n" + rd("games/zfood.js") if FOOD else "") + ("\n" + rd("games/zfunc.js") if FUNC else "") + ("\n" + rd("games/znum.js") if NUM else "") + ("\n" + rd("games/zabc.js") if ABC else "")
+SHAPE = os.environ.get("GAME") == "shape"
+js = rd("games/zmatch.js") + ("\n" + rd("games/zhome.js") if HOMES else "") + ("\n" + rd("games/zfood.js") if FOOD else "") + ("\n" + rd("games/zfunc.js") if FUNC else "") + ("\n" + rd("games/znum.js") if NUM else "") + ("\n" + rd("games/zabc.js") if ABC else "") + ("\n" + rd("games/zshape.js") if SHAPE else "")
 codes = set(re.findall(r'"((?:x6?_[a-z]+|[0-9a-f]{4,5}|i_star))"', js))
 owls = ["owl-welcome", "owl-success", "owl-encouraging"]
 data = {}
@@ -24,6 +25,7 @@ if FOOD: page = page.replace("من يعمل بماذا؟", "الحيوانات �
 if FUNC: page = page.replace("من يعمل بماذا؟", "الأشياء ووظائفها").replace("مطابقة أصحاب المهن بمركباتهم وأدواتهم", "مطابقة الأشياء بوظائفها")
 if NUM: page = page.replace("من يعمل بماذا؟", "الأعداد والكميات").replace("مطابقة أصحاب المهن بمركباتهم وأدواتهم", "مطابقة الأعداد مع كمياتها")
 if ABC: page = page.replace("من يعمل بماذا؟", "الحروف والصور").replace("مطابقة أصحاب المهن بمركباتهم وأدواتهم", "مطابقة الحروف والكلمات مع الصور")
+if SHAPE: page = page.replace("من يعمل بماذا؟", "الأشكال وظلالها").replace("مطابقة أصحاب المهن بمركباتهم وأدواتهم", "مطابقة الأشكال مع ظلالها")
 page = page.replace("/*CSS*/", rd("games/zmatch.css")).replace("/*IMG*/", json.dumps(data)).replace("/*JS*/", js)
 open(sys.argv[1], "w", encoding="utf-8").write(page)
 print(sys.argv[1], len(page) // 1024, "KB,", len(data), "images")
