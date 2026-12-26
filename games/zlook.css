@@ -1,0 +1,57 @@
+/* «الشكل الجديد»: كل القواعد تحت body.zlk فقط، فلا تمسّ أي شاشة أخرى */
+body.zlk::before{content:"";position:fixed;inset:0;z-index:-1;background:#d9ccfb url(../images/zad/h/hero_cottage.webp) center bottom/cover no-repeat}
+body.zlk,body.zlk #app{background:transparent!important}
+body.zlk .sky{display:none}
+html body.zlk #app #stage{background:transparent!important;border:0!important;box-shadow:none!important;max-width:620px;width:100%;margin-inline:auto;padding:6px 4px 12px!important}
+body.zlk #app #stage .zlk-old{display:none!important}
+body.zlk #app #stage .lvpick,body.zlk #app #stage .win{background:#fffffff2;border-radius:26px}
+body.zlk #app #buddy .bb{background:#fff;box-shadow:0 6px 16px #24104f26;font-size:15px}
+body.zlk .zlk-board{background:#fffffff0;border-radius:26px;box-shadow:0 10px 24px #24104f26;padding:14px 8px 10px;margin:4px 0}
+body.zlk .zlk-groups{direction:ltr;display:flex;align-items:center;justify-content:center;gap:8px}
+body.zlk .zlk-group{flex:1;max-width:230px;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:2px;min-height:88px}
+body.zlk .zlk-item{width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:32px;line-height:1;transition:transform .55s cubic-bezier(.5,-.2,.6,1),opacity .2s .45s}
+body.zlk .zlk-item .zxe{width:40px!important;height:40px!important;margin:0!important;display:inline-block;background-size:contain;background-position:center;background-repeat:no-repeat}
+body.zlk .zlk-fly{position:fixed;margin:0;z-index:99998;pointer-events:none}
+body.zlk .zlk-plus{font-size:36px;color:#6d28d9}
+body.zlk .zlk-eq{direction:ltr;display:flex;align-items:center;justify-content:center;gap:12px;font-weight:900;font-size:44px;color:#24104f;margin-top:4px}
+html body.zlk #app #stage .zlk-eq .zrp.zlk-say{position:static!important;margin:0;flex:none;width:42px;height:42px}
+body.zlk .zlk-slot{width:70px;height:62px;border:4px dashed #7c3aed;border-radius:18px;background:#f3ecff;display:flex;align-items:center;justify-content:center}
+body.zlk .zlk-slot.full{border-style:solid;border-color:#16a34a;background:#dcfce7;animation:zlkpop .45s}
+body.zlk .zlk-basket{position:relative;width:118px;height:104px;margin:6px auto 0}
+body.zlk .zlk-basket img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 8px #0004)}
+body.zlk .zlk-basket b{position:absolute;top:-4px;right:-6px;min-width:42px;height:42px;border-radius:99px;background:#f59e0b;color:#fff;font:900 22px/42px Cairo,sans-serif;text-align:center;box-shadow:0 4px 10px #0003}
+body.zlk .zlk-basket b[hidden]{display:none}
+body.zlk .zlk-basket.full{animation:zlkpop .5s}
+body.zlk .zlk-how{margin:4px auto 10px;width:max-content;max-width:100%;background:#24104fd9;color:#fff;border-radius:99px;padding:3px 14px;font-size:13.5px;font-weight:800}
+html body.zlk #app #stage #opts{display:flex!important;direction:ltr;justify-content:center;gap:14px;margin:0 auto;max-width:420px;width:100%}
+html body.zlk #app #stage #opts .opt{flex:1;min-width:0;max-width:120px;min-height:84px;border:0!important;border-radius:22px!important;background:#fff!important;box-shadow:0 7px 0 #b9a5ee,0 12px 18px #24104f33!important;font-size:38px!important;font-weight:900;color:#24104f;touch-action:none;cursor:grab}
+html body.zlk #app #stage #opts .opt.ok{background:#dcfce7!important;box-shadow:0 7px 0 #16a34a!important}
+html body.zlk #app #stage #opts .opt.no{background:#fee2e2!important;box-shadow:0 7px 0 #e11d48!important}
+html body.zlk #app #stage #opts .opt.dim{opacity:.4}
+body.zlk #app #stage .opt.zlk-lift{opacity:.35}
+.zlk-ghost{position:fixed;z-index:99999;transform:translate(-50%,-50%) rotate(-4deg) scale(1.05);pointer-events:none;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:22px;box-shadow:0 14px 26px #0005;font:900 38px Cairo,sans-serif;color:#24104f}
+@keyframes zlkpop{0%{transform:scale(1)}45%{transform:scale(1.18)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){body.zlk .zlk-fly{display:none}body.zlk .zlk-slot.full,body.zlk .zlk-basket.full{animation:none}}
+/* الجوال العمودي: كل شيء في شاشة واحدة */
+@media (max-width:599px) and (orientation:portrait){body.zlk .zlk-basket{width:92px;height:80px;margin-top:2px}body.zlk .zlk-board{padding:10px 6px 8px}body.zlk .zlk-how{margin:0 auto 6px}html body.zlk #app #stage{padding-bottom:0!important;padding-top:2px!important}html body.zlk #app #stage #opts .opt{min-height:74px}body.zlk .zlk-eq{margin-top:0}}
+/* جوال قصير */
+@media (max-height:720px) and (orientation:portrait){body.zlk .zlk-basket{width:60px;height:50px}body.zlk .zlk-basket b{min-width:32px;height:32px;font:900 17px/32px Cairo,sans-serif}body.zlk .zlk-group{min-height:58px;gap:1px}body.zlk .zlk-item{width:27px;height:27px;font-size:22px}body.zlk .zlk-item .zxe{width:26px!important;height:26px!important}body.zlk .zlk-eq{font-size:34px}body.zlk .zlk-slot{width:58px;height:50px}body.zlk .zlk-how{display:none}body.zlk .zlk-basket{margin:0 auto 4px}html body.zlk #app #stage #opts .opt{min-height:64px;font-size:32px!important}body.zlk .zlk-board{padding:8px 6px}}
+/* أفقي: المسألة يمين والأجوبة يسار */
+@media (orientation:landscape) and (max-height:899px){
+html body.zlk #app #stage{max-width:820px;display:grid!important;grid-template-columns:1.35fr 1fr;grid-auto-rows:min-content;column-gap:14px;align-content:start;padding-top:0!important}
+body.zlk #app #stage>*{grid-column:1/-1}
+body.zlk #app #stage>.zlk-board{grid-column:1;grid-row:span 4;margin:0}
+body.zlk #app #stage>.zlk-basket{grid-column:2;width:70px;height:58px;margin:0 auto}
+body.zlk #app #stage>.zlk-how{grid-column:2;margin:2px auto 8px}
+body.zlk #app #stage>#opts{grid-column:2}
+body.zlk .zlk-group{min-height:64px}body.zlk .zlk-item{width:30px;height:30px;font-size:24px}body.zlk .zlk-item .zxe{width:28px!important;height:28px!important}body.zlk .zlk-eq{font-size:30px}body.zlk .zlk-slot{width:52px;height:44px}body.zlk .zlk-board{padding:8px 6px}
+html body.zlk #app #stage #opts .opt{min-height:62px;font-size:30px!important}
+}
+/* كمبيوتر وآيباد أفقي: مقاسات أكبر مع العمودين */
+@media (orientation:landscape) and (min-height:561px) and (max-height:899px){
+body.zlk .zlk-group{min-height:110px}body.zlk .zlk-item{width:46px;height:46px;font-size:36px}body.zlk .zlk-item .zxe{width:44px!important;height:44px!important}body.zlk .zlk-eq{font-size:52px}body.zlk .zlk-slot{width:84px;height:72px}
+html body.zlk #app #stage>.zlk-basket{width:130px;height:112px}
+html body.zlk #app #stage #opts .opt{min-height:92px;font-size:42px!important}
+}
+/* آيباد وكمبيوتر */
+@media (min-width:700px) and (min-height:900px){body.zlk .zlk-item{width:54px;height:54px;font-size:42px}body.zlk .zlk-item .zxe{width:52px!important;height:52px!important}body.zlk .zlk-group{min-height:130px}body.zlk .zlk-eq{font-size:58px}body.zlk .zlk-slot{width:90px;height:80px}body.zlk .zlk-basket{width:150px;height:132px}html body.zlk #app #stage #opts .opt{min-height:104px;font-size:46px!important;max-width:130px}}
