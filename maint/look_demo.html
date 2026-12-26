@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تجربة الشكل الجديد: لعبة الجمع</title>
+<meta name="claude:search" content="تجربة خاصة للشكل الجديد المقترح للعبة الجمع للصف الأول في زاد. يختار اللاعب المستوى ثم يسحب العدد إلى الفراغ أو يلمسه. صفحة عربية بألوان بنفسجية.">
+<style>
+/*FONTS*/
+*{box-sizing:border-box}
+html,body{margin:0;font-family:Cairo,system-ui,sans-serif;color:#24104f;background:#d9ccfb}
+body{min-height:100vh;overflow-x:hidden}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:54px;padding:6px 14px;background:linear-gradient(160deg,#2a0e66,#4a1fae);color:#fff;border-radius:0 0 18px 18px;font-weight:900}
+.top b{background:#6d3be0;border-radius:10px;padding:2px 10px}
+.top button{font:inherit;font-size:13px;border:0;border-radius:99px;background:#ffffff2e;color:#fff;padding:4px 14px;cursor:pointer}
+#app{max-width:860px;margin:0 auto;padding:6px 8px 10px}
+.dots{min-height:34px}
+.hud{background:#ffffffe6;border-radius:14px;padding:4px 12px;font-size:13px;font-weight:800;color:#6d5bb0}
+.hp{height:8px;background:#e4dafd;border-radius:9px;overflow:hidden;margin-top:2px}.hp i{display:block;height:100%;background:#f59e0b}
+#buddy{display:flex;align-items:center;gap:8px;margin:2px 0}
+#buddy img{width:46px;height:46px}
+.bb{border-radius:16px;padding:2px 12px;font-weight:800}
+.opts .opt{font:inherit;cursor:pointer}
+.lvpick,.win{padding:16px;text-align:center;font-weight:900}
+.lvpick button{display:block;width:100%;margin:8px 0;font:inherit;font-size:20px;border:0;border-radius:18px;background:#f3ecff;color:#3b1791;padding:12px;box-shadow:0 5px 0 #c4b5fd;cursor:pointer}
+.lvpick small{display:block;font-size:13px;color:#6d5bb0}
+.win img{width:150px;height:150px}
+.win .stars{font-size:46px;color:#f59e0b;letter-spacing:6px}
+/*CSS*/
+</style>
+</head>
+<body>
+<header class="top"><b>زاد</b><span>الجمع – الصف الأول</span><button type="button" id="again">المستويات</button></header>
+<main id="app"></main>
+<script>
+var ZIMG = /*IMG*/;
+window.ZEXT = [];
+</script>
+<script>
+/*JS*/
+</script>
+<script>
+(function () {
+  "use strict";
+  var app = document.getElementById("app");
+  function rnd(n) { return Math.floor(Math.random() * n); }
+  function mix(a) { for (var i = a.length - 1; i > 0; i--) { var j = rnd(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  var FRUIT = Object.keys(ZIMG.items);
+  function screen() {
+    app.innerHTML = '<div class="dots"></div><div id="buddy"><img alt="البومة" src="' + ZIMG.owl + '"><span class="bb">أهلًا! اجمع الأعداد</span></div><div id="stage" class="stage"></div>';
+    return document.getElementById("stage");
+  }
+  function play(stage, level) {
+    var n = level === 1 ? 5 : 10, i = 0, good = 0;
+    function next() {
+      if (i >= n) {
+        var s = good / n >= .9 ? 3 : good / n >= .65 ? 2 : 1;
+        stage.innerHTML = '<div class="win"><img alt="" src="' + ZIMG.win + '"><h2>أحسنت!</h2><div class="stars">' + "★★★".slice(0, s) + "☆☆☆".slice(0, 3 - s) + '</div><p>' + good + " من " + n + ' من أول محاولة</p><div class="lvpick"><button type="button">العب مرة أخرى</button></div></div>';
+        stage.querySelector("button").onclick = levels;
+        return;
+      }
+      app.querySelector(".dots").innerHTML = '<div class="hud"><span>السؤال ' + (i + 1) + " من " + n + '</span><div class="hp"><i style="width:' + (i / n * 100) + '%"></i></div></div>';
+      var a = 1 + rnd(7), b = 1 + rnd(Math.min(8, 10 - a)), sum = a + b, set = [sum];
+      while (set.length < (level === 1 ? 2 : 3)) { var c = sum + rnd(7) - 3; if (c >= 2 && c <= 12 && set.indexOf(c) < 0) set.push(c); }
+      var fruit = FRUIT[rnd(FRUIT.length)], first = true, done = false;
+      app.querySelector(".bb").textContent = "أهلًا! اجمع الأعداد";
+      stage.innerHTML = '<div class="count-box"><span class="zxe" style="background-image:url(' + ZIMG.items[fruit] + ')"></span></div><div class="eq">' + a + " + " + b + ' = ؟</div><div class="opts" id="opts">' +
+        mix(set).map(function (v) { return '<button type="button" class="opt">' + v + "</button>"; }).join("") + "</div>";
+      Array.prototype.forEach.call(stage.querySelectorAll(".opt"), function (btn) {
+        btn.onclick = function () {
+          if (done) return;
+          if (+btn.textContent === sum) {
+            done = true; if (first) good++;
+            btn.classList.add("ok"); app.querySelector(".bb").textContent = "رائع! أنت بطل!";
+            setTimeout(function () { i++; next(); }, 1600);
+          } else {
+            first = false; btn.classList.add("no"); app.querySelector(".bb").textContent = "حاول مرة ثانية";
+            setTimeout(function () { btn.classList.remove("no"); }, 450);
+          }
+        };
+      });
+    }
+    next();
+  }
+  function levels() {
+    var stage = screen();
+    stage.innerHTML = '<div class="lvpick"><p>اختر المستوى</p><button type="button">تعلّم<small>٥ أسئلة وخياران</small></button><button type="button">تدريب<small>١٠ أسئلة وثلاثة خيارات</small></button></div>';
+    Array.prototype.forEach.call(stage.querySelectorAll("button"), function (b, k) {
+      b.onclick = function () { game.run(stage, k + 1); };
+    });
+  }
+  var game = { id: "add", run: play };
+  window.ZEXT.forEach(function (f) { f({ K: [game] }); });
+  document.getElementById("again").onclick = levels;
+  levels();
+})();
+</script>
+</body>
+</html>
