@@ -92,6 +92,6 @@ body.znl #app #stage .tg-sqs:not(.in){background:#fffaf0;border-color:#e0a32e}
 /* المتاهات: سياج أخضر */
 body.znl #app #stage .zmz-mz{background:#f3fbe9;border-color:#2f8f4e;box-shadow:0 8px 0 #1f6b3a}
 body.znl #app #stage .zmz-c{border-color:#2f8f4e}
-body.znl #app #stage .tg-am,body.znl #app #stage .tg-cbd,body.znl #app #stage .tg-dbd{box-shadow:0 0 0 5px #30a46c,0 9px 0 5px #1f7a4f;border-radius:14px}
+body.znl #app #stage .tg-am,body.znl #app #stage .tg-cbd,body.znl #app #stage .tg-dbd{box-shadow:0 0 0 3px #30a46c,0 6px 0 #1f7a4f;border-radius:14px}
 body.znl #app #stage .tg-sip{box-shadow:0 0 0 4px #ffc533,0 7px 0 #d99a00}
 body.znl #app #stage .tg-sip.on{box-shadow:0 0 0 4px #fff,0 0 0 10px var(--c),0 7px 0 #d99a00}

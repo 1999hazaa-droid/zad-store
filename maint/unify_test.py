@@ -21,7 +21,7 @@ GAMES = ["k_puz", "k6_jig", "k6_piece", "k_build", "k4_seq", "k6_sent", "k6_mem"
 with sync_playwright() as p:
     br = p.chromium.launch(args=["--no-sandbox"])
     for w, h in SIZES:
-        for flag in ((0, 1) if (w, h) == (390, 844) else (1,)):
+        for flag in ((0, 1) if (w, h) in ((390, 844), (844, 390)) else (1,)):
             c = br.new_context(viewport={"width": w, "height": h}, service_workers="block")
             c.route("**/*supabase.co/**", lambda r: r.abort())
             for gid in GAMES:
