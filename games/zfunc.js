@@ -1,9 +1,9 @@
 /* ===== «اكتشف وطابق مع زاد» — اللعبة الرابعة: «الأشياء ووظائفها». تستعمل محرّك zmatch.js نفسه.
-   معاينة مخفية: games/?zdo=1 تظهرها في متصفح واحد و?zdo=0 تخفيها. لا يتغيّر شيء عند الزوار (LIVE=false).
+   منشورة للجميع. ?zdo=0 تخفيها في متصفح واحد و?zdo=1 تعيدها؛ للتراجع الكامل: LIVE=false.
    رسومات زاد ثلاثية الأبعاد فقط، بلا صوت جهاز ولا تسجيل ولا توليد صوت. ===== */
 (function () {
 "use strict";
-var LIVE = false, on = LIVE;
+var LIVE = true, on = LIVE;
 try {
   var m = location.search.match(/[?&]zdo=([01])/);
   if (m) sessionStorage.setItem("zdo", m[1]);

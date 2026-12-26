@@ -121,7 +121,7 @@ def main():
                 pg = ctx.new_page(); errors = []
                 pg.on("pageerror", lambda e: errors.append(str(e)))
                 try:
-                    pg.goto(base + "games/" + (("?zdo=1" if flag else "") if FUNC else ("" if flag else "?zde=0") if FOOD else ("" if flag else ("?zdh=0" if HOMES else "?zdm=0"))) + "#g=" + GID)
+                    pg.goto(base + "games/" + (("" if flag else "?zdo=0") if FUNC else ("" if flag else "?zde=0") if FOOD else ("" if flag else ("?zdh=0" if HOMES else "?zdm=0"))) + "#g=" + GID)
                     pg.wait_for_timeout(2500)
                     if not flag:
                         if pg.evaluate("() => document.body.innerText.includes('%s') || !!document.querySelector('.zm')" % TITLE): bad.append("اللعبة ظاهرة وهي مخفية")
