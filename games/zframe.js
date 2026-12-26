@@ -125,7 +125,7 @@ function watchStage(stage, id) {
       var el = r.target;
       if (el.tagName !== "BUTTON") return;
       var had = " " + (r.oldValue || "") + " ";
-      if (el.classList.contains("ok") && had.indexOf(" ok ") < 0) { owl("owl-success"); if (!calm) { cheer(el); if (el.closest(".tg-g1t") || el.classList.contains("txt")) kid(); } }
+      if (el.classList.contains("ok") && had.indexOf(" ok ") < 0) { owl("owl-success"); if (!calm) { cheer(el); if (el.closest(".tg-g1t,.tg-st") || el.classList.contains("txt") || PICS.indexOf(" " + gidNow + " ") >= 0) kid(); } }
       else if ((el.classList.contains("no") || el.classList.contains("tg-no")) && had.indexOf(" no ") < 0 && had.indexOf(" tg-no ") < 0) owl("owl-encouraging");
     });
   });

@@ -53,3 +53,4 @@ body.znl #app #stage .zf-pic{display:block;width:auto;height:clamp(72px,15vh,140
 @media (max-height:600px){body.znl #app #stage .zf-pic{height:64px}}
 @media (max-height:500px){body.znl #app #stage .zf-pic,.zf-kid{display:none}}
 @media (prefers-reduced-motion:reduce){body.znl #app #stage .zf-pic{animation:none}.zf-kid{animation:none}}
+body.znl #app #stage .tg-st .st-tx{font-weight:900;color:#2a0e66;border:3px solid #c9b8f5;border-radius:24px;background:#fff;box-shadow:0 6px 16px #2a0e661f;padding:10px 12px}

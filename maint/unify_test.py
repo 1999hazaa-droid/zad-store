@@ -17,7 +17,7 @@ def check(c, m):
     if not c: fails.append(m); print("FAIL", m)
 ANS = "#stage #opts .opt:not(.dim), #stage .tgb.tg-opt, #stage .tgb.st-op"
 SIZES = [(390, 844), (375, 667), (844, 390), (820, 1180), (1180, 820), (1366, 768)]
-GAMES = ["k4_shadow", "k_sort", "k6_g3hab", "k4_add", "ayahend", "k6_g3safe", "k6_g1alive", "k6_g4sit", "k6_g3eat", "k6_g4dig"]
+GAMES = ["k4_shadow", "k_sort", "k6_g3hab", "k4_add", "ayahend", "k6_g3safe", "k6_g1alive", "k6_g4sit", "k6_g3eat", "k6_g4dig", "k6_sit"]
 with sync_playwright() as p:
     br = p.chromium.launch(args=["--no-sandbox"])
     for w, h in SIZES:
@@ -45,9 +45,10 @@ with sync_playwright() as p:
                         hs = [x for x in pg.query_selector_all(ANS) if x.is_visible() and x.is_enabled()]
                         if not hs: break
                         hs[i % len(hs)].click(timeout=2000); pg.wait_for_timeout(350)
-                        if pg.query_selector("#stage .opt.ok, #stage .tgb.ok"):
+                        if pg.query_selector("#stage .opt.ok, #stage .tgb.ok, #stage .st-op.ok"):
                             cheer = pg.query_selector(".zf-cheer") is not None
                             check(cheer == (bool(flag) and gid != "ayahend"), f"{tag} cheer={cheer}")
+                            if gid in ("k6_sit", "k6_g3hab", "k6_g3safe"): check((pg.query_selector(".zf-kid") is not None) == bool(flag), f"{tag} kid")
                             pg.screenshot(path=f"{OUT}/{tag}-ok.jpg", type="jpeg", quality=80)
                             break
                         pg.wait_for_timeout(900)
