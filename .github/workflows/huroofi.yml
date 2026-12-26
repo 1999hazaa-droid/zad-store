@@ -1,0 +1,31 @@
+name: فحص إصلاح حروفي
+on:
+  push:
+    branches: ['huroofi-check/**']
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - run: git worktree add ../before origin/main
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji fonts-noto-core
+      - run: pip install playwright && playwright install --with-deps chromium
+      - run: |
+          mkdir -p out
+          set +e
+          timeout 5m python3 maint/_pages_tmp.py > out/pages.txt 2>&1; echo "pages=$?" >> out/codes.txt
+          timeout 2m python3 maint/tests/test_game_catalog.py > out/catalog.txt 2>&1; echo "catalog=$?" >> out/codes.txt
+          timeout 30m python3 maint/huroofi_list_test.py --before ../before --out out/list > out/list.txt 2>&1; echo "list=$?" >> out/codes.txt
+          timeout 15m python3 maint/layout_test.py --out out/layout > out/layout.txt 2>&1; echo "layout=$?" >> out/codes.txt
+          cat out/codes.txt
+      - if: always()
+        run: |
+          cd out
+          git init -q -b huroofi-shots
+          git config user.name "layout-test" && git config user.email "layout-test@users.noreply.github.com"
+          git add . && git commit -qm "صور ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" huroofi-shots
