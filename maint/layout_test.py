@@ -136,6 +136,7 @@ def step_to(pg, step):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="layout-shots"); ap.add_argument("--base")
+    ap.add_argument("--zlk", action="store_true", help="يشغّل معاينة الشكل الجديد")
     a = ap.parse_args()
     base = a.base or serve()
     os.makedirs(a.out, exist_ok=True)
@@ -149,6 +150,7 @@ def main():
                                      service_workers="block", reduced_motion="reduce", locale="ar-OM")
                 ctx.route("**/*", route)
                 if step != "nokid": ctx.add_init_script(KID)
+                if a.zlk: ctx.add_init_script("sessionStorage.setItem('zlk','1')")
                 pg = ctx.new_page(); errs = []
                 pg.on("pageerror", lambda e: errs.append(str(e)[:160]))
                 row = {"page": pname, "size": f"{w}x{h}", "issues": [], "cols": [], "errors": errs}

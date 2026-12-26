@@ -1,0 +1,30 @@
+name: اختبار دليل زاد البصري
+on:
+  push:
+    branches: ['layout/unify-*']
+permissions:
+  contents: write
+jobs:
+  unify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji fonts-noto-core
+      - run: pip install playwright && playwright install --with-deps chromium
+      - run: |
+          mkdir -p unify-shots
+          set -o pipefail
+          code=0
+          python3 maint/unify_test.py --out unify-shots 2>&1 | tee unify-shots/unify.log || code=1
+          python3 maint/layout_test.py --zlk --out unify-shots/layout 2>&1 | tee unify-shots/layout-zlk.log || code=1
+          python3 maint/frame_test.py unify-shots/frame 2>&1 | tee unify-shots/frame.log || code=1
+          exit $code
+      - if: always()
+        name: حفظ الصور في فرع unify-shots
+        run: |
+          cd unify-shots
+          git init -q -b unify-shots
+          git config user.name "unify-test" && git config user.email "unify-test@users.noreply.github.com"
+          git add . && git commit -qm "صور ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" unify-shots

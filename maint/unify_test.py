@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""المرحلة ١ من دليل زاد البصري: صور قبل/بعد وفحص النجوم والمكافأة.
+python3 maint/unify_test.py --out unify-shots"""
+import argparse, functools, http.server, os, sys, tempfile, threading
+from playwright.sync_api import sync_playwright
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ap = argparse.ArgumentParser(); ap.add_argument("--out", default="unify-shots"); OUT = ap.parse_args().out
+os.makedirs(OUT, exist_ok=True)
+class Q(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a): pass
+top = tempfile.mkdtemp(); os.symlink(ROOT, os.path.join(top, "zad-store"))
+srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Q, directory=top))
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+base = f"http://127.0.0.1:{srv.server_port}/zad-store/games/"
+fails = []
+def check(c, m):
+    if not c: fails.append(m); print("FAIL", m)
+ANS = "#stage #opts .opt:not(.dim), #stage .tgb.tg-opt, #stage .tgb.st-op"
+SIZES = [(390, 844), (375, 667), (844, 390), (820, 1180), (1180, 820), (1366, 768)]
+GAMES = ["k4_shadow", "k_sort", "k6_g3hab", "k4_add", "ayahend"]
+with sync_playwright() as p:
+    br = p.chromium.launch(args=["--no-sandbox"])
+    for w, h in SIZES:
+        for flag in ((0, 1) if (w, h) == (390, 844) else (1,)):
+            c = br.new_context(viewport={"width": w, "height": h}, service_workers="block")
+            c.route("**/*supabase.co/**", lambda r: r.abort())
+            for gid in GAMES:
+                tag = f"{gid}-{w}x{h}-zlk{flag}"
+                pg = c.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
+                try:
+                    pg.goto(f"{base}?zlk={flag}#g={gid}"); pg.wait_for_timeout(1500)
+                    if pg.query_selector("#stage .lvpick button"): pg.click("#stage .lvpick button:not([disabled])")
+                    pg.wait_for_selector(ANS, timeout=15000); pg.wait_for_timeout(900)
+                    pg.screenshot(path=f"{OUT}/{tag}.jpg", type="jpeg", quality=80)
+                    n = pg.evaluate("document.querySelectorAll('#dots .zf-stars img').length")
+                    total = pg.evaluate("+((document.querySelector('#dots .hq')||{}).textContent||'').split(' ').pop()||0")
+                    check(n == (total if flag and 1 < total <= 10 else 0), f"{tag} stars {n}/{total}")
+                    over = pg.evaluate("document.documentElement.scrollWidth-document.documentElement.clientWidth")
+                    check(over <= 1, f"{tag} hscroll {over}")
+                    for i in range(6):
+                        hs = [x for x in pg.query_selector_all(ANS) if x.is_visible() and x.is_enabled()]
+                        if not hs: break
+                        hs[i % len(hs)].click(timeout=2000); pg.wait_for_timeout(350)
+                        if pg.query_selector("#stage .opt.ok, #stage .tgb.ok"):
+                            cheer = pg.query_selector(".zf-cheer") is not None
+                            check(cheer == (bool(flag) and gid != "ayahend"), f"{tag} cheer={cheer}")
+                            pg.screenshot(path=f"{OUT}/{tag}-ok.jpg", type="jpeg", quality=80)
+                            break
+                        pg.wait_for_timeout(900)
+                    else: print("no ok reached", tag)
+                    check(not errs, f"{tag} js {errs[:2]}")
+                    print("done", tag)
+                except Exception as e:
+                    check(False, f"{tag} {str(e)[:200]}")
+                pg.close()
+            c.close()
+    br.close()
+print("FAILED" if fails else "OK", len(fails)); sys.exit(1 if fails else 0)
