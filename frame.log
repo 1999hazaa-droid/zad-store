@@ -1,0 +1,12 @@
+k6_g2food ok ['encouraging', 'success']
+k6_g1beh ok ['encouraging', 'success']
+k4_add ok ['encouraging', 'success']
+fem ok ['encouraging', 'success']
+k_fruit ok ['encouraging', 'success']
+k6_g4sit ok ['encouraging', 'success']
+?zlk=1#a=let frame True
+?zlk=1 frame False
+#g=fem frame False
+?zlk=0#g=fem frame False
+shots in unify-shots/frame
+OK 0
