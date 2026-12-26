@@ -1,9 +1,9 @@
 /* ===== «اكتشف وطابق مع زاد» — اللعبة السادسة: «الحروف والصور». تستعمل محرّك zmatch.js نفسه.
-   معاينة مخفية: ‎?zdz=1 تظهرها في متصفح واحد؛ للنشر: LIVE=true.
+   منشورة للجميع. ?zdz=0 تخفيها في متصفح واحد و?zdz=1 تعيدها؛ للتراجع الكامل: LIVE=false.
    رسومات زاد ثلاثية الأبعاد فقط، بلا صوت جهاز ولا تسجيل ولا توليد صوت. ===== */
 (function () {
 "use strict";
-var LIVE = false, on = LIVE;
+var LIVE = true, on = LIVE;
 try {
   var m = location.search.match(/[?&]zdz=([01])/);
   if (m) sessionStorage.setItem("zdz", m[1]);
