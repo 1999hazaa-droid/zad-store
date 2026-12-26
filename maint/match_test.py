@@ -6,6 +6,11 @@ import argparse, json, os, subprocess, sys
 from playwright.sync_api import sync_playwright
 from layout_test import SIZES, serve, route, ROOT
 
+HOMES = os.environ.get("GAME") == "homes"
+GID = "zm_homes" if HOMES else "zm_jobs"
+TITLE = "الحيوانات وبيوتها" if HOMES else "من يعمل بماذا"
+STORE = "zhd" if HOMES else "zmd"
+
 FIT = """() => { const vw = document.documentElement.clientWidth, vh = innerHeight, out = [];
   if (document.documentElement.scrollHeight - vh > 2) out.push('تمرير رأسي ' + (document.documentElement.scrollHeight - vh));
   if (document.documentElement.scrollWidth - vw > 1) out.push('تمرير أفقي');
@@ -94,7 +99,7 @@ def main():
                         pg.click(f'.pick button[data-s="{s}"]'); pg.click(f'.pick button[data-l="{lv}"]')
                         play(pg, bad, f"{a.out}/{w}x{h}-{s}-L{lv}")
                         pg.wait_for_selector(".end .stars", timeout=5000)
-                        if not pg.evaluate(f"() => JSON.parse(localStorage.getItem('zmd'))['{s}{lv}']"): bad.append("لم تُحفظ النجوم")
+                        if not pg.evaluate(f"() => JSON.parse(localStorage.getItem('{STORE}'))['{s}{lv}']"): bad.append("لم تُحفظ النجوم")
                     except Exception as e:
                         bad.append("تعذّر: " + str(e).split("\n")[0][:200])
                     if errors: bad += errors; errors.clear()
@@ -114,10 +119,10 @@ def main():
                 pg = ctx.new_page(); errors = []
                 pg.on("pageerror", lambda e: errors.append(str(e)))
                 try:
-                    pg.goto(base + "games/" + ("" if flag else "?zdm=0") + "#g=zm_jobs")
+                    pg.goto(base + "games/" + ("" if flag else ("?zdh=0" if HOMES else "?zdm=0")) + "#g=" + GID)
                     pg.wait_for_timeout(2500)
                     if not flag:
-                        if pg.evaluate("() => document.body.innerText.includes('من يعمل بماذا') || !!document.querySelector('.zm')"): bad.append("اللعبة ظاهرة رغم ?zdm=0")
+                        if pg.evaluate("() => document.body.innerText.includes('%s') || !!document.querySelector('.zm')" % TITLE): bad.append("اللعبة ظاهرة وهي مخفية")
                     else:
                         pg.screenshot(path=f"{a.out}/platform-{label}-open.png")
                         for sel in ("#zstgo", '.lvcard[data-l="1"]'):
@@ -129,7 +134,7 @@ def main():
                             pg.wait_for_selector("#stage .zwin", timeout=6000); pg.wait_for_timeout(500)
                             pg.screenshot(path=f"{a.out}/platform-{label}-win.png")
                             saved = pg.evaluate("() => localStorage.getItem('hg_lv:k')")
-                            if not saved or "zm_jobs" not in saved: bad.append("المنصة لم تحفظ النجوم")
+                            if not saved or GID not in saved: bad.append("المنصة لم تحفظ النجوم")
                 except Exception as e:
                     bad.append("تعذّر: " + str(e).split("\n")[0][:200])
                 bad += errors

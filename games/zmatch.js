@@ -73,7 +73,7 @@ function deal(lv) {
   if (lv.k === "two") rows = mix(Object.keys(TWO)).slice(0, lv.n).map(function (w) { return [w, TWO[w]]; });
   else if (lv.ws) {
     var all = mix(lv.ws);
-    rows = all.slice(0, lv.n).map(function (w) { return [w, []]; });
+    rows = all.slice(0, lv.n).map(function (w) { return [w, [w]]; });
     extra = all.slice(lv.n, lv.n + (lv.x || 0));
   } else {
     var c = choose(lv.pool, lv.n + (lv.x || 0));
@@ -82,6 +82,18 @@ function deal(lv) {
   }
   return { rows: rows, extra: extra };
 }
+/* ما يخص هذه اللعبة وحدها؛ المحرّك يقبل حزمة أخرى بالشكل نفسه (zhome.js) */
+var JOBS = {
+  levels: LV, deal: deal,
+  how: function (lv) { return lv.k === "find" ? "المس صاحب المهنة لتكتشف" : lv.i === "who" ? "اسحب صاحب المهنة إلى بطاقته" : lv.k === "two" ? "لكل صاحب مهنة شيئان" : "اسحب كل شيء إلى صاحبه"; },
+  sentence: function (lv) { return lv.t === "job" || lv.t === "jobonly" || lv.t === "need" || lv.t === "think"; },
+  card: function (k, lv) {
+    var w = W[k], t = lv.t;
+    return { pic: t === "need" || t === "think" || t === "jobonly" ? "" : w[0], label: w[1],
+      text: t === "name" ? w[1] : t === "job" || t === "jobonly" ? JOB[k] : t === "need" ? NEED[k] : t === "think" ? THINK[k] : "" };
+  },
+  piece: function (id, lv) { var x = lv.i === "who" ? W[id] : IT[id]; return { pic: x[0], word: x[1] }; }
+};
 
 /* base: مسار مجلد الصور، أو دالة تعيد العنوان (صفحة التجربة) */
 var url = function (base, c) { return typeof base === "function" ? base(c) : base + c + ".webp"; };
@@ -90,7 +102,7 @@ var img = function (base, c) { return '<img src="' + url(base, c) + '" alt="" dr
 /* ---------- محرّك اللعب ----------
    mount(t, {stage, level, base, owl, snd:{ok,pop}, progress(done,total), end(first,total)}) */
 function mount(t, o) {
-  var lv = LV[o.stage][o.level - 1], base = o.base, pre = o.stage === "a1" || o.stage === "a2";
+  var P = o.pack || JOBS, lv = P.levels[o.stage][o.level - 1], base = o.base, pre = o.stage === "a1" || o.stage === "a2";
   var ROUNDS = 2, total = lv.n * (lv.k === "two" ? 2 : 1) * ROUNDS, got = 0, first = 0, round = 0;
   var snd = function (k) { try { o.snd && o.snd[k] && o.snd[k](); } catch (e) {} };
   var owlImg = function (k) { return url(o.owl, "owl-" + k); };
@@ -99,9 +111,7 @@ function mount(t, o) {
   function next() {
     if (!t.isConnected) return;
     if (round >= ROUNDS) return o.end(first, total);
-    var d = deal(lv), how = lv.k === "find" ? "المس صاحب المهنة لتكتشف" : lv.i === "who" ? "اسحب صاحب المهنة إلى بطاقته" :
-      lv.k === "two" ? "لكل صاحب مهنة شيئان" : "اسحب كل شيء إلى صاحبه";
-    var sentence = lv.t === "job" || lv.t === "jobonly" || lv.t === "need" || lv.t === "think";
+    var d = P.deal(lv), how = P.how(lv), sentence = P.sentence(lv);
     t.innerHTML = '<div class="zm' + (pre ? " pre" : "") + (sentence ? " sent" : "") + (lv.k === "two" ? " two" : "") + (o.plat ? " plat" : "") + '" dir="rtl" data-n="' + d.rows.length + '">' +
       '<div class="zm-head"><img class="zm-owl" src="' + owlImg("welcome") + '" alt="بومة زاد"><p class="zm-msg" role="status">' + (pre ? "" : how) + "</p></div>" +
       '<div class="zm-targets"></div><div class="zm-tray"></div></div>';
@@ -121,38 +131,33 @@ function mount(t, o) {
     function step() { got++; left--; o.progress && o.progress(got, total); if (!left) finishRound(); }
 
     d.rows.forEach(function (r) {
-      var w = W[r[0]], need = r[1].length || 1;
-      var c = document.createElement("button"); c.type = "button"; c.className = "zm-card"; c.dataset.w = r[0]; c.zNeed = r[1].length ? r[1].slice() : [r[0]];
-      var text = lv.t === "name" ? w[1] : lv.t === "job" || lv.t === "jobonly" ? JOB[r[0]] : lv.t === "need" ? NEED[r[0]] : lv.t === "think" ? THINK[r[0]] : "";
-      var who = lv.t === "need" || lv.t === "think" || lv.t === "jobonly" ? "" : '<span class="zm-who">' + img(base, w[0]) + "</span>";
-      var slots = ""; for (var k = 0; k < need; k++) slots += '<span class="zm-slot">' + (lv.k === "find" ? "" : "<i>؟</i>") + "</span>";
-      c.innerHTML = who + (text ? '<b class="zm-text">' + text + "</b>" : "") + '<span class="zm-slots">' + slots + "</span>";
-      c.setAttribute("aria-label", text || w[1]);
+      var k = P.card(r[0], lv), need = r[1].length;
+      var c = document.createElement("button"); c.type = "button"; c.className = "zm-card"; c.zNeed = r[1].slice();
+      var who = k.pic ? '<span class="zm-who' + (k.scene ? " scene" : "") + '">' + img(base, k.pic) + "</span>" : "";
+      var slots = ""; for (var j = 0; j < need; j++) slots += '<span class="zm-slot">' + (lv.k === "find" ? "" : "<i>؟</i>") + "</span>";
+      c.innerHTML = who + (k.text ? '<b class="zm-text">' + k.text + "</b>" : "") + '<span class="zm-slots">' + slots + "</span>";
+      c.setAttribute("aria-label", k.text || k.label);
       T.appendChild(c);
     });
 
     if (lv.k === "find") {
       left = d.rows.length; box.classList.add("find"); tray.remove();
       [].forEach.call(T.children, function (c, j) {
-        var item = IT[d.rows[j][1][0]];
+        var item = P.piece(d.rows[j][1][0], lv);
         c.onclick = function () {
           if (c.classList.contains("yes")) { c.classList.remove("again"); void c.offsetWidth; c.classList.add("again"); snd("pop"); return; }
-          c.querySelector(".zm-slot").innerHTML = img(base, item[0]); first++; celebrate(c); say("success", item[1]); step();
+          c.querySelector(".zm-slot").innerHTML = img(base, item.pic); first++; celebrate(c); say("success", item.word); step();
         };
       });
       fit(box); return;
     }
 
-    /* القطع: مركبات وأدوات، أو أصحاب المهن في الصفوف العليا */
+    /* القطع: ما تقبله البطاقات، ومعه خيارات زائدة */
+    var piece = function (id) { var x = P.piece(id, lv); return { key: id, pic: x.pic, word: x.word }; };
     var pieces = [];
-    d.rows.forEach(function (r) {
-      if (lv.i === "who") pieces.push({ key: r[0], pic: W[r[0]][0], word: W[r[0]][1] });
-      else r[1].forEach(function (id) { pieces.push({ key: id, pic: IT[id][0], word: IT[id][1] }); });
-    });
+    d.rows.forEach(function (r) { r[1].forEach(function (id) { pieces.push(piece(id)); }); });
     left = pieces.length;
-    d.extra.forEach(function (x) {
-      pieces.push(lv.i === "who" ? { key: x, pic: W[x][0], word: W[x][1] } : { key: x, pic: IT[x][0], word: IT[x][1] });
-    });
+    d.extra.forEach(function (x) { pieces.push(piece(x)); });
     var mode = lv.i || "pic";
     mix(pieces).forEach(function (p) {
       var b = document.createElement("button"); b.type = "button"; b.className = "zm-piece " + mode; b.dataset.key = p.key; b.zMiss = 0;
@@ -247,7 +252,7 @@ function mount(t, o) {
   next();
 }
 
-window.ZMatch = { mount: mount, stages: STAGES, levels: LV };
+window.ZMatch = { mount: mount, stages: STAGES, levels: LV, stage: stage };
 if (!on || !window.document || window.ZMATCH_DEMO) return;
 
 /* ---------- ربط اللعبة بالمنصة (النجوم والأقسام): النجوم والتقدم من نظام المنصة نفسه ---------- */
@@ -267,7 +272,7 @@ function stage() {
   var s = API && API.stage && API.stage();
   return s && LV[s.id] ? s.id : "a5";
 }
-var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "zmatch.css?v=1"; document.head.appendChild(css);
+var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "zmatch.css?v=2"; document.head.appendChild(css);
 (window.ZEXT = window.ZEXT || []).push(function (A) {
   var game = A.D(ID, "🔗", "من يعمل بماذا؟", "طابق المهنة بمركبتها وأداتها", ["#7C3AED", "#5B21B6"], null);
   game.run = function start(t) {
