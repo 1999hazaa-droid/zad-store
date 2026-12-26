@@ -1,0 +1,4 @@
+pages=1
+catalog=0
+list=0
+layout=0
