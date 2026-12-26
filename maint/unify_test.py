@@ -32,6 +32,14 @@ with sync_playwright() as p:
                     if pg.query_selector("#stage .lvpick button"): pg.click("#stage .lvpick button:not([disabled])")
                     for sel in ("#zstgo", '.lvcard[data-l="1"]'):
                         if pg.locator(sel).count(): pg.locator(sel).first.click(force=True); pg.wait_for_timeout(900)
+                    if gid.startswith("zs_"):
+                        for _ in range(8):
+                            if pg.locator("#stage .zso").count(): break
+                            if pg.locator("#zstgo").count(): pg.click("#zstgo", force=True)
+                            pg.wait_for_timeout(600)
+                        if not pg.locator("#stage .zso").count():
+                            pg.screenshot(path=f"{OUT}/{tag}-menu.jpg", type="jpeg", quality=60)
+                            pg.evaluate("""()=>{const s=document.querySelector('#stage');window.ZSORT.play(s,{stage:'g1',level:1,img:n=>n.indexOf('owl:')===0?'../images/owl/sm/owl-'+n.slice(4)+'.webp':'../images/zad/'+n+'.webp',sound:p=>'audio/'+p,done:()=>{}})}""")
                     pg.wait_for_selector(ANS + ", #stage .zm-piece, #stage .zso, #stage .tg-bin", timeout=15000); pg.wait_for_timeout(1500)
                     pg.screenshot(path=f"{OUT}/{tag}.jpg", type="jpeg", quality=80)
                     n = pg.evaluate("document.querySelectorAll('#dots .zf-stars img').length")
