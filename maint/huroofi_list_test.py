@@ -60,7 +60,7 @@ with sync_playwright() as p:
             if "all" in S and S["all"][1].count("huroofi") != 1: bad.append(f"{name}: «كل الألعاب» فيها {S['all'][1].count('huroofi')}")
             for c, (badge, ids) in S.items():
                 if len(ids) != len(set(ids)): bad.append(f"{name}/{c}: تكرار")
-                old = B.get(c, ("", []))[1]
+                old = [i for i in B.get(c, ("", []))[1] if i != "huroofi"]
                 if [i for i in ids if i != "huroofi"] != old: bad.append(f"{name}/{c}: تغيّرت بقية الألعاب {sorted(set(old) ^ set(ids))}")
                 tail = badge.split("/")[-1]; num = "".join(ch for ch in tail if ch.isdigit())
                 if c != "all" and num and int(num) != len(ids): bad.append(f"{name}/{c}: العداد {badge} والبطاقات {len(ids)}")

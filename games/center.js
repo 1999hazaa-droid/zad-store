@@ -71,9 +71,10 @@ const CSS = `.zcx{margin:0 0 8px;grid-column:1/-1}.zhb.zc-on>*:not(.zcx){display
 window.ZCENTER = async function (api) {
   A = api;
   const get = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  const [c, r, ...x] = await Promise.all([get("catalog.json?v=2"), get("registry.json?v=1"), ...["z1", "z3", "age4", "g5", "age6", "g1", "g2", "grade3", "g4"].map((f) => get(f + ".json?v=1"))]);
+  const [c, r, ...x] = await Promise.all([get("catalog.json?v=3"), get("registry.json?v=1"), ...["z1", "z3", "age4", "g5", "age6", "g1", "g2", "grade3", "g4"].map((f) => get(f + ".json?v=1"))]);
   x.forEach((l) => (l || []).forEach((g) => (EXT[g.id] = g)));
-  (c || []).forEach((x) => (CAT[x.id] = x)); REG = (r && r.games) || {};
+  (c || []).forEach((x) => (CAT[x.id] = x));
+  CAT.huroofi = { subj: "اللغة العربية", skill: "كتابة الحروف" }; // خارج catalog.json: صفحات الصفوف والبحث تشترط العمر لكل لعبة فيه REG = (r && r.games) || {};
   const st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
   const run = () => { panel(); decorate(); };
   new MutationObserver(run).observe(document.getElementById("app"), { childList: true, subtree: true });
