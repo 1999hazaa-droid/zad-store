@@ -1,0 +1,27 @@
+/* الإطار المشترك الجديد: كل القواعد تحت body.znl (داخل اللعبة فقط).
+   لا يغيّر مقاسًا ولا لون زر له معنى: ظلال وخلفية وحواف فقط، حتى تبقى اختبارات المقاسات كما هي. */
+body.znl::before{content:"";position:fixed;inset:0;z-index:-1;background:#d9ccfb url(../images/zad/h/hero_school.webp) center bottom/cover no-repeat}
+body.znl[data-znl="cottage"]::before{background-image:url(../images/zad/h/hero_cottage.webp)}
+body.znl[data-znl="castle"]::before{background-image:url(../images/zad/h/hero_castle.webp)}
+body.znl,body.znl #app{background:transparent!important}
+body.znl .sky{display:none}
+/* بطاقة اللعب */
+body.znl #app #stage{background-color:#fffffff5!important;border-radius:28px!important;box-shadow:0 0 0 3px #fff,0 12px 30px #2a0e6640!important}
+/* التقدّم: شريط ذهبي ونجمة */
+body.znl #app .dots .hud{background:#fff;border-radius:6px;box-shadow:0 0 0 6px #fff,0 4px 8px 6px #2a0e6626}
+body.znl #app .dots .hp{overflow:visible;position:relative;background:#ede5ff}
+body.znl #app .dots .hp i{position:relative;background:linear-gradient(90deg,#f59e0b,#ffd54a)!important;border-radius:9px}
+body.znl #app .dots .hp i::after{content:"";position:absolute;inset-inline-end:-9px;top:50%;width:20px;height:20px;margin-top:-10px;background:url(../images/zad/i_star.webp) center/contain no-repeat}
+/* البومة */
+body.znl #app #buddy .bb{background:#fff;box-shadow:0 0 0 2px #e3d8ff,0 6px 14px #2a0e6633}
+/* أزرار الإجابة: بارزة، دون تغيير ألوانها */
+body.znl #app #stage .opt:not(.dim),body.znl #app #stage .tgb.tg-opt,body.znl #app #stage .seqbtn,body.znl #app #stage .g2w,body.znl #app #stage .z5-b,body.znl #app #stage .tgb.st-op{box-shadow:0 5px 0 #b9a5ee,0 9px 16px #2a0e6626!important}
+body.znl #app #stage .opt.ok,body.znl #app #stage .tgb.tg-opt.ok{box-shadow:0 5px 0 #16a34a,0 9px 16px #16a34a33!important}
+body.znl #app #stage .opt.no,body.znl #app #stage .tgb.tg-opt.no{box-shadow:0 5px 0 #e11d48,0 9px 16px #e11d4833!important}
+body.znl #app #stage .opt:active:not(.dim),body.znl #app #stage .tgb.tg-opt:active{box-shadow:0 2px 0 #b9a5ee!important;translate:0 3px}
+/* مربع السؤال */
+body.znl #app #stage .tg-top{box-shadow:inset 0 0 0 2px #e9e0ff,0 6px 14px #2a0e661f}
+/* اختيار المستوى وشاشة النهاية */
+body.znl #app #stage .lvpick button:not([disabled]){box-shadow:0 6px 0 #c4b5fd,0 10px 18px #2a0e6626}
+body.znl #app #stage .win{border-radius:24px;outline:3px solid #ffd54a;outline-offset:6px}
+@media (prefers-reduced-motion:reduce){body.znl #app #stage .opt:active,body.znl #app #stage .tgb.tg-opt:active{translate:none}}
