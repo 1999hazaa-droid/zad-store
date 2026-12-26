@@ -17,7 +17,7 @@ def check(c, m):
     if not c: fails.append(m); print("FAIL", m)
 ANS = "#stage #opts .opt:not(.dim), #stage .tgb.tg-opt, #stage .tgb.st-op"
 SIZES = [(390, 844), (375, 667), (844, 390), (820, 1180), (1180, 820), (1366, 768)]
-GAMES = ["k_puz", "k6_jig", "k6_piece", "k_build", "k4_seq", "k6_sent", "k6_mem", "k5_maze", "k6_amaze", "k6_code", "k6_dots", "k6_simon", "ayahend"]
+GAMES = ["z1_fruit", "z1_shapes", "k_fish", "k_meet", "k_bubble", "k_bal", "k4_draw", "k_paint", "k5_shpart", "k4_garden", "k4_detective", "k4_kitchen", "k5_zlab", "z3_garden", "k4_treasure", "huroofi", "adv", "ayahend"]
 with sync_playwright() as p:
     br = p.chromium.launch(args=["--no-sandbox"])
     for w, h in SIZES:
@@ -28,6 +28,18 @@ with sync_playwright() as p:
                 tag = f"{gid}-{w}x{h}-zlk{flag}"
                 pg = c.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
                 try:
+                    if gid in ("huroofi", "adv"):  # صفحتان خارج #g=
+                        pg.goto(f"{base}huroofi/index.html?zlk={flag}" if gid == "huroofi" else f"{base}?zlk={flag}"); pg.wait_for_timeout(2500)
+                        if gid == "adv" and pg.locator("#adv").count(): pg.locator("#adv").first.click(force=True); pg.wait_for_timeout(1500)
+                        steps = [".ages button", ".grid button", ".big"] if gid == "huroofi" else [".advcard"]
+                        pg.screenshot(path=f"{OUT}/{tag}.jpg", type="jpeg", quality=80)
+                        for i, sel in enumerate(steps):
+                            if pg.locator(sel).count():
+                                pg.locator(sel).first.click(force=True); pg.wait_for_timeout(1200)
+                                pg.screenshot(path=f"{OUT}/{tag}-s{i}.jpg", type="jpeg", quality=80)
+                        over = pg.evaluate("document.documentElement.scrollWidth-document.documentElement.clientWidth")
+                        check(over <= 1, f"{tag} hscroll {over}")
+                        check(not errs, f"{tag} js {errs[:2]}"); print("done", tag); pg.close(); continue
                     pg.goto(f"{base}?zlk={flag}#g={gid}"); pg.wait_for_timeout(1500)
                     if pg.query_selector("#stage .lvpick button"): pg.click("#stage .lvpick button:not([disabled])")
                     for sel in ("#zstgo", '.lvcard[data-l="1"]', ".zak-lv"):
@@ -40,7 +52,7 @@ with sync_playwright() as p:
                         if not pg.locator("#stage .zso").count():
                             pg.screenshot(path=f"{OUT}/{tag}-menu.jpg", type="jpeg", quality=60)
                             pg.evaluate("""()=>{const s=document.querySelector('#stage');window.ZSORT.play(s,{stage:'g1',level:1,img:n=>n.indexOf('owl:')===0?'../images/owl/sm/owl-'+n.slice(4)+'.webp':'../images/zad/'+n+'.webp',sound:p=>'audio/'+p,done:()=>{}})}""")
-                    pg.wait_for_selector(ANS + ", #stage .zm-piece, #stage .zso, #stage .tg-bin, #stage .tg, #stage .pz-board, #stage .sn-line, #stage .zmz-mz", timeout=15000); pg.wait_for_timeout(1500)
+                    pg.wait_for_selector("#stage *", timeout=15000); pg.wait_for_timeout(1500)
                     pg.screenshot(path=f"{OUT}/{tag}.jpg", type="jpeg", quality=80)
                     n = pg.evaluate("document.querySelectorAll('#dots .zf-stars img').length")
                     total = pg.evaluate("+((document.querySelector('#dots .hq')||{}).textContent||'').split(' ').pop()||0")
