@@ -42,6 +42,9 @@ with sync_playwright() as p:
                         check(not errs, f"{tag} js {errs[:2]}"); print("done", tag); pg.close(); continue
                     pg.goto(f"{base}?zlk={flag}#g={gid}"); pg.wait_for_timeout(1500)
                     if pg.query_selector("#stage .lvpick button"): pg.click("#stage .lvpick button:not([disabled])")
+                    if pg.locator("#zstgo").count():  # شاشة «ابدأ اللعب»
+                        pg.screenshot(path=f"{OUT}/{tag}-intro.jpg", type="jpeg", quality=70)
+                        check(pg.evaluate("document.body.classList.contains('znl')") == bool(flag), f"{tag} intro look")
                     for sel in ("#zstgo", '.lvcard[data-l="1"]', ".zak-lv"):
                         if pg.locator(sel).count():
                             try: pg.locator(sel).first.click(force=True, timeout=3000)

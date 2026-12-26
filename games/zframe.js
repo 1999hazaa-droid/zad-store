@@ -142,10 +142,12 @@ function watchStage(stage, id) {
   set(id);
 }
 
-/* شاشة تعريف المغامرة ليست لعبة في القائمة: نلبسها الإطار من أول ظهور */
+/* شاشتا التعريف («ابدأ اللعب» والمغامرة) تظهران قبل تشغيل اللعبة: نلبسها الإطار من أول ظهور */
 new MutationObserver(function () {
-  var intro = document.querySelector("#stage > .advst");
-  if (intro && (!current || current.stage !== intro.parentNode)) watchStage(intro.parentNode, "adv");
+  var intro = document.querySelector("#stage > .advst, #stage .zst-go");
+  if (!intro) return;
+  var stage = intro.closest("#stage");
+  if (!current || current.stage !== stage) watchStage(stage, (location.hash.match(/g=(\w+)/) || [])[1] || "adv");
 }).observe(document.getElementById("app") || document.body, { childList: true, subtree: true });
 
 (window.ZEXT = window.ZEXT || []).push(function (A) {
