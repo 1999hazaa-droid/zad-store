@@ -57,7 +57,7 @@ function draggable(btn, targets) {
 /* يلبس السؤال الحالي الشكل الجديد */
 function dress(stage) {
   var eq = stage.querySelector(".eq"), box = stage.querySelector(".count-box"), opts = stage.querySelector("#opts");
-  if (!eq || !box || !opts || stage.querySelector(".zlk-board")) return;
+  if (!eq || !box || !opts || stage.querySelector(".zlk-board") || eq.textContent.indexOf("+") < 0) return;
   var n = (eq.textContent.match(/\d+/g) || []).map(Number);
   if (n.length < 2 || !box.firstElementChild && !box.textContent.trim()) return;
   var a = n[0], b = n[1];
