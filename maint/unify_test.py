@@ -17,7 +17,7 @@ def check(c, m):
     if not c: fails.append(m); print("FAIL", m)
 ANS = "#stage #opts .opt:not(.dim), #stage .tgb.tg-opt, #stage .tgb.st-op"
 SIZES = [(390, 844), (375, 667), (844, 390), (820, 1180), (1180, 820), (1366, 768)]
-GAMES = ["k4_shadow", "k_sort", "k6_g3hab", "k4_add", "ayahend", "k6_g3safe", "k6_g1alive", "k6_g4sit", "k6_g3eat", "k6_g4dig", "k6_sit"]
+GAMES = ["k4_shadow", "k6_shadow", "k_sort", "k_cmatch", "zs_hotcold", "zm_homes", "zm_shape", "k4_add", "ayahend"]
 with sync_playwright() as p:
     br = p.chromium.launch(args=["--no-sandbox"])
     for w, h in SIZES:
@@ -30,7 +30,7 @@ with sync_playwright() as p:
                 try:
                     pg.goto(f"{base}?zlk={flag}#g={gid}"); pg.wait_for_timeout(1500)
                     if pg.query_selector("#stage .lvpick button"): pg.click("#stage .lvpick button:not([disabled])")
-                    pg.wait_for_selector(ANS, timeout=15000); pg.wait_for_timeout(900)
+                    pg.wait_for_selector(ANS + ", #stage .zm-piece, #stage .zso-bin, #stage .tg-bin", timeout=15000); pg.wait_for_timeout(1500)
                     pg.screenshot(path=f"{OUT}/{tag}.jpg", type="jpeg", quality=80)
                     n = pg.evaluate("document.querySelectorAll('#dots .zf-stars img').length")
                     total = pg.evaluate("+((document.querySelector('#dots .hq')||{}).textContent||'').split(' ').pop()||0")

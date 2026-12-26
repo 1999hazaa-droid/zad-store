@@ -54,3 +54,23 @@ body.znl #app #stage .zf-pic{display:block;width:auto;height:clamp(72px,15vh,140
 @media (max-height:500px){body.znl #app #stage .zf-pic,.zf-kid{display:none}}
 @media (prefers-reduced-motion:reduce){body.znl #app #stage .zf-pic{animation:none}.zf-kid{animation:none}}
 body.znl #app #stage .tg-st .st-tx{font-weight:900;color:#2a0e66;border:3px solid #c9b8f5;border-radius:24px;background:#fff;box-shadow:0 6px 16px #2a0e661f;padding:10px 12px}
+/* ===== المرحلة ٣: المطابقة والتصنيف والظلال (شكل فقط، دون تغيير مقاس أو طريقة لعب) ===== */
+/* الظلال: ظل أبيض بحد بنفسجي فوق مشهد */
+body.znl #app #stage .tg-shd .tg-top,body.znl #app #stage .tg-sh3 .tg-ch .tgb{background:linear-gradient(#ffffff73,#ffffff73),url(../images/zad/x6_park.webp) center/cover no-repeat!important;border:4px solid #30a46c}
+body.znl #app #stage .tg-sh3 .tg-ch .tgb:nth-child(3n+1){background-image:linear-gradient(#ffffff73,#ffffff73),url(../images/zad/x6_farm.webp)!important;border-color:#e5484d}
+body.znl #app #stage .tg-sh3 .tg-ch .tgb:nth-child(3n+2){background-image:linear-gradient(#ffffff73,#ffffff73),url(../images/zad/x6_sea.webp)!important;border-color:#2f80ed}
+body.znl #app #stage .tg-shd .tg-top img,body.znl #app #stage .tg-shd .tg-top .tgi,body.znl #app #stage .tg-sh3 .tg-ch img{filter:brightness(0) invert(1) drop-shadow(2px 0 0 #5b2fcc) drop-shadow(-2px 0 0 #5b2fcc) drop-shadow(0 2px 0 #5b2fcc) drop-shadow(0 -2px 0 #5b2fcc)!important;opacity:1!important}
+body.znl #app #stage .tg-sh3 .tg-ch .tgb.ok img{filter:none!important}
+body.znl #app #stage .tg-sh3 .tg-ch .tgb.ok{border-color:#ffc533}
+/* التصنيف: خزانة برفوف بدل السلة */
+body.znl #app #stage .tg-bin .tg-binlip{inset:2% 8% auto 8%;height:12%;border-radius:40px 40px 0 0;box-shadow:none}
+body.znl #app #stage .tg-bin .tg-binbody{inset:12% 8% 2% 8%;clip-path:none;border-radius:8px 8px 14px 14px;background:linear-gradient(#0000 27%,var(--c) 27% 34%,#0000 34% 60%,var(--c) 60% 67%,#0000 67%),#fff;box-shadow:inset 0 0 0 7px var(--c),0 6px 0 #00000026}
+body.znl #app #stage .tg-bin.ok .tg-binbody{box-shadow:inset 0 0 0 7px var(--c),0 0 0 6px #ffd84d}
+body.znl #app #stage .zso-bin{background-image:repeating-linear-gradient(#0000 0 46px,var(--c) 46px 52px)}
+body.znl #app #stage .zso-bin .zso-lab{background:var(--b);border-radius:12px}
+/* المطابقة: بطاقات بإطارات ملونة */
+body.znl #app #stage .zm .zm-card:not(.yes):not(.hint):not(.open):nth-child(4n+1){border-color:#f08a8d;box-shadow:0 4px 0 #f08a8d}
+body.znl #app #stage .zm .zm-card:not(.yes):not(.hint):not(.open):nth-child(4n+2){border-color:#7fb0f5;box-shadow:0 4px 0 #7fb0f5}
+body.znl #app #stage .zm .zm-card:not(.yes):not(.hint):not(.open):nth-child(4n+3){border-color:#74c69d;box-shadow:0 4px 0 #74c69d}
+body.znl #app #stage .zm .zm-card:not(.yes):not(.hint):not(.open):nth-child(4n){border-color:#ffc533;box-shadow:0 4px 0 #ffc533}
+body.znl #app #stage .zm .zm-tray{background:#fff;box-shadow:0 0 0 3px #ffc533}
