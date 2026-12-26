@@ -50,6 +50,8 @@ var TURN = ["triangle", "rect", "star", "heart", "oval", "semi", "trap"];
 var SOLID = [["sphere", "الأمام", "circle"], ["cube", "الأمام", "square"], ["cylinder", "الأمام", "tall"], ["cylinder", "الأعلى", "circle"],
   ["cone", "الأمام", "triangle"], ["cone", "الأعلى", "circle"], ["pyramid", "الأمام", "triangle"], ["pyramid", "الأعلى", "square"], ["cuboid", "الأمام", "rect"], ["cube", "الأعلى", "square"]];
 
+/* ظلال مرسومة مسبقًا لصور خلفيتها غير نظيفة، فلا يخرج الظل متقطّعًا */
+var SHADOW = { "1f42a": "x_shcamel", "1f986": "x_shduck", "1f6a2": "x_shship" };
 var BASE = "../images/zad/";
 function url(c) {
   if (c.indexOf("svg:") === 0) { var q = c.slice(4).split("@");
@@ -108,12 +110,13 @@ var PACK = {
     if (p[0] === "m") return { pic: "", text: "", label: NAME[p[1]], html: '<span class="zm-who">' + img(p[1]) + "</span>" };
     if (p[0] === "d") return { pic: "", text: "", label: SHAPES[p[1]][0] + "، الضوء من " + p[2], html: '<span class="zm-who">' + img("svg:" + p[1]) + '</span><b class="zm-text">' + SHAPES[p[1]][0] + "<small>الضوء من " + p[2] + "</small></b>" };
     var c = p[0] === "o" ? p[1] : "svg:" + p[1];
-    return { pic: "", text: "", label: "ظل", html: '<span class="zm-who">' + img(p[0].charAt(0) === "t" ? c + "@" + 90 * p[0].charAt(1) : c, "zsh") + "</span>" };
+    return { pic: "", text: "", label: "ظل", html: '<span class="zm-who">' + img(p[0].charAt(0) === "t" ? c + "@" + 90 * p[0].charAt(1) : SHADOW[c] || c, "zsh") + "</span>" };
   },
   piece: function (id) {
     var p = id.split("|"), shadow = p.length > 1, c = shadow ? p[1] : p[0];
     var cls = shadow ? "zsh" + (p[0] === "m" ? " zmir" : "") : "";
-    return { pic: c, word: shadow ? "ظل " + name(c) : name(c), slot: img(c, cls) };
+    var pic = shadow && SHADOW[c] || c;
+    return { pic: pic, word: shadow ? "ظل " + name(c) : name(c), slot: img(pic, cls) };
   }
 };
 
