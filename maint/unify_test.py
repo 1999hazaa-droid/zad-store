@@ -35,6 +35,7 @@ with sync_playwright() as p:
                     n = pg.evaluate("document.querySelectorAll('#dots .zf-stars img').length")
                     total = pg.evaluate("+((document.querySelector('#dots .hq')||{}).textContent||'').split(' ').pop()||0")
                     check(n == (total if flag and 1 < total <= 10 else 0), f"{tag} stars {n}/{total}")
+                    check(not (flag and h <= 500 and pg.is_visible("#dots .zf-stars")), f"{tag} stars on short screen")
                     over = pg.evaluate("document.documentElement.scrollWidth-document.documentElement.clientWidth")
                     check(over <= 1, f"{tag} hscroll {over}")
                     for i in range(6):

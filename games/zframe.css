@@ -39,3 +39,5 @@ body.znl #app .dots .zf-stars img{width:clamp(16px,5.4vw,24px);height:auto;aspec
 @keyframes zfpop{from{scale:.2;opacity:0}70%{scale:1.2}to{scale:1;opacity:1}}
 @keyframes zfburst{from{transform:translate(0,0) scale(.3);opacity:1}70%{opacity:1}to{transform:translate(var(--x),var(--y)) scale(1);opacity:0}}
 @media (prefers-reduced-motion:reduce){.zf-cheer .s{display:none}.zf-cheer .c{animation:none}}
+/* الشاشة القصيرة (جوال أفقي): يبقى الشريط الذهبي بدل النجوم حتى لا يصغر مكان اللعب */
+@media (max-height:500px){body.znl #app .dots .zf-stars{display:none}body.znl #app .dots .hud.zf-has .hp{display:block}body.znl #app #dots:has(.zf-has){margin-bottom:6px}}
