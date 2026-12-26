@@ -22,6 +22,10 @@
 .zd .zd-cell.hint::after{content:"";position:absolute;inset:2px;border:4px dashed #f59e0b;border-radius:50%;animation:zdPulse 1s ease-in-out infinite}
 .zd .zd-cell.no{animation:zdNo .45s}
 .zd.done .zd-owl{animation:zdJump .6s 2}
+/* مكان سطرين محجوز للرسالة حتى لا تتحرك الصفحة إذا طالت */
+@media (min-height:501px){
+  .zd-msg{min-height:2.6em;display:flex;align-items:center}
+}
 @media (max-height:500px){
   .zd{gap:4px}
   .zd-head{min-height:30px}
