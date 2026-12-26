@@ -63,6 +63,44 @@ function cheer(btn) {
   setTimeout(function () { box.remove(); }, 900);
 }
 
+/* المرحلة ٢: ألعاب الأسئلة. صورة معتمدة من كلمة في نص السؤال وحده (لا من الإجابات)، في ألعاب العلوم والقصص والمواقف والعربية فقط */
+var PICS = " k6_g2food k6_g2org k6_g2wtr k6_g3eat k6_g3eng k6_g3flw k6_g3hab k6_g3mat k6_g3sun k6_g3sys k6_g3sch k6_g3rec k6_g4adp k6_g4cls k6_g4dig k6_g4eng k6_g4lgt k6_g4mat k6_g4res k6_g4resp k6_g4skm k6_g4snd k6_g4spc k6_g4web k6_g4wth k6_g3exp k6_g4exs k6_g3inf k6_g4prd k6_g2pred k6_g1coop k6_g2res k6_g2rsp k6_g2solv k6_g2story k6_g3dec k6_g3read k6_g3sit k6_g4cnf k6_g4coo k6_g4sit k6_g4feel k6_g4bud k6_g4dec2 k6_g4main k6_g4read k5_story k6_sit k6_x_sol k6_readq k6_g3main k6_g4end k6_g2logic k6_g3logic k6_g3out k6_g4logic k6_g4rid k6_g4ded k6_g1riddle k6_g1air k6_g1alive k6_g1beh k6_g2mat k6_g2saf k6_g3hyg k6_g3rsp k6_g3safe k6_g4elc k6_g4food k6_g4resp2 k6_g4tec fem plural opp missing k6_g2ant k6_g2syn k6_g2err k6_g2okay k6_g2punc k6_g4pun k6_g2cls k6_g3nv k6_g3wt k6_g3dual k6_g3fill k6_g3gerr k6_g3spell k6_g3msw k6_g3rel2 k6_g4ant k6_g4ge k6_g4sgp k6_g4spell k6_g4ten k6_g4voc k6_g4rel2 k6_g1sent k6_g1harak k6_g1madd k6_g2dual k6_g2ta k6_g4kinds k5_wordpick k6_dict k5_rhyme ";
+var WORDS = {"جمل":"1f42a","سمكة":"1f41f","قرد":"1f435","أسد":"1f981","فيل":"1f418","بقرة":"1f404","خروف":"1f411","دجاجة":"1f414","ديك":"1f413","حصان":"1f434","أرنب":"1f430","قطة":"1f431","كلب":"1f436","نحلة":"1f41d","فراشة":"1f98b","ضفدع":"1f438","نسر":"1f985","بطريق":"1f427","سلحفاة":"1f422","دلفين":"1f42c","حوت":"1f40b","عنكبوت":"1f577","نبات":"x_plant","نبتة":"x_plant","شجرة":"1f333","زهرة":"1f337","بذرة":"x_seed","شمس":"2600","قمر":"1f319","أرض":"x_earth","ماء":"x_water","ثلج":"x_ice","رياح":"x_wind","كتاب":"1f4d6","قلم":"270f","سيارة":"1f697","طائرة":"2708","قطار":"1f682","حافلة":"1f68c","دراجة":"1f6b2","طبيب":"x_doctor","معلم":"x_teacher","معلمة":"x_teacher","شرطي":"x_police","فلاح":"x_farmer","حليب":"1f95b","عسل":"1f36f","خبز":"1f35e","تفاحة":"1f34e","موز":"1f34c","جزر":"1f955","أسنان":"1f9b7","قلب":"i_heart","دماغ":"1f9e0","عين":"x_eye","أنف":"x_nose","حقيبة":"1f392","مسجد":"1f54c","نار":"1f525","صابون":"1f9fc"};
+function wordArt(text) {
+  var list = text.replace(/[\u064B-\u0652\u0670\u0640]/g, "").match(/[\u0621-\u064A]+/g) || [];
+  for (var i = 0; i < list.length; i++) {
+    var w = list[i], forms = [w, w.replace(/^[وف]/, "")];
+    forms.push(forms[1].replace(/^(ال|بال|كال|لل)/, ""), w.replace(/^(ال|بال|كال|لل|وال|فال)/, ""));
+    for (var j = 0; j < forms.length; j++) if (Object.prototype.hasOwnProperty.call(WORDS, forms[j])) return WORDS[forms[j]];
+  }
+  return "";
+}
+function picture(stage, id) {
+  if (PICS.indexOf(" " + id + " ") < 0) return;
+  var card = stage.querySelector(".tg.tg-g1t");
+  if (!card || card.dataset.zfq) return;
+  card.dataset.zfq = "1";
+  var box = card.querySelector(".g1sent");
+  if (!box || card.querySelector(".tg-top img") || box.textContent.length > 60) return;
+  var code = wordArt(box.textContent);
+  if (!code) return;
+  var img = document.createElement("img");
+  img.className = "zf-pic"; img.alt = ""; img.setAttribute("aria-hidden", "true");
+  img.src = "../images/zad/" + code + ".webp";
+  card.insertBefore(img, card.firstChild);
+}
+
+/* احتفال الأطفال العُمانيين في ألعاب الأسئلة */
+var KIDS = ["boy-joy-160", "girl1-joy-160"], turn = 0;
+function kid() {
+  if (document.querySelector(".zf-kid")) return;
+  var img = document.createElement("img");
+  img.className = "zf-kid"; img.alt = ""; img.setAttribute("aria-hidden", "true");
+  img.src = "chars/poses/" + KIDS[turn++ % 2] + ".png";
+  document.body.appendChild(img);
+  setTimeout(function () { img.remove(); }, 1300);
+}
+
 function watchStage(stage, id) {
   if (current && current.stage === stage) { current.set(id); return; }
   if (current) current.stop();
@@ -72,7 +110,12 @@ function watchStage(stage, id) {
   var dots = document.getElementById("dots");
   if (dots) hudWatch.observe(dots, { childList: true });
   stars();
+  var gidNow = id;
+  var cards = new MutationObserver(function () { picture(stage, gidNow); });
+  cards.observe(stage, { childList: true, subtree: true });
   function set(gid) {
+    gidNow = gid;
+    picture(stage, gid);
     calm = CALM.test(gid);
     body.classList.add("znl");
     body.setAttribute("data-znl", scene(gid));
@@ -82,7 +125,7 @@ function watchStage(stage, id) {
       var el = r.target;
       if (el.tagName !== "BUTTON") return;
       var had = " " + (r.oldValue || "") + " ";
-      if (el.classList.contains("ok") && had.indexOf(" ok ") < 0) { owl("owl-success"); if (!calm) cheer(el); }
+      if (el.classList.contains("ok") && had.indexOf(" ok ") < 0) { owl("owl-success"); if (!calm) { cheer(el); if (el.closest(".tg-g1t") || el.classList.contains("txt")) kid(); } }
       else if ((el.classList.contains("no") || el.classList.contains("tg-no")) && had.indexOf(" no ") < 0 && had.indexOf(" tg-no ") < 0) owl("owl-encouraging");
     });
   });
@@ -92,7 +135,7 @@ function watchStage(stage, id) {
   });
   leave.observe(document.getElementById("app") || body, { childList: true, subtree: true });
   function stop() {
-    answers.disconnect(); leave.disconnect(); hudWatch.disconnect();
+    answers.disconnect(); leave.disconnect(); hudWatch.disconnect(); cards.disconnect();
     if (current && current.stage === stage) { current = null; body.classList.remove("znl"); body.removeAttribute("data-znl"); }
   }
   current = { stage: stage, set: set, stop: stop };

@@ -17,7 +17,7 @@ def check(c, m):
     if not c: fails.append(m); print("FAIL", m)
 ANS = "#stage #opts .opt:not(.dim), #stage .tgb.tg-opt, #stage .tgb.st-op"
 SIZES = [(390, 844), (375, 667), (844, 390), (820, 1180), (1180, 820), (1366, 768)]
-GAMES = ["k4_shadow", "k_sort", "k6_g3hab", "k4_add", "ayahend"]
+GAMES = ["k4_shadow", "k_sort", "k6_g3hab", "k4_add", "ayahend", "k6_g3safe", "k6_g1alive", "k6_g4sit", "k6_g3eat", "k6_g4dig"]
 with sync_playwright() as p:
     br = p.chromium.launch(args=["--no-sandbox"])
     for w, h in SIZES:
@@ -36,6 +36,9 @@ with sync_playwright() as p:
                     total = pg.evaluate("+((document.querySelector('#dots .hq')||{}).textContent||'').split(' ').pop()||0")
                     check(n == (total if flag and 1 < total <= 10 else 0), f"{tag} stars {n}/{total}")
                     check(not (flag and h <= 500 and pg.is_visible("#dots .zf-stars")), f"{tag} stars on short screen")
+                    pics = pg.evaluate("[...document.querySelectorAll('#stage .zf-pic')].map(i=>i.complete&&i.naturalWidth>0)")
+                    check((not pics or (flag and all(pics))), f"{tag} pic {pics}")
+                    if pics: print("pic", tag)
                     over = pg.evaluate("document.documentElement.scrollWidth-document.documentElement.clientWidth")
                     check(over <= 1, f"{tag} hscroll {over}")
                     for i in range(6):
