@@ -74,3 +74,24 @@ body.znl #app #stage .zm .zm-card:not(.yes):not(.hint):not(.open):nth-child(4n+2
 body.znl #app #stage .zm .zm-card:not(.yes):not(.hint):not(.open):nth-child(4n+3){border-color:#74c69d;box-shadow:0 4px 0 #74c69d}
 body.znl #app #stage .zm .zm-card:not(.yes):not(.hint):not(.open):nth-child(4n){border-color:#ffc533;box-shadow:0 4px 0 #ffc533}
 body.znl #app #stage .zm .zm-tray{background:#fff;box-shadow:0 0 0 3px #ffc533}
+/* ===== المرحلة ٤: التركيب والترتيب والذاكرة والمتاهات (ألوان وحواف وخلفيات فقط، دون تغيير مقاس) ===== */
+/* الذاكرة: ظهر البطاقة بومة زاد */
+body.znl #app #stage .tg-mf{background:url(../images/owl/owl-face.webp) center/78% no-repeat,radial-gradient(circle at 50% 40%,#8b5cf6,#4c1d95);box-shadow:0 0 0 3px #ffc533,0 5px 0 #4c1d95}
+body.znl #app #stage .tg-mb{box-shadow:0 0 0 3px #ffc533,0 5px 0 #d99a00}
+/* التركيب: إطار خشبي ولوحة مشهد */
+body.znl #app #stage .pz-board{background:#f6e3c5;box-shadow:inset 0 0 0 4px #c8894a,0 6px 0 #a96d33}
+body.znl #app #stage .pz-slot:not([data-f]){background:#fffaf0;border-color:#c8894a}
+body.znl #app #stage .tg-jgrid,body.znl #app #stage .tg-pgrid,body.znl #app #stage .tg-jref{box-shadow:0 0 0 4px #c8894a,0 6px 0 4px #a96d33;border-radius:12px}
+body.znl #app #stage .tg-board{background:linear-gradient(#ffffff99,#ffffff99),url(../images/zad/x6_park.webp) center/cover no-repeat;box-shadow:0 0 0 4px #30a46c,0 8px 0 #1f7a4f}
+body.znl #app #stage .tg-bbd{box-shadow:0 0 0 4px #ffc533,0 7px 0 #d99a00}
+body.znl #app #stage .tg-tray{box-shadow:0 0 0 3px #ffc533}
+/* الترتيب: لوح خشبي وأماكن ذهبية */
+body.znl #app #stage .sn-line{background:#f6e3c5;border:3px dashed #c8894a}
+body.znl #app #stage .sn-ans:not(.ok){background:#fffaf0;border-color:#e0a32e}
+body.znl #app #stage .tg-sqs:not(.in){background:#fffaf0;border-color:#e0a32e}
+/* المتاهات: سياج أخضر */
+body.znl #app #stage .zmz-mz{background:#f3fbe9;border-color:#2f8f4e;box-shadow:0 8px 0 #1f6b3a}
+body.znl #app #stage .zmz-c{border-color:#2f8f4e}
+body.znl #app #stage .tg-am,body.znl #app #stage .tg-cbd,body.znl #app #stage .tg-dbd{box-shadow:0 0 0 5px #30a46c,0 9px 0 5px #1f7a4f;border-radius:14px}
+body.znl #app #stage .tg-sip{box-shadow:0 0 0 4px #ffc533,0 7px 0 #d99a00}
+body.znl #app #stage .tg-sip.on{box-shadow:0 0 0 4px #fff,0 0 0 10px var(--c),0 7px 0 #d99a00}
