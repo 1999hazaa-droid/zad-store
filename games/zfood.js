@@ -1,9 +1,9 @@
 /* ===== «اكتشف وطابق مع زاد» — اللعبة الثالثة: «الحيوانات وطعامها». تستعمل محرّك zmatch.js نفسه.
-   معاينة مخفية: games/?zde=1 تظهرها في متصفح واحد و?zde=0 تخفيها. لا يتغيّر شيء عند الزوار (LIVE=false).
+   منشورة للجميع. ?zde=0 تخفيها في متصفح واحد و?zde=1 تعيدها؛ للتراجع الكامل: LIVE=false.
    رسومات زاد ثلاثية الأبعاد فقط، بلا صوت جهاز ولا تسجيل ولا توليد صوت. ===== */
 (function () {
 "use strict";
-var LIVE = false, on = LIVE;
+var LIVE = true, on = LIVE;
 try {
   var m = location.search.match(/[?&]zde=([01])/);
   if (m) sessionStorage.setItem("zde", m[1]);
