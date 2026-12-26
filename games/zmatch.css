@@ -1,0 +1,92 @@
+/* «اكتشف وطابق مع زاد»: كل شيء ظاهر دون تمرير. الارتفاع يضبطه zmatch.js على ما بقي من الشاشة. */
+.zm{box-sizing:border-box;display:flex!important;flex-direction:column;gap:8px;width:100%;max-width:1100px;margin:0 auto;color:#2b1b5e;text-align:center;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.zm *{box-sizing:border-box}
+.zm button{font-family:inherit;cursor:pointer;color:inherit;margin:0;-webkit-tap-highlight-color:transparent}
+.zm img{display:block;object-fit:contain;pointer-events:none}
+.zm-head{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px}
+.zm .zm-owl{width:52px;height:52px}
+.zm.pre .zm-owl{width:64px;height:64px}
+.zm-msg{margin:0;font-size:clamp(15px,4vw,22px);font-weight:800;color:#5b3fb0}
+.zm-msg:empty{display:none}
+.zm-targets{flex:1 1 0;min-height:0;display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:8px}
+.zm .zm-card{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px;border:3px solid #ddd6fe;border-radius:22px;background:linear-gradient(180deg,#fff,#f5f3ff);box-shadow:0 4px 0 #ddd6fe;overflow:hidden;transition:transform .2s,border-color .2s}
+.zm .zm-card.open{border-style:dashed;border-color:#7c3aed}
+.zm .zm-card.hint{border-color:#f59e0b;box-shadow:0 0 0 4px #fde68a;animation:zmPulse 1s ease-in-out infinite}
+.zm .zm-card.yes{border-color:#22c55e;background:linear-gradient(180deg,#fff,#dcfce7);animation:zmJump .6s}
+.zm .zm-card.again{animation:zmJump .6s}
+.zm-who{flex:1 1 0;min-height:0;width:100%;display:flex;justify-content:center}
+.zm .zm-who img{height:100%;width:100%}
+.zm-text{flex:none;font-size:clamp(14px,3.8vw,22px);font-weight:800;line-height:1.35}
+.zm-slots{flex:0 0 40%;min-height:0;display:flex;justify-content:center;gap:6px;width:100%}
+.zm-slot{position:relative;aspect-ratio:1;height:100%;max-width:48%;display:flex;align-items:center;justify-content:center;border-radius:16px;border:2px dashed #c4b5fd;background:#fff}
+.zm-slot i{font-style:normal;font-weight:800;font-size:22px;color:#a78bfa}
+.zm .zm-slot img{width:100%;height:100%}
+.zm-slot.full{border-style:solid;border-color:#22c55e}
+.zm-slot.full img{animation:zmDrive .7s cubic-bezier(.2,1.3,.4,1)}
+.zm.find .zm-card{gap:6px}
+.zm.find .zm-slots{flex-basis:44%}
+.zm.find .zm-slot{border-color:transparent;background:transparent;max-width:100%;aspect-ratio:auto;width:100%}
+/* جوال أو آيباد طولي مع بطاقتين أو ثلاث: كل بطاقة صف، فتكبر الرسومات */
+.zm.rows .zm-card{flex-direction:row;gap:8px;padding:8px 12px}
+.zm.rows .zm-who{flex:1 1 0;height:100%;width:auto}
+.zm.rows .zm-text{flex:0 0 26%}
+.zm.rows .zm-slots{flex:0 0 38%;height:100%;align-items:center}
+.zm.rows .zm-slot{aspect-ratio:auto;width:100%;max-width:100%;height:100%;min-width:0}
+.zm.rows.find .zm-slots{flex-basis:50%}
+.zm.rows.two .zm-slots{flex-basis:48%}
+.zm.rows.two .zm-slot{height:70%}
+/* بطاقات الجمل: الصورة بجانب النص */
+.zm.sent .zm-card{flex-direction:row;gap:8px;padding:6px 10px}
+.zm.sent .zm-who{flex:0 0 22%;height:100%}
+.zm.sent .zm-text{flex:1 1 0;min-width:0;text-align:right;font-size:clamp(13px,3.7vw,21px)}
+.zm.sent .zm-slots{flex:0 0 24%;height:100%;align-items:center}
+.zm.sent .zm-slot{height:auto;width:100%;max-width:100%;max-height:100%}
+.zm-tray{flex:0 0 auto;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:8px;padding:8px 4px;border-radius:22px;background:#ede9fe}
+.zm .zm-piece{--p:clamp(62px,17vw,128px);width:var(--p);height:var(--p);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px;border:0;border-radius:20px;background:#fff;box-shadow:0 5px 0 #c4b5fd;touch-action:none;font-weight:800;transition:transform .15s}
+.zm .zm-piece img{width:100%;height:100%;min-height:0;flex:1 1 0}
+.zm .zm-piece b{font-size:clamp(11px,3vw,17px);line-height:1.2}
+.zm .zm-piece.word b{font-size:clamp(14px,3.9vw,21px)}
+.zm .zm-piece.word{height:clamp(54px,11vw,76px);width:auto;min-width:calc(var(--p) * 1.45);padding:6px 10px}
+.zm .zm-piece.both,.zm .zm-piece.who{height:calc(var(--p) * 1.18);width:auto;min-width:var(--p)}
+.zm .zm-piece.sel{background:#fef3c7;transform:translateY(-5px) scale(1.06);box-shadow:0 7px 0 #f59e0b}
+.zm .zm-piece.used{visibility:hidden}
+.zm .zm-piece.lift{opacity:.35}
+.zm .zm-piece.back{animation:zmNo .5s}
+.zm .zm-ghost{position:fixed;z-index:9999;pointer-events:none;transform:translate(-50%,-55%) scale(1.12);opacity:.96}
+.zm-stars{position:absolute;inset:0;pointer-events:none}
+.zm .zm-stars img{position:absolute;width:26px;height:26px;left:50%;top:45%;animation:zmStar 1s ease-out forwards}
+.zm .zm-stars img:nth-child(1){--x:-60px;--y:-50px}
+.zm .zm-stars img:nth-child(2){--x:35px;--y:-60px}
+.zm .zm-stars img:nth-child(3){--x:-5px;--y:45px}
+.zm.done .zm-owl{animation:zmJump .6s 2}
+/* شاشة عريضة وقصيرة (جوال أفقي): القطع أصغر */
+@media (max-height:500px){
+  .zm{gap:4px}
+  .zm-head{min-height:32px}
+  .zm .zm-owl,.zm.pre .zm-owl{width:32px;height:32px}
+  .zm .zm-piece{--p:56px;padding:3px;border-radius:14px}
+  .zm .zm-piece.word{height:40px}
+  .zm-tray{padding:4px;gap:6px}
+  .zm-text,.zm.sent .zm-text{font-size:13px}
+  /* قطع فيها كلمة: الصورة بجانب الكلمة حتى تبقى واضحة */
+  .zm .zm-piece.both,.zm .zm-piece.who{flex-direction:row;width:auto;height:52px;gap:6px;padding:3px 8px}
+  .zm .zm-piece.both img,.zm .zm-piece.who img{width:44px;height:44px;flex:none}
+  .zm .zm-piece.both b,.zm .zm-piece.who b{font-size:13px;white-space:nowrap}
+}
+/* داخل المنصة: بومتها موجودة فوق اللعبة، ولا هامش زائد تحتها */
+.zm.plat .zm-owl{display:none}
+.zm.plat .zm-head{min-height:28px}
+:root:root body:has(#stage .zm){padding-bottom:0!important;min-height:0!important}
+:root:root body:has(#stage .zm) #app{padding-bottom:4px!important;min-height:0!important}
+:root:root body #stage:has(.zm){margin-bottom:0!important;min-height:0!important;padding-bottom:6px!important}
+@keyframes zmPulse{50%{transform:scale(1.035)}}
+@keyframes zmJump{30%{transform:translateY(-8px) scale(1.04)}60%{transform:translateY(2px)}}
+@keyframes zmNo{25%{transform:translateX(-8px) rotate(-5deg)}60%{transform:translateX(8px) rotate(5deg)}}
+@keyframes zmDrive{from{transform:translateX(90px) scale(.4);opacity:0}}
+@keyframes zmStar{to{transform:translate(var(--x),var(--y)) rotate(160deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.zm *{animation:none!important;transition:none!important}}
+/* أنماط المنصة العامة لا تغيّر اتجاه الجمل ولا تمنع التفافها */
+.zm .zm-card{direction:rtl}
+.zm .zm-text{direction:rtl;white-space:normal!important;overflow:visible;min-width:0;max-width:100%;unicode-bidi:plaintext}
+.zm.rows .zm-who{align-self:stretch;height:auto;position:relative}
+.zm.rows .zm-who img{position:absolute;inset:0;width:100%;height:100%}
