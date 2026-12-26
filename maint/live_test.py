@@ -79,7 +79,7 @@ def real(b, base_url, out, bad):
         pg = b.new_context(viewport={"width": w, "height": h}).new_page()
         pg.on("pageerror", lambda e: bad.append(str(e)))
         pg.on("websocket", lambda ws, i=i: ws.on("framereceived", lambda f: 'zc:' in str(f) and 'ping' in str(f) and pings.append(i)))
-        pg.goto(base_url + "live/"); pg.fill("#code", code); pg.click("#go")
+        pg.goto(base_url + "live/"); pg.fill("#code", code); pg.click("#go"); pg.wait_for_timeout(1500); pg.screenshot(path=f"{out}/real-{i}-pick.png")
         pg.locator(".av").nth(i).click(); pg.click("#go")
         pg.wait_for_selector("text=انتظر موافقة", timeout=20000)
         kids.append(pg)
