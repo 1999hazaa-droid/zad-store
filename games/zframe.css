@@ -95,3 +95,16 @@ body.znl #app #stage .zmz-c{border-color:#2f8f4e}
 body.znl #app #stage .tg-am,body.znl #app #stage .tg-cbd,body.znl #app #stage .tg-dbd{box-shadow:0 0 0 3px #30a46c,0 6px 0 #1f7a4f;border-radius:14px}
 body.znl #app #stage .tg-sip{box-shadow:0 0 0 4px #ffc533,0 7px 0 #d99a00}
 body.znl #app #stage .tg-sip.on{box-shadow:0 0 0 4px #fff,0 0 0 10px var(--c),0 7px 0 #d99a00}
+/* ===== المرحلة ٥: المشاهد والرسم والمغامرات وحروفي (خلفيات وإطارات فقط، دون تغيير مقاس) ===== */
+/* مشاهد السماء والعشب: مرج زاد */
+body.znl #app #stage .zby-fruit,body.znl #app #stage .zby-peek,body.znl #app #stage .tg-garden,body.znl #app #stage .tg-gscene,body.znl #app #stage .z3-yardbg,body.znl #app #stage .z3-sky,body.znl #app #stage .zfl-garden{background:linear-gradient(#ffffff4d,#ffffff4d),url(../images/zad/h/hero_cottage.webp) left bottom/cover no-repeat;box-shadow:0 0 0 4px #30a46c,0 8px 0 #1f7a4f}
+/* فقاعات وبالونات: سماء أفتح حتى تبقى واضحة */
+body.znl #app #stage .tg-bubs,body.znl #app #stage .bub-area{background:linear-gradient(#ffffff80,#ffffff66),url(../images/zad/h/hero_cottage.webp) left bottom/cover no-repeat;box-shadow:0 0 0 4px #ffc533,0 7px 0 #d99a00}
+body.znl #app #stage .tg-sea,body.znl #app #stage .zfs-pond{box-shadow:0 0 0 4px #ffc533,0 8px 0 #d99a00}
+body.znl #app #stage .tg-meet .tg-card{box-shadow:0 0 0 4px #ffc533,0 7px 0 #d99a00}
+/* الرسم: إطار مرسم خشبي حول الورقة */
+body.znl #app #stage .tg-cv,body.znl #app #stage .tg-pic{box-shadow:0 0 0 6px #c8894a,0 8px 0 6px #a96d33;border-radius:14px}
+/* حروفي (صفحة مستقلة) */
+body.znl.hur::before{background-image:linear-gradient(#ffffffb3,#ffffff40),url(../images/zad/h/hero_cottage.webp);background-position:left bottom}
+body.znl.hur .board{border-color:#ffc533;box-shadow:0 6px 0 #d99a00}
+body.znl.hur .ages button,body.znl.hur .grid button:not(.done),body.znl.hur .tool,body.znl.hur .ic{box-shadow:0 0 0 2px #ffc533,0 5px 0 #d99a00}
