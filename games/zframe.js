@@ -33,11 +33,47 @@ function owl(pose) {
   back = setTimeout(function () { if (img.dataset.znl) { img.src = img.dataset.znl; delete img.dataset.znl; } }, 1400);
 }
 
+/* التقدّم: نجوم بعدد الأسئلة (حتى 10)، وإلا يبقى الشريط */
+function stars() {
+  var hud = document.querySelector("#dots .hud");
+  if (!hud || hud.querySelector(".zf-stars")) return;
+  var q = hud.querySelector(".hq"), bar = hud.querySelector(".hp i");
+  var t = q && +(q.textContent.match(/(\d+)\s*$/) || [])[1];
+  if (!bar || !(t > 1 && t <= 10)) return;
+  var done = Math.round(parseFloat(bar.style.width || "0") / 100 * t), row = document.createElement("div"), h = "";
+  for (var i = 0; i < t; i++) h += '<img alt="" src="../images/zad/' + (i < done ? "i_star" : "i_star0") + '.webp">';
+  row.className = "zf-stars"; row.setAttribute("aria-hidden", "true"); row.innerHTML = h;
+  hud.classList.add("zf-has"); hud.appendChild(row);
+}
+
+/* مكافأة الإجابة الصحيحة: علامة ونجوم فوق الزر، طبقة لا تلمس اللعبة. لا مؤثرات مع الآيات والأدعية */
+var CALM = /^(ayahend|duaend|duawhen|whichsurah)$/;
+function cheer(btn) {
+  var r = btn.getBoundingClientRect();
+  if (!r.width) return;
+  var box = document.createElement("div");
+  box.className = "zf-cheer"; box.setAttribute("aria-hidden", "true");
+  box.style.left = r.left + r.width / 2 + "px"; box.style.top = r.top + r.height / 2 + "px";
+  var h = '<img class="c" alt="" src="../images/zad/u_check.webp" style="margin-left:' + (r.width / 2 - 26) + 'px;margin-top:' + (-r.height / 2 + 4) + 'px">';
+  for (var i = 0; i < 6; i++) {
+    var a = i / 6 * Math.PI * 2;
+    h += '<img class="s" alt="" src="../images/zad/i_star.webp" style="--x:' + Math.round(Math.cos(a) * Math.min(r.width / 2 + 24, 110)) + 'px;--y:' + Math.round(Math.sin(a) * (r.height / 2 + 34)) + 'px">';
+  }
+  box.innerHTML = h; document.body.appendChild(box);
+  setTimeout(function () { box.remove(); }, 900);
+}
+
 function watchStage(stage, id) {
   if (current && current.stage === stage) { current.set(id); return; }
   if (current) current.stop();
   var body = document.body, tries = 0;
+  var calm = false;
+  var hudWatch = new MutationObserver(stars);
+  var dots = document.getElementById("dots");
+  if (dots) hudWatch.observe(dots, { childList: true });
+  stars();
   function set(gid) {
+    calm = CALM.test(gid);
     body.classList.add("znl");
     body.setAttribute("data-znl", scene(gid));
   }
@@ -46,7 +82,7 @@ function watchStage(stage, id) {
       var el = r.target;
       if (el.tagName !== "BUTTON") return;
       var had = " " + (r.oldValue || "") + " ";
-      if (el.classList.contains("ok") && had.indexOf(" ok ") < 0) owl("owl-success");
+      if (el.classList.contains("ok") && had.indexOf(" ok ") < 0) { owl("owl-success"); if (!calm) cheer(el); }
       else if ((el.classList.contains("no") || el.classList.contains("tg-no")) && had.indexOf(" no ") < 0 && had.indexOf(" tg-no ") < 0) owl("owl-encouraging");
     });
   });
@@ -56,7 +92,7 @@ function watchStage(stage, id) {
   });
   leave.observe(document.getElementById("app") || body, { childList: true, subtree: true });
   function stop() {
-    answers.disconnect(); leave.disconnect();
+    answers.disconnect(); leave.disconnect(); hudWatch.disconnect();
     if (current && current.stage === stage) { current = null; body.classList.remove("znl"); body.removeAttribute("data-znl"); }
   }
   current = { stage: stage, set: set, stop: stop };
