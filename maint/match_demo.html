@@ -37,8 +37,8 @@ var IMG = /*IMG*/;
 <script>
 (function () {
   var app = document.getElementById("app"), Z = window.ZMatch, mem = {};
-  try { mem = JSON.parse(localStorage.getItem(window.ZFunc ? "zud" : window.ZFood ? "zfd" : window.ZHome ? "zhd" : "zmd") || "{}"); } catch (e) {}
-  var save = function () { try { localStorage.setItem(window.ZFunc ? "zud" : window.ZFood ? "zfd" : window.ZHome ? "zhd" : "zmd", JSON.stringify(mem)); } catch (e) {} };
+  try { mem = JSON.parse(localStorage.getItem(window.ZNum ? "zqd" : window.ZFunc ? "zud" : window.ZFood ? "zfd" : window.ZHome ? "zhd" : "zmd") || "{}"); } catch (e) {}
+  var save = function () { try { localStorage.setItem(window.ZNum ? "zqd" : window.ZFunc ? "zud" : window.ZFood ? "zfd" : window.ZHome ? "zhd" : "zmd", JSON.stringify(mem)); } catch (e) {} };
   var stars = function (n) { return n ? "★★★".slice(0, n) + "☆☆☆".slice(n) : "☆☆☆"; };
   var ac = null;
   function tone(fs, type, len) {
@@ -76,7 +76,7 @@ var IMG = /*IMG*/;
     app.querySelector(".bar button").onclick = function () { levels(s); };
     var dots = app.querySelector(".dots"), stage = app.querySelector("#stage");
     Z.mount(stage, {
-      pack: (window.ZFunc || window.ZFood || window.ZHome || {}).pack,
+      pack: (window.ZNum && (window.ZNum.pack.base = function (c) { return IMG[c]; }), window.ZNum || window.ZFunc || window.ZFood || window.ZHome || {}).pack,
       stage: s[0], level: level, base: function (c) { return IMG[c]; }, owl: function (c) { return IMG[c]; }, snd: snd,
       progress: function (q, n) { dots.textContent = q + " / " + n; },
       end: function (first, total) {

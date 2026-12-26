@@ -112,7 +112,7 @@ function mount(t, o) {
     if (!t.isConnected) return;
     if (round >= ROUNDS) return o.end(first, total);
     var d = P.deal(lv), how = P.how(lv), sentence = P.sentence(lv);
-    t.innerHTML = '<div class="zm' + (pre ? " pre" : "") + (sentence ? " sent" : "") + (lv.k === "two" ? " two" : "") + (o.plat ? " plat" : "") + '" dir="rtl" data-n="' + d.rows.length + '">' +
+    t.innerHTML = '<div class="zm' + (pre ? " pre" : "") + (sentence ? " sent" : "") + (lv.k === "two" ? " two" : "") + (o.plat ? " plat" : "") + (P.cls ? " " + P.cls : "") + '" dir="rtl" data-n="' + d.rows.length + '">' +
       '<div class="zm-head"><img class="zm-owl" src="' + owlImg("welcome") + '" alt="بومة زاد"><p class="zm-msg" role="status">' + (pre ? "" : how) + "</p></div>" +
       '<div class="zm-targets"></div><div class="zm-tray"></div></div>';
     var box = t.querySelector(".zm"), T = box.querySelector(".zm-targets"), tray = box.querySelector(".zm-tray"),
@@ -135,7 +135,7 @@ function mount(t, o) {
       var c = document.createElement("button"); c.type = "button"; c.className = "zm-card"; c.zNeed = r[1].slice();
       var who = k.pic ? '<span class="zm-who' + (k.scene ? " scene" : "") + '">' + img(base, k.pic) + "</span>" : "";
       var slots = ""; for (var j = 0; j < need; j++) slots += '<span class="zm-slot">' + (lv.k === "find" ? "" : "<i>؟</i>") + "</span>";
-      c.innerHTML = who + (k.text ? '<b class="zm-text">' + k.text + "</b>" : "") + '<span class="zm-slots">' + slots + "</span>";
+      c.innerHTML = (k.html || who) + (k.text ? '<b class="zm-text">' + k.text + "</b>" : "") + '<span class="zm-slots">' + slots + "</span>";
       c.setAttribute("aria-label", k.text || k.label);
       T.appendChild(c);
     });
@@ -146,14 +146,14 @@ function mount(t, o) {
         var item = P.piece(d.rows[j][1][0], lv);
         c.onclick = function () {
           if (c.classList.contains("yes")) { c.classList.remove("again"); void c.offsetWidth; c.classList.add("again"); snd("pop"); return; }
-          c.querySelector(".zm-slot").innerHTML = img(base, item.pic); first++; celebrate(c); say("success", item.word); step();
+          c.querySelector(".zm-slot").innerHTML = item.slot || img(base, item.pic); first++; celebrate(c); say("success", item.word); step();
         };
       });
       fit(box); return;
     }
 
     /* القطع: ما تقبله البطاقات، ومعه خيارات زائدة */
-    var piece = function (id) { var x = P.piece(id, lv); return { key: id, pic: x.pic, word: x.word }; };
+    var piece = function (id) { var x = P.piece(id, lv); return { key: id, pic: x.pic, word: x.word, slot: x.slot }; };
     var pieces = [];
     d.rows.forEach(function (r) { r[1].forEach(function (id) { pieces.push(piece(id)); }); });
     left = pieces.length;
@@ -163,7 +163,7 @@ function mount(t, o) {
       var b = document.createElement("button"); b.type = "button"; b.className = "zm-piece " + mode; b.dataset.key = p.key; b.zMiss = 0;
       b.setAttribute("aria-label", p.word);
       b.innerHTML = (mode === "word" ? "" : img(base, p.pic)) + (mode === "pic" ? "" : "<b>" + p.word + "</b>");
-      b.zPic = p.pic; tray.appendChild(b); drag(b);
+      b.zPic = p.pic; b.zSlot = p.slot; tray.appendChild(b); drag(b);
     });
 
     function unselect() { if (sel) sel.classList.remove("sel"); sel = null; [].forEach.call(T.children, function (c) { c.classList.remove("open"); }); }
@@ -189,7 +189,7 @@ function mount(t, o) {
       c.zNeed.splice(k, 1); unselect(); if (!b.zMiss) first++;
       [].forEach.call(T.children, function (x) { x.classList.remove("hint"); });
       var slot = [].filter.call(c.querySelectorAll(".zm-slot"), function (s) { return !s.classList.contains("full"); })[0];
-      slot.classList.add("full"); slot.innerHTML = img(base, b.zPic);
+      slot.classList.add("full"); slot.innerHTML = b.zSlot || img(base, b.zPic);
       b.disabled = true; b.classList.add("used");
       celebrate(c); say("success", "أحسنت!"); step();
     }
@@ -241,9 +241,10 @@ function mount(t, o) {
       if (over > 0) box.style.height = Math.max(window.innerHeight <= 500 ? 240 : 420, h - over) + "px";
       var w = box.clientWidth, n = +box.dataset.n, wide = w > box.clientHeight * 1.15, sent = box.classList.contains("sent");
       box.classList.toggle("wide", wide);
-      var rows = !sent && !wide && n <= 3 && box.clientHeight > w;
+      var nums = !sent && box.classList.contains("nums") && !box.classList.contains("find");
+      var rows = nums || !sent && !wide && n <= 3 && box.clientHeight > w;
       box.classList.toggle("rows", rows);
-      var cols = sent ? (wide ? 2 : 1) : rows ? 1 : wide ? n : n <= 2 ? n : n === 3 ? 3 : 2;
+      var cols = sent ? (wide ? 2 : 1) : nums ? (!wide ? 1 : n === 3 ? 3 : 2) : rows ? 1 : wide ? n : n <= 2 ? n : n === 3 ? 3 : 2;
       box.style.setProperty("--cols", cols);
     }
     window.scrollTo(0, 0); set(); requestAnimationFrame(set); setTimeout(set, 350);
@@ -272,7 +273,7 @@ function stage() {
   var s = API && API.stage && API.stage();
   return s && LV[s.id] ? s.id : "a5";
 }
-var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "zmatch.css?v=2"; document.head.appendChild(css);
+var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "zmatch.css?v=3"; document.head.appendChild(css);
 (window.ZEXT = window.ZEXT || []).push(function (A) {
   var game = A.D(ID, "🔗", "من يعمل بماذا؟", "طابق المهنة بمركبتها وأداتها", ["#7C3AED", "#5B21B6"], null);
   game.run = function start(t) {

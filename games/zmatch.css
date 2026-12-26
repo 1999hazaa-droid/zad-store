@@ -93,3 +93,29 @@
 /* صورة مشهد (بيئة): تملأ مربعها بحواف دائرية */
 .zm .zm-who.scene img{object-fit:cover;border-radius:16px;aspect-ratio:auto}
 .zm.sent .zm-who.scene{height:100%;padding:2px 0}
+
+/* لعبة الأعداد والكميات */
+.zm .zm-q{flex:1 1 0;min-width:0;min-height:0;width:100%;align-self:stretch;position:relative}
+.zm .zm-qi{position:absolute;inset:0;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:4px}
+.zm .zm-grid{flex:1 1 0;min-height:0;display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));grid-template-rows:repeat(var(--r),minmax(0,1fr));gap:2px;direction:rtl}
+.zm .zm-grid img{width:100%;height:100%;min-width:0;min-height:0;object-fit:contain}
+.zm .zm-ten{border:2px solid #c4b5fd;border-radius:10px;padding:2px;background:#fff}
+.zm .zm-sets{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:4px}
+.zm .zm-set{position:relative;border:2px solid #c4b5fd;border-radius:999px;background:#fff;min-width:0;min-height:0}
+.zm .zm-set>.zm-grid{position:absolute;inset:12%}
+.zm .zm-svg{position:absolute;inset:0;width:100%;height:100%}
+.zm .zm-num{font-weight:800;font-size:clamp(20px,6vw,38px);line-height:1;color:#4c1d95}
+.zm.nums .zm-piece.word b{font-size:clamp(22px,6.4vw,36px);color:#4c1d95}
+.zm.nums .zm-piece.word{min-width:var(--p)}
+.zm.nums .zm-expr{font-size:clamp(22px,6.4vw,36px)}
+.zm.nums.sent .zm-text{text-align:center}
+.zm.nums.rows .zm-slots{flex-basis:21%}
+.zm.nums.rows .zm-slot{height:auto;aspect-ratio:1;max-height:100%;max-width:84px}
+.zm.nums.rows .zm-card{gap:6px;padding:2px 8px}
+.zm.nums.rows .zm-grid{gap:1px}
+.zm.nums.rows .zm-ten{padding:0;border-width:1px}
+.zm.nums.rows .zm-sets{grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.zm.nums.rows .zm-set{border-radius:12px}
+.zm.nums.rows .zm-set{border-width:1px}
+.zm.nums.rows .zm-set>.zm-grid{inset:0}
+.zm.nums.rows .zm-sets{gap:2px}
