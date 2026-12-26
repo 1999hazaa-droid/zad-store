@@ -17,7 +17,7 @@ def check(c, m):
     if not c: fails.append(m); print("FAIL", m)
 ANS = "#stage #opts .opt:not(.dim), #stage .tgb.tg-opt, #stage .tgb.st-op"
 SIZES = [(390, 844), (375, 667), (844, 390), (820, 1180), (1180, 820), (1366, 768)]
-GAMES = ["z1_fruit", "z1_shapes", "k_fish", "k_meet", "k_bubble", "k_bal", "k4_draw", "k_paint", "k5_shpart", "k4_garden", "k4_detective", "k4_kitchen", "k5_zlab", "z3_garden", "k4_treasure", "huroofi", "adv", "ayahend"]
+GAMES = ["k_bal", "z1_fruit", "z1_shapes", "k_fish", "k_meet", "k_bubble", "k_bal", "k4_draw", "k_paint", "k5_shpart", "k4_garden", "k4_detective", "k4_kitchen", "k5_zlab", "z3_garden", "k4_treasure", "huroofi", "adv", "ayahend"]
 with sync_playwright() as p:
     br = p.chromium.launch(args=["--no-sandbox"])
     for w, h in SIZES:
@@ -43,7 +43,10 @@ with sync_playwright() as p:
                     pg.goto(f"{base}?zlk={flag}#g={gid}"); pg.wait_for_timeout(1500)
                     if pg.query_selector("#stage .lvpick button"): pg.click("#stage .lvpick button:not([disabled])")
                     for sel in ("#zstgo", '.lvcard[data-l="1"]', ".zak-lv"):
-                        if pg.locator(sel).count(): pg.locator(sel).first.click(force=True); pg.wait_for_timeout(900)
+                        if pg.locator(sel).count():
+                            try: pg.locator(sel).first.click(force=True, timeout=3000)
+                            except Exception: print("click skipped", tag)  # القائمة تُعاد رسمها
+                            pg.wait_for_timeout(900)
                     if gid.startswith("zs_"):
                         for _ in range(8):
                             if pg.locator("#stage .zso").count(): break

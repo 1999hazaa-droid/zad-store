@@ -99,7 +99,7 @@ body.znl #app #stage .tg-sip.on{box-shadow:0 0 0 4px #fff,0 0 0 10px var(--c),0 
 /* مشاهد السماء والعشب: مرج زاد */
 body.znl #app #stage .zby-fruit,body.znl #app #stage .zby-peek,body.znl #app #stage .tg-garden,body.znl #app #stage .tg-gscene,body.znl #app #stage .z3-yardbg,body.znl #app #stage .z3-sky,body.znl #app #stage .zfl-garden{background:linear-gradient(#ffffff4d,#ffffff4d),url(../images/zad/h/hero_cottage.webp) left bottom/cover no-repeat;box-shadow:0 0 0 4px #30a46c,0 8px 0 #1f7a4f}
 /* فقاعات وبالونات: سماء أفتح حتى تبقى واضحة */
-body.znl #app #stage .tg-bubs,body.znl #app #stage .bub-area{background:linear-gradient(#ffffff80,#ffffff66),url(../images/zad/h/hero_cottage.webp) left bottom/cover no-repeat;box-shadow:0 0 0 4px #ffc533,0 7px 0 #d99a00}
+body.znl #app #stage .tg-bubs,body.znl #app #stage .bub-area,body.znl #app #stage .bl-area{background:linear-gradient(#ffffff80,#ffffff66),url(../images/zad/h/hero_cottage.webp) left bottom/cover no-repeat;box-shadow:0 0 0 4px #ffc533,0 7px 0 #d99a00}
 body.znl #app #stage .tg-sea,body.znl #app #stage .zfs-pond{box-shadow:0 0 0 4px #ffc533,0 8px 0 #d99a00}
 body.znl #app #stage .tg-meet .tg-card{box-shadow:0 0 0 4px #ffc533,0 7px 0 #d99a00}
 /* الرسم: إطار مرسم خشبي حول الورقة */
