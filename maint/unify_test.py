@@ -17,11 +17,11 @@ def check(c, m):
     if not c: fails.append(m); print("FAIL", m)
 ANS = "#stage #opts .opt:not(.dim), #stage .tgb.tg-opt, #stage .tgb.st-op"
 SIZES = [(390, 844), (375, 667), (844, 390), (820, 1180), (1180, 820), (1366, 768)]
-GAMES = ["k_bal", "z1_fruit", "z1_shapes", "k_fish", "k_meet", "k_bubble", "k_bal", "k4_draw", "k_paint", "k5_shpart", "k4_garden", "k4_detective", "k4_kitchen", "k5_zlab", "z3_garden", "k4_treasure", "huroofi", "adv", "ayahend"]
+GAMES = ["zm_homes", "zm_jobs", "zm_food", "zm_func", "zm_num", "zm_abc", "zm_shape", "zs_hotcold", "zd_spot", "huroofi", "k_nfish", "k_flower"]
 with sync_playwright() as p:
     br = p.chromium.launch(args=["--no-sandbox"])
     for w, h in SIZES:
-        for flag in ((0, 1) if (w, h) in ((390, 844), (844, 390)) else (1,)):
+        for flag in (0, 1):
             c = br.new_context(viewport={"width": w, "height": h}, service_workers="block")
             c.route("**/*supabase.co/**", lambda r: r.abort())
             for gid in GAMES:
