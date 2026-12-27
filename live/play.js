@@ -1,7 +1,7 @@
 /* شاشة الطفل: لا حساب ولا اسم حقيقي؛ تذكرة مؤقتة في هذا اللسان فقط */
 (function () {
   "use strict";
-  var app = document.getElementById("app"), C = window.ZC, KEY = "zc-play";
+  var app = document.getElementById("app"), C = window.ZC, KEY = "zc-play", LOG = "zc-progress";
   var sb = window.supabase.createClient(window.ATHR_SUPABASE_URL, window.ATHR_SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: false, autoRefreshToken: false, storageKey: "zc-kid" } });
   var party = "", me = null, ch = null, live = false, sig = "", deadline = 0, total = 0, busy = false, code = "", pick = { avatar: 0, w1: rnd(), w2: rnd() }, last = 0;
   function rnd() { return Math.floor(Math.random() * 10); }
@@ -10,10 +10,25 @@
   function owl(n) { return '<img class="owl" src="../images/owl/owl-' + n + '.webp" alt="بومة زاد">'; }
   var ERR = { not_found: "الرمز غير صحيح أو انتهت الغرفة", locked: "الغرفة مغلقة الآن", full: "الغرفة ممتلئة", slow_down: "محاولات كثيرة، انتظر دقيقة", removed: "أخرجك المقدّم من الغرفة", unknown: "انتهت الجلسة" };
 
+  /* تقدّم الطفل يبقى على جهازه فقط: تاريخ ونقاط ومركز، دون أي اسم حقيقي */
+  function history() { try { return JSON.parse(localStorage.getItem(LOG)) || []; } catch (e) { return []; } }
+  function remember(s) {
+    if (!s.rank || !s.me) return;
+    var list = history(), id = (me.token || "").slice(0, 8) + "-" + s.total;
+    list = list.filter(function (x) { return x.id !== id; });
+    list.unshift({ id: id, d: new Date().toISOString().slice(0, 10), s: s.me.score, r: s.rank });
+    try { localStorage.setItem(LOG, JSON.stringify(list.slice(0, 10))); } catch (e) { /* */ }
+  }
+  function mine() {
+    var list = history();
+    return list.length ? '<details class="card"><summary>مسابقاتي السابقة</summary><ul class="list">' + list.map(function (x) {
+      return '<li><span class="grow">' + C.esc(x.d) + "</span><span>مركز " + (x.r | 0) + "</span><b>⭐ " + (x.s | 0) + "</b></li>";
+    }).join("") + "</ul></details>" : "";
+  }
   function joinView(err) {
     app.innerHTML = owl("welcome") + "<h1>تحدي زاد المباشر</h1><div class='card panel'><p>اكتب رمز الغرفة</p>" +
       '<input class="code" id="code" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="رمز الغرفة">' +
-      '<p class="err" role="alert">' + C.esc(err || "") + '</p><button class="btn" id="go">دخول</button></div>';
+      '<p class="err" role="alert">' + C.esc(err || "") + '</p><button class="btn" id="go">دخول</button></div>' + mine();
     var i = $("#code"); i.value = code;
     var go = function () {
       code = i.value.replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }).replace(/\D/g, "");
@@ -55,7 +70,7 @@
       var s = r.data;
       if (s.error) return leave(ERR[s.error]);
       if (s.status === "question" && s.left_ms != null) { deadline = performance.now() + s.left_ms; total = s.seconds * 1000; } else deadline = 0;
-      var k = [s.status, s.approved, s.cur, s.my_choice, s.answer, s.me.score, JSON.stringify(s.top)].join("|");
+      var k = [s.status, s.approved, s.cur, s.my_choice, s.answer, s.me.score, s.my_team, JSON.stringify(s.top), JSON.stringify(s.team_scores)].join("|");
       if (k !== sig) { sig = k; render(s); }
     } finally { busy = false; }
   }

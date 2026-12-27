@@ -8,30 +8,33 @@ from layout_test import SIZES, serve, route
 
 Q = {"t": "mc", "q": "ما لون الموزة؟", "img": "1f34c", "choices": [{"t": "أخضر", "i": "rd_circle_green"}, {"t": "أصفر", "i": "rd_circle_yellow"}, {"t": "أحمر", "i": "rd_circle_red"}]}
 ME = {"w1": 0, "w2": 0, "num": 1, "avatar": 0, "score": 990}
+TS = [{"team": 1, "score": 745, "n": 2}, {"team": 2, "score": 700, "n": 1}]
 TOP = [dict(ME), {"w1": 1, "w2": 9, "num": 2, "avatar": 1, "score": 700}, {"w1": 8, "w2": 9, "num": 3, "avatar": 2, "score": 500}]
-base = {"approved": True, "cur": 0, "total": 10, "me": ME}
+base = {"teams": 2, "my_team": 1, "approved": True, "cur": 0, "total": 10, "me": ME}
 CHILD = {
     "wait": dict(base, status="lobby", approved=False, cur=-1),
     "question": dict(base, status="question", question=Q, my_choice=None, seconds=20, left_ms=15000),
-    "reveal": dict(base, status="reveal", question=Q, my_choice=1, answer=1, points=990, rank=1, top=TOP, why="الموزة صفراء."),
-    "ended": dict(base, status="ended", rank=1, top=TOP),
+    "reveal": dict(base, status="reveal", question=Q, my_choice=1, answer=1, points=990, rank=1, top=TOP, team_scores=TS, why="الموزة صفراء."),
+    "ended": dict(base, status="ended", rank=1, top=TOP, team_scores=TS),
     "lobby": dict(base, status="lobby", cur=-1),
     "paused": dict(base, status="paused"),
 }
-PL = [dict(p, id=str(i), approved=i < 2) for i, p in enumerate(TOP)]
+PL = [dict(p, id=str(i), approved=i < 2, team=i % 2 + 1) for i, p in enumerate(TOP)]
 hb = {"room": "r", "code": "482915", "locked": False, "cur": 0, "total": 10, "seconds": 20, "q_started": "2099-01-01T00:00:00Z", "players": PL, "answered": 0}
 HOST = {
     "setup": None,
     "lobby": dict(hb, status="lobby", cur=-1),
     "question": dict(hb, status="question", question=Q),
-    "reveal": dict(hb, status="reveal", question=Q, answer=1, why="الموزة صفراء."),
-    "ended": dict(hb, status="ended"),
+    "reveal": dict(hb, status="reveal", team_scores=TS, question=Q, answer=1, why="الموزة صفراء."),
+    "ended": dict(hb, status="ended", team_scores=TS),
+    "history": "history",
     "paused": dict(hb, status="paused", question=Q),
 }
 FAKE = """const S=%s;
+const HIS=[{ended_at:"2026-12-27T06:00:00Z",label:"الصف الأول · سهل",teams:2,played:2,players:[{w1:0,w2:0,num:1,avatar:0,team:1,score:990,correct:2},{w1:1,w2:9,num:2,avatar:1,team:2,score:700,correct:1}],questions:[{q:"ما لون الموزة؟",answered:2,correct:2}]}];
 const res=d=>Promise.resolve({data:d,error:null});
-const sb={rpc:(n)=>res(n==='is_admin'?true:n==='zc_join'?{token:'x',topic:'y'}:S),auth:{getUser:()=>res({user:{id:'u'}})},
- from:()=>({select:()=>({eq:()=>res([{slug:'a',levels:['g1','a4'],questions:[{t:'mc'}]}])})}),
+const sb={rpc:(n)=>res(n==='is_admin'?true:n==='zc_join'?{token:'x',topic:'y'}:n==='zc_history'?HIS:S),auth:{getUser:()=>res({user:{id:'u'}})},
+ from:()=>({select:()=>({eq:()=>res([{slug:'a',difficulty:'easy',levels:['g1','a4'],questions:[{t:'mc'}]}])})}),
  channel:()=>({on(){return this},subscribe(){return this}}),removeChannel(){}};
 """
 CHECK = """() => { const vw = document.documentElement.clientWidth, out = [];
@@ -58,9 +61,11 @@ def mock(b, base_url, out, bad):
                     cx.add_init_script("sessionStorage.setItem('zc-play', JSON.stringify({token:'x',topic:'y'}))")
                 else:
                     pg.route("**/js/supabase-config.js", lambda r: r.fulfill(content_type="application/javascript", body=fake + "window.athrLoadSupabase=()=>Promise.resolve(sb);"))
-                    if s: cx.add_init_script("sessionStorage.setItem('zc-host','r')")
+                    if isinstance(s, dict): cx.add_init_script("sessionStorage.setItem('zc-host','r')")
                 pg.goto(base_url + "live/" + ("" if who == "child" else "host.html"))
                 pg.wait_for_timeout(5200 if name == 'ended' else 900)
+                if name == 'history':
+                    pg.click('#his'); pg.wait_for_selector('details'); pg.click('summary'); pg.wait_for_timeout(300)
                 problems = pg.evaluate(CHECK) + errs
                 if problems: bad.append(f"{who} {name} {w}x{h}: {problems}")
                 pg.screenshot(path=f"{out}/{who}-{name}-{w}x{h}.png", full_page=True)
