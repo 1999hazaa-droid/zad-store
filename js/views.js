@@ -551,9 +551,11 @@ a.heroHome=function(e){const s=e.cfg;if(!s.theme.hero_show)return`<h1 class="sr-
                 ${d(["لتجهيز طلبك وإرسال ملفاتك والتواصل معك بخصوصه.","لخدمة العملاء والرد على أسئلتك.","نرسل لك العروض فقط إذا وافقت، وتقدر توقفها متى شئت برسالة."])}
                 <h2>${t(n("مع من نشاركها"))}</h2>
                 ${l("لا نبيع بياناتك لأي أحد. نشارك فقط ما يلزم مع الخدمات التقنية التي يعمل عليها المنصة (الاستضافة وقاعدة البيانات وواتساب). وقد نستخدم إحصاءات زيارات مجمّعة وأدوات قياس الإعلانات دون بيانات تعريفية.")}
+                <h2>${t(n("صور المسابقات"))}</h2>
+                ${l("رفع الصور في مسابقاتك («تحدي زاد») اختياري. تُحفظ الصورة خاصة في قاعدة بيانات المنصة، ولا يراها المشاركون إلا بعد مراجعة صاحب المنصة وموافقته. نحذف من الملف بيانات الموقع والجهاز، ونحفظ معها رمزًا مشتقًّا من عنوان الشبكة لمنع إساءة الاستخدام. لا ترفع صور أطفال أو وجوه أشخاص، ولحذف صورة راسلنا على واتساب المنصة.")}
                 <h2>${t(n("حذف بياناتك"))}</h2>
                 <p>${t(n("تقدر تطلب حذف بياناتك ومحادثاتك في أي وقت برسالة على"))} ${o}.</p>
-                <p class="muted">${t(n("آخر تحديث: أكتوبر 2026"))}</p>
+                <p class="muted">${t(n("آخر تحديث: ديسمبر 2026"))}</p>
             </article>`},a.shipping=function(e){const s=e.cfg,i=c.countries(s).filter(u=>u.enabled).length,r=(s.order.delivery||[]).filter(u=>u.enabled),o=String(y(e,"contact.policy_notes")||"").split(`
 `).map(u=>u.trim()).filter(Boolean),l=a.freeLine(e),d=c.isValidWhatsapp(s.order.whatsapp),f=(y(e,"sales.trust_custom")||[]).filter(Boolean),p=y(e,"contact.policy_title"),$=c.isDigital(s),g=(y(e,"contact.faq")||[]).filter(u=>u&&u.q&&u.a);return`${a.crumbs([{name:n("الرئيسية"),href:c.url.home()},{name:p}])}
             <article class="wrap page policy">

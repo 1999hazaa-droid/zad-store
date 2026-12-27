@@ -81,7 +81,7 @@ def mock(br, url, out, bad):
             pg.click("summary"); pg.click("#show"); step("10-code")
             code = pg.inner_text("#rc"); pg.evaluate("localStorage.removeItem('zc-lib-key');localStorage.removeItem('zc-lib')"); pg.reload()
             pg.wait_for_selector("text=لا توجد مسابقات"); pg.click("summary"); pg.fill("#other", code.lower()); pg.click("#use"); pg.click("#use"); pg.wait_for_selector(".set")
-            # رفع صورة من الجهاز (معاينة &zi=1)
+            # رفع صورة من الجهاز
             png = pg.screenshot()
             pg.route("**/functions/v1/zc-img*", fake_img)
             pg.goto(url + "live/host.html?zm=1&zi=1"); pg.click("#new"); pg.fill("#ti", "صور")
@@ -92,7 +92,7 @@ def mock(br, url, out, bad):
             os.environ["FAKE_STATUS"] = "rejected"; pg.reload(); pg.wait_for_selector("#new"); pg.locator(".set:has-text('صور') [data-edit]").first.click()
             pg.wait_for_selector("text=صور غير مناسبة: 1", timeout=8000); step("15-rejected"); os.environ["FAKE_STATUS"] = "pending"
             pg.goto(url + "live/host.html?zm=1"); pg.wait_for_selector("#new"); pg.click("#new"); pg.click("[data-pic=q]"); pg.wait_for_selector(".pics")
-            if pg.locator("#up").count(): errs.append("ظهر زر الرفع خارج المعاينة")
+            if not pg.locator("#up").count(): errs.append("زر الرفع لا يظهر للزوار")
             pg.goto(url + "live/review.html"); pg.wait_for_selector("text=سجّل دخولك"); step("16-review-login")
             pg.evaluate("sessionStorage.setItem('adm','1')"); pg.reload(); pg.wait_for_selector("text=بانتظارك: 1"); step("17-review"); pg.click("[data-ok='1']"); pg.wait_for_selector("text=بانتظارك: 1")
             # زر «مسابقاتي» في صفحة الإنشاء يفتح القائمة
