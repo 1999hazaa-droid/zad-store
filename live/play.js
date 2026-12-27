@@ -33,17 +33,32 @@
       return '<li><span class="grow">' + C.esc(x.d) + "</span><span>مركز " + (x.r | 0) + "</span><b>⭐ " + (x.s | 0) + "</b></li>";
     }).join("") + "</ul></details>" : "";
   }
+  /* البداية: خياران واضحان. الرمز في الرابط (مشاركة المعلم) يفتح الانضمام مباشرة */
+  var linked = (/[?&]code=(\d{6})(?!\d)/.exec(location.search) || [])[1] || "";
   function joinView(err) {
-    app.innerHTML = owl("welcome") + "<h1>تحدي زاد المباشر</h1><div class='card panel'><p>اكتب رمز الغرفة</p>" +
+    if (err) return codeView(err);
+    app.innerHTML = owl("welcome") + "<h1>تحدي زاد المباشر</h1>" +
+      '<a class="choice make" href="host.html"><b>إنشاء تحدٍّ</b><span>للمعلم أو ولي الأمر، بكود المقدّم</span></a>' +
+      '<button type="button" class="choice join" id="join"><b>الانضمام إلى تحدٍّ</b><span>للطالب، برمز الغرفة</span></button>' +
+      mine() + '<p><a class="btn light mini" href="family.html">وضع العائلة (سنة إلى ٣)</a> <a class="btn light mini" href="../">الرئيسية</a></p>';
+    $("#join").onclick = function () { codeView(); };
+  }
+  function codeView(err) {
+    app.innerHTML = owl("welcome") + "<h1>الانضمام إلى تحدٍّ</h1><div class='card panel'><p>اكتب رمز الغرفة</p>" +
       '<input class="code" id="code" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="رمز الغرفة">' +
-      '<p class="err" role="alert">' + C.esc(err || "") + '</p><button class="btn" id="go">دخول</button></div>' + mine() + '<p><a class="btn light mini" href="family.html">وضع العائلة (سنة إلى ٣)</a> <a class="btn light mini" href="../">الرئيسية</a></p>';
+      '<p class="err" role="alert">' + C.esc(err || "") + '</p><button class="btn gold" id="go">دخول</button></div><p><button type="button" class="btn light mini" id="home">رجوع</button></p>';
     var i = $("#code"); i.value = code;
-    var go = function () {
+    var go = async function () {
       code = i.value.replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }).replace(/\D/g, "");
-      if (code.length !== 6) return joinView("الرمز ستة أرقام");
+      if (code.length !== 6) return codeView("الرمز ستة أرقام");
+      $("#go").disabled = true;
+      var r = await sb.rpc("zc_check", { p_code: code });
+      if (r.error) return codeView("تعذّر الاتصال، حاول مرة أخرى");
+      if (r.data.error) return codeView(ERR[r.data.error] || "تعذّر الدخول");
       pickView();
     };
     $("#go").onclick = go; i.onkeydown = function (e) { if (e.key === "Enter") go(); };
+    $("#home").onclick = function () { code = ""; joinView(); };
   }
   function pickView(err) {
     app.innerHTML = C.brand + "<div class='card panel'><h2>اختر شخصيتك</h2><div class='avs'>" + C.AV.map(function (a, k) {
@@ -56,18 +71,18 @@
       this.disabled = true;
       var r = await sb.rpc("zc_join", { p_code: code, p_w1: pick.w1, p_w2: pick.w2, p_avatar: pick.avatar });
       if (r.error) return pickView("تعذّر الاتصال، حاول مرة أخرى");
-      if (r.data.error) return r.data.error === "not_found" ? joinView(ERR.not_found) : pickView(ERR[r.data.error] || "تعذّر الدخول");
+      if (r.data.error) return r.data.error === "not_found" ? codeView(ERR.not_found) : pickView(ERR[r.data.error] || "تعذّر الدخول");
       me = { token: r.data.token, topic: r.data.topic }; store(me); start();
     };
   }
   function start() {
-    sig = "";
+    sig = ""; C.countdown(0);
     app.innerHTML = owl("waiting") + "<p>لحظة…</p>";
     ch = sb.channel("zc:" + me.topic).on("broadcast", { event: "ping" }, function () { refresh(); })
       .subscribe(function (s) { live = s === "SUBSCRIBED"; });
     refresh();
   }
-  function leave(msg) { store(null); me = null; if (ch) sb.removeChannel(ch); ch = null; code = ""; joinView(msg); }
+  function leave(msg) { C.countdown(0); store(null); me = null; if (ch) sb.removeChannel(ch); ch = null; code = ""; joinView(msg); }
   async function refresh() {
     if (!me || busy) return;
     busy = true; last = Date.now();
@@ -135,11 +150,13 @@
   }
   setInterval(function () {
     var t = document.getElementById("t"), n = document.getElementById("sec");
-    if (n && deadline) n.textContent = Math.max(0, Math.ceil((deadline - performance.now()) / 1000));
+    var rem = deadline ? deadline - performance.now() : 0;
+    C.countdown(deadline ? rem - total : 0);
+    if (n && deadline) n.textContent = Math.max(0, Math.ceil(Math.min(rem, total) / 1000));
     if (t && deadline) t.style.width = Math.max(0, Math.min(100, (deadline - performance.now()) / total * 100)) + "%";
     if (me && Date.now() - last > (live ? 4000 : 2000)) refresh();
   }, 250);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) refresh(); });
   try { me = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) { me = null; }
-  if (me && me.token) start(); else offer();
+  if (me && me.token) start(); else if (linked && !saved()) { code = linked; codeView(); } else offer();
 })();

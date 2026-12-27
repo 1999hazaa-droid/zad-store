@@ -42,7 +42,7 @@ const HIS=[{ended_at:"2026-12-27T06:00:00Z",label:"الصف الأول · سهل
 const res=d=>Promise.resolve({data:d,error:null});
 const MQ=[{id:'q1',level:'g1',answer:1,why:'',body:{t:'mc',q:'ما عاصمة سلطنة عُمان؟ سؤال طويل للتأكد من التفاف النص',choices:[{t:'صلالة'},{t:'مسقط'}]}}];
 let saved=null;
-const sb={storage:{from:()=>({upload:(n)=>{saved=n;return res({})}})},rpc:(n,a)=>res(n==='zc_q_list'?MQ:n==='zc_q_save'?(MQ.unshift({id:'q2',level:a.p_level,answer:a.p_answer,why:a.p_why,body:{t:'mc',q:a.p_q,img:a.p_img,choices:a.p_choices}}),{id:'q2'}):n==='is_admin'?true:n==='zc_join'?{token:'x',topic:'y'}:n==='zc_audio'?['v/sound.q','s/cat']:n==='zc_history'?HIS:n==='zc_code_list'?[{id:'1',kind:'teacher',label:'الأولى ب',active:true,expires_at:'2027-03-01T00:00:00Z'},{id:'2',kind:'family',label:'',active:false,expires_at:'2027-01-01T00:00:00Z'}]:n==='zc_code_create'?{code:'ABCDE23456'}:S),auth:{getUser:()=>res({user:{id:'u'}})},
+const sb={storage:{from:()=>({upload:(n)=>{saved=n;return res({})}})},rpc:(n,a)=>res(n==='zc_q_list'?MQ:n==='zc_q_save'?(MQ.unshift({id:'q2',sec:a.p_seconds,level:a.p_level,answer:a.p_answer,why:a.p_why,body:{t:'mc',q:a.p_q,img:a.p_img,choices:a.p_choices}}),{id:'q2'}):n==='is_admin'?true:n==='zc_join'?{token:'x',topic:'y'}:n==='zc_audio'?['v/sound.q','s/cat']:n==='zc_history'?HIS:n==='zc_code_list'?[{id:'1',kind:'teacher',label:'الأولى ب',active:true,expires_at:'2027-03-01T00:00:00Z'},{id:'2',kind:'family',label:'',active:false,expires_at:'2027-01-01T00:00:00Z'}]:n==='zc_code_create'?{code:'ABCDE23456'}:S),auth:{getUser:()=>res({user:{id:'u'}})},
  from:()=>({select:()=>({eq:()=>res([{slug:'a',difficulty:'easy',levels:['g1','a4'],questions:[{t:'mc'}]}])})}),
  channel:()=>({on(){return this},subscribe(){return this}}),removeChannel(){}};
 """
@@ -106,7 +106,7 @@ def mock(b, base_url, out, bad):
         pg.click("text=التالي"); pg.wait_for_selector("#again")
         cx.close()
         # العودة بعد إغلاق الصفحة
-        for name, st, want in (("resume", CHILD["question"], "#resume"), ("resume-ended", CHILD["ended"], "#code")):
+        for name, st, want in (("resume", CHILD["question"], "#resume"), ("resume-ended", CHILD["ended"], "#join")):
             cx = b.new_context(viewport={"width": w, "height": h}); pg = cx.new_page(); errs = []
             pg.on("pageerror", lambda e: errs.append(str(e))); pg.route("**/*", route)
             pg.route("**/js/vendor/supabase.js", lambda r: r.fulfill(content_type="application/javascript", body=FAKE % json.dumps(st) + "window.supabase={createClient:()=>sb};"))
@@ -118,7 +118,7 @@ def mock(b, base_url, out, bad):
                 pg.click("#resume"); pg.wait_for_selector(".opt:not([disabled])")
                 pg2 = cx.new_page(); pg2.route("**/*", route)
                 pg2.route("**/js/vendor/supabase.js", lambda r: r.fulfill(content_type="application/javascript", body=FAKE % json.dumps(st) + "window.supabase={createClient:()=>sb};"))
-                pg2.goto(base_url + "live/"); pg2.click("#fresh"); pg2.wait_for_selector("#code")
+                pg2.goto(base_url + "live/"); pg2.click("#fresh"); pg2.wait_for_selector("#join")
                 if pg2.evaluate("localStorage.getItem('zc-resume')"): errs.append("لم تُمسح التذكرة بعد دخول جديد")
             bad += [f"{name} {w}x{h}: {e}" for e in errs]
             cx.close()
@@ -139,7 +139,8 @@ def mock(b, base_url, out, bad):
         if pg.input_value("#qq") != "أي فاكهة لونها أصفر؟" or not pg.is_checked("input[name=ok][value='1']"): errs.append("ضاع ما كُتب بعد اختيار الصورة")
         bad += [f"questions {w}x{h}: {p}" for p in pg.evaluate(CHECK)]
         pg.screenshot(path=f"{out}/host-questions-{w}x{h}.png", full_page=True)
-        pg.click("#qs"); pg.wait_for_selector("text=حُفظ السؤال")
+        pg.select_option("#qt", "10"); pg.click("#qs"); pg.wait_for_selector("text=حُفظ السؤال")
+        if pg.evaluate("MQ[0].sec") != 10: errs.append("وقت السؤال لم يُرسل")
         got = pg.evaluate("MQ[0]")
         if got["answer"] != 1 or got["body"].get("img") != "1f34c" or len(got["body"]["choices"]) != 2: errs.append("السؤال المحفوظ خطأ: " + json.dumps(got, ensure_ascii=False))
         pg.click("[data-pic='q']"); pg.wait_for_selector("#up", state="attached")
@@ -148,14 +149,31 @@ def mock(b, base_url, out, bad):
         if not str(pg.evaluate("saved")).startswith("zc/") or not str(pg.evaluate("saved")).endswith(".jpg"): errs.append("لم تُرفع الصورة")
         bad += [f"questions {w}x{h}: {e}" for e in errs]
         cx.close()
-        # شاشتا الدخول
-        cx = b.new_context(viewport={"width": w, "height": h}); pg = cx.new_page(); pg.route("**/*", route)
-        pg.goto(base_url + "live/"); pg.wait_for_selector("#code")
+        # البداية: خياران، ثم الرمز (خطأ ثم صحيح)، ثم الشخصية
+        cx = b.new_context(viewport={"width": w, "height": h}); pg = cx.new_page(); errs = []; pg.route("**/*", route)
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg.route("**/js/vendor/supabase.js", lambda r: r.fulfill(content_type="application/javascript", body="let n=0;const sb={rpc:(f)=>Promise.resolve({data:f==='zc_check'?(n++?{ok:true}:{error:'not_found'}):{},error:null})};window.supabase={createClient:()=>sb};"))
+        pg.goto(base_url + "live/"); pg.wait_for_selector("#join")
+        if pg.locator("a.make[href='host.html']").count() != 1: errs.append("لا زر إنشاء")
+        bad += [f"start {w}x{h}: {p}" for p in pg.evaluate(CHECK)]
+        pg.screenshot(path=f"{out}/child-start-{w}x{h}.png", full_page=True)
+        pg.click("#join"); pg.fill("#code", "123456"); pg.click("#go"); pg.wait_for_selector("text=الرمز غير صحيح")
         bad += [f"join {w}x{h}: {p}" for p in pg.evaluate(CHECK)]
         pg.screenshot(path=f"{out}/child-join-{w}x{h}.png", full_page=True)
         pg.fill("#code", "123456"); pg.click("#go"); pg.wait_for_selector(".av")
         bad += [f"pick {w}x{h}: {p}" for p in pg.evaluate(CHECK)]
         pg.screenshot(path=f"{out}/child-pick-{w}x{h}.png", full_page=True)
+        pg.goto(base_url + "live/?code=482915"); pg.wait_for_selector("#code")
+        if pg.input_value("#code") != "482915": errs.append("رمز الرابط لم يُملأ")
+        bad += [f"start {w}x{h}: {e}" for e in errs]
+        cx.close()
+        # العدّ التنازلي
+        cx = b.new_context(viewport={"width": w, "height": h}); pg = cx.new_page(); pg.route("**/*", route)
+        pg.route("**/js/vendor/supabase.js", lambda r: r.fulfill(content_type="application/javascript", body=FAKE % json.dumps(dict(CHILD["question"], left_ms=23000)) + "window.supabase={createClient:()=>sb};"))
+        cx.add_init_script("sessionStorage.setItem('zc-play', JSON.stringify({token:'x',topic:'y'}))")
+        pg.goto(base_url + "live/"); pg.wait_for_selector("#cd", timeout=5000)
+        pg.screenshot(path=f"{out}/child-countdown-{w}x{h}.png")
+        pg.wait_for_selector("#cd", state="detached", timeout=8000); pg.wait_for_selector(".opt:not([disabled])")
         cx.close()
 
 
@@ -165,7 +183,7 @@ def real(b, base_url, out, bad):
         pg = b.new_context(viewport={"width": w, "height": h}).new_page()
         pg.on("pageerror", lambda e: bad.append(str(e)))
         pg.on("websocket", lambda ws, i=i: ws.on("framereceived", lambda f: 'zc:' in str(f) and 'ping' in str(f) and pings.append(i)))
-        pg.goto(base_url + "live/"); pg.fill("#code", code); pg.click("#go"); pg.wait_for_timeout(1500); pg.screenshot(path=f"{out}/real-{i}-pick.png")
+        pg.goto(base_url + "live/"); pg.click("#join"); pg.fill("#code", code); pg.click("#go"); pg.wait_for_timeout(1500); pg.screenshot(path=f"{out}/real-{i}-pick.png")
         pg.locator(".av").nth(i).click(); pg.click("#go")
         pg.wait_for_selector("text=انتظر موافقة", timeout=20000)
         kids.append(pg)
@@ -195,7 +213,7 @@ def keyhost(b, base_url, out, bad):
     host.wait_for_selector("#go", timeout=30000); host.select_option("#n", "5"); host.select_option("#s", "0"); host.select_option("#tm2", "2"); host.click("#go")
     host.wait_for_selector(".bigcode", timeout=30000); code = host.inner_text(".bigcode").strip()
     host.screenshot(path=f"{out}/key-lobby.png")
-    kid.goto(base_url + "live/"); kid.fill("#code", code); kid.click("#go"); kid.click("#go")
+    kid.goto(base_url + "live/?code=" + code); kid.fill("#code", code); kid.click("#go"); kid.click("#go")
     host.click("[data-a=approve_all]", timeout=30000); host.click("[data-a=start]", timeout=30000)
     for n in range(5):
         kid.wait_for_selector(".opt:not([disabled])", timeout=30000); kid.locator(".opt").first.click()

@@ -7,7 +7,7 @@ window.ZCQ = function (o) {
   function $(s) { return app.querySelector(s); }
   function msg(t) { var e = $("#e"); if (e) e.textContent = t; }
   function icon(c) { var d = document.createElement("div"); d.innerHTML = C.question({ q: "", img: c }); var i = d.querySelector("img"); return i ? i.getAttribute("src") : ""; }
-  function blank(level) { return { level: level || "g1", q: "", img: "", c: [{ t: "" }, { t: "" }, { t: "" }, { t: "" }], answer: 0, why: "" }; }
+  function blank(level) { return { level: level || "g1", q: "", img: "", c: [{ t: "" }, { t: "" }, { t: "" }, { t: "" }], answer: 0, why: "", sec: "" }; }
   async function load() {
     var r = await o.rpc("zc_q_list");
     if (r.error) { msg("تعذّر تحميل أسئلتك"); return false; }
@@ -31,6 +31,7 @@ window.ZCQ = function (o) {
         return '<div class="row"><input type="radio" name="ok" value="' + k + '"' + (d.answer === k ? " checked" : "") + ' aria-label="الإجابة الصحيحة ' + (k + 1) + '"><input class="note grow" data-c="' + k + '" maxlength="60" placeholder="اختيار ' + (k + 1) + (k > 1 ? " (اختياري)" : "") + '" value="' + C.esc(c.t || "") + '">' + picBtn(k, c.i, "صورة الاختيار " + (k + 1)) + "</div>";
       }).join("") +
       '<label class="f">شرح يظهر بعد الإجابة (اختياري)<input class="note" id="qw" maxlength="200" value="' + C.esc(d.why) + '"></label>' +
+      '<label class="f">وقت هذا السؤال<select id="qt">' + [["", "مثل وقت الغرفة"], ["0", "بلا مؤقت"], ["10", "10 ثوانٍ"], ["20", "20 ثانية"], ["30", "30 ثانية"], ["60", "60 ثانية"]].map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === d.sec ? " selected" : "") + ">" + x[1] + "</option>"; }).join("") + "</select></label>" +
       '<p class="err" id="e" role="alert"></p><button class="btn gold" id="qs">حفظ السؤال</button>' + (edit ? '<button class="btn light" id="qc">إلغاء التعديل</button>' : "") + "</div>" +
       (list.length ? '<div class="card"><p>أسئلتك: ' + list.length + '</p><ul class="list">' + list.map(function (q) {
         return '<li><span class="grow" dir="auto">' + C.esc(q.body.q) + "<br><small>" + (o.levels[q.level] || "") + '</small></span><button class="btn mini" data-ed="' + q.id + '">تعديل</button><button class="btn mini light" data-del="' + q.id + '">حذف</button></li>';
@@ -41,7 +42,7 @@ window.ZCQ = function (o) {
     app.querySelectorAll("[data-ed]").forEach(function (b) {
       b.onclick = function () {
         var q = list.filter(function (x) { return x.id === b.dataset.ed; })[0];
-        edit = q.id; draft = blank(q.level); draft.q = q.body.q; draft.img = q.body.img || ""; draft.answer = q.answer; draft.why = q.why || "";
+        edit = q.id; draft = blank(q.level); draft.q = q.body.q; draft.img = q.body.img || ""; draft.answer = q.answer; draft.why = q.why || ""; draft.sec = q.seconds == null ? "" : String(q.seconds);
         q.body.choices.forEach(function (c, k) { draft.c[k] = { t: c.t || "", i: c.i }; });
         render(); window.scrollTo(0, 0);
       };
@@ -59,7 +60,7 @@ window.ZCQ = function (o) {
     $("#qs").onclick = save;
   }
   function read() {
-    draft.level = $("#ql").value; draft.q = $("#qq").value; draft.why = $("#qw").value;
+    draft.level = $("#ql").value; draft.q = $("#qq").value; draft.why = $("#qw").value; draft.sec = $("#qt").value;
     app.querySelectorAll("[data-c]").forEach(function (i) { draft.c[+i.dataset.c].t = i.value; });
     var r = app.querySelector("input[name=ok]:checked"); draft.answer = r ? +r.value : 0;
   }
@@ -76,7 +77,7 @@ window.ZCQ = function (o) {
     if (ch.length < 2) return msg(BAD.bad_choices);
     if (ans < 0) return msg(BAD.bad_answer);
     $("#qs").disabled = true;
-    var r = await o.rpc("zc_q_save", { p_id: edit, p_level: draft.level, p_q: draft.q, p_img: draft.img, p_choices: ch, p_answer: ans, p_why: draft.why });
+    var r = await o.rpc("zc_q_save", { p_id: edit, p_level: draft.level, p_q: draft.q, p_img: draft.img, p_choices: ch, p_answer: ans, p_why: draft.why, p_seconds: draft.sec === "" ? null : +draft.sec });
     if (r.error) {
       $("#qs").disabled = false;
       for (var k in BAD) if (String(r.error.message).indexOf(k) >= 0) return msg(BAD[k]);

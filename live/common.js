@@ -54,6 +54,14 @@ window.ZC = (function () {
     document.body.appendChild(box);
     setTimeout(function () { box.remove(); }, 4800);
   }
+  /* العدّ التنازلي قبل السؤال: الخادم يؤخّر بدء الوقت ثلاث ثوانٍ */
+  function countdown(ms) {
+    var box = document.getElementById("cd");
+    if (!(ms > 80)) { if (box) box.remove(); return; }
+    if (!box) { box = document.createElement("div"); box.id = "cd"; box.className = "cd"; box.setAttribute("aria-live", "assertive"); box.innerHTML = '<img src="../images/owl/owl-welcome.webp" alt=""><p>استعد!</p><b></b>'; document.body.appendChild(box); }
+    var b = box.querySelector("b"), n = String(Math.min(3, Math.ceil(ms / 1000)));
+    if (b.textContent !== n) b.textContent = n;
+  }
   var TEAMS = ["الأحمر", "الأزرق", "الأخضر", "الأصفر"];
   function team(k) { return k ? '<span class="tm t' + k + '">الفريق ' + TEAMS[k - 1] + "</span>" : ""; }
   function teamBoard(list) {
@@ -62,5 +70,5 @@ window.ZC = (function () {
     }).join("") + "</ol>";
   }
   var brand = '<div class="brand"><img src="../images/owl/owl-face.webp" alt=""><b>تحدي زاد المباشر</b></div>';
-  return { team: team, teamBoard: teamBoard, TEAMS: TEAMS, podium: podium, dots: dots, confetti: confetti, brand: brand, W1: W1, W2: W2, AV: AV, esc: esc, avatar: avatar, name: name, question: question, options: options, board: board };
+  return { countdown: countdown, team: team, teamBoard: teamBoard, TEAMS: TEAMS, podium: podium, dots: dots, confetti: confetti, brand: brand, W1: W1, W2: W2, AV: AV, esc: esc, avatar: avatar, name: name, question: question, options: options, board: board };
 })();

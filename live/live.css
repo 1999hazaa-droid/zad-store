@@ -87,3 +87,15 @@ textarea.note{display:block;width:100%;font:700 1rem Cairo,system-ui,sans-serif;
 .pic{flex:0 0 auto;width:52px;height:52px;border:2px solid #cbb8f5;border-radius:12px;background:#fff;padding:3px;font-size:1.4rem;cursor:pointer}
 .pic img{width:100%;height:100%;object-fit:contain}
 .pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px;margin:8px 0;max-height:55vh;overflow:auto}.pics .pic{width:100%;height:56px}
+
+/* خيارا البداية */
+.choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:min(100%,440px);min-height:104px;margin:14px auto;padding:14px;border:0;border-radius:26px;cursor:pointer;text-decoration:none;font-family:Cairo,system-ui,sans-serif;box-shadow:0 8px 0 #0002;transition:transform .12s}
+.choice b{font-size:1.6rem;font-weight:900}.choice span{font-size:.95rem;font-weight:700}
+.choice:active{transform:translateY(4px);box-shadow:0 4px 0 #0002}
+.choice.make{background:#ffc93c;color:#2a1d55}.choice.join{background:#6a45c9;color:#fff}
+.steps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;list-style-position:inside;margin:4px 0;padding:0;font-weight:700}
+.steps li{background:#ffffff26;border-radius:999px;padding:2px 12px}
+/* العدّ التنازلي */
+.cd{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:linear-gradient(160deg,#321078,#6a45c9);color:#fff;font-family:Cairo,system-ui,sans-serif}
+.cd img{width:min(34vw,26vh,180px)}.cd p{font-size:1.8rem;font-weight:900;margin:0}
+.cd b{font-size:min(30vw,26vh);line-height:1.1;color:#ffc93c;font-weight:900}
