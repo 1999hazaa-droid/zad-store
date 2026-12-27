@@ -207,3 +207,8 @@
 - قاعدة البيانات: ٤٥ لعبة للأعمار ١–٦ (١٢٢٥ سؤالاً، أغلبها صور، مولدة أو مكتوبة ولم يراجعها معلم)، ودالة zc_family_game (للأعمار ١–٣ فقط).
 - live/library.js: ألعاب الأعمار ١–٣ تفتح وضع العائلة (family.html?g=).
 - لا تغيير على الزوار. التراجع: drop function public.zc_family_game(text) وحذف ألعاب a* أو جعلها draft.
+
+## 2026-12-27 — نشر مكتبة المسابقات للزوار (بموافقة المالك «انشر المكتبة»)
+- live/play.js (v11): المكتبة ظاهرة في صفحة البداية. live/library.js (v4): الألعاب المنشورة فقط.
+- قاعدة البيانات: ألعاب zc_games من preview إلى published.
+- التراجع: update public.zc_games set status='preview' where status='published'; أو LIB=false في live/play.js. نسخة احتياطية: backup/2026-12-27-before-zc-library-publish.

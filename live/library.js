@@ -1,4 +1,4 @@
-/* مكتبة المسابقات الجاهزة (معاينة ?lib=1): البطاقة تنشئ غرفة وتسلّم المضيف إلى host.html */
+/* مكتبة المسابقات الجاهزة (منشورة: تعرض الألعاب التي حالتها published فقط): البطاقة تنشئ غرفة وتسلّم المضيف إلى host.html */
 (function () {
   "use strict";
   var C = window.ZC, LV = { a1: "عمر سنة", a2: "عمر سنتين", a3: "عمر ٣", a4: "عمر ٤", a5: "عمر ٥", a6: "عمر ٦", g1: "الصف الأول", g2: "الصف الثاني", g3: "الصف الثالث", g4: "الصف الرابع" };
@@ -14,7 +14,7 @@
   function plain(t) { return String(t || "").replace(/[\u064B-\u0652\u0640]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/\s+/g, " ").trim().toLowerCase(); }
   var KEEP = "zc-lib";
   window.ZCLIB = async function (box, sb, app) {
-    var r = await sb.rpc("zc_games_list", { p_preview: true });
+    var r = await sb.rpc("zc_games_list", { p_preview: false });
     if (!box.isConnected || r.error || !r.data || !r.data.length) return;
     var games = r.data, f = { by: games.some(function (g) { return g.level[0] === "a"; }) ? "a" : "g", lv: "", sub: "", q: "" };
     try { var v = JSON.parse(sessionStorage.getItem(KEEP)); if (v && (v.by === "a" || v.by === "g")) f = { by: v.by, lv: String(v.lv || ""), sub: String(v.sub || ""), q: String(v.q || "") }; } catch (e) { /* */ }
@@ -58,7 +58,7 @@
     if (/^a[123]$/.test(g.level)) {
       app.innerHTML = C.brand + '<div class="card panel">' + cover(g) + "<h1>" + C.esc(g.title) + "</h1><p>" + C.esc(g.descr) + "</p><p><b>" + C.esc(LV[g.level]) + " ، " + AR(g.n) + " سؤالاً</b></p>" +
         "<p>جهاز واحد: اقرأ السؤال لطفلك، ودعه يلمس الإجابة</p>" +
-        '<a class="btn gold big" href="family.html?g=' + encodeURIComponent(g.slug) + '">العبوا معًا</a></div><p><a class="btn light mini" href="./?lib=1">رجوع</a></p>';
+        '<a class="btn gold big" href="family.html?g=' + encodeURIComponent(g.slug) + '">العبوا معًا</a></div><p><a class="btn light mini" href="./">رجوع</a></p>';
       window.scrollTo(0, 0);
       return;
     }
@@ -66,7 +66,7 @@
     app.innerHTML = C.brand + '<div class="card panel">' + cover(g) + "<h1>" + C.esc(g.title) + "</h1><p>" + C.esc(g.descr) + "</p><p><b>" + C.esc(LV[g.level] || "") + " ، " + C.esc(g.subject) + " ، " + AR(g.n) + " سؤالاً</b></p>" +
       '<label class="f">عدد الأسئلة<select id="gn">' + counts.map(function (n) { return '<option value="' + n + '">' + AR(n) + "</option>"; }).join("") + '<option value="">كل الأسئلة (' + AR(g.n) + ")</option></select></label>" +
       '<label class="f">وقت الإجابة<select id="gs"><option value="20">٢٠ ثانية</option><option value="30">٣٠ ثانية</option><option value="60">٦٠ ثانية</option><option value="0">بلا مؤقت</option></select></label>' +
-      '<p class="err" id="ge" role="alert"></p><button type="button" class="btn gold big" id="gstart">ابدأ المسابقة</button></div><p><a class="btn light mini" href="./?lib=1">رجوع</a></p>';
+      '<p class="err" id="ge" role="alert"></p><button type="button" class="btn gold big" id="gstart">ابدأ المسابقة</button></div><p><a class="btn light mini" href="./">رجوع</a></p>';
     window.scrollTo(0, 0);
     var go = app.querySelector("#gstart");
     go.onclick = async function () {

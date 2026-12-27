@@ -24,7 +24,7 @@
     o.choices = shuf(q.choices.map(function (c, k) { return { t: c.t, i: c.i, nm: c.nm, ok: k === q.answer }; })); return o;
   }
   function gameHome(z) {
-    app.innerHTML = C.brand + owl("welcome") + "<h1>" + C.esc(z.title) + "</h1><p>اقرأ السؤال لطفلك، ودعه يلمس الإجابة</p><button class='btn gold' id='go'>ابدأ</button><p><a class='btn light mini' href='./?lib=1'>رجوع للمكتبة</a></p>";
+    app.innerHTML = C.brand + owl("welcome") + "<h1>" + C.esc(z.title) + "</h1><p>اقرأ السؤال لطفلك، ودعه يلمس الإجابة</p><button class='btn gold' id='go'>ابدأ</button><p><a class='btn light mini' href='./'>رجوع للمكتبة</a></p>";
     $("#go").onclick = function () { list = shuf(z.questions.slice()).slice(0, 8).map(prepLib); i = 0; show(); };
   }
   function show() {
