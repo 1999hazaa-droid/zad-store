@@ -39,6 +39,8 @@
   var linked = (/[?&]code=(\d{6})(?!\d)/.exec(location.search) || [])[1] || "";
   function joinView(err) {
     if (err) return codeView(err);
+    if (ZDS) return homeCompact();
+    app.className = "";
     app.innerHTML = owl("welcome") + "<h1>تحدي زاد المباشر</h1>" +
       '<a class="choice make" href="host.html"><b>أنشئ مسابقة</b><span>اكتب أسئلتك وشارك الرمز</span></a>' +
       '<button type="button" class="choice join" id="join"><b>انضم إلى مسابقة</b><span>برمز الغرفة</span></button>' +
@@ -46,7 +48,18 @@
     $("#join").onclick = function () { codeView(); };
     if (LIB) window.ZCLIB($("#lib"), sb, app);
   }
+  /* معيار زاد (معاينة ?ds=1): الرأس في سطر، والزران متجاوران، وباقي الوظائف كما هي */
+  var ZDS = document.documentElement.hasAttribute("data-zds");
+  function homeCompact() {
+    app.className = "zds zds-home";
+    app.innerHTML = '<div class="zds-top"><header class="zds-head"><img src="../images/owl/owl-welcome.webp" alt="بومة زاد"><h1>تحدي زاد المباشر</h1><a class="zds-btn zds-btn--light" href="../">الرئيسية</a></header>' +
+      '<div class="zds-row"><a class="make zds-btn zds-btn--gold" href="host.html">＋ أنشئ مسابقة</a><button type="button" class="zds-btn" id="join">انضم برمز</button></div>' +
+      '<p class="zds-fam"><a class="zds-btn zds-btn--light" href="family.html">وضع العائلة (سنة إلى ٣)</a></p>' + mine() + "</div>" + (LIB ? '<section id="lib" class="lib"></section>' : "");
+    $("#join").onclick = function () { codeView(); };
+    if (LIB) window.ZCLIB($("#lib"), sb, app);
+  }
   function codeView(err) {
+    app.className = "";
     app.innerHTML = owl("welcome") + "<h1>انضم إلى مسابقة</h1><div class='card panel'><p>اكتب رمز الغرفة</p>" +
       '<input class="code" id="code" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="رمز الغرفة">' +
       '<p class="err" role="alert">' + C.esc(err || "") + '</p><button class="btn gold" id="go">دخول</button></div><p><button type="button" class="btn light mini" id="home">رجوع</button></p>';

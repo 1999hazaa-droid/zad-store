@@ -1,0 +1,35 @@
+/* ===================================================================
+   ZAD Design System — المرجع الإلزامي لكل صفحة في زاد (انظر maint/DESIGN_SYSTEM.md).
+   ملف واحد لكل الأجهزة. نقاط التوقف حسب عرض الشاشة الفعلي (مثل games/sizes.css):
+   الهاتف أقل من 600 ، الآيباد 600–1199 (وأفقيًا 4 أعمدة) ، الكمبيوتر 1200 فأكثر.
+   الألوان من css/zad-tokens.css ولا تُعرّف هنا من جديد.
+   =================================================================== */
+@import url("zad-tokens.css");
+:root{
+  --zds-pad:10px;--zds-gap:8px;--zds-max:640px;--zds-cols:2;
+  --zds-tap:44px;--zds-r:14px;
+  --zds-fs:clamp(14px,13px + .25vw,16px);
+  --zds-fs-sm:clamp(12px,11.4px + .15vw,13.5px);
+  --zds-fs-h1:clamp(18px,14.5px + .9vw,26px);
+  --zds-fs-h2:clamp(15px,13.4px + .45vw,19px);
+  --zds-owl:56px;--zds-cover:62px;
+}
+@media(min-width:600px){:root{--zds-pad:18px;--zds-gap:12px;--zds-max:100%;--zds-cols:3;--zds-owl:68px;--zds-cover:80px}}
+@media(min-width:600px) and (orientation:landscape){:root{--zds-cols:4}}
+@media(min-width:1200px){:root{--zds-pad:24px;--zds-gap:14px;--zds-max:1120px;--zds-cols:5;--zds-owl:76px;--zds-cover:92px}}
+@media(orientation:landscape) and (max-height:500px){:root{--zds-owl:44px;--zds-cover:54px;--zds-gap:8px}}
+
+/* ---------- المكوّنات المشتركة (للصفحات الجديدة) ---------- */
+.zds{font-family:var(--z-font);font-size:var(--zds-fs);line-height:1.5;color:var(--z-ink);direction:rtl}
+.zds *{box-sizing:border-box}
+.zds-wrap{max-width:var(--zds-max);margin:0 auto;padding:var(--zds-pad)}
+.zds-head{display:flex;align-items:center;gap:var(--zds-gap);text-align:right}
+.zds-head img{width:var(--zds-owl);height:var(--zds-owl);object-fit:contain;flex:none}
+.zds-head h1{flex:1;min-width:0;margin:0;font-size:var(--zds-fs-h1);line-height:1.3}
+.zds-h2{margin:var(--zds-gap) 0 6px;font-size:var(--zds-fs-h2);line-height:1.35}
+.zds-row{display:flex;gap:var(--zds-gap);align-items:stretch}.zds-row>*{flex:1;min-width:0}
+.zds-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:var(--zds-tap);padding:4px 14px;border:0;border-radius:var(--z-r-pill);font:700 var(--zds-fs)/1.3 var(--z-font);background:var(--z-pri);color:#fff;text-decoration:none;cursor:pointer}
+.zds-btn--gold{background:var(--z-sun);color:var(--z-ink)}.zds-btn--light{background:#fff;color:var(--z-pri-d);border:1.5px solid var(--z-line)}
+.zds-field{width:100%;min-width:0;min-height:var(--zds-tap);padding:4px 12px;border:1.5px solid var(--z-line);border-radius:var(--zds-r);background:#fff;color:var(--z-ink);font:700 16px/1.4 var(--z-font)}
+.zds-card{background:var(--z-card);border:1.5px solid var(--z-line);border-radius:var(--zds-r);padding:var(--zds-gap);min-width:0}
+.zds-grid{display:grid;grid-template-columns:repeat(var(--zds-cols),minmax(0,1fr));gap:var(--zds-gap)}

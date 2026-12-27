@@ -1,0 +1,52 @@
+/* «تحدي زاد» على معيار زاد (css/zad-ds.css). يعمل مع html[data-zds] فقط.
+   المرحلة ١: صفحة البداية ومكتبة المسابقات وتفاصيل اللعبة. */
+:root[data-zds] body.play main.zds-home{max-width:var(--zds-max);padding:var(--zds-pad);font-size:var(--zds-fs)}
+:root[data-zds] .zds-home .zds-head h1{color:var(--z-pri-d)}
+:root[data-zds] .zds-home .zds-head a{flex:none;font-size:var(--zds-fs-sm);padding:4px 12px}
+:root[data-zds] .zds-home .zds-top{max-width:640px;margin:0 auto}
+:root[data-zds] .zds-home .zds-top .zds-row{margin-top:var(--zds-gap)}
+:root[data-zds] .zds-home .zds-top .zds-btn{font-size:var(--zds-fs-h2);min-height:48px;padding-inline:8px;box-shadow:0 3px 0 #0002}
+:root[data-zds] .zds-home details.card{margin:var(--zds-gap) 0 0;padding:0 10px}
+:root[data-zds] .zds-home .zds-fam{margin:6px 0 0}
+:root[data-zds] .zds-home .zds-fam .zds-btn{font-size:var(--zds-fs-sm)}
+:root[data-zds] .lib h2{margin:var(--zds-gap) 0 6px;font-size:var(--zds-fs-h2)}
+:root[data-zds] .lib .zds-filters{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:640px;margin:0 auto var(--zds-gap)}
+:root[data-zds] .lib .zds-filters input{grid-column:1/-1}
+@media(min-width:600px){:root[data-zds] .lib .zds-filters{grid-template-columns:2fr 1fr 1fr}:root[data-zds] .lib .zds-filters input{grid-column:auto}}
+:root[data-zds] .lib .lcount{min-height:0;margin:0;font-size:var(--zds-fs-sm)}
+:root[data-zds] .lib .lcount:empty{display:none}
+:root[data-zds] .lib .games{display:grid;grid-template-columns:repeat(var(--zds-cols),minmax(0,1fr));gap:var(--zds-gap);max-width:var(--zds-max)}
+:root[data-zds] .lib .lempty{grid-column:1/-1}
+:root[data-zds] .lib .game{width:auto;min-width:0;padding:6px;gap:2px;border-radius:var(--zds-r);border-width:1.5px}
+:root[data-zds] .lib .game h3{font-size:var(--zds-fs);line-height:1.4}
+:root[data-zds] .lib .game small{font-size:var(--zds-fs-sm);line-height:1.4}
+:root[data-zds] .lib .game p{display:none}
+@media(min-width:600px) and (min-height:501px){:root[data-zds] .lib .game p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:var(--zds-fs-sm);line-height:1.45}}
+:root[data-zds] .cover{height:var(--zds-cover);border-radius:10px;padding:2px}
+:root[data-zds] .cover .o{height:calc(var(--zds-cover) - 4px)}
+:root[data-zds] .cover .p{height:calc(var(--zds-cover) - 16px)}
+:root[data-zds] .lib .game .btn{min-height:var(--zds-tap);padding:2px 8px;margin:auto 0 0;font-size:var(--zds-fs)}
+/* تفاصيل اللعبة */
+:root[data-zds] .zds-detail .brand{margin-bottom:6px;padding:2px 14px 2px 4px}
+:root[data-zds] .zds-detail .brand img{width:30px;height:30px}
+:root[data-zds] .zds-detail .panel{margin:6px auto;padding:10px}
+:root[data-zds] .zds-detail h1{font-size:var(--zds-fs-h1);margin:4px 0 0}
+:root[data-zds] .zds-detail .panel p{margin:2px 0;font-size:var(--zds-fs)}
+:root[data-zds] .zds-detail .zds-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+:root[data-zds] .zds-detail label.f{margin:4px 0;font-size:var(--zds-fs-sm)}
+:root[data-zds] .zds-detail select{min-height:var(--zds-tap);padding:4px 8px;font-size:16px}
+:root[data-zds] .zds-detail .err{min-height:0;margin:0}
+:root[data-zds] .zds-detail .btn.big{min-height:48px;font-size:var(--zds-fs-h2);padding:4px 16px}
+:root[data-zds] .zds-detail .btn.mini{min-height:var(--zds-tap)}
+/* جوال أفقي: الرأس والأزرار في سطر واحد، وبطاقة أقصر */
+@media(orientation:landscape) and (max-height:500px){
+  :root[data-zds] .zds-home .zds-top{display:grid;grid-template-columns:auto 1fr auto;gap:8px;max-width:none;align-items:center}
+  :root[data-zds] .zds-home .zds-top .zds-row{margin:0}
+  :root[data-zds] .zds-home .zds-fam{margin:0}
+  :root[data-zds] .zds-home .zds-head h1{white-space:nowrap}
+  :root[data-zds] .zds-home details.card{grid-column:1/-1;margin:0}
+  :root[data-zds] .zds-home .lib h2,:root[data-zds] .lib h2{display:none}
+  :root[data-zds] .lib{margin-top:6px}
+  :root[data-zds] .lib .zds-filters{max-width:none;margin-bottom:6px}
+  :root[data-zds] .lib .game h3{font-size:13px}
+}

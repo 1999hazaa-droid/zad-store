@@ -20,7 +20,13 @@
     try { var v = JSON.parse(sessionStorage.getItem(KEEP)); if (v && (v.by === "a" || v.by === "g")) f = { by: v.by, lv: String(v.lv || ""), sub: String(v.sub || ""), q: String(v.q || "") }; } catch (e) { /* */ }
     var subs = games.map(function (g) { return g.subject; }).filter(function (x, k, a) { return a.indexOf(x) === k; });
     if (f.sub && subs.indexOf(f.sub) < 0) f.sub = "";
-    box.innerHTML = "<h2>مكتبة المسابقات الجاهزة</h2>" +
+    var zds = document.documentElement.hasAttribute("data-zds"), AGES = ["a1", "a2", "a3", "a4", "a5", "a6"], GRADES = ["g1", "g2", "g3", "g4"];
+    /* معيار زاد: البحث وقائمتان منسدلتان بدل صفوف الأزرار، بنفس التصفية */
+    function opts(list, cur) { return list.map(function (x) { return '<option value="' + C.esc(x[0]) + '"' + (x[0] === cur ? " selected" : "") + ">" + C.esc(x[1]) + "</option>"; }).join(""); }
+    box.innerHTML = zds ? '<h2 class="zds-h2">مكتبة المسابقات</h2><div class="zds-filters">' +
+      '<input type="search" class="zds-field" id="lq" placeholder="ابحث عن لعبة…" aria-label="ابحث عن لعبة" maxlength="40">' +
+      '<select class="zds-field" id="llv" aria-label="العمر أو الصف"></select><select class="zds-field" id="lsub" aria-label="المادة"></select></div>' +
+      '<p class="lcount" id="lc" aria-live="polite"></p><div class="games" id="lg"></div>' : "<h2>مكتبة المسابقات الجاهزة</h2>" +
       '<input type="search" class="lsearch" id="lq" placeholder="ابحث عن لعبة…" aria-label="ابحث عن لعبة" maxlength="40">' +
       '<div class="ltabs" role="group" aria-label="طريقة التصفح"><button type="button" data-by="a">حسب العمر</button><button type="button" data-by="g">حسب الصف</button></div>' +
       '<div class="lchips" id="llv" role="group" aria-label="العمر أو الصف"></div><div class="lchips sub" id="lsub" role="group" aria-label="المادة"></div>' +
@@ -30,9 +36,15 @@
     function draw() {
       try { sessionStorage.setItem(KEEP, JSON.stringify(f)); } catch (e) { /* */ }
       box.querySelectorAll("[data-by]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.by === f.by); });
-      var ids = f.by === "a" ? ["a1", "a2", "a3", "a4", "a5", "a6"] : ["g1", "g2", "g3", "g4"];
-      $("#llv").innerHTML = chip("lv", "", "الكل") + ids.map(function (l) { return chip("lv", l, LV[l]); }).join("");
-      $("#lsub").innerHTML = subs.length > 1 ? chip("sub", "", "كل المواد") + subs.map(function (x) { return chip("sub", x, x); }).join("") : "";
+      var ids = f.by === "a" ? AGES : GRADES;
+      if (zds) {
+        var cur = f.by + ":" + f.lv, group = function (by, all, list) { return '<optgroup label="' + (by === "a" ? "حسب العمر" : "حسب الصف") + '">' + opts([[by + ":", all]].concat(list.map(function (l) { return [by + ":" + l, LV[l]]; })), cur) + "</optgroup>"; };
+        $("#llv").innerHTML = group("a", "كل الأعمار", AGES) + group("g", "كل الصفوف", GRADES);
+        $("#lsub").innerHTML = opts([["", "كل المواد"]].concat(subs.map(function (x) { return [x, x]; })), f.sub);
+      } else {
+        $("#llv").innerHTML = chip("lv", "", "الكل") + ids.map(function (l) { return chip("lv", l, LV[l]); }).join("");
+        $("#lsub").innerHTML = subs.length > 1 ? chip("sub", "", "كل المواد") + subs.map(function (x) { return chip("sub", x, x); }).join("") : "";
+      }
       var q = plain(f.q), list = games.filter(function (g) {
         /* البحث يشمل كل الأعمار والصفوف، وبقية الأزرار تصفّي ما ظهر */
         if (q) return plain([g.title, g.descr, g.subject, g.topic, LV[g.level]].join(" ")).indexOf(q) >= 0 && (!f.sub || g.subject === f.sub);
@@ -40,7 +52,7 @@
       });
       $("#lc").textContent = q ? "نتائج البحث: " + AR(list.length) : "";
       $("#lg").innerHTML = list.length ? list.map(function (g) {
-        return '<article class="game">' + cover(g) + "<h3>" + C.esc(g.title) + "</h3><p>" + C.esc(g.descr) + "</p><small>" + C.esc(LV[g.level] || "") + " ، " + AR(g.n) + " سؤالاً</small>" +
+        return '<article class="game">' + cover(g) + "<h3>" + C.esc(g.title) + "</h3><p>" + C.esc(g.descr) + "</p><small>" + C.esc(LV[g.level] || "") + (zds ? " · " + AR(g.n) + " سؤالاً" : " ، " + AR(g.n) + " سؤالاً") + "</small>" +
           '<button type="button" class="btn gold" data-g="' + games.indexOf(g) + '">العب الآن</button></article>';
       }).join("") : '<div class="lempty"><img src="../images/owl/owl-waiting.webp" alt=""><p>' + (q ? "ما لقينا لعبة بهذا الاسم" : "ألعاب هذه الفئة قريباً") + "</p>" +
         (!q && /^a[123]$/.test(f.lv) ? '<a class="btn light mini" href="family.html">العبوا الآن في وضع العائلة</a>' : "") + "</div>";
@@ -48,12 +60,18 @@
       box.querySelectorAll("#lsub button").forEach(function (b) { b.onclick = function () { f.sub = b.dataset.sub; draw(); }; });
       box.querySelectorAll("[data-g]").forEach(function (b) { b.onclick = function () { detail(games[+b.dataset.g], sb, app); }; });
     }
+    if (zds) {
+      $("#llv").onchange = function () { var v = this.value.split(":"); f.by = v[0]; f.lv = v[1]; f.q = ""; $("#lq").value = ""; draw(); };
+      $("#lsub").onchange = function () { f.sub = this.value; draw(); };
+    }
     $("#lq").value = f.q;
     $("#lq").oninput = function () { f.q = this.value; draw(); };
     box.querySelectorAll("[data-by]").forEach(function (b) { b.onclick = function () { f.by = b.dataset.by; f.lv = ""; f.q = ""; $("#lq").value = ""; draw(); }; });
     draw();
   };
   function detail(g, sb, app) {
+    var zds = document.documentElement.hasAttribute("data-zds");
+    app.className = zds ? "zds zds-detail" : "";
     /* الأعمار ١–٣ لا تقرأ ولا تُدخل رمزاً: جهاز واحد مع الأهل، بلا غرفة ولا مؤقت */
     if (/^a[123]$/.test(g.level)) {
       app.innerHTML = C.brand + '<div class="card panel">' + cover(g) + "<h1>" + C.esc(g.title) + "</h1><p>" + C.esc(g.descr) + "</p><p><b>" + C.esc(LV[g.level]) + " ، " + AR(g.n) + " سؤالاً</b></p>" +
@@ -64,8 +82,8 @@
     }
     var counts = [10, 20].filter(function (n) { return n < g.n; });
     app.innerHTML = C.brand + '<div class="card panel">' + cover(g) + "<h1>" + C.esc(g.title) + "</h1><p>" + C.esc(g.descr) + "</p><p><b>" + C.esc(LV[g.level] || "") + " ، " + C.esc(g.subject) + " ، " + AR(g.n) + " سؤالاً</b></p>" +
-      '<label class="f">عدد الأسئلة<select id="gn">' + counts.map(function (n) { return '<option value="' + n + '">' + AR(n) + "</option>"; }).join("") + '<option value="">كل الأسئلة (' + AR(g.n) + ")</option></select></label>" +
-      '<label class="f">وقت الإجابة<select id="gs"><option value="20">٢٠ ثانية</option><option value="30">٣٠ ثانية</option><option value="60">٦٠ ثانية</option><option value="0">بلا مؤقت</option></select></label>' +
+      (zds ? '<div class="zds-opts">' : "") + '<label class="f">عدد الأسئلة<select id="gn">' + counts.map(function (n) { return '<option value="' + n + '">' + AR(n) + "</option>"; }).join("") + '<option value="">كل الأسئلة (' + AR(g.n) + ")</option></select></label>" +
+      '<label class="f">وقت الإجابة<select id="gs"><option value="20">٢٠ ثانية</option><option value="30">٣٠ ثانية</option><option value="60">٦٠ ثانية</option><option value="0">بلا مؤقت</option></select></label>' + (zds ? "</div>" : "") +
       '<p class="err" id="ge" role="alert"></p><button type="button" class="btn gold big" id="gstart">ابدأ المسابقة</button></div><p><a class="btn light mini" href="./">رجوع</a></p>';
     window.scrollTo(0, 0);
     var go = app.querySelector("#gstart");

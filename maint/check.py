@@ -170,6 +170,15 @@ try:
 except Exception as e:
     add(2, 'هوية', 'maint/look.json', f'تعذّر فحص الهوية: {e}')
 
+# معيار زاد (ZAD Design System): الصفحات والأنماط الجديدة
+try:
+    sys.path.insert(0, os.path.join(R, 'maint'))
+    import ds_check
+    for page, msg in ds_check.problems():
+        add(2, 'معيار زاد', page, msg, '', 'اتبع maint/DESIGN_SYSTEM.md')
+except Exception as e:
+    add(2, 'معيار زاد', 'maint/ds_check.py', f'تعذّر الفحص: {e}')
+
 F.sort(key=lambda x: (x['pri'], x['area'], x['page']))
 summary = dict(pages=len(PAGES), links=nlinks, findings=len(F), by_priority={str(k): sum(1 for f in F if f['pri'] == k) for k in range(1, 6)})
 if '--json' in sys.argv:
