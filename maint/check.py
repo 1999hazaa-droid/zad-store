@@ -149,6 +149,27 @@ for p in PAGES:
     if '<title>' not in s and not os.path.basename(p).startswith('_') and '/manage/' not in p.replace('\\', '/') and rel(p) not in ('upload-files.html',):
         add(4, 'SEO', rel(p), 'صفحة بلا <title>', '', 'أضف عنوانًا')
 
+# 6) قاعدة الهوية البصرية (فحص ثابت؛ الفحص الكامل في المتصفح: maint/zadlook_test.py)
+try:
+    look = json.load(open(os.path.join(R, 'maint/look.json'), encoding='utf-8'))
+    idx = read(os.path.join(R, 'games/index.html'))
+    srcs = [u.split('?')[0] for u in re.findall(r'<script[^>]*\bsrc="([^"]+)"', idx)]
+    if 'zframe.css' not in idx or 'zframe.js' not in srcs: add(2, 'هوية', 'games/index.html', 'إطار زاد (zframe) غير محمّل')
+    else:
+        late = [u for u in srcs[srcs.index('zframe.js') + 1:] if not u.startswith('../js/') and u not in ('games.js', 'gshare.js', 'ill.js', 'emo.js', 'offline.js')]
+        if late: add(2, 'هوية', 'games/index.html', f'سكربت لعبة بعد zframe.js فلا يلبس الإطار: {late}', '', 'انقله قبل zframe.js')
+    NEWID = re.compile(r'(?:var ID\s*=\s*|\.reg\(\s*\{\s*id:\s*|\bD\(\s*)["\'](\w{3,})["\']')
+    for p in walk('.js'):
+        if not rel(p).startswith('games' + os.sep): continue
+        for gid in sorted(set(NEWID.findall(read(p))) - set(look['games'])):
+            add(2, 'هوية', rel(p), f'لعبة غير معتمدة الهوية: {gid}', '', 'اعرض صور قبل وبعد على المالك ثم أضفها إلى maint/look.json')
+    for p in PAGES:
+        parts = rel(p).split(os.sep)
+        if len(parts) == 3 and parts[0] == 'games' and parts[2] == 'index.html' and 'zframe.css' not in read(p):
+            add(2, 'هوية', rel(p), 'صفحة لعبة مستقلة دون إطار زاد', '', 'اربط ../zframe.css وادعم ?zlk')
+except Exception as e:
+    add(2, 'هوية', 'maint/look.json', f'تعذّر فحص الهوية: {e}')
+
 F.sort(key=lambda x: (x['pri'], x['area'], x['page']))
 summary = dict(pages=len(PAGES), links=nlinks, findings=len(F), by_priority={str(k): sum(1 for f in F if f['pri'] == k) for k in range(1, 6)})
 if '--json' in sys.argv:

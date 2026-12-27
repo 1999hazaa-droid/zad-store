@@ -160,7 +160,7 @@ function watchStage(stage, id) {
 
 /* شاشتا التعريف («ابدأ اللعب» والمغامرة) تظهران قبل تشغيل اللعبة: نلبسها الإطار من أول ظهور */
 new MutationObserver(function () {
-  var intro = document.querySelector("#stage > .advst, #stage .zst-go");
+  var intro = document.querySelector("#stage > .advst, #stage .zst-go, #stage .lvpick");
   if (!intro) return;
   var stage = intro.closest("#stage");
   if (!current || current.stage !== stage) watchStage(stage, (location.hash.match(/g=(\w+)/) || [])[1] || "adv");
