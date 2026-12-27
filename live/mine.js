@@ -216,7 +216,7 @@
       var t = ev.target;
       if (t.id === "ti") s.title = t.value;
       else if (t.id === "lv") s.level = t.value;
-      else if (t.id === "qq") e.q = t.value;
+      else if (t.id === "qq") { e.q = t.value; var on = $(".list li.on .grow"); if (on) on.textContent = (qi + 1) + ". " + (t.value || "(سؤال جديد)"); }
       else if (t.id === "qw") e.why = t.value;
       else if (t.id === "qt") e.sec = t.value;
       else if (t.name === "ok") e.answer = +t.value;

@@ -48,7 +48,7 @@ def mock(br, url, out, bad):
         pg.route("**/js/supabase-config.js", lambda r: r.fulfill(content_type="application/javascript", body=FAKE))
 
         def step(n):
-            errs.extend(f"{n}: {p}" for p in pg.evaluate(CHECK)); pg.screenshot(path=f"{out}/mine-{n}-{w}x{h}.png", full_page=True)
+            errs.extend(f"{n}: {p}" for p in pg.evaluate(CHECK)); pg.add_style_tag(content="body{background-attachment:scroll!important}"); pg.screenshot(path=f"{out}/mine-{n}-{w}x{h}.png", full_page=True)
         try:
             pg.goto(url + "live/host.html?zm=1"); pg.wait_for_selector("text=لا توجد مسابقات محفوظة"); step("1-empty")
             pg.click("#new"); pg.fill("#ti", "مسابقة العائلة"); pg.select_option("#lv", "g1")
