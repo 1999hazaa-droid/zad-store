@@ -182,4 +182,5 @@ html.zst:root body.zb2 .buddy,:root:root body.zb2 #app .buddy{height:38px!import
 :root:root body.zb2 #stage>.bub-area{height:220px;min-height:0}
 :root:root body.zb2 #stage .g4card.intro .g4owlbig{width:56px;height:56px}
 :root:root body.zb2 #stage .g4card.intro .g4hero{display:none}
+:root:root body.zb2 #stage :is(.tgb.tg-clr,.sw,.g2sent.tap,.g2listen,.za4-hint,.z6more){min-width:45px!important;min-height:45px!important}
 }
