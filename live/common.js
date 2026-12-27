@@ -20,8 +20,8 @@ window.ZC = (function () {
   function options(q, o) {
     o = o || {};
     return '<div class="opts n' + q.choices.length + '">' + q.choices.map(function (c, k) {
-      var cls = "opt" + (o.mine === k ? " mine" : "") + (o.answer != null ? (o.answer === k ? " right" : " dim") : "");
-      return '<button type="button" class="' + cls + '" data-k="' + k + '"' + (o.off ? " disabled" : "") + ">" + (c.i ? img(c.i) : "") + (c.t != null ? '<span dir="auto">' + esc(c.t) + "</span>" : "") + (c.nm ? "<span>" + esc(c.nm) + "</span>" : "") + "</button>";
+      var cls = "opt s" + k + (o.mine === k ? " mine" : "") + (o.answer != null ? (o.answer === k ? " right" : " dim") : "");
+      return '<button type="button" class="' + cls + '" data-k="' + k + '"' + (o.off ? " disabled" : "") + '><i class="shp" aria-hidden="true">' + ["▲", "●", "■", "★"][k % 4] + "</i>" + (o.answer === k ? '<i class="tick" aria-hidden="true">✓</i>' : "") + (c.i ? img(c.i) : "") + (c.t != null ? '<span dir="auto">' + esc(c.t) + "</span>" : "") + (c.nm ? "<span>" + esc(c.nm) + "</span>" : "") + "</button>";
     }).join("") + "</div>";
   }
   function board(list, max) {
@@ -29,5 +29,31 @@ window.ZC = (function () {
       return "<li><b>" + (["🥇", "🥈", "🥉"][i] || i + 1) + '</b><img src="' + avatar(p.avatar) + '" alt=""><span class="grow">' + esc(name(p)) + "</span><b>" + p.score + "</b></li>";
     }).join("") + "</ol>";
   }
-  return { W1: W1, W2: W2, AV: AV, esc: esc, avatar: avatar, name: name, question: question, options: options, board: board };
+  function podium(list) {
+    var top = list.slice(0, 3), order = [1, 0, 2].filter(function (i) { return top[i]; });
+    return '<div class="podium">' + order.map(function (i) {
+      var p = top[i];
+      return '<div class="step p' + (i + 1) + '"><img src="' + avatar(p.avatar) + '" alt=""><span class="pn">' + esc(name(p)) + '</span><div class="block"><b>' + ["🥇", "🥈", "🥉"][i] + "</b><span>" + p.score + "</span></div></div>";
+    }).join("") + "</div>";
+  }
+  function dots(cur, total) {
+    var h = '<div class="dots" aria-hidden="true">';
+    for (var i = 0; i < total; i++) h += '<i class="' + (i < cur ? "done" : i === cur ? "now" : "") + '"></i>';
+    return h + "</div>";
+  }
+  /* قصاصات احتفال: CSS فقط، وتُلغى مع «تقليل الحركة» */
+  function confetti() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var box = document.createElement("div"), col = ["#ffc93c", "#c93655", "#1f6bbf", "#35c46f", "#8f6bff", "#ff9f43"];
+    box.className = "confetti"; box.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < 70; i++) {
+      var p = document.createElement("i");
+      p.style.cssText = "left:" + Math.random() * 100 + "%;background:" + col[i % col.length] + ";animation-delay:" + Math.random() * 0.7 + "s;animation-duration:" + (2.2 + Math.random() * 1.6) + "s";
+      box.appendChild(p);
+    }
+    document.body.appendChild(box);
+    setTimeout(function () { box.remove(); }, 4800);
+  }
+  var brand = '<div class="brand"><img src="../images/owl/owl-face.webp" alt=""><b>تحدي زاد المباشر</b></div>';
+  return { podium: podium, dots: dots, confetti: confetti, brand: brand, W1: W1, W2: W2, AV: AV, esc: esc, avatar: avatar, name: name, question: question, options: options, board: board };
 })();

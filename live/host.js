@@ -3,7 +3,7 @@
   "use strict";
   var app = document.getElementById("app"), C = window.ZC, KEY = "zc-host";
   var LV = { a2: "سنة إلى سنتين", a3: "٣ سنوات", a4: "٤ سنوات", a5: "٥ سنوات", a6: "٦ سنوات", g1: "الصف الأول", g2: "الصف الثاني", g3: "الصف الثالث", g4: "الصف الرابع" };
-  var sb, room = null, sig = "", busy = false, last = 0, st = null, deadline = 0, qkey = "", revealing = false;
+  var party = "", sure = 0, sb, room = null, sig = "", busy = false, last = 0, st = null, deadline = 0, qkey = "", revealing = false;
   function $(s) { return app.querySelector(s); }
   function store(v) { try { if (v) sessionStorage.setItem(KEY, v); else sessionStorage.removeItem(KEY); } catch (e) { /* */ } }
   function msg(t) { var e = document.getElementById("e"); if (e) e.textContent = t; }
@@ -58,26 +58,30 @@
   async function reveal() { if (revealing) return; revealing = true; try { await act("reveal"); } finally { revealing = false; } }
   function btn(a, label, cls) { return '<button type="button" class="btn ' + (cls || "light") + '" data-a="' + a + '">' + label + "</button>"; }
   function render(s) {
-    var ok = s.players.filter(function (p) { return p.approved; }), wait = s.players.length - ok.length, h = "";
+    var ok = s.players.filter(function (p) { return p.approved; }), wait = s.players.length - ok.length, h = C.brand;
+    var key = s.status + "|" + s.cur, fresh = key !== party;
+    party = key;
     var people = function () {
-      return s.players.length ? '<div class="card"><ul class="list">' + s.players.map(function (p) {
-        return '<li><img src="' + C.avatar(p.avatar) + '" alt=""><span class="grow">' + C.esc(C.name(p)) + "</span>" +
-          (p.approved ? "" : '<button class="btn mini" data-a="approve" data-p="' + p.id + '">قبول</button>') + '<button class="btn mini light" data-a="kick" data-p="' + p.id + '">إخراج</button></li>';
-      }).join("") + "</ul></div>" : "<p>بانتظار الأطفال…</p>";
+      return s.players.length ? '<ul class="people">' + s.players.map(function (p) {
+        return '<li class="' + (p.approved ? "in" : "wait") + '"><img src="' + C.avatar(p.avatar) + '" alt=""><span>' + C.esc(C.name(p)) + "</span><div>" +
+          (p.approved ? "" : '<button class="btn mini" data-a="approve" data-p="' + p.id + '">قبول</button>') + '<button class="btn mini light" data-a="kick" data-p="' + p.id + '">إخراج</button></div></li>';
+      }).join("") + "</ul>" : '<p class="pulse">بانتظار الأطفال…</p>';
     };
     var url = location.href.replace(/host\.html.*$/, "");
     if (s.status === "lobby") {
-      h = "<p>رمز الدخول</p><div class='bigcode'>" + C.esc(s.code) + "</div><p dir='ltr'>" + C.esc(url) + "</p><p>" + ok.length + " مقبول · " + wait + " ينتظر</p>" +
-        (wait ? btn("approve_all", "قبول الكل") : "") + btn(s.locked ? "unlock" : "lock", s.locked ? "فتح الغرفة" : "قفل الغرفة") + btn("start", "ابدأ", "gold") + people() + btn("end", "إلغاء الغرفة");
+      h += "<p>رمز الدخول</p><div class='bigcode'>" + C.esc(s.code) + "</div><p dir='ltr' class='url'>" + C.esc(url) + "</p><p>" + ok.length + " مقبول · " + wait + " ينتظر</p>" +
+        (wait ? btn("approve_all", "قبول الكل") : "") + btn(s.locked ? "unlock" : "lock", s.locked ? "🔒 فتح الغرفة" : "قفل الغرفة") + btn("start", "▶ ابدأ", "gold") + people() + btn("end", "إلغاء الغرفة");
     } else if (s.status === "ended") {
-      h = '<img class="owl" src="../images/owl/owl-success.webp" alt="بومة زاد"><h1>الأبطال 🎉</h1><div class="card">' + C.board(ok, 40) + "</div>" + btn("restart", "إعادة بنفس الأسئلة", "gold") + btn("new", "غرفة جديدة");
+      h += '<img class="owl" src="../images/owl/owl-success.webp" alt="بومة زاد"><h1>الأبطال 🎉</h1>' + C.podium(ok) + '<div class="card">' + C.board(ok, 40) + "</div>" + btn("restart", "↻ إعادة بنفس الأسئلة", "gold") + btn("new", "غرفة جديدة");
     } else {
-      h = '<div class="top"><span class="chip">سؤال ' + (s.cur + 1) + " / " + s.total + '</span><span class="chip" id="tm"></span><span class="chip">أجاب ' + s.answered + " من " + ok.length + '</span><span class="chip" dir="ltr">' + C.esc(s.code) + "</span></div>" +
-        (s.status === "paused" ? "<h2>توقّف مؤقت</h2>" : C.question(s.question) + C.options(s.question, { off: true, answer: s.status === "reveal" ? s.answer : null }));
-      if (s.status === "reveal") h += (s.why ? "<p>" + C.esc(s.why) + "</p>" : "") + '<div class="card">' + C.board(ok, 5) + "</div>" + btn("next", s.cur + 1 >= s.total ? "النتائج" : "السؤال التالي", "gold");
-      else h += "<p>" + (s.status === "paused" ? btn("resume", "استئناف", "gold") : btn("pause", "إيقاف مؤقت") + btn("reveal", "اكشف الإجابة", "gold")) + "</p>";
+      h += '<div class="top"><span class="chip">سؤال ' + (s.cur + 1) + " / " + s.total + '</span><span class="chip big" id="tm"></span><span class="chip">أجاب ' + s.answered + " من " + ok.length + '</span><span class="chip" dir="ltr">' + C.esc(s.code) + "</span></div>" + C.dots(s.cur, s.total) +
+        '<div class="bar"><i style="width:' + (ok.length ? Math.min(100, s.answered / ok.length * 100) : 0) + '%"></i></div>' +
+        (s.status === "paused" ? '<img class="owl" src="../images/owl/owl-waiting.webp" alt="بومة زاد"><h2>توقّف مؤقت ⏸</h2>' : '<div class="card qcard' + (fresh ? " enter" : "") + '">' + C.question(s.question) + "</div>" + C.options(s.question, { off: true, answer: s.status === "reveal" ? s.answer : null }));
+      if (s.status === "reveal") h += (s.why ? '<p class="card why">' + C.esc(s.why) + "</p>" : "") + '<div class="card">' + C.board(ok, 5) + "</div>" + btn("next", s.cur + 1 >= s.total ? "🏆 النتائج" : "السؤال التالي", "gold");
+      else h += "<p>" + (s.status === "paused" ? btn("resume", "▶ استئناف", "gold") : btn("pause", "⏸ إيقاف مؤقت") + btn("reveal", "اكشف الإجابة", "gold")) + "</p>";
       h += btn("end", "إنهاء المسابقة") + (wait || s.status === "reveal" ? "<details><summary>اللاعبون" + (wait ? " (" + wait + " ينتظر)" : "") + "</summary>" + (wait ? btn("approve_all", "قبول الكل") : "") + people() + "</details>" : "");
     }
+    if (fresh && s.status === "ended" && ok.length) C.confetti();
     var was = !!app.querySelector("details[open]");
     app.innerHTML = h + '<p class="err" id="e" role="alert"></p>';
     if (was && $("details")) $("details").open = true;
@@ -85,6 +89,8 @@
       b.onclick = async function () {
         var a = b.dataset.a;
         if (a === "new") { room = null; store(null); return setup(); }
+        /* الإنهاء والإلغاء بضغطتين حتى لا يحدثا بالخطأ */
+        if (a === "end" && Date.now() - sure > 4000) { sure = Date.now(); b.textContent = "اضغط مرة أخرى للتأكيد"; return; }
         b.disabled = true;
         if (!(await act(a, b.dataset.p))) b.disabled = false;
       };
