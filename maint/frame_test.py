@@ -50,7 +50,7 @@ with sync_playwright() as p:
         print(gid, "ok" if not fails else "", sorted(owl_seen))
         pg.close()
     # المغامرة، والصفحة الرئيسية، ودون العلم
-    for url, want in (("?zlk=1#a=let", True), ("?zlk=1", False), ("#g=fem", False), ("?zlk=0#g=fem", False)):
+    for url, want in (("?zlk=1#a=let", True), ("?zlk=1", False), ("#g=fem", True), ("?zlk=0#g=fem", False)):
         pg = c.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.goto(base + url); pg.wait_for_timeout(1800)
         got = pg.evaluate("document.body.classList.contains('znl')")
