@@ -17,6 +17,7 @@ jobs:
           set -o pipefail; mkdir -p mine-shots; code=0
           python3 -u maint/mine_test.py --out mine-shots 2>&1 | tee mine-shots/mock.log || code=1
           if [ -f maint/zc_mine_real.txt ]; then python3 -u maint/mine_test.py --real --out mine-shots 2>&1 | tee mine-shots/real.log || code=1; fi
+          if [ -f maint/zc_images_real.txt ]; then python3 -u maint/mine_test.py --images --out mine-shots 2>&1 | tee mine-shots/images.log || code=1; fi
           python3 -u maint/live_test.py --out mine-shots/live 2>&1 | tee mine-shots/live.log || code=1
           exit $code
       - if: always()

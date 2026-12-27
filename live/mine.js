@@ -8,7 +8,42 @@
   var ABC = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
   var LV = { "": "بدون تحديد", a2: "سنة إلى سنتين", a3: "٣ سنوات", a4: "٤ سنوات", a5: "٥ سنوات", a6: "٦ سنوات", g1: "الصف الأول", g2: "الصف الثاني", g3: "الصف الثالث", g4: "الصف الرابع" };
   var TIMES = [["0", "بلا مؤقت"], ["10", "10 ثوانٍ"], ["20", "20 ثانية"], ["30", "30 ثانية"], ["60", "60 ثانية"]];
-  var ERR = { slow_down: "حُفظت مسابقات كثيرة، انتظر قليلاً ثم حاول", too_many: "وصلت إلى ٥٠ مسابقة، احذف بعضها", bad_image: "إحدى الصور غير مقبولة", bad_data: "المسابقة كبيرة جداً، قلّل الأسئلة", draft: "المسابقة مسودة: أكمل العنوان وكل سؤال", gone: "هذه المسابقة لم تعد موجودة", closed: "إنشاء المسابقات متوقف حالياً" };
+  var ERR = { slow_down: "حُفظت مسابقات كثيرة، انتظر قليلاً ثم حاول", too_many: "وصلت إلى ٥٠ مسابقة، احذف بعضها", bad_image: "إحدى الصور غير مقبولة", bad_data: "المسابقة كبيرة جداً، قلّل الأسئلة", draft: "المسابقة مسودة: أكمل العنوان وكل سؤال", gone: "هذه المسابقة لم تعد موجودة", pending_images: "اختيار فيه صورة فقط لم تُعتمد بعد: اكتب له نصاً أو انتظر المراجعة", closed: "إنشاء المسابقات متوقف حالياً" };
+  /* رفع صور الجهاز (معاينة: &zi=1) */
+  var UP = /[?&]zi=1(&|$)/.test(location.search), pics = {}, asking = {};
+  var STATE = { pending: "بانتظار المراجعة", rejected: "هذه الصورة غير مناسبة، جرّب صورة ثانية", approved: "" };
+  function isMine(c) { return /^my_[0-9a-f]{32}$/.test(c || ""); }
+  async function fnCall(body) {
+    try {
+      var r = await fetch(window.ATHR_SUPABASE_URL + "/functions/v1/zc-img", { method: "POST", headers: { "Content-Type": "application/json", apikey: window.ATHR_SUPABASE_PUBLISHABLE_KEY }, body: JSON.stringify(body) });
+      return await r.json();
+    } catch (e) { return { error: "offline" }; }
+  }
+  /* صورة صاحب المسابقة تُجلب بمفتاحه، حتى قبل اعتمادها */
+  async function fetchPic(code) {
+    if (pics[code] || asking[code]) return;
+    asking[code] = true;
+    var r = await fnCall({ action: "mine", key: key, id: code.slice(3) });
+    if (!r.status) return;
+    pics[code] = { status: r.status, src: r.data ? "data:image/jpeg;base64," + r.data : "../images/owl/owl-face.webp" };
+    app.querySelectorAll('img[data-my="' + code + '"]').forEach(function (i) { i.src = pics[code].src; i.title = STATE[r.status]; });
+    var n = $("#pn"); if (n && cur && sets[cur]) n.textContent = picNote(sets[cur]);
+  }
+  function codes(s) {
+    var a = [s.cover];
+    s.questions.forEach(function (q) { a.push(q.img); q.c.forEach(function (c) { a.push(c.i); }); });
+    return a.filter(isMine);
+  }
+  function picNote(s) {
+    var p = 0, x = 0;
+    codes(s).forEach(function (c) { var v = pics[c]; if (v && v.status === "pending") p++; if (v && v.status === "rejected") x++; });
+    return (p ? "صور بانتظار المراجعة: " + p + ". تشوفها أنت، ولا تظهر للمشاركين حتى تُعتمد. " : "") + (x ? "صور غير مناسبة: " + x + "، بدّلها." : "");
+  }
+  function tag(code) {
+    if (!isMine(code)) return '<img src="' + C.esc(icon(code)) + '" alt="">';
+    fetchPic(code);
+    return '<img data-my="' + code + '" src="' + C.esc(pics[code] ? pics[code].src : "../images/owl/owl-face.webp") + '" alt="">';
+  }
   var key = "", sets = {}, server = [], online = false, cur = null, qi = 0, view = "list", timer = 0, saving = {};
 
   function $(s) { return app.querySelector(s); }
@@ -26,7 +61,7 @@
   function persist() { var all_ = {}; try { all_ = JSON.parse(get(CACHE)) || {}; } catch (e) { /* */ } all_[key] = sets; put(CACHE, JSON.stringify(all_)); }
   function restore() { try { sets = (JSON.parse(get(CACHE)) || {})[key] || {}; } catch (e) { sets = {}; } }
   function icon(c) { var x = document.createElement("div"); x.innerHTML = C.question({ q: "", img: c }); var i = x.querySelector("img"); return i ? i.getAttribute("src") : ""; }
-  function picBtn(where, code, label) { return '<button type="button" class="pic" data-pic="' + where + '" aria-label="' + label + '">' + (code ? '<img src="' + C.esc(icon(code)) + '" alt="">' : "🖼") + "</button>"; }
+  function picBtn(where, code, label) { return '<button type="button" class="pic" data-pic="' + where + '" aria-label="' + label + '">' + (code ? tag(code) : "🖼") + "</button>"; }
   function opt(list, v) { return list.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === v ? " selected" : "") + ">" + x[1] + "</option>"; }).join(""); }
   function levels(v) { return opt(Object.keys(LV).map(function (k) { return [k, LV[k]]; }), v); }
   function day(t) { return t ? new Date(t).toLocaleDateString("ar-OM", { day: "numeric", month: "long" }) : ""; }
@@ -118,7 +153,7 @@
       (d ? "<div class='card panel'><p>عندك مسودة على هذا الجهاز فيها " + d.list.length + " سؤال</p><button type='button' class='btn' id='imp'>أضفها إلى مسابقاتي</button></div>" : "") +
       "<p class='err' id='e' role='alert'>" + C.esc(note) + "</p>" +
       (c.length ? "<div class='sets'>" + c.map(function (s) {
-        return "<article class='set' data-id='" + s.id + "'><div class='scover'>" + (s.cover ? "<img src='" + C.esc(icon(s.cover)) + "' alt=''>" : "<img src='../images/owl/owl-face.webp' alt=''>") + "</div>" +
+        return "<article class='set' data-id='" + s.id + "'><div class='scover'>" + (s.cover ? tag(s.cover) : "<img src='../images/owl/owl-face.webp' alt=''>") + "</div>" +
           "<h3 dir='auto'>" + C.esc(s.title || "بدون عنوان") + "</h3><span class='badge " + (s.ready ? "ok" : "no") + "'>" + (s.ready ? "جاهزة" : "مسودة") + "</span>" +
           "<p>" + s.count + " سؤال · " + (s.level ? LV[s.level] : "بدون صف") + "</p><small>أُنشئت " + day(s.created_at) + " · عُدّلت " + day(s.updated_at) + "</small>" +
           (s.pending ? "<small class='pend'>محفوظة على جهازك، تنتظر الاتصال</small>" : "") +
@@ -163,7 +198,7 @@
         this.disabled = true;
         var r = await rpc("zc_set_delete", { p_key: key, p_id: id });
         if (!r.data && r.error !== "gone") { this.disabled = false; return msg("الحذف يحتاج اتصالاً"); }
-        delete sets[id]; server = server.filter(function (x) { return x.id !== id; }); persist(); list("حُذفت المسابقة");
+        delete sets[id]; server = server.filter(function (x) { return x.id !== id; }); persist(); fnCall({ action: "clean", key: key }); list("حُذفت المسابقة");
       };
       if (q("[data-his]")) q("[data-his]").onclick = function () { history(id); };
     });
@@ -209,7 +244,7 @@
       }).join("") +
       "<details><summary>إضافات لهذا السؤال</summary><label class='f'>شرح يظهر بعد الإجابة<input class='note' id='qw' maxlength='200' value='" + C.esc(e.why) + "'></label><label class='f'>وقت هذا السؤال<select id='qt'>" + opt([["", "مثل وقت المسابقة"]].concat(TIMES), e.sec) + "</select></label></details>" +
       "<button type='button' class='btn' id='add'>➕ سؤال آخر</button></div>" +
-      "<p class='err' id='e' role='alert'>" + C.esc(note || "") + "</p><button type='button' class='btn gold' id='save'>حفظ</button> <button type='button' class='btn light' id='back'>رجوع إلى مسابقاتي</button>" +
+      "<p class='pend' id='pn'>" + C.esc(picNote(s)) + "</p><p class='err' id='e' role='alert'>" + C.esc(note || "") + "</p><button type='button' class='btn gold' id='save'>حفظ</button> <button type='button' class='btn light' id='back'>رجوع إلى مسابقاتي</button>" +
       "<p><small>لا تكتب أسماء أطفال حقيقية في الأسئلة</small></p>";
     state();
     app.oninput = app.onchange = function (ev) {
@@ -251,20 +286,53 @@
       list();
     };
   }
-  /* صور زاد الجاهزة؛ رفع صور الجهاز في المرحلة ٢ */
+  /* صور زاد الجاهزة، أو صورة من الجهاز */
   function pick(where) {
     var s = sets[cur], id = cur; app.oninput = app.onchange = null;
-    app.innerHTML = C.brand + "<div class='card panel'><h2>اختر صورة</h2><div class='pics'>" + window.ZCPICS.map(function (p) {
+    function use(c) {
+      if (where === "cover") s.cover = c; else if (where === "q") s.questions[qi].img = c; else s.questions[qi].c[+where].i = c || undefined;
+      cur = id; touch(); editor();
+    }
+    app.innerHTML = C.brand + "<div class='card panel'><h2>اختر صورة</h2>" + (UP ? "<label class='btn gold'>📷 أضف صورة من جهازك<input type='file' id='up' accept='image/*' hidden></label><p><small>لا ترفع صور أطفال أو وجوه أشخاص. الصورة تبقى خاصة بك، ولا يشوفها المشاركون إلا بعد المراجعة.</small></p><p class='err' id='e' role='alert'></p><p>أو من رسومات زاد:</p>" : "") + "<div class='pics'>" + window.ZCPICS.map(function (p) {
       return "<button type='button' class='pic' data-code='" + p + "'><img src='" + C.esc(icon(p)) + "' alt=''></button>";
     }).join("") + "</div><button type='button' class='btn light2' data-code=''>بلا صورة</button><button type='button' class='btn light2' id='back'>رجوع</button></div>";
     $("#back").onclick = function () { editor(); };
-    all("[data-code]", function (b) {
-      b.onclick = function () {
-        var c = b.dataset.code;
-        if (where === "cover") s.cover = c; else if (where === "q") s.questions[qi].img = c; else s.questions[qi].c[+where].i = c || undefined;
-        cur = id; touch(); editor();
+    all("[data-code]", function (b) { b.onclick = function () { use(b.dataset.code); }; });
+    if ($("#up")) $("#up").onchange = async function () {
+      var f = this.files && this.files[0];
+      if (!f) return;
+      var url;
+      try { url = await shrink(f); } catch (e) { return msg("تعذّر قراءة الصورة، جرّب صورة ثانية"); }
+      app.innerHTML = C.brand + "<div class='card panel'><h2>معاينة الصورة</h2><img class='preview' id='pv' alt='معاينة'><p class='err' id='e' role='alert'></p><button type='button' class='btn gold' id='ok'>اعتمد الصورة</button><button type='button' class='btn light2' id='again'>غيّرها</button><button type='button' class='btn light2' id='no'>إلغاء</button></div>";
+      $("#pv").src = url;
+      $("#again").onclick = function () { pick(where); };
+      $("#no").onclick = function () { editor(); };
+      $("#ok").onclick = async function () {
+        var b = this; b.disabled = true; msg("جارٍ الرفع…");
+        var r = await fnCall({ action: "upload", key: key, data: url.split(",")[1] });
+        if (!r.code) { b.disabled = false; return msg(r.error === "slow_down" ? "رفعت صوراً كثيرة، انتظر ساعة" : r.error === "offline" ? "الرفع يحتاج اتصالاً" : "هذه الصورة غير مقبولة، جرّب صورة ثانية"); }
+        pics[r.code] = { status: "pending", src: url }; use(r.code);
       };
-    });
+    };
+  }
+
+  /* تصغير الصورة على الجهاز، وإعادة رسمها تحذف بيانات الموقع المخفية فيها */
+  async function shrink(file) {
+    if (!/^image\//.test(file.type) || file.size > 25e6) throw new Error("type");
+    var url = URL.createObjectURL(file), img = new Image();
+    try {
+      await new Promise(function (ok, no) { img.onload = ok; img.onerror = no; img.src = url; });
+      var side = 1024, out = "";
+      while (side >= 400) {
+        var k = Math.min(1, side / Math.max(img.width, img.height)), cv = document.createElement("canvas");
+        cv.width = Math.max(1, Math.round(img.width * k)); cv.height = Math.max(1, Math.round(img.height * k));
+        var g = cv.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(img, 0, 0, cv.width, cv.height);
+        out = cv.toDataURL("image/jpeg", 0.85);
+        if (out.length < 360000) return out;
+        side -= 200;
+      }
+      throw new Error("big");
+    } finally { URL.revokeObjectURL(url); }
   }
 
   /* ---------- التشغيل والسجل ---------- */
@@ -288,6 +356,17 @@
       try { sessionStorage.setItem(TAB, "1"); } catch (e) { /* */ }
       location.href = "host.html";
     };
+    hiddenNote(id);
+  }
+  async function hiddenNote(id) {
+    var r = await rpc("zc_set_get", { p_key: key, p_id: id });
+    if (!r.data) return;
+    var a = [r.data.cover];
+    r.data.questions.forEach(function (q) { a.push(q.img); q.c.forEach(function (c) { a.push(c.i); }); });
+    a = a.slice(1).filter(isMine);
+    await Promise.all(a.map(fetchPic));
+    var n = a.filter(function (c) { return !pics[c] || pics[c].status !== "approved"; }).length;
+    if (n && view === "run") msg("صور لم تُعتمد بعد ولن تظهر للمشاركين: " + n);
   }
   async function history(id) {
     var r = await rpc("zc_set_history", { p_key: key, p_id: id });

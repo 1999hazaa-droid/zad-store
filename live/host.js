@@ -130,7 +130,7 @@
       (own ? "" : '<label class="f">الصعوبة<select id="df">' + opt([["", "كل المستويات"], ["easy", "سهل"], ["mid", "متوسط"], ["adv", "متقدم"]], d.df) + '</select></label><label class="f">أسئلة الصوت<select id="au">' + opt([["", "بدون"], ["mix", "ثلث الأسئلة"], ["only", "كل الأسئلة"]], d.au) + "</select></label>") +
       '<label class="f"><input type="checkbox" id="sp"' + (d.sp ? " checked" : "") + "> نقاط إضافية للسرعة</label></details></div>" +
       '<p class="err" id="e" role="alert">' + C.esc(note || "") + '</p><button type="button" class="btn gold big" id="go">ابدأ المسابقة</button>' +
-      "<p><small>لا تكتب أسماء أطفال حقيقية في الأسئلة</small></p><p><a class='btn light mini' href='./'>رجوع</a>" + (admin ? ' <button type="button" class="btn light mini" id="his">سجل النتائج</button> <button type="button" class="btn light mini" id="myq">أسئلتي المحفوظة</button>' : "") + "</p>";
+      "<p><small>لا تكتب أسماء أطفال حقيقية في الأسئلة</small></p><p><a class='btn light mini' href='./'>رجوع</a>" + (admin ? ' <a class="btn light mini" href="review.html">مراجعة الصور</a> <button type="button" class="btn light mini" id="his">سجل النتائج</button> <button type="button" class="btn light mini" id="myq">أسئلتي المحفوظة</button>' : "") + "</p>";
     app.innerHTML = h;
     app.oninput = app.onchange = read;
     app.querySelectorAll("[data-m]").forEach(function (b) { b.onclick = function () { read(); d.mode = b.dataset.m; saveDraft(); form(); }; });

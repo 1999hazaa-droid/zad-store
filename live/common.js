@@ -5,7 +5,17 @@ window.ZC = (function () {
   var W2 = ["السريع", "الذكي", "الشجاع", "اللامع", "المبدع", "الهادئ", "النشيط", "المجتهد", "المرح", "الماهر"];
   var AV = ["boy", "girl1", "girl2"];
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); };
-  var icon = function (c) { c = String(c).replace(/[^A-Za-z0-9_-]/g, ""); return /^up_[0-9a-f]{32}$/.test(c) ? String(window.ATHR_SUPABASE_URL || "").replace(/["<>]/g, "") + "/storage/v1/object/public/quiz-media/zc/" + c.slice(3) + ".jpg" : c.indexOf("dg_") === 0 ? "../images/dig/" + c + ".svg" : c.indexOf("rd_") === 0 ? "../images/ready/" + c + ".svg" : "../images/zad/" + c + ".webp"; };
+  var icon = function (c) { c = String(c).replace(/[^A-Za-z0-9_-]/g, ""); if (/^my_[0-9a-f]{32}$/.test(c)) return fn() + "?id=" + c.slice(3); return /^up_[0-9a-f]{32}$/.test(c) ? String(window.ATHR_SUPABASE_URL || "").replace(/["<>]/g, "") + "/storage/v1/object/public/quiz-media/zc/" + c.slice(3) + ".jpg" : c.indexOf("dg_") === 0 ? "../images/dig/" + c + ".svg" : c.indexOf("rd_") === 0 ? "../images/ready/" + c + ".svg" : "../images/zad/" + c + ".webp"; };
+  /* صور الزوار: من دالة الخادم فقط، ولا تظهر إلا المعتمدة */
+  function fn() { return String(window.ATHR_SUPABASE_URL || "").replace(/["<>]/g, "") + "/functions/v1/zc-img"; }
+  function mine(q) { return [q.img].concat((q.choices || []).map(function (c) { return c.i; })).filter(function (c) { return /^my_[0-9a-f]{32}$/.test(c); }).map(function (c) { return c.slice(3); }); }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-rep]"); if (!b) return;
+    b.disabled = true; b.textContent = "وصل بلاغك، شكراً";
+    b.getAttribute("data-rep").split(",").forEach(function (id) {
+      fetch(fn(), { method: "POST", headers: { "Content-Type": "application/json", apikey: window.ATHR_SUPABASE_PUBLISHABLE_KEY }, body: JSON.stringify({ action: "report", id: id }) }).catch(function () { b.disabled = false; b.textContent = "🚩 إبلاغ عن صورة"; });
+    });
+  });
   var img = function (c, cls) { return '<img class="' + (cls || "") + '" src="' + icon(c) + '" alt="">'; };
   var avatar = function (i) { return "../games/chars/" + AV[(i | 0) % AV.length] + "-160.png"; };
   var name = function (p) { return W1[p.w1] + " " + W2[p.w2] + " " + p.num; };
@@ -15,6 +25,8 @@ window.ZC = (function () {
     if (q.img) h += '<div class="vis">' + img(q.img, "one") + "</div>";
     if (q.cnt) { h += '<div class="vis">'; for (var i = 0; i < Math.min(q.cnt[1], 30); i++) h += img(q.cnt[0]); h += "</div>"; }
     if (q.seq) h += '<div class="vis">' + q.seq.map(function (x) { return img(x); }).join("") + "<b>؟</b></div>";
+    var rep = mine(q);
+    if (rep.length) h += '<button type="button" class="btn mini light" data-rep="' + rep.join(",") + '">🚩 إبلاغ عن صورة</button>';
     return h;
   }
   function options(q, o) {

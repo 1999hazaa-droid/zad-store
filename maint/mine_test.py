@@ -2,7 +2,7 @@
 """تجربة «مسابقاتي» (live/host.html?zm=1).
   python3 maint/mine_test.py          خادم وهمي: الإنشاء والحفظ وانقطاع الاتصال على 8 مقاسات
   python3 maint/mine_test.py --real   مسابقة واحدة حقيقية من البداية للنهاية، وتُحذف في آخرها"""
-import argparse, os, sys, traceback
+import argparse, json, os, sys, time, traceback
 from playwright.sync_api import sync_playwright
 from layout_test import SIZES, serve, route
 
@@ -35,6 +35,16 @@ const sb={auth:{getUser:()=>res({user:null})},from:()=>({select:()=>({eq:()=>res
 }};
 window.athrLoadSupabase=()=>Promise.resolve(sb);
 })();"""
+
+
+def fake_img(r):
+    body = json.loads(r.request.post_data or "{}")
+    h = {"access-control-allow-origin": "*", "access-control-allow-headers": "*"}
+    if r.request.method == "OPTIONS": return r.fulfill(status=200, headers=h)
+    a = body.get("action")
+    res = {"upload": {"code": "my_" + "a" * 32}, "mine": {"status": os.environ.get("FAKE_STATUS", "pending"), "data": None},
+           "pending": {"total": 1, "items": [{"id": "a" * 32, "reports": 1, "data": None}]}}.get(a, {"ok": True})
+    r.fulfill(status=200, headers=h, content_type="application/json", body=json.dumps(res))
 
 
 def fill_question(pg, q, a, b):
@@ -71,6 +81,19 @@ def mock(br, url, out, bad):
             pg.click("summary"); pg.click("#show"); step("10-code")
             code = pg.inner_text("#rc"); pg.evaluate("localStorage.removeItem('zc-lib-key');localStorage.removeItem('zc-lib')"); pg.reload()
             pg.wait_for_selector("text=لا توجد مسابقات"); pg.click("summary"); pg.fill("#other", code.lower()); pg.click("#use"); pg.click("#use"); pg.wait_for_selector(".set")
+            # رفع صورة من الجهاز (معاينة &zi=1)
+            png = pg.screenshot()
+            pg.route("**/functions/v1/zc-img*", fake_img)
+            pg.goto(url + "live/host.html?zm=1&zi=1"); pg.click("#new"); pg.fill("#ti", "صور")
+            pg.click("[data-pic=q]"); pg.wait_for_selector("#up", state="attached"); step("12-upload")
+            pg.set_input_files("#up", files=[{"name": "x.png", "mimeType": "image/png", "buffer": b"not an image"}]); pg.wait_for_selector("text=تعذّر قراءة الصورة")
+            pg.set_input_files("#up", files=[{"name": "a.png", "mimeType": "image/png", "buffer": png}]); pg.wait_for_selector("#pv"); step("13-preview")
+            pg.click("#ok"); pg.wait_for_selector("text=صور بانتظار المراجعة: 1"); step("14-pending")
+            os.environ["FAKE_STATUS"] = "rejected"; pg.reload(); pg.wait_for_selector("#new"); pg.locator(".set:has-text('صور') [data-edit]").first.click()
+            pg.wait_for_selector("text=صور غير مناسبة: 1", timeout=8000); step("15-rejected"); os.environ["FAKE_STATUS"] = "pending"
+            pg.goto(url + "live/host.html?zm=1"); pg.wait_for_selector("#new"); pg.click("#new"); pg.click("[data-pic=q]"); pg.wait_for_selector(".pics")
+            if pg.locator("#up").count(): errs.append("ظهر زر الرفع خارج المعاينة")
+            pg.goto(url + "live/review.html"); pg.wait_for_selector("text=سجّل دخولك"); step("16-review-login")
             # زر «مسابقاتي» في صفحة الإنشاء يفتح القائمة
             pg.goto(url + "live/host.html"); pg.wait_for_selector("#qq"); step("11-create")
             pg.click("#mine"); pg.wait_for_selector("#new")
@@ -78,6 +101,59 @@ def mock(br, url, out, bad):
             errs.append(str(e).split("\n")[0]); pg.screenshot(path=f"{out}/mine-fail-{w}x{h}.png", full_page=True)
         bad += [f"{w}x{h}: {e}" for e in errs]
         cx.close()
+
+
+def real_images(br, url, out, bad):
+    """رفع حقيقي: صورة مرسومة للاختبار. تنتظر دقائق حتى تُعتمد من خارج الاختبار، ثم تظهر للاعب ثم يُبلّغ عنها"""
+    host = br.new_context(viewport={"width": 390, "height": 844}, locale="ar").new_page()
+    kid = br.new_context(viewport={"width": 820, "height": 1180}, locale="ar").new_page()
+    for pg in (host, kid): pg.on("pageerror", lambda e: bad.append(str(e)))
+    def shot(pg, n): pg.screenshot(path=f"{out}/img-{n}.png", full_page=True)
+    api = "https://zcnwzpevehudhnsuljdy.supabase.co/functions/v1/zc-img"
+    code = None
+    try:
+        host.goto(url + "live/host.html?zm=1&zi=1"); host.click("#new", timeout=30000)
+        png = host.screenshot()
+        host.fill("#ti", "تجربة آلية صور"); fill_question(host, "ماذا في الصورة؟", "شاشة", "قطة")
+        host.click("[data-pic=q]"); host.set_input_files("#up", files=[{"name": "a.png", "mimeType": "image/png", "buffer": png}])
+        host.wait_for_selector("#pv"); host.click("#ok"); host.wait_for_selector("text=صور بانتظار المراجعة: 1", timeout=30000); shot(host, "1-pending")
+        host.click("#save"); host.wait_for_selector("text=جاهزة للتشغيل", timeout=30000)
+        iid = host.evaluate("(Object.values(Object.values(JSON.parse(localStorage.getItem('zc-lib')))[0]).map(s=>s.questions[0].img).filter(Boolean)[0]||'').slice(3)")
+        rq = host.context.request
+        if rq.get(f"{api}?id={iid}").status != 404: bad.append("صورة غير معتمدة متاحة للعموم")
+        if rq.post(api, data={"action": "pending"}).status != 403: bad.append("قائمة المراجعة متاحة بلا دخول")
+        if rq.post(api, data={"action": "review", "id": iid, "ok": True}).status != 403: bad.append("الاعتماد متاح بلا دخول")
+        if rq.post(api, data={"action": "upload", "key": "0" * 16, "data": "PGh0bWw+" * 40}).status != 400: bad.append("قُبل ملف ليس صورة")
+        if rq.post(api, data={"action": "mine", "key": "0" * 16, "id": iid}).status != 404: bad.append("صورة صاحبها يقرأها غيره")
+        print("قبل الاعتماد: مخفية عن العموم، والمراجعة للمدير فقط، وغير الصور مرفوضة", flush=True)
+        print("WAITING", iid, flush=True)
+        for _ in range(180):
+            if rq.get(f"{api}?id={iid}&t={time.time()}").status == 200: break
+            time.sleep(5)
+        else: raise Exception("لم تُعتمد الصورة خلال ١٥ دقيقة")
+        print("اعتُمدت", flush=True)
+        host.click("#back"); host.locator(".set:has-text('صور') [data-run]").click(); host.click("#go"); host.wait_for_selector(".bigcode", timeout=30000)
+        room = host.inner_text(".bigcode").strip()
+        kid.goto(url + "live/?code=" + room); kid.click("#go"); kid.locator(".av").first.click(); kid.click("#go"); kid.wait_for_selector("text=أنت في الغرفة", timeout=30000)
+        host.wait_for_selector("text=1 في الغرفة", timeout=30000); host.click("[data-a=start]")
+        kid.wait_for_selector("[data-rep]", timeout=30000)
+        kid.wait_for_function("(() => { const i = document.querySelector('.vis img'); return i && i.complete && i.naturalWidth > 0 })()", timeout=30000)
+        shot(kid, "2-player"); print("ظهرت للاعب بعد الاعتماد", flush=True)
+        kid.click("[data-rep]"); kid.wait_for_timeout(4000)
+        if rq.get(f"{api}?id={iid}&t={time.time()}").status != 404: bad.append("الإبلاغ لم يُخفِ الصورة")
+        else: print("الإبلاغ أخفاها فوراً", flush=True)
+        host.click("[data-a=end]"); host.click("[data-a=end]")
+    except Exception as e:
+        traceback.print_exc(); bad.append(str(e).split("\n")[0]); shot(host, "fail")
+    finally:
+        try:
+            host.goto(url + "live/host.html?zm=1"); host.wait_for_selector("#new", timeout=30000); host.wait_for_timeout(3000)
+            while host.locator(".set").count():
+                n = host.locator(".set").count(); host.locator(".set [data-del]").first.click(); host.locator(".set [data-del]").first.click()
+                host.wait_for_function(f"document.querySelectorAll('.set').length < {n}", timeout=30000)
+            host.wait_for_timeout(5000)
+        except Exception as e:
+            bad.append("لم تُحذف مسابقة التجربة: " + str(e).split("\n")[0])
 
 
 def real(br, url, out, bad):
@@ -129,11 +205,11 @@ def real(br, url, out, bad):
             bad.append("لم تُحذف مسابقة التجربة: " + str(e).split("\n")[0])
 
 
-ap = argparse.ArgumentParser(); ap.add_argument("--out", default="mine-shots"); ap.add_argument("--real", action="store_true"); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument("--out", default="mine-shots"); ap.add_argument("--real", action="store_true"); ap.add_argument("--images", action="store_true"); a = ap.parse_args()
 os.makedirs(a.out, exist_ok=True); url = serve(); bad = []
 with sync_playwright() as p:
     b = p.chromium.launch()
-    (real if a.real else mock)(b, url, a.out, bad)
+    (real_images if a.images else real if a.real else mock)(b, url, a.out, bad)
     b.close()
 print("\n".join(bad) or "لا مشكلات")
 sys.exit(1 if bad else 0)
