@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""صور «قبل وبعد» لقسم «تحدي زاد المباشر» مع فحصه. python3 maint/challenge_shots.py --before ../before --out challenge-shots"""
+import argparse, os, sys
+from playwright.sync_api import sync_playwright
+import layout_test as L
+from header_shots import serve, context
+
+CHECK = r"""() => { const v = document.documentElement.clientWidth, c = document.querySelectorAll('.zch'), box = c[0] || document.querySelector('.ch'), out = [];
+  if (document.documentElement.scrollWidth > v + 1) out.push('تمرير أفقي');
+  if (!box) return ['القسم غير موجود'];
+  if (c.length > 1) out.push('البطاقة مكررة');
+  for (const e of box.querySelectorAll('a,h1,h2,p,img,li,span')) { const r = e.getBoundingClientRect(); if (!r.width) continue;
+    if (r.left < -1 || r.right > v + 1) out.push('خارج الشاشة ' + (e.className || e.tagName));
+    if (e.tagName === 'IMG' && (!e.complete || !e.naturalWidth)) out.push('صورة ناقصة ' + e.src);
+    if (e.tagName === 'A' && r.height < 40) out.push('زر صغير ' + e.textContent); }
+  return out; }"""
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("--before", required=True); ap.add_argument("--out", default="challenge-shots")
+    a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
+    bases = {"before": serve(a.before, 8801), "after": serve(L.ROOT, 8802)}
+    fails = []
+    with sync_playwright() as p:
+        br = p.chromium.launch()
+        for w, h in L.SIZES:
+            for side, base in bases.items():
+                ctx = context(br, w, h); pg = ctx.new_page(); errs = []
+                pg.on("pageerror", lambda e: errs.append(str(e)[:200]))
+                pg.goto(base, wait_until="load"); pg.wait_for_timeout(3500)
+                rendered = pg.evaluate("() => !document.querySelector('#view').dataset.prerendered")
+                pg.screenshot(path=f"{a.out}/{side}-home-{w}x{h}.png")
+                if side == "after":
+                    f = pg.evaluate(CHECK) + errs
+                    if f: fails.append(f"home {w}x{h}: {f}")
+                    pg.locator(".zch").scroll_into_view_if_needed(); pg.wait_for_timeout(600)
+                    pg.screenshot(path=f"{a.out}/after-card-{w}x{h}.png")
+                    pg.click(".zch-go"); pg.wait_for_url("**/challenge/"); pg.wait_for_timeout(2000)
+                    f = pg.evaluate(CHECK) + errs
+                    if pg.locator("main a[href*='live/']").count(): f.append("رابط للعب المباشر")
+                    if f: fails.append(f"challenge {w}x{h}: {f}")
+                    pg.screenshot(path=f"{a.out}/after-page-{w}x{h}.png", full_page=True)
+                    print(f"{w}x{h}: الرئيسية مرسومة بالسكربت={rendered}")
+                ctx.close()
+        br.close()
+    print("\n".join(fails) if fails else "لا مشكلات")
+    sys.exit(1 if fails else 0)
+
+
+if __name__ == "__main__":
+    main()
