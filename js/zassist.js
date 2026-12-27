@@ -12,8 +12,8 @@
   var BASE = "/zad-store/";
   try { BASE = new URL(D.currentScript.src).pathname.replace(/js\/zassist(?:-next)?\.js$/, ""); } catch (e) { /* */ }
   var SBURL = "https://zcnwzpevehudhnsuljdy.supabase.co";
-  /* المرحلة ٢ (معرفة المنصة وإخفاء المغلق، js/zowl-kb.js): معاينة فقط. ?zo2=1 يشغّلها في هذا اللسان و?zo2=0 يطفئها. النشر: ZO2_LIVE = true */
-  var ZO2_LIVE = false, ZO2 = ZO2_LIVE;
+  /* المرحلة ٢ (معرفة المنصة وإخفاء المغلق، js/zowl-kb.js): منشورة. ?zo2=0 يطفئها في هذا اللسان. للتراجع: ZO2_LIVE = false */
+  var ZO2_LIVE = true, ZO2 = ZO2_LIVE;
   try {
     var q2 = location.search.match(/[?&]zo2=([01])/);
     if (q2) sessionStorage.setItem("zad-zo2", q2[1]);
