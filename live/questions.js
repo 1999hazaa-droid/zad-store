@@ -88,7 +88,7 @@ window.ZCQ = function (o) {
   function set(where, code) { if (where === "q") draft.img = code; else draft.c[+where].i = code || undefined; render(); }
   function pick(where) {
     app.innerHTML = C.brand + '<div class="card panel"><h2>اختر صورة</h2><div class="pics">' + PICS.map(function (p) {
-      return '<button type="button" class="pic" data-code="' + p + '"><img src="' + C.esc(icon(p)) + '" alt="" loading="lazy"></button>';
+      return '<button type="button" class="pic" data-code="' + p + '"><img src="' + C.esc(icon(p)) + '" alt=""></button>';
     }).join("") + "</div>" + (o.admin ? '<p><label class="btn gold">ارفع صورة من جهازك<input type="file" id="up" accept="image/*" hidden></label></p><p><small>لا ترفع صور أطفال أو أشخاص</small></p>' : "") +
       '<p class="err" id="e" role="alert"></p><button class="btn light" data-code="">بلا صورة</button><button class="btn light" id="back">رجوع</button></div>';
     $("#back").onclick = render;
