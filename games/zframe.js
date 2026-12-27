@@ -29,6 +29,38 @@ try {
   if (s2 !== null) B2 = s2 === "1";
 } catch (e) { B2 = B2 || /[?&]zb2=1/.test(location.search); }
 if (B2) document.body.classList.add("zb2");
+/* المرحلة ٣ (معاينة فقط، B3=false): الرسوم المسطحة تصير مجسمة، تظهر بـ ?zb3=1 */
+var B3 = false;
+try {
+  var q3 = location.search.match(/[?&]zb3=([01])/);
+  if (q3) sessionStorage.setItem("zb3", q3[1]);
+  var s3 = sessionStorage.getItem("zb3");
+  if (s3 !== null) B3 = s3 === "1";
+} catch (e) { B3 = B3 || /[?&]zb3=1/.test(location.search); }
+if (B3) {
+  document.body.classList.add("zb3");
+  /* لمعة فوق الأشكال الهندسية: نسخة شفافة من الشكل نفسه، فلا يتغير لونه ولا حدوده ولا لمسه */
+  var NS = "http://www.w3.org/2000/svg", defs = document.createElementNS(NS, "svg");
+  defs.setAttribute("width", "0"); defs.setAttribute("height", "0"); defs.setAttribute("aria-hidden", "true");
+  defs.style.position = "absolute";
+  defs.innerHTML = '<defs><linearGradient id="zgl" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset=".45" stop-color="#fff" stop-opacity=".08"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".24"/></linearGradient></defs>';
+  document.body.appendChild(defs);
+  var SHAPES = "#stage .tg-shp, #stage .sortp .pc svg";
+  var gloss = function () {
+    Array.prototype.forEach.call(document.querySelectorAll(SHAPES), function (sv) {
+      if (sv.getAttribute("data-zgl") || (sv.closest(".tg-sl:not(.in)"))) return;
+      sv.setAttribute("data-zgl", "1");
+      Array.prototype.slice.call(sv.querySelectorAll("path,circle,rect,polygon,ellipse")).forEach(function (el) {
+        var c = el.cloneNode(false);
+        c.removeAttribute("id"); c.removeAttribute("class");
+        c.setAttribute("style", "fill:url(#zgl);stroke:none;pointer-events:none");
+        el.parentNode.insertBefore(c, el.nextSibling);
+      });
+    });
+  };
+  new MutationObserver(gloss).observe(document.getElementById("app") || document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+  gloss();
+}
 
 var OWL = "../images/owl/";
 var current = null;
