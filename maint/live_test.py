@@ -313,7 +313,7 @@ def libroom(b, base_url, out, bad):
     while True:
         for i, k in enumerate(kids):
             k.wait_for_selector(".opt:not([disabled])", timeout=40000); k.wait_for_timeout(300)
-            if n < 3 and i == 0: shot(k, f"4-question-{n}")
+            if n < 3 and i == 0: k.wait_for_timeout(4500); shot(k, f"4-question-{n}", True)
             k.locator(".opt").nth(i % k.locator(".opt").count()).click()
         host.wait_for_selector("[data-a=next]", timeout=60000)
         if n == 0: shot(host, "5-reveal"); shot(kids[0], "6-player-reveal")
