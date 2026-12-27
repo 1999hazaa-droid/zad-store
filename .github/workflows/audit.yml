@@ -1,0 +1,34 @@
+name: تدقيق بصمة الألعاب
+on:
+  push:
+    branches: ['audit/**']
+permissions:
+  contents: write   # لحفظ صور التدقيق في فرع audit-flat فقط
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: { shard: [0,1,2,3,4,5,6,7,8,9,10,11] }
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji fonts-noto-core
+      - run: pip install playwright && playwright install --with-deps chromium
+      - run: python3 maint/flat_shots.py --shard ${{ matrix.shard }} --shards 12 --out audit
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: 'audit-${{ matrix.shard }}', path: audit }
+  collect:
+    needs: audit
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: all, pattern: 'audit-*', merge-multiple: true }
+      - run: |
+          cd all
+          git init -q -b audit-flat
+          git config user.name "audit" && git config user.email "audit@users.noreply.github.com"
+          git add . && git commit -qm "تدقيق ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" audit-flat
