@@ -154,6 +154,3 @@ body.zb1 .unlock:not(.zaw) .u-e{grid-row:span 2;font-size:44px;animation:none}
 body.zb1 .unlock:not(.zaw) .u-e img{width:64px;height:64px;object-fit:contain;display:block}
 body.zb1 .unlock:not(.zaw) .u-in>b{font-size:17px;margin:0}
 body.zb1 .unlock:not(.zaw) .u-in>span{font-size:13px;margin:0}
-/* الجوال العرضي: السماعة والتلميح لا يصغران عن 44 */
-:root:root body.zb1 #stage .rep,:root:root body.zb1 #stage .zrp{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}
-:root:root body.zb1 #stage .hintbtn{min-height:44px!important;min-width:44px!important}
