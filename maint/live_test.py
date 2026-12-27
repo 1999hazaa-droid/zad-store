@@ -15,6 +15,8 @@ CHILD = {
     "question": dict(base, status="question", question=Q, my_choice=None, seconds=20, left_ms=15000),
     "reveal": dict(base, status="reveal", question=Q, my_choice=1, answer=1, points=990, rank=1, top=TOP, why="الموزة صفراء."),
     "ended": dict(base, status="ended", rank=1, top=TOP),
+    "lobby": dict(base, status="lobby", cur=-1),
+    "paused": dict(base, status="paused"),
 }
 PL = [dict(p, id=str(i), approved=i < 2) for i, p in enumerate(TOP)]
 hb = {"room": "r", "code": "482915", "locked": False, "cur": 0, "total": 10, "seconds": 20, "q_started": "2099-01-01T00:00:00Z", "players": PL, "answered": 0}
@@ -24,6 +26,7 @@ HOST = {
     "question": dict(hb, status="question", question=Q),
     "reveal": dict(hb, status="reveal", question=Q, answer=1, why="الموزة صفراء."),
     "ended": dict(hb, status="ended"),
+    "paused": dict(hb, status="paused", question=Q),
 }
 FAKE = """const S=%s;
 const res=d=>Promise.resolve({data:d,error:null});
@@ -33,7 +36,7 @@ const sb={rpc:(n)=>res(n==='is_admin'?true:n==='zc_join'?{token:'x',topic:'y'}:S
 """
 CHECK = """() => { const vw = document.documentElement.clientWidth, out = [];
   if (document.documentElement.scrollWidth > vw + 1) out.push('تمرير أفقي');
-  for (const e of document.querySelectorAll('#app button,#app span,#app .q,#app .bigcode,#app select,#app img')) {
+  for (const e of document.querySelectorAll('#app button,#app span,#app .q,#app .step,#app li,#app .bigcode,#app select,#app img')) {
     const r = e.getBoundingClientRect(); if (!r.width) continue;
     if (r.right > vw + 1.5 || r.left < -1.5) out.push('خارج الشاشة ' + e.className);
     if (e.tagName === 'BUTTON' && e.scrollWidth > e.clientWidth + 2) out.push('نص مقصوص ' + e.textContent);
@@ -57,7 +60,7 @@ def mock(b, base_url, out, bad):
                     pg.route("**/js/supabase-config.js", lambda r: r.fulfill(content_type="application/javascript", body=fake + "window.athrLoadSupabase=()=>Promise.resolve(sb);"))
                     if s: cx.add_init_script("sessionStorage.setItem('zc-host','r')")
                 pg.goto(base_url + "live/" + ("" if who == "child" else "host.html"))
-                pg.wait_for_timeout(900)
+                pg.wait_for_timeout(5200 if name == 'ended' else 900)
                 problems = pg.evaluate(CHECK) + errs
                 if problems: bad.append(f"{who} {name} {w}x{h}: {problems}")
                 pg.screenshot(path=f"{out}/{who}-{name}-{w}x{h}.png", full_page=True)
@@ -91,7 +94,13 @@ def real(b, base_url, out, bad):
     for i, pg in enumerate(kids):
         pg.wait_for_selector("text=مركزك", timeout=300000); pg.screenshot(path=f"{out}/real-{i}-reveal.png")
     for i, pg in enumerate(kids):
-        pg.wait_for_selector("text=انتهت المسابقة", timeout=300000); pg.screenshot(path=f"{out}/real-{i}-ended.png")
+        pg.wait_for_selector(".podium", timeout=300000); pg.wait_for_timeout(1500); pg.screenshot(path=f"{out}/real-{i}-ended.png")
+    for i, pg in enumerate(kids):
+        pg.wait_for_selector("text=أنت في الغرفة", timeout=300000); print("RESTARTED", i, flush=True)
+    for i, pg in enumerate(kids):
+        pg.wait_for_selector("text=توقّف مؤقت", timeout=300000); pg.screenshot(path=f"{out}/real-{i}-paused.png"); print("PAUSED", i, flush=True)
+    for i, pg in enumerate(kids):
+        pg.wait_for_selector(".opt:not([disabled])", timeout=300000); print("RESUMED", i, flush=True)
     print(f"التحديث اللحظي: وصلت {len(pings)} إشارة")
 
 
