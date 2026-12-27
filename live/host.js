@@ -104,7 +104,7 @@
   }
   function form(note) {
     var own = d.mode !== "bank", e = d.ed, h;
-    h = '<img class="owl" src="../images/owl/owl-welcome.webp" alt="بومة زاد"><h1>أنشئ مسابقة</h1><div class="card panel"><label class="f">عنوان المسابقة<input class="note" id="ti" maxlength="80" placeholder="مثلاً: مسابقة العائلة" value="' + C.esc(d.title) + '"></label>' +
+    h = '<img class="owl" src="../images/owl/owl-welcome.webp" alt="بومة زاد"><h1>أنشئ مسابقة</h1><p><a class="btn light mini" id="mine" href="host.html?zm=1">📚 مسابقاتي المحفوظة</a></p><div class="card panel"><label class="f">عنوان المسابقة<input class="note" id="ti" maxlength="80" placeholder="مثلاً: مسابقة العائلة" value="' + C.esc(d.title) + '"></label>' +
       '<div class="seg" role="group" aria-label="مصدر الأسئلة"><button type="button" class="btn mini' + (own ? " gold" : " light") + '" data-m="own" aria-pressed="' + own + '">أكتب أسئلتي</button> <button type="button" class="btn mini' + (own ? " light" : " gold") + '" data-m="bank" aria-pressed="' + !own + '">أسئلة جاهزة من زاد</button></div></div>';
     if (own) {
       h += (d.list.length ? '<div class="card"><p>أسئلتك: ' + d.list.length + '</p><ul class="list">' + d.list.map(function (q, k) {
@@ -320,7 +320,7 @@
     if (room && Date.now() - last > 1500) refresh();
   }, 250);
   (async function () {
-    if (/[?&]zm=1(&|$)/.test(location.search)) return; /* معاينة «مسابقاتي»: mine.js */
+    if (/[?&]zm=1(&|$)/.test(location.search)) return; /* شاشة «مسابقاتي»: mine.js */
     try {
       sb = await window.athrLoadSupabase();
       try { var u = await sb.auth.getUser(), ad = u.data && u.data.user ? await sb.rpc("is_admin") : null; admin = !!ad && ad.data === true; } catch (e) { admin = false; }
