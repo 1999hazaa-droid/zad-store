@@ -75,16 +75,17 @@
     } finally { busy = false; }
   }
   function head(s) {
-    return C.brand + '<div class="top"><span class="chip"><img src="' + C.avatar(s.me.avatar) + '" alt="">' + C.esc(C.name(s.me)) + '</span><span class="chip">⭐ ' + s.me.score + "</span></div>" +
+    return C.brand + '<div class="top"><span class="chip"><img src="' + C.avatar(s.me.avatar) + '" alt="">' + C.esc(C.name(s.me)) + '</span><span class="chip">⭐ ' + s.me.score + "</span></div>" + (s.my_team ? "<p class='mt'>" + C.team(s.my_team) + "</p>" : "") +
       (s.cur >= 0 && s.status !== "ended" ? C.dots(s.cur, s.total) + '<p class="count">سؤال ' + (s.cur + 1) + " من " + s.total + "</p>" : "");
   }
-  function meCard(s) { return '<div class="card panel"><img class="hero" src="' + C.avatar(s.me.avatar) + '" alt=""><div class="name">' + C.esc(C.name(s.me)) + "</div></div>"; }
+  function meCard(s) { return '<div class="card panel"><img class="hero" src="' + C.avatar(s.me.avatar) + '" alt=""><div class="name">' + C.esc(C.name(s.me)) + "</div>" + C.team(s.my_team) + "</div>"; }
   function render(s) {
     var h = head(s), key = s.status + "|" + s.cur, fresh = key !== party;
     party = key;
     if (s.status === "ended") {
       var t = s.rank === 1 ? "أنت البطل!" : s.rank && s.rank <= 3 ? "من الأبطال!" : "أحسنتم جميعًا!";
-      h += owl("success") + "<h1>" + t + "</h1>" + (s.top ? C.podium(s.top) : "") + (s.rank ? '<p class="rank">مركزك ' + s.rank + "</p>" : "") + (s.top && s.top.length > 3 ? '<div class="card">' + C.board(s.top) + "</div>" : "") + '<button class="btn" id="out">خروج</button>';
+      remember(s);
+      h += owl("success") + "<h1>" + t + "</h1>" + (s.team_scores ? C.teamBoard(s.team_scores) : "") + (s.top ? C.podium(s.top) : "") + (s.rank ? '<p class="rank">مركزك ' + s.rank + "</p>" : "") + (s.top && s.top.length > 3 ? '<div class="card">' + C.board(s.top) + "</div>" : "") + '<button class="btn" id="out">خروج</button>';
     } else if (!s.approved) h += owl("waiting") + "<h2>انتظر موافقة المقدّم</h2>" + meCard(s);
     else if (s.status === "lobby") h += owl("welcome") + "<h2>أنت في الغرفة 👋</h2>" + meCard(s) + '<p class="pulse">تبدأ المسابقة بعد قليل</p>';
     else if (s.status === "paused") h += owl("waiting") + "<h2>توقّف مؤقت ⏸</h2><p>ارتح قليلًا، سنكمل بعد لحظات</p>";
@@ -95,7 +96,7 @@
       var ok = s.my_choice === s.answer;
       h += owl(ok ? "success" : "encouraging") + "<h2>" + (ok ? "أحسنت!" : s.my_choice == null ? "انتهى الوقت" : "حاول في السؤال القادم") + "</h2>" +
         (ok ? '<div class="pts pop">+' + s.points + "</div>" : "") + C.options(s.question, { answer: s.answer, mine: s.my_choice == null ? -1 : s.my_choice, off: true }) +
-        (s.why ? '<p class="card why">' + C.esc(s.why) + "</p>" : "") + '<p class="rank">مركزك الآن ' + s.rank + "</p>";
+        (s.why ? '<p class="card why">' + C.esc(s.why) + "</p>" : "") + '<p class="rank">مركزك الآن ' + s.rank + "</p>" + (s.team_scores ? C.teamBoard(s.team_scores) : "");
     }
     if (fresh && ((s.status === "ended") || (s.status === "reveal" && s.my_choice === s.answer))) C.confetti();
     app.innerHTML = h;
