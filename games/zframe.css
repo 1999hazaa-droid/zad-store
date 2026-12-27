@@ -162,13 +162,24 @@ html.zst:root body.zb2 .buddy,:root:root body.zb2 #app .buddy{height:38px!import
 :root:root body.zb2 #app .buddy img{max-height:36px!important;height:36px!important}
 :root:root body.zb2 #app #stage:has(>.rep),:root:root body.zb2 #app #stage:has(>.zrp){padding-top:6px!important;padding-inline:60px!important}
 :root:root body.zb2 #stage .tg:has(>.tg-top):has(>.tg-ch){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px;row-gap:6px;align-items:center;width:100%}
-:root:root body.zb2 #stage .tg:has(>.tg-top):has(>.tg-ch)>*{grid-column:1/-1}
+:root:root body.zb2 #stage .tg:has(>.tg-top):has(>.tg-ch)>*{grid-column:1;min-width:0}
 :root:root body.zb2 #stage .tg:has(>.tg-top):has(>.tg-ch)>.tg-top{grid-column:1;grid-row:1;margin:0;min-width:0}
-:root:root body.zb2 #stage .tg:has(>.tg-top):has(>.tg-ch)>.tg-ch{grid-column:2;grid-row:1;margin:0;min-width:0;width:100%}
+:root:root body.zb2 #stage .tg:has(>.tg-top):has(>.tg-ch)>.tg-ch{grid-column:2;grid-row:1/span 4;align-self:center;margin:0;min-width:0;width:100%}
 :root:root body.zb2 #stage .tg>.tg-ch .tg-opt{max-height:150px}
 :root:root body.zb2 #stage:has(>.prompt):has(>#opts){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px;row-gap:6px;align-content:center;align-items:center}
 :root:root body.zb2 #stage:has(>.prompt):has(>#opts)>*{grid-column:1;min-width:0}
 :root:root body.zb2 #stage:has(>.prompt):has(>#opts)>#opts{grid-column:2;grid-row:1/span 4;margin:0}
 :root:root body.zb2 #stage .hintbtn{min-height:46px;margin-block:2px}
 :root:root body.zb2 #stage :is(.zq1say,.z6say,.g2say,.g4say,.g3-say,.z5-say,.zt-say):not([hidden]){width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important}
+:root:root body.zb2 #stage .emo{max-width:100%;flex-wrap:wrap;justify-content:center}
+:root:root body.zb2 #stage :is(.g2,.z6,.zq1,.tg.sn-v){display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:12px;row-gap:6px;align-items:center;align-content:center;width:100%;max-width:100%}
+:root:root body.zb2 #stage :is(.g2,.z6,.zq1,.tg.sn-v)>*{grid-column:1;min-width:0}
+:root:root body.zb2 #stage .g2>.g2b,:root:root body.zb2 #stage .z6>.z6b,:root:root body.zb2 #stage .zq1>.zq1b,:root:root body.zb2 #stage .tg.sn-v>.sn-bank{grid-column:2;grid-row:1/span 4;margin:0}
+:root:root body.zb2 #stage .z6 .z6grid{width:min(100%,230px);height:auto;aspect-ratio:1;margin-inline:auto}
+:root:root body.zb2 #stage .seqbtns.long{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+:root:root body.zb2 #stage .mem{grid-template-columns:repeat(auto-fit,minmax(92px,108px));justify-content:center;gap:8px}
+:root:root body.zb2 #stage>.hud{display:flex;justify-content:space-between;align-items:center}
+:root:root body.zb2 #stage>.bub-area{height:220px;min-height:0}
+:root:root body.zb2 #stage .g4card.intro .g4owlbig{width:56px;height:56px}
+:root:root body.zb2 #stage .g4card.intro .g4hero{display:none}
 }
