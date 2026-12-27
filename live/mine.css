@@ -1,0 +1,11 @@
+/* «مسابقاتي» */
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;margin:10px 0}
+.set{background:#fff;color:#2a1d55;border-radius:20px;border:2px solid #e4d8ff;padding:12px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.set h3{margin:0;font-size:1.15rem;overflow-wrap:anywhere}.set p{margin:0;font-weight:700}
+.scover{width:100%;height:96px;background:#efe7ff;border-radius:14px;display:flex;align-items:center;justify-content:center}.scover img{height:80px;max-width:80%;object-fit:contain}
+.badge{border-radius:999px;padding:0 14px;font-weight:900;font-size:.85rem}.badge.ok{background:#d8f5e5;color:#14623c}.badge.no{background:#ffefc2;color:#7a5200}
+.acts{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;margin-top:auto}
+.pend{color:#8a5a00;font-weight:700}
+.btn.light2{background:#efe7ff;color:#321078}
+.rcode{font:900 clamp(1.1rem,5.5vw,1.5rem) monospace;background:#f0eaff;border-radius:12px;padding:8px;margin:8px 0;user-select:all}
+.list li.on{background:#f4efff}

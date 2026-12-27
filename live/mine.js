@@ -1,0 +1,309 @@
+/* «مسابقاتي»: مسابقات محفوظة (معاينة مخفية host.html?zm=1).
+   الصلاحية بمفتاح سري على الجهاز = «رمز الاستعادة»، والخادم لا يحفظ إلا بصمته. */
+(function () {
+  "use strict";
+  if (!/[?&]zm=1(&|$)/.test(location.search)) return;
+  var app = document.getElementById("app"), C = window.ZC, sb = null;
+  var KEY = "zc-lib-key", CACHE = "zc-lib", OWN = "zc-own", TAB = "zc-own-tab", DRAFT = "zc-draft";
+  var ABC = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+  var LV = { "": "بدون تحديد", a2: "سنة إلى سنتين", a3: "٣ سنوات", a4: "٤ سنوات", a5: "٥ سنوات", a6: "٦ سنوات", g1: "الصف الأول", g2: "الصف الثاني", g3: "الصف الثالث", g4: "الصف الرابع" };
+  var TIMES = [["0", "بلا مؤقت"], ["10", "10 ثوانٍ"], ["20", "20 ثانية"], ["30", "30 ثانية"], ["60", "60 ثانية"]];
+  var ERR = { slow_down: "حُفظت مسابقات كثيرة، انتظر قليلاً ثم حاول", too_many: "وصلت إلى ٥٠ مسابقة، احذف بعضها", bad_image: "إحدى الصور غير مقبولة", bad_data: "المسابقة كبيرة جداً، قلّل الأسئلة", draft: "المسابقة مسودة: أكمل العنوان وكل سؤال", gone: "هذه المسابقة لم تعد موجودة", closed: "إنشاء المسابقات متوقف حالياً" };
+  var key = "", sets = {}, server = [], online = false, cur = null, qi = 0, view = "list", timer = 0, saving = {};
+
+  function $(s) { return app.querySelector(s); }
+  function all(s, f) { app.querySelectorAll(s).forEach(f); }
+  function msg(t) { var e = $("#e"); if (e) e.textContent = t; }
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function put(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+  function newKey() { return Array.from(crypto.getRandomValues(new Uint8Array(16)), function (b) { return ABC[b % 32]; }).join(""); }
+  function uuid() {
+    if (crypto.randomUUID) return crypto.randomUUID();
+    var b = crypto.getRandomValues(new Uint8Array(16)); b[6] = b[6] & 15 | 64; b[8] = b[8] & 63 | 128;
+    var h = Array.from(b, function (x) { return x.toString(16).padStart(2, "0"); }).join("");
+    return h.slice(0, 8) + "-" + h.slice(8, 12) + "-" + h.slice(12, 16) + "-" + h.slice(16, 20) + "-" + h.slice(20);
+  }
+  function persist() { var all_ = {}; try { all_ = JSON.parse(get(CACHE)) || {}; } catch (e) { /* */ } all_[key] = sets; put(CACHE, JSON.stringify(all_)); }
+  function restore() { try { sets = (JSON.parse(get(CACHE)) || {})[key] || {}; } catch (e) { sets = {}; } }
+  function icon(c) { var x = document.createElement("div"); x.innerHTML = C.question({ q: "", img: c }); var i = x.querySelector("img"); return i ? i.getAttribute("src") : ""; }
+  function picBtn(where, code, label) { return '<button type="button" class="pic" data-pic="' + where + '" aria-label="' + label + '">' + (code ? '<img src="' + C.esc(icon(code)) + '" alt="">' : "🖼") + "</button>"; }
+  function opt(list, v) { return list.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === v ? " selected" : "") + ">" + x[1] + "</option>"; }).join(""); }
+  function levels(v) { return opt(Object.keys(LV).map(function (k) { return [k, LV[k]]; }), v); }
+  function day(t) { return t ? new Date(t).toLocaleDateString("ar-OM", { day: "numeric", month: "long" }) : ""; }
+  function blankQ() { return { q: "", img: "", c: [{ t: "" }, { t: "" }, { t: "" }, { t: "" }], answer: 0, why: "", sec: "" }; }
+  function emptyQ(q) { return !q.q.trim() && !q.img && !q.why && !q.c.some(function (c) { return (c.t || "").trim() || c.i; }); }
+  function doneQ(q) { var a = q.c[q.answer]; return q.q.trim().length > 1 && q.c.filter(function (c) { return (c.t || "").trim() || c.i; }).length > 1 && !!a && !!((a.t || "").trim() || a.i); }
+  function filled(s) { return s.questions.filter(function (q) { return !emptyQ(q); }); }
+  function isReady(s) { var q = filled(s); return !!s.title.trim() && q.length > 0 && q.every(doneQ); }
+  function worth(s) { return !!(s.base || s.title.trim() || filled(s).length); }
+
+  async function rpc(name, args) {
+    try {
+      if (!sb) sb = await window.athrLoadSupabase();
+      var r = await sb.rpc(name, args);
+      if (r.error) return { offline: !r.error.code, error: r.error.message || "error" };
+      if (r.data && r.data.error) return { error: r.data.error };
+      return { data: r.data };
+    } catch (e) { return { offline: true, error: "offline" }; }
+  }
+  /* الحفظ: على الجهاز فوراً، وعلى الخادم بعد لحظات، ويُعاد عند رجوع الاتصال */
+  function state() {
+    var e = $("#st"); if (!e || !cur) return;
+    var s = sets[cur];
+    e.textContent = !s || !worth(s) ? "تُحفظ تلقائياً" : !s.dirty ? "محفوظ ✓" : saving[cur] ? "جارٍ الحفظ…" : "محفوظ على جهازك، ينتظر الاتصال";
+  }
+  async function sync(id) {
+    var s = sets[id];
+    if (!s || !s.dirty || saving[id] || !worth(s)) return;
+    saving[id] = true; state();
+    var v = s.v;
+    var r = await rpc("zc_set_save", { p_key: key, p_id: id, p_title: s.title, p_cover: s.cover || null, p_level: s.level, p_questions: filled(s), p_base: s.base || null });
+    saving[id] = false;
+    if (sets[id] !== s) return;
+    if (r.data) {
+      s.base = r.data.updated_at; s.dirty = s.v !== v; persist(); state();
+      if (s.dirty) return sync(id);
+      return;
+    }
+    if (r.error === "stale" || (r.error === "gone" && s.base)) {
+      /* تغيّرت من جهاز آخر: لا نكتب فوقها، نحفظ ما عندك كنسخة */
+      var nid = uuid(); s.base = null; s.title = ("نسخة: " + s.title).slice(0, 80); sets[nid] = s; delete sets[id];
+      if (cur === id) cur = nid;
+      persist(); if (cur === nid && view === "edit") editor("عُدّلت المسابقة من جهاز آخر، فحُفظ ما عندك كنسخة مستقلة");
+      return sync(nid);
+    }
+    persist(); state();
+    if (!r.offline && cur === id) msg(ERR[r.error] || "تعذّر الحفظ، حاول مرة أخرى");
+  }
+  function syncAll() { return Object.keys(sets).reduce(function (p, id) { return p.then(function () { return sync(id); }); }, Promise.resolve()); }
+  function touch() {
+    var s = sets[cur]; if (!s) return;
+    s.dirty = true; s.v = (s.v || 0) + 1; s.updated_at = new Date().toISOString(); persist(); state();
+    clearTimeout(timer); var id = cur; timer = setTimeout(function () { sync(id); }, 2000);
+  }
+  window.addEventListener("online", syncAll);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") syncAll(); });
+  setInterval(function () { if (!document.hidden) syncAll(); }, 15000);
+
+  /* ---------- قائمة مسابقاتي ---------- */
+  async function list(note) {
+    view = "list"; cur = null; app.oninput = app.onchange = null;
+    await syncAll();
+    var r = await rpc("zc_set_list", { p_key: key });
+    online = !!r.data;
+    if (online) {
+      server = r.data;
+      /* ما حُذف من جهاز آخر ولا تعديل معلّق عليه يُزال من الذاكرة المحلية */
+      var ids = {}; server.forEach(function (x) { ids[x.id] = true; });
+      Object.keys(sets).forEach(function (id) { if (!ids[id] && !sets[id].dirty) delete sets[id]; });
+      persist();
+    }
+    draw(note || (online ? "" : "لا يوجد اتصال: تظهر المسابقات المحفوظة على هذا الجهاز"));
+  }
+  function cards() {
+    var by = {};
+    server.forEach(function (x) { by[x.id] = x; });
+    Object.keys(sets).forEach(function (id) {
+      var s = sets[id];
+      if (!worth(s) || (!s.dirty && by[id])) return;
+      var o = by[id] || {};
+      by[id] = { id: id, title: s.title, cover: s.cover, level: s.level, count: filled(s).length, ready: isReady(s), created_at: o.created_at || s.created_at, updated_at: s.updated_at, rounds: o.rounds || 0, pending: s.dirty };
+    });
+    return Object.keys(by).map(function (k) { return by[k]; }).sort(function (a, b) { return String(b.updated_at).localeCompare(String(a.updated_at)); });
+  }
+  function oldDraft() { try { var v = JSON.parse(get(DRAFT)); return v && Array.isArray(v.list) && v.list.length && get("zc-lib-imported") !== JSON.stringify(v.list) ? v : null; } catch (e) { return null; } }
+  function draw(note) {
+    var c = cards(), d = oldDraft();
+    app.innerHTML = C.brand + "<h1>مسابقاتي</h1><button type='button' class='btn gold big' id='new'>➕ مسابقة جديدة</button>" +
+      (d ? "<div class='card panel'><p>عندك مسودة على هذا الجهاز فيها " + d.list.length + " سؤال</p><button type='button' class='btn' id='imp'>أضفها إلى مسابقاتي</button></div>" : "") +
+      "<p class='err' id='e' role='alert'>" + C.esc(note) + "</p>" +
+      (c.length ? "<div class='sets'>" + c.map(function (s) {
+        return "<article class='set' data-id='" + s.id + "'><div class='scover'>" + (s.cover ? "<img src='" + C.esc(icon(s.cover)) + "' alt=''>" : "<img src='../images/owl/owl-face.webp' alt=''>") + "</div>" +
+          "<h3 dir='auto'>" + C.esc(s.title || "بدون عنوان") + "</h3><span class='badge " + (s.ready ? "ok" : "no") + "'>" + (s.ready ? "جاهزة" : "مسودة") + "</span>" +
+          "<p>" + s.count + " سؤال · " + (s.level ? LV[s.level] : "بدون صف") + "</p><small>أُنشئت " + day(s.created_at) + " · عُدّلت " + day(s.updated_at) + "</small>" +
+          (s.pending ? "<small class='pend'>محفوظة على جهازك، تنتظر الاتصال</small>" : "") +
+          "<div class='acts'><button type='button' class='btn mini gold' data-run" + (s.ready && !s.pending ? "" : " disabled") + ">▶ تشغيل</button><button type='button' class='btn mini' data-edit>تعديل</button><button type='button' class='btn mini light2' data-copy>نسخ</button><button type='button' class='btn mini light2' data-del>حذف</button>" +
+          (s.rounds ? "<button type='button' class='btn mini light2' data-his>السجل (" + s.rounds + ")</button>" : "") + "</div></article>";
+      }).join("") + "</div>" : "<p>لا توجد مسابقات محفوظة بعد</p>") +
+      "<details class='card panel'><summary>فتح مسابقاتي على جهاز ثاني</summary><p>هذا رمز الاستعادة. احتفظ به، ولا تعطه أحداً: من معه الرمز يعدّل مسابقاتك ويحذفها. إن ضاع الرمز ومُسحت بيانات المتصفح لا يمكن استرجاعها.</p><button type='button' class='btn' id='show'>أظهر الرمز</button><div class='rcode' id='rc' hidden dir='ltr'></div>" +
+      "<label class='f'>عندي رمز من جهاز ثاني<input class='note' id='other' dir='ltr' autocomplete='off' autocapitalize='characters' maxlength='24' placeholder='XXXX-XXXX-XXXX-XXXX'></label><button type='button' class='btn light2' id='use'>استخدم الرمز</button></details>" +
+      "<p><a class='btn light mini' href='host.html'>رجوع</a></p>";
+    $("#new").onclick = function () { create(); };
+    if ($("#imp")) $("#imp").onclick = function () {
+      create({ title: d.title || "مسودتي", questions: d.list.map(function (q) {
+        var x = blankQ(); x.q = q.q; x.img = q.img || ""; x.answer = q.answer; x.why = q.why || ""; x.sec = q.sec || "";
+        q.choices.forEach(function (ch, k) { x.c[k] = { t: ch.t || "", i: ch.i }; }); return x;
+      }) });
+      put("zc-lib-imported", JSON.stringify(d.list));
+      touch(); editor("أُضيفت المسودة إلى مسابقاتك");
+    };
+    $("#show").onclick = function () { var e = $("#rc"); e.textContent = key.replace(/(.{4})(?=.)/g, "$1-"); e.hidden = false; };
+    $("#use").onclick = function () {
+      var k = $("#other").value.toUpperCase().replace(/[^0-9A-Z]/g, "").replace(/O/g, "0").replace(/[IL]/g, "1");
+      if (!/^[0-9A-HJKMNP-TV-Z]{16}$/.test(k)) return msg("الرمز ١٦ حرفاً ورقماً، تأكد منه");
+      if (k === key) return msg("هذا هو رمز هذا الجهاز");
+      var b = $("#use");
+      if (b.textContent !== "تأكيد") { b.textContent = "تأكيد"; return msg("احتفظ برمزك الحالي أولاً إن كان عندك مسابقات، ثم اضغط «تأكيد»"); }
+      key = k; put(KEY, key); server = []; restore(); list();
+    };
+    all(".set", function (card) {
+      var id = card.dataset.id, q = function (s) { return card.querySelector(s); };
+      q("[data-edit]").onclick = function () { open(id); };
+      q("[data-run]").onclick = function () { runScreen(id); };
+      q("[data-copy]").onclick = async function () {
+        this.disabled = true;
+        var r = await rpc("zc_set_copy", { p_key: key, p_id: id });
+        if (!r.data) { this.disabled = false; return msg(ERR[r.error] || "النسخ يحتاج اتصالاً"); }
+        list("أُنشئت نسخة مستقلة");
+      };
+      q("[data-del]").onclick = async function () {
+        if (this.textContent !== "تأكيد الحذف") { this.textContent = "تأكيد الحذف"; return; }
+        var s = sets[id];
+        if (s && !s.base) { delete sets[id]; persist(); return list(); }
+        this.disabled = true;
+        var r = await rpc("zc_set_delete", { p_key: key, p_id: id });
+        if (!r.data && r.error !== "gone") { this.disabled = false; return msg("الحذف يحتاج اتصالاً"); }
+        delete sets[id]; server = server.filter(function (x) { return x.id !== id; }); persist(); list("حُذفت المسابقة");
+      };
+      if (q("[data-his]")) q("[data-his]").onclick = function () { history(id); };
+    });
+  }
+  function create(from) {
+    var now = new Date().toISOString();
+    cur = uuid();
+    sets[cur] = { title: "", cover: "", level: "", questions: [blankQ()], base: null, dirty: false, v: 0, created_at: now, updated_at: now };
+    if (from) { sets[cur].title = String(from.title).slice(0, 80); sets[cur].questions = from.questions; }
+    qi = 0; if (!from) editor();
+  }
+  async function open(id) {
+    var s = sets[id];
+    if (!s || !s.dirty) {
+      var r = await rpc("zc_set_get", { p_key: key, p_id: id });
+      if (r.data) {
+        var d = r.data;
+        s = sets[id] = { title: d.title, cover: d.cover || "", level: d.level, base: d.updated_at, dirty: false, v: 0, updated_at: d.updated_at, created_at: (server.filter(function (x) { return x.id === id; })[0] || {}).created_at,
+          questions: d.questions.map(function (q) { var x = blankQ(); x.q = q.q; x.img = q.img; x.answer = q.answer; x.why = q.why; x.sec = q.sec; q.c.forEach(function (c, k) { x.c[k] = { t: c.t || "", i: c.i }; }); return x; }) };
+        persist();
+      } else if (!s) return msg(ERR[r.error] || "فتح المسابقة يحتاج اتصالاً");
+    }
+    cur = id; qi = 0; if (!s.questions.length) s.questions.push(blankQ()); editor();
+  }
+
+  /* ---------- المحرر ---------- */
+  function editor(note) {
+    view = "edit";
+    var s = sets[cur]; if (!s) return list();
+    if (qi >= s.questions.length) qi = s.questions.length - 1;
+    var e = s.questions[qi];
+    app.innerHTML = C.brand + "<h1>تعديل المسابقة</h1><p class='chip' id='st' role='status'></p>" +
+      "<div class='card panel'><label class='f'>عنوان المسابقة<input class='note' id='ti' maxlength='80' placeholder='مثلاً: مسابقة العائلة' value='" + C.esc(s.title) + "'></label>" +
+      "<label class='f'>الصف أو العمر<select id='lv'>" + levels(s.level) + "</select></label>" +
+      "<div class='row'><span class='grow'>صورة الغلاف (اختيارية)</span>" + picBtn("cover", s.cover, "صورة الغلاف") + "</div></div>" +
+      "<div class='card'><p>الأسئلة: " + s.questions.length + "</p><ul class='list'>" + s.questions.map(function (q, k) {
+        return "<li" + (k === qi ? " class='on'" : "") + "><span class='grow' dir='auto'>" + (k + 1) + ". " + C.esc(q.q || "(سؤال جديد)") + (emptyQ(q) || doneQ(q) ? "" : " <small>ناقص</small>") + "</span><button type='button' class='btn mini' data-q='" + k + "'>تعديل</button><button type='button' class='btn mini light2' data-qdel='" + k + "'>حذف</button></li>";
+      }).join("") + "</ul></div>" +
+      "<div class='card panel qform'><h2>السؤال " + (qi + 1) + "</h2><label class='f'>السؤال<textarea class='note' id='qq' maxlength='200' rows='2'>" + C.esc(e.q) + "</textarea></label>" +
+      "<div class='row'><span class='grow'>صورة للسؤال (اختيارية)</span>" + picBtn("q", e.img, "صورة السؤال") + "</div><p><small>اضغط الدائرة بجانب الإجابة الصحيحة</small></p>" +
+      e.c.map(function (c, k) {
+        return "<div class='row'><input type='radio' name='ok' value='" + k + "'" + (e.answer === k ? " checked" : "") + " aria-label='الإجابة الصحيحة " + (k + 1) + "'><input class='note grow' data-c='" + k + "' maxlength='60' placeholder='اختيار " + (k + 1) + (k > 1 ? " (اختياري)" : "") + "' value='" + C.esc(c.t || "") + "'>" + picBtn(k, c.i, "صورة الاختيار " + (k + 1)) + "</div>";
+      }).join("") +
+      "<details><summary>إضافات لهذا السؤال</summary><label class='f'>شرح يظهر بعد الإجابة<input class='note' id='qw' maxlength='200' value='" + C.esc(e.why) + "'></label><label class='f'>وقت هذا السؤال<select id='qt'>" + opt([["", "مثل وقت المسابقة"]].concat(TIMES), e.sec) + "</select></label></details>" +
+      "<button type='button' class='btn' id='add'>➕ سؤال آخر</button></div>" +
+      "<p class='err' id='e' role='alert'>" + C.esc(note || "") + "</p><button type='button' class='btn gold' id='save'>حفظ</button> <button type='button' class='btn light' id='back'>رجوع إلى مسابقاتي</button>" +
+      "<p><small>لا تكتب أسماء أطفال حقيقية في الأسئلة</small></p>";
+    state();
+    app.oninput = app.onchange = function (ev) {
+      var t = ev.target;
+      if (t.id === "ti") s.title = t.value;
+      else if (t.id === "lv") s.level = t.value;
+      else if (t.id === "qq") e.q = t.value;
+      else if (t.id === "qw") e.why = t.value;
+      else if (t.id === "qt") e.sec = t.value;
+      else if (t.name === "ok") e.answer = +t.value;
+      else if (t.dataset.c != null) e.c[+t.dataset.c].t = t.value;
+      else return;
+      touch();
+    };
+    all("[data-pic]", function (b) { b.onclick = function () { pick(b.dataset.pic); }; });
+    all("[data-q]", function (b) { b.onclick = function () { qi = +b.dataset.q; editor(); }; });
+    all("[data-qdel]", function (b) {
+      b.onclick = function () {
+        if (b.textContent !== "تأكيد الحذف") { b.textContent = "تأكيد الحذف"; return; }
+        var k = +b.dataset.qdel; s.questions.splice(k, 1);
+        if (!s.questions.length) s.questions.push(blankQ());
+        if (qi > k) qi--;
+        touch(); editor();
+      };
+    });
+    $("#add").onclick = function () {
+      if (s.questions.length >= 30) return msg("الحد ٣٠ سؤالاً");
+      if (emptyQ(e)) return msg("اكتب هذا السؤال أولاً");
+      s.questions.push(blankQ()); qi = s.questions.length - 1; editor();
+    };
+    $("#save").onclick = async function () {
+      if (!worth(s)) return msg("اكتب عنواناً أو سؤالاً أولاً");
+      clearTimeout(timer); s.dirty = true; var id = cur; await sync(id);
+      if (cur && sets[cur] && !sets[cur].dirty) msg(isReady(sets[cur]) ? "حُفظت، وهي جاهزة للتشغيل" : "حُفظت كمسودة: تجهز بعد العنوان وإكمال كل سؤال");
+    };
+    $("#back").onclick = function () {
+      clearTimeout(timer);
+      if (!worth(s)) { delete sets[cur]; persist(); }
+      list();
+    };
+  }
+  /* صور زاد الجاهزة؛ رفع صور الجهاز في المرحلة ٢ */
+  function pick(where) {
+    var s = sets[cur], id = cur; app.oninput = app.onchange = null;
+    app.innerHTML = C.brand + "<div class='card panel'><h2>اختر صورة</h2><div class='pics'>" + window.ZCPICS.map(function (p) {
+      return "<button type='button' class='pic' data-code='" + p + "'><img src='" + C.esc(icon(p)) + "' alt=''></button>";
+    }).join("") + "</div><button type='button' class='btn light2' data-code=''>بلا صورة</button><button type='button' class='btn light2' id='back'>رجوع</button></div>";
+    $("#back").onclick = function () { editor(); };
+    all("[data-code]", function (b) {
+      b.onclick = function () {
+        var c = b.dataset.code;
+        if (where === "cover") s.cover = c; else if (where === "q") s.questions[qi].img = c; else s.questions[qi].c[+where].i = c || undefined;
+        cur = id; touch(); editor();
+      };
+    });
+  }
+
+  /* ---------- التشغيل والسجل ---------- */
+  function openRoom() { try { var v = JSON.parse(get(OWN)); return v && v.token && Date.now() - v.at < 216e5; } catch (e) { return false; } }
+  function runScreen(id) {
+    view = "run";
+    var s = cards().filter(function (x) { return x.id === id; })[0];
+    app.innerHTML = C.brand + "<div class='card panel'><h2 dir='auto'>" + C.esc(s.title) + "</h2><p>" + s.count + " سؤال</p><label class='f'>وقت كل سؤال<select id='s'>" + opt(TIMES, "20") + "</select></label><label class='f'>اللعب<select id='tm2'>" + opt([["0", "كل لاعب لنفسه"], ["2", "فريقان"], ["3", "٣ فرق"], ["4", "٤ فرق"]], "0") + "</select></label><label class='f'><input type='checkbox' id='sp' checked> نقاط إضافية للسرعة</label>" +
+      (openRoom() ? "<p><small>عندك مسابقة مفتوحة على هذا الجهاز، وبدء مسابقة جديدة يترك التحكم فيها</small></p>" : "") +
+      "<p class='err' id='e' role='alert'></p><button type='button' class='btn gold big' id='go'>ابدأ المسابقة</button><button type='button' class='btn light2' id='back'>رجوع</button></div>";
+    $("#back").onclick = function () { list(); };
+    $("#go").onclick = async function () {
+      var b = this; b.disabled = true;
+      var secs = +$("#s").value, teams = +$("#tm2").value, speed = $("#sp").checked;
+      var r = await rpc("zc_set_run", { p_key: key, p_id: id, p_seconds: secs });
+      if (!r.data) { b.disabled = false; return msg(ERR[r.error] || (r.offline ? "التشغيل يحتاج اتصالاً" : "تعذّر البدء، حاول مرة أخرى")); }
+      var tok = r.data.token;
+      if (teams) await rpc("zc_h", { p_token: tok, p_op: "zc_setup", p_args: { p_teams: teams } });
+      if (!speed) await rpc("zc_h", { p_token: tok, p_op: "speed", p_args: { on: false } });
+      put(OWN, JSON.stringify({ token: tok, at: Date.now() }));
+      try { sessionStorage.setItem(TAB, "1"); } catch (e) { /* */ }
+      location.href = "host.html";
+    };
+  }
+  async function history(id) {
+    var r = await rpc("zc_set_history", { p_key: key, p_id: id });
+    if (!r.data) return msg("السجل يحتاج اتصالاً");
+    view = "history";
+    app.innerHTML = C.brand + "<h1>سجل الجولات</h1>" + r.data.map(function (g) {
+      return "<details class='card'><summary><b>" + day(g.ended_at) + "</b> · " + g.players.length + " لاعب</summary><ul class='list'>" + g.players.map(function (p) {
+        return "<li><img src='" + C.avatar(p.avatar) + "' alt=''><span class='grow'>" + C.esc(C.name(p)) + "</span><span>✓ " + p.correct + " من " + g.played + "</span><b>" + p.score + "</b></li>";
+      }).join("") + "</ul><h2>الأسئلة</h2><ul class='list'>" + g.questions.map(function (q) {
+        return "<li><span class='grow' dir='auto'>" + C.esc(q.q) + "</span><b>" + q.correct + " / " + q.answered + " صحيحة</b></li>";
+      }).join("") + "</ul></details>";
+    }).join("") + "<button type='button' class='btn gold' id='back'>رجوع</button>";
+    $("#back").onclick = function () { list(); };
+  }
+
+  key = get(KEY) || "";
+  if (!/^[0-9A-HJKMNP-TV-Z]{16}$/.test(key)) { key = newKey(); if (!put(KEY, key)) { app.innerHTML = "<p>المتصفح يمنع الحفظ على هذا الجهاز (جرّب خارج التصفح الخاص)</p>"; return; } }
+  restore(); list();
+})();

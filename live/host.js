@@ -320,6 +320,7 @@
     if (room && Date.now() - last > 1500) refresh();
   }, 250);
   (async function () {
+    if (/[?&]zm=1(&|$)/.test(location.search)) return; /* معاينة «مسابقاتي»: mine.js */
     try {
       sb = await window.athrLoadSupabase();
       try { var u = await sb.auth.getUser(), ad = u.data && u.data.user ? await sb.rpc("is_admin") : null; admin = !!ad && ad.data === true; } catch (e) { admin = false; }
