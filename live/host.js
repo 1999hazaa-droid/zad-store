@@ -1,10 +1,64 @@
-/* شاشة المقدّم: للمدير فقط في هذه المرحلة، والخادم يتحقق من ذلك في كل أمر */
+/* شاشة المقدّم: للمدير، أو لمن معه كود مقدّم. الخادم يتحقق من الصلاحية في كل أمر */
 (function () {
   "use strict";
   var app = document.getElementById("app"), C = window.ZC, KEY = "zc-host";
   var LV = { a2: "سنة إلى سنتين", a3: "٣ سنوات", a4: "٤ سنوات", a5: "٥ سنوات", a6: "٦ سنوات", g1: "الصف الأول", g2: "الصف الثاني", g3: "الصف الثالث", g4: "الصف الرابع" };
   var party = "", sure = 0, sb, room = null, sig = "", busy = false, last = 0, st = null, deadline = 0, qkey = "", revealing = false;
   function $(s) { return app.querySelector(s); }
+  var key = "", admin = false, SK = "zc-key";
+  function saveKey(v) { key = v || ""; try { if (v) sessionStorage.setItem(SK, v); else sessionStorage.removeItem(SK); } catch (e) { /* */ } }
+  /* المدير يستدعي الدوال مباشرة، وصاحب الكود عبر بوابة zc_k */
+  async function rpc(name, args) {
+    if (!key) return sb.rpc(name, args);
+    var r = await sb.rpc("zc_k", { p_key: key, p_op: name, p_args: args || {} });
+    if (!r.error && r.data && r.data.error) {
+      if (r.data.error === "bad_key") { room = null; store(null); saveKey(""); gate("الكود غير صحيح أو انتهى"); }
+      return { data: null, error: { message: r.data.error } };
+    }
+    return r;
+  }
+  function gate(err) {
+    app.innerHTML = '<img class="owl" src="../images/owl/owl-welcome.webp" alt="بومة زاد"><h1>مقدّم المسابقة</h1><div class="card panel"><p>اكتب كود المقدّم</p>' +
+      '<input class="code" id="key" maxlength="14" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-label="كود المقدّم">' +
+      '<p class="err" id="e" role="alert">' + C.esc(err || "") + '</p><button class="btn gold" id="ok">دخول</button></div><p><a class="btn light mini" href="../manage/">أنا المدير</a></p>';
+    $("#ok").onclick = async function () {
+      var v = $("#key").value.replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+      if (v.length !== 10) return msg("الكود عشرة رموز");
+      this.disabled = true;
+      var r = await sb.rpc("zc_k", { p_key: v, p_op: "me" });
+      if (r.error || r.data.error) { this.disabled = false; return msg(r.data && r.data.error === "slow_down" ? "محاولات كثيرة، انتظر دقيقة" : "الكود غير صحيح أو انتهى"); }
+      saveKey(v); setup();
+    };
+  }
+  var KIND = { teacher: "معلمة", family: "أسرة" };
+  async function codes(fresh) {
+    var r = await sb.rpc("zc_code_list");
+    if (r.error) return msg("تعذّر تحميل الأكواد");
+    app.innerHTML = C.brand + "<h1>أكواد المقدّمين</h1>" + (fresh ? '<div class="card"><p>الكود الجديد، انسخه الآن فلن يظهر مرة أخرى</p><div class="bigcode sm" id="new">' + C.esc(fresh) + "</div></div>" : "") +
+      '<div class="card panel"><label class="f">لمن<select id="kd"><option value="teacher">معلمة (حتى ٣ غرف)</option><option value="family">أسرة (غرفة واحدة)</option></select></label>' +
+      '<label class="f">المدة<select id="dy"><option value="30">شهر</option><option value="90">٣ أشهر</option><option value="365">سنة</option></select></label>' +
+      '<label class="f">ملاحظة لك (اختياري)<input class="note" id="nt" maxlength="60"></label><button class="btn gold" id="mk">أنشئ كوداً</button></div>' +
+      (r.data.length ? '<div class="card"><ul class="list">' + r.data.map(function (c) {
+        return '<li><span class="grow"><b>' + KIND[c.kind] + "</b> " + C.esc(c.label || "") + "<br><small>" + (c.active ? "ينتهي " + C.esc(new Date(c.expires_at).toLocaleDateString("ar-OM")) : "متوقف") + "</small></span>" +
+          (c.active ? '<button class="btn mini" data-r="' + c.id + '">إيقاف</button>' : "") + "</li>";
+      }).join("") + "</ul></div>" : "<p>لا توجد أكواد بعد</p>") + '<p class="err" id="e" role="alert"></p><button class="btn light" id="back">رجوع</button>';
+    $("#back").onclick = setup;
+    $("#mk").onclick = async function () {
+      this.disabled = true;
+      var x = await sb.rpc("zc_code_create", { p_kind: $("#kd").value, p_label: $("#nt").value, p_days: +$("#dy").value });
+      if (x.error) { this.disabled = false; return msg("تعذّر إنشاء الكود"); }
+      codes(x.data.code);
+    };
+    app.querySelectorAll("[data-r]").forEach(function (b) {
+      b.onclick = async function () {
+        if (b.textContent !== "تأكيد الإيقاف") { b.textContent = "تأكيد الإيقاف"; return; }
+        b.disabled = true;
+        var x = await sb.rpc("zc_code_revoke", { p_id: b.dataset.r });
+        if (x.error) return msg("تعذّر الإيقاف");
+        codes();
+      };
+    });
+  }
   function store(v) { try { if (v) sessionStorage.setItem(KEY, v); else sessionStorage.removeItem(KEY); } catch (e) { /* */ } }
   function msg(t) { var e = document.getElementById("e"); if (e) e.textContent = t; }
   var ERR = { no_players: "لا يوجد لاعب مقبول بعد", no_questions: "لا توجد أسئلة لهذا المستوى", too_many_rooms: "عندك غرف مفتوحة كثيرة، أنهِ بعضها" };
@@ -25,20 +79,22 @@
       '<label class="f">طريقة اللعب<select id="tm2"><option value="0">فردي</option><option value="2">فريقان</option><option value="3">٣ فرق</option><option value="4">٤ فرق</option></select></label>' +
       '<label class="f">عدد الأسئلة<select id="n"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label>' +
       '<label class="f">وقت السؤال<select id="s"><option value="0">بلا مؤقت</option><option value="10">10 ثوانٍ</option><option value="20" selected>20 ثانية</option><option value="30">30 ثانية</option><option value="60">60 ثانية</option></select></label>' +
-      '<label class="f"><input type="checkbox" id="sp" checked> نقاط إضافية للسرعة</label></div><p class="err" id="e" role="alert"></p><button class="btn gold" id="go">أنشئ الغرفة</button> <button class="btn light" id="his">سجل النتائج</button>';
+      '<label class="f"><input type="checkbox" id="sp" checked> نقاط إضافية للسرعة</label></div><p class="err" id="e" role="alert"></p><button class="btn gold" id="go">أنشئ الغرفة</button> <button class="btn light" id="his">سجل النتائج</button> ' + (admin ? '<button class="btn light" id="cds">أكواد المقدّمين</button>' : '<button class="btn light" id="bye">خروج</button>');
+    if ($("#cds")) $("#cds").onclick = function () { codes(); };
+    if ($("#bye")) $("#bye").onclick = function () { saveKey(""); room = null; store(null); gate(); };
     $("#his").onclick = history;
     $("#go").onclick = async function () {
       this.disabled = true;
       var lv = $("#lv").value, df = $("#df").value, teams = +$("#tm2").value, slugs = df ? by[lv].diff[df] : by[lv].slugs;
       if (!slugs) { this.disabled = false; return msg("لا توجد أسئلة بهذه الصعوبة لهذا المستوى"); }
-      var x = await sb.rpc("zc_create_room", { p_quizzes: slugs, p_count: +$("#n").value, p_seconds: +$("#s").value, p_speed: $("#sp").checked });
+      var x = await rpc("zc_create_room", { p_quizzes: slugs, p_count: +$("#n").value, p_seconds: +$("#s").value, p_speed: $("#sp").checked });
       if (x.error) { this.disabled = false; return msg(why(x.error)); }
-      var y = await sb.rpc("zc_setup", { p_room: x.data.room, p_teams: teams, p_label: LV[lv] + (df ? " · " + DF[df] : "") });
+      var y = await rpc("zc_setup", { p_room: x.data.room, p_teams: teams, p_label: LV[lv] + (df ? " · " + DF[df] : "") });
       room = x.data.room; store(room); sig = ""; await refresh(); if (y.error) msg("أُنشئت الغرفة دون فرق، أنشئ غرفة جديدة إن أردتها");
     };
   }
   async function history() {
-    var r = await sb.rpc("zc_history");
+    var r = await rpc("zc_history");
     if (r.error) return msg("تعذّر تحميل السجل");
     app.innerHTML = C.brand + "<h1>سجل النتائج</h1>" + (r.data.length ? r.data.map(function (g) {
       var sum = {};
@@ -57,18 +113,18 @@
     if (!room || busy) return;
     busy = true; last = Date.now();
     try {
-      var r = await sb.rpc("zc_host_state", { p_room: room });
+      var r = await rpc("zc_host_state", { p_room: room });
       if (r.error) { if (r.error.code === "42501") { room = null; store(null); setup(); } return; }
       show(r.data);
     } finally { busy = false; }
   }
   async function act(a, player) {
     if (a === "swap") {
-      var w = await sb.rpc("zc_swap", { p_room: room, p_player: player });
+      var w = await rpc("zc_swap", { p_room: room, p_player: player });
       if (w.error) { msg(why(w.error)); return false; }
       await refresh(); return true;
     }
-    var r = await sb.rpc("zc_host", { p_room: room, p_action: a, p_player: player || null });
+    var r = await rpc("zc_host", { p_room: room, p_action: a, p_player: player || null });
     if (r.error) { msg(why(r.error)); return false; }
     show(r.data); return true;
   }
@@ -134,7 +190,11 @@
     try {
       sb = await window.athrLoadSupabase();
       var u = await sb.auth.getUser(), ad = u.data && u.data.user ? await sb.rpc("is_admin") : null;
-      if (!ad || ad.data !== true) { app.innerHTML = '<img class="owl" src="../images/owl/owl-explaining.webp" alt="بومة زاد"><h1>للمدير فقط</h1><p>سجّل الدخول في لوحة التحكم ثم ارجع لهذه الصفحة.</p><a class="btn gold" href="../manage/">لوحة التحكم</a>'; return; }
+      admin = !!ad && ad.data === true;
+      if (!admin) {
+        try { key = sessionStorage.getItem(SK) || ""; } catch (e) { key = ""; }
+        if (!key) return gate();
+      }
       try { room = sessionStorage.getItem(KEY); } catch (e) { room = null; }
       if (room) refresh(); else setup();
     } catch (e) { app.innerHTML = "<p>تعذّر الاتصال</p>"; }
