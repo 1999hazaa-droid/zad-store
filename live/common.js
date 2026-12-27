@@ -5,7 +5,7 @@ window.ZC = (function () {
   var W2 = ["السريع", "الذكي", "الشجاع", "اللامع", "المبدع", "الهادئ", "النشيط", "المجتهد", "المرح", "الماهر"];
   var AV = ["boy", "girl1", "girl2"];
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); };
-  var icon = function (c) { c = String(c).replace(/[^A-Za-z0-9_-]/g, ""); return c.indexOf("dg_") === 0 ? "../images/dig/" + c + ".svg" : c.indexOf("rd_") === 0 ? "../images/ready/" + c + ".svg" : "../images/zad/" + c + ".webp"; };
+  var icon = function (c) { c = String(c).replace(/[^A-Za-z0-9_-]/g, ""); return /^up_[0-9a-f]{32}$/.test(c) ? String(window.ATHR_SUPABASE_URL || "").replace(/["<>]/g, "") + "/storage/v1/object/public/quiz-media/zc/" + c.slice(3) + ".jpg" : c.indexOf("dg_") === 0 ? "../images/dig/" + c + ".svg" : c.indexOf("rd_") === 0 ? "../images/ready/" + c + ".svg" : "../images/zad/" + c + ".webp"; };
   var img = function (c, cls) { return '<img class="' + (cls || "") + '" src="' + icon(c) + '" alt="">'; };
   var avatar = function (i) { return "../games/chars/" + AV[(i | 0) % AV.length] + "-160.png"; };
   var name = function (p) { return W1[p.w1] + " " + W2[p.w2] + " " + p.num; };

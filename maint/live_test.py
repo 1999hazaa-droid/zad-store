@@ -40,7 +40,9 @@ HOST = {
 FAKE = """const S=%s;
 const HIS=[{ended_at:"2026-12-27T06:00:00Z",label:"الصف الأول · سهل",teams:2,played:2,players:[{w1:0,w2:0,num:1,avatar:0,team:1,score:990,correct:2},{w1:1,w2:9,num:2,avatar:1,team:2,score:700,correct:1}],questions:[{q:"ما لون الموزة؟",answered:2,correct:2}]}];
 const res=d=>Promise.resolve({data:d,error:null});
-const sb={rpc:(n)=>res(n==='is_admin'?true:n==='zc_join'?{token:'x',topic:'y'}:n==='zc_audio'?['v/sound.q','s/cat']:n==='zc_history'?HIS:n==='zc_code_list'?[{id:'1',kind:'teacher',label:'الأولى ب',active:true,expires_at:'2027-03-01T00:00:00Z'},{id:'2',kind:'family',label:'',active:false,expires_at:'2027-01-01T00:00:00Z'}]:n==='zc_code_create'?{code:'ABCDE23456'}:S),auth:{getUser:()=>res({user:{id:'u'}})},
+const MQ=[{id:'q1',level:'g1',answer:1,why:'',body:{t:'mc',q:'ما عاصمة سلطنة عُمان؟ سؤال طويل للتأكد من التفاف النص',choices:[{t:'صلالة'},{t:'مسقط'}]}}];
+let saved=null;
+const sb={storage:{from:()=>({upload:(n)=>{saved=n;return res({})}})},rpc:(n,a)=>res(n==='zc_q_list'?MQ:n==='zc_q_save'?(MQ.unshift({id:'q2',level:a.p_level,answer:a.p_answer,why:a.p_why,body:{t:'mc',q:a.p_q,img:a.p_img,choices:a.p_choices}}),{id:'q2'}):n==='is_admin'?true:n==='zc_join'?{token:'x',topic:'y'}:n==='zc_audio'?['v/sound.q','s/cat']:n==='zc_history'?HIS:n==='zc_code_list'?[{id:'1',kind:'teacher',label:'الأولى ب',active:true,expires_at:'2027-03-01T00:00:00Z'},{id:'2',kind:'family',label:'',active:false,expires_at:'2027-01-01T00:00:00Z'}]:n==='zc_code_create'?{code:'ABCDE23456'}:S),auth:{getUser:()=>res({user:{id:'u'}})},
  from:()=>({select:()=>({eq:()=>res([{slug:'a',difficulty:'easy',levels:['g1','a4'],questions:[{t:'mc'}]}])})}),
  channel:()=>({on(){return this},subscribe(){return this}}),removeChannel(){}};
 """
@@ -120,6 +122,32 @@ def mock(b, base_url, out, bad):
                 if pg2.evaluate("localStorage.getItem('zc-resume')"): errs.append("لم تُمسح التذكرة بعد دخول جديد")
             bad += [f"{name} {w}x{h}: {e}" for e in errs]
             cx.close()
+        # أسئلتي: كتابة سؤال بصورة، ثم رفع صورة (المدير)
+        cx = b.new_context(viewport={"width": w, "height": h}, locale="ar"); pg = cx.new_page(); errs = []
+        pg.on("pageerror", lambda e: errs.append(str(e))); pg.route("**/*", route)
+        pg.route("**/js/supabase-config.js", lambda r: r.fulfill(content_type="application/javascript", body=FAKE % "{}" + "window.athrLoadSupabase=()=>Promise.resolve(sb);"))
+        pg.goto(base_url + "live/host.html"); pg.wait_for_selector("#src")
+        pg.select_option("#src", "own")
+        if pg.is_visible("#df") or pg.is_visible("#au"): errs.append("الصعوبة أو الصوت ظاهران مع أسئلتي")
+        pg.screenshot(path=f"{out}/host-own-setup-{w}x{h}.png", full_page=True)
+        pg.click("#myq"); pg.wait_for_selector("#qq")
+        pg.fill("#qq", "أي فاكهة لونها أصفر؟"); pg.fill("[data-c='0']", "التفاح"); pg.fill("[data-c='1']", "الموز"); pg.check("input[name=ok][value='1']")
+        pg.click("[data-pic='q']"); pg.wait_for_selector(".pics")
+        bad += [f"pics {w}x{h}: {p}" for p in pg.evaluate(CHECK)]
+        pg.screenshot(path=f"{out}/host-pics-{w}x{h}.png")
+        pg.click("[data-code='1f34c']"); pg.wait_for_selector("#qq")
+        if pg.input_value("#qq") != "أي فاكهة لونها أصفر؟" or not pg.is_checked("input[name=ok][value='1']"): errs.append("ضاع ما كُتب بعد اختيار الصورة")
+        bad += [f"questions {w}x{h}: {p}" for p in pg.evaluate(CHECK)]
+        pg.screenshot(path=f"{out}/host-questions-{w}x{h}.png", full_page=True)
+        pg.click("#qs"); pg.wait_for_selector("text=حُفظ السؤال")
+        got = pg.evaluate("MQ[0]")
+        if got["answer"] != 1 or got["body"].get("img") != "1f34c" or len(got["body"]["choices"]) != 2: errs.append("السؤال المحفوظ خطأ: " + json.dumps(got, ensure_ascii=False))
+        pg.click("[data-pic='q']"); pg.wait_for_selector("#up", state="attached")
+        png = pg.screenshot()
+        pg.set_input_files("#up", files=[{"name": "a.png", "mimeType": "image/png", "buffer": png}]); pg.wait_for_selector("#qq")
+        if not str(pg.evaluate("saved")).startswith("zc/") or not str(pg.evaluate("saved")).endswith(".jpg"): errs.append("لم تُرفع الصورة")
+        bad += [f"questions {w}x{h}: {e}" for e in errs]
+        cx.close()
         # شاشتا الدخول
         cx = b.new_context(viewport={"width": w, "height": h}); pg = cx.new_page(); pg.route("**/*", route)
         pg.goto(base_url + "live/"); pg.wait_for_selector("#code")
