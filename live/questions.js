@@ -1,8 +1,9 @@
-/* أسئلة المقدّم الخاصة: تُحفظ في الخادم ولا يقرأها الأطفال. رفع الصور للمدير فقط */
+/* أسئلتي المحفوظة (للمدير): تُحفظ في الخادم ولا يقرأها الأطفال. رفع الصور للمدير فقط */
+window.ZCPICS = "1f431 1f436 1f404 1f411 1f434 1f413 1f986 1f981 1f418 1f438 1f41d 1f435 1f42a 1f41f 1f426 1f98b 1f34e 1f34c 1f347 1f34a 1f349 1f353 1f955 1f697 1f68c 2708 1f6a2 1f3e0 1f333 1f338 2600 2b50 1f319 1f327 1f4d6 270f 26bd 1f388 1f95b 1f35e 1f455 1f9b7 1f590 1f441 rd_circle_red rd_circle_blue rd_circle_green rd_circle_yellow".split(" ");
 window.ZCQ = function (o) {
   "use strict";
   var app = o.app, C = window.ZC, list = [], edit = null, draft = null;
-  var PICS = "1f431 1f436 1f404 1f411 1f434 1f413 1f986 1f981 1f418 1f438 1f41d 1f435 1f42a 1f41f 1f426 1f98b 1f34e 1f34c 1f347 1f34a 1f349 1f353 1f955 1f697 1f68c 2708 1f6a2 1f3e0 1f333 1f338 2600 2b50 1f319 1f327 1f4d6 270f 26bd 1f388 1f95b 1f35e 1f455 1f9b7 1f590 1f441 rd_circle_red rd_circle_blue rd_circle_green rd_circle_yellow".split(" ");
+  var PICS = window.ZCPICS;
   var BAD = { bad_question: "اكتب السؤال (حرفان على الأقل)", bad_choices: "اكتب اختيارين على الأقل", bad_answer: "حدّد الإجابة الصحيحة", bad_image: "هذه الصورة غير مقبولة", too_many_questions: "وصلت إلى ٢٠٠ سؤال، احذف بعضها" };
   function $(s) { return app.querySelector(s); }
   function msg(t) { var e = $("#e"); if (e) e.textContent = t; }

@@ -3,7 +3,7 @@
   "use strict";
   var app = document.getElementById("app"), C = window.ZC, KEY = "zc-play", LOG = "zc-progress";
   var sb = window.supabase.createClient(window.ATHR_SUPABASE_URL, window.ATHR_SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: false, autoRefreshToken: false, storageKey: "zc-kid" } });
-  var party = "", me = null, ch = null, live = false, sig = "", deadline = 0, total = 0, busy = false, code = "", pick = { avatar: 0, w1: rnd(), w2: rnd() }, last = 0;
+  var party = "", me = null, ch = null, live = false, sig = "", deadline = 0, total = 0, busy = false, code = "", title = "", pick = { avatar: 0, w1: rnd(), w2: rnd() }, last = 0;
   function rnd() { return Math.floor(Math.random() * 10); }
   /* التذكرة في اللسان، ونسخة على الجهاز ٦ ساعات حتى يعود الطفل لنقاطه إن أغلق الصفحة */
   var SAVE = "zc-resume";
@@ -16,7 +16,7 @@
   }
   function $(s) { return app.querySelector(s); }
   function owl(n) { return '<img class="owl" src="../images/owl/owl-' + n + '.webp" alt="بومة زاد">'; }
-  var ERR = { not_found: "الرمز غير صحيح أو انتهت الغرفة", locked: "الغرفة مغلقة الآن", full: "الغرفة ممتلئة", slow_down: "محاولات كثيرة، انتظر دقيقة", removed: "أخرجك المقدّم من الغرفة", unknown: "انتهت الجلسة" };
+  var ERR = { not_found: "الرمز غير صحيح أو انتهت الغرفة", locked: "الغرفة مغلقة الآن", full: "الغرفة ممتلئة", slow_down: "محاولات كثيرة، انتظر دقيقة", removed: "أخرجك صاحب المسابقة من الغرفة", unknown: "انتهت الجلسة" };
 
   /* تقدّم الطفل يبقى على جهازه فقط: تاريخ ونقاط ومركز، دون أي اسم حقيقي */
   function history() { try { return JSON.parse(localStorage.getItem(LOG)) || []; } catch (e) { return []; } }
@@ -38,13 +38,13 @@
   function joinView(err) {
     if (err) return codeView(err);
     app.innerHTML = owl("welcome") + "<h1>تحدي زاد المباشر</h1>" +
-      '<a class="choice make" href="host.html"><b>إنشاء تحدٍّ</b><span>للمعلم أو ولي الأمر، بكود المقدّم</span></a>' +
-      '<button type="button" class="choice join" id="join"><b>الانضمام إلى تحدٍّ</b><span>للطالب، برمز الغرفة</span></button>' +
+      '<a class="choice make" href="host.html"><b>أنشئ مسابقة</b><span>اكتب أسئلتك وشارك الرمز</span></a>' +
+      '<button type="button" class="choice join" id="join"><b>انضم إلى مسابقة</b><span>برمز الغرفة</span></button>' +
       mine() + '<p><a class="btn light mini" href="family.html">وضع العائلة (سنة إلى ٣)</a> <a class="btn light mini" href="../">الرئيسية</a></p>';
     $("#join").onclick = function () { codeView(); };
   }
   function codeView(err) {
-    app.innerHTML = owl("welcome") + "<h1>الانضمام إلى تحدٍّ</h1><div class='card panel'><p>اكتب رمز الغرفة</p>" +
+    app.innerHTML = owl("welcome") + "<h1>انضم إلى مسابقة</h1><div class='card panel'><p>اكتب رمز الغرفة</p>" +
       '<input class="code" id="code" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="رمز الغرفة">' +
       '<p class="err" role="alert">' + C.esc(err || "") + '</p><button class="btn gold" id="go">دخول</button></div><p><button type="button" class="btn light mini" id="home">رجوع</button></p>';
     var i = $("#code"); i.value = code;
@@ -53,6 +53,7 @@
       if (code.length !== 6) return codeView("الرمز ستة أرقام");
       $("#go").disabled = true;
       var r = await sb.rpc("zc_check", { p_code: code });
+      if (r.data && r.data.title) title = r.data.title;
       if (r.error) return codeView("تعذّر الاتصال، حاول مرة أخرى");
       if (r.data.error) return codeView(ERR[r.data.error] || "تعذّر الدخول");
       pickView();
@@ -61,7 +62,7 @@
     $("#home").onclick = function () { code = ""; joinView(); };
   }
   function pickView(err) {
-    app.innerHTML = C.brand + "<div class='card panel'><h2>اختر شخصيتك</h2><div class='avs'>" + C.AV.map(function (a, k) {
+    app.innerHTML = C.brand + "<div class='card panel'>" + (title ? "<p dir='auto'><b>" + C.esc(title) + "</b></p>" : "") + "<h2>اختر شخصيتك</h2><div class='avs'>" + C.AV.map(function (a, k) {
       return '<button type="button" class="av" data-a="' + k + '" aria-pressed="' + (k === pick.avatar) + '" aria-label="شخصية ' + (k + 1) + '"><img src="' + C.avatar(k) + '" alt=""></button>';
     }).join("") + "</div><p>اسمك في المسابقة</p><div class='name'>" + C.W1[pick.w1] + " " + C.W2[pick.w2] + "</div>" +
       '<button class="btn light" id="re">اسم آخر</button><p class="err" role="alert">' + C.esc(err || "") + '</p><button class="btn gold" id="go">جاهز</button></div>';
@@ -109,7 +110,7 @@
       var t = s.rank === 1 ? "أنت البطل!" : s.rank && s.rank <= 3 ? "من الأبطال!" : "أحسنتم جميعًا!";
       remember(s);
       h += owl("success") + "<h1>" + t + "</h1>" + (s.team_scores ? C.teamBoard(s.team_scores) : "") + (s.top ? C.podium(s.top) : "") + (s.rank ? '<p class="rank">مركزك ' + s.rank + "</p>" : "") + (s.top && s.top.length > 3 ? '<div class="card">' + C.board(s.top) + "</div>" : "") + '<button class="btn" id="out">خروج</button>';
-    } else if (!s.approved) h += owl("waiting") + "<h2>انتظر موافقة المقدّم</h2>" + meCard(s);
+    } else if (!s.approved) h += owl("waiting") + "<h2>انتظر موافقة صاحب المسابقة</h2>" + meCard(s);
     else if (s.status === "lobby") h += owl("welcome") + "<h2>أنت في الغرفة 👋</h2>" + meCard(s) + '<p class="pulse">تبدأ المسابقة بعد قليل</p>';
     else if (s.status === "paused") h += owl("waiting") + "<h2>توقّف مؤقت ⏸</h2><p>ارتح قليلًا، سنكمل بعد لحظات</p>";
     else if (s.status === "question") {
