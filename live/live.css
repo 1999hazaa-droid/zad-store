@@ -103,3 +103,11 @@ textarea.note{display:block;width:100%;font:700 1rem Cairo,system-ui,sans-serif;
 .seg{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .btn.big{font-size:1.25rem;width:min(100%,420px)}
 details>summary{cursor:pointer;padding:10px 0;font-weight:700}
+/* مكتبة المسابقات الجاهزة */
+.lib h2{margin:22px 0 8px}
+.games{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:1180px;margin:0 auto}
+.game{width:min(46%,220px);min-width:150px;background:#fff;color:#2a1d55;border-radius:20px;padding:10px;border:2px solid #e4d8ff;display:flex;flex-direction:column;align-items:center;gap:4px}
+.game h3{margin:0;font-size:1.05rem}.game p{margin:0;font-size:.85rem}.game small{font-weight:700;color:#6a45c9}
+.game .btn{width:100%;margin:auto 0 0}
+.cover{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:92px;background:#efe7ff;border-radius:14px}
+.cover img{height:76px;width:auto;max-width:48%;object-fit:contain}

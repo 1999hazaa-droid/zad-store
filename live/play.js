@@ -34,14 +34,17 @@
     }).join("") + "</ul></details>" : "";
   }
   /* البداية: خياران واضحان. الرمز في الرابط (مشاركة المعلم) يفتح الانضمام مباشرة */
+  /* المكتبة معاينة: لا تظهر للزوار إلا بـ ?lib=1 حتى يوافق المالك */
+  var LIB = /[?&]lib=1(?!\d)/.test(location.search);
   var linked = (/[?&]code=(\d{6})(?!\d)/.exec(location.search) || [])[1] || "";
   function joinView(err) {
     if (err) return codeView(err);
     app.innerHTML = owl("welcome") + "<h1>تحدي زاد المباشر</h1>" +
       '<a class="choice make" href="host.html"><b>أنشئ مسابقة</b><span>اكتب أسئلتك وشارك الرمز</span></a>' +
       '<button type="button" class="choice join" id="join"><b>انضم إلى مسابقة</b><span>برمز الغرفة</span></button>' +
-      mine() + '<p><a class="btn light mini" href="family.html">وضع العائلة (سنة إلى ٣)</a> <a class="btn light mini" href="../">الرئيسية</a></p>';
+      mine() + '<p><a class="btn light mini" href="family.html">وضع العائلة (سنة إلى ٣)</a> <a class="btn light mini" href="../">الرئيسية</a></p>' + (LIB ? '<section id="lib" class="lib"></section>' : "");
     $("#join").onclick = function () { codeView(); };
+    if (LIB) window.ZCLIB($("#lib"), sb, app);
   }
   function codeView(err) {
     app.innerHTML = owl("welcome") + "<h1>انضم إلى مسابقة</h1><div class='card panel'><p>اكتب رمز الغرفة</p>" +
