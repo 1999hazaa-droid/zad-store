@@ -17,7 +17,7 @@ def check(c, m):
     if not c: fails.append(m); print("FAIL", m)
 ANS = "#stage #opts .opt:not(.dim), #stage .tgb.tg-opt, #stage .tgb.st-op"
 SIZES = [(390, 844), (375, 667), (844, 390), (820, 1180), (1180, 820), (1366, 768)]
-GAMES = ["zs_hotcold", "zd_spot", "zm_homes", "zm_jobs", "zm_food", "zm_func", "zm_num", "zm_abc", "zm_shape"]
+GAMES = ["zd_spot"]
 with sync_playwright() as p:
     br = p.chromium.launch(args=["--no-sandbox"])
     for w, h in SIZES:

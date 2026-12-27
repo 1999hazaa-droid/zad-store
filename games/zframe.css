@@ -136,7 +136,7 @@ body.znl #app #stage .zd-pic .zd-bg,body.znl #app #stage .zd.pre .zd-pic .zd-bg{
 body.znl #app #stage .zd-pic{background:#fff;box-shadow:0 6px 0 #4c2bb055}
 body.znl #app #stage .zd-pic[data-side="b"]{box-shadow:0 6px 0 #d99a00}
 body.znl #app #stage .zd-grid{gap:2px;padding:2px}
-body.znl #app #stage .zd .zd-cell{padding:2%;background:radial-gradient(closest-side,#fff 55%,#fff0)}
+body.znl #app #stage .zd .zd-cell{padding:2%}
 body.znl #app #stage .zd-dots i{width:18px;height:18px;border:0;border-radius:0;background:url(../images/zad/i_star0.webp) center/contain no-repeat}
 body.znl #app #stage .zd-dots i.on{background-image:url(../images/zad/i_star.webp)}
 body.znl #app #stage .zm .zm-piece{--p:clamp(66px,18vw,138px);padding:3px}
