@@ -17,6 +17,9 @@ jobs:
       - run: python3 maint/layout_test.py --out layout-shots
       - if: always()
         run: python3 maint/touch_test.py --out layout-shots/touch
+      - if: always()
+        name: قاعدة الهوية البصرية
+        run: python3 maint/zadlook_test.py --out layout-shots/zadlook
       - if: always() && github.event_name != 'pull_request'
         name: حفظ الصور في فرع layout-shots
         run: |
