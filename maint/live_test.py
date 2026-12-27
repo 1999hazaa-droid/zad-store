@@ -103,6 +103,23 @@ def mock(b, base_url, out, bad):
         pg.screenshot(path=f"{out}/family-question-{w}x{h}.png", full_page=True)
         pg.click("text=التالي"); pg.wait_for_selector("#again")
         cx.close()
+        # العودة بعد إغلاق الصفحة
+        for name, st, want in (("resume", CHILD["question"], "#resume"), ("resume-ended", CHILD["ended"], "#code")):
+            cx = b.new_context(viewport={"width": w, "height": h}); pg = cx.new_page(); errs = []
+            pg.on("pageerror", lambda e: errs.append(str(e))); pg.route("**/*", route)
+            pg.route("**/js/vendor/supabase.js", lambda r: r.fulfill(content_type="application/javascript", body=FAKE % json.dumps(st) + "window.supabase={createClient:()=>sb};"))
+            cx.add_init_script("if(!localStorage.getItem('zc-t')){localStorage.setItem('zc-t','1');localStorage.setItem('zc-resume', JSON.stringify({token:'x',topic:'y',at:Date.now()}))}")
+            pg.goto(base_url + "live/"); pg.wait_for_selector(want, timeout=10000)
+            bad += [f"{name} {w}x{h}: {p}" for p in pg.evaluate(CHECK)]
+            pg.screenshot(path=f"{out}/child-{name}-{w}x{h}.png", full_page=True)
+            if name == "resume":
+                pg.click("#resume"); pg.wait_for_selector(".opt:not([disabled])")
+                pg2 = cx.new_page(); pg2.route("**/*", route)
+                pg2.route("**/js/vendor/supabase.js", lambda r: r.fulfill(content_type="application/javascript", body=FAKE % json.dumps(st) + "window.supabase={createClient:()=>sb};"))
+                pg2.goto(base_url + "live/"); pg2.click("#fresh"); pg2.wait_for_selector("#code")
+                if pg2.evaluate("localStorage.getItem('zc-resume')"): errs.append("لم تُمسح التذكرة بعد دخول جديد")
+            bad += [f"{name} {w}x{h}: {e}" for e in errs]
+            cx.close()
         # شاشتا الدخول
         cx = b.new_context(viewport={"width": w, "height": h}); pg = cx.new_page(); pg.route("**/*", route)
         pg.goto(base_url + "live/"); pg.wait_for_selector("#code")
