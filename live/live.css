@@ -99,3 +99,7 @@ textarea.note{display:block;width:100%;font:700 1rem Cairo,system-ui,sans-serif;
 .cd{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:linear-gradient(160deg,#321078,#6a45c9);color:#fff;font-family:Cairo,system-ui,sans-serif}
 .cd img{width:min(34vw,26vh,180px)}.cd p{font-size:1.8rem;font-weight:900;margin:0}
 .cd b{font-size:min(30vw,26vh);line-height:1.1;color:#ffc93c;font-weight:900}
+/* صفحة «أنشئ مسابقة» */
+.seg{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.btn.big{font-size:1.25rem;width:min(100%,420px)}
+details>summary{cursor:pointer;padding:10px 0;font-weight:700}
