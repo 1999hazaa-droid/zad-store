@@ -37,7 +37,7 @@ try {
   var s4 = sessionStorage.getItem("zb4");
   if (s4 !== null) B4 = s4 === "1";
 } catch (e) { B4 = B4 || /[?&]zb4=1/.test(location.search); }
-if (B4) document.body.classList.add("zb4");
+if (B4) document.body.classList.add("zbf4");
 /* المرحلة ٣: الرسوم المجسمة، مفعّلة للزوار (B3=true)، تُلغى للتبويب بـ ?zb3=0 */
 var B3 = true;
 try {

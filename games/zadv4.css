@@ -1,18 +1,18 @@
-/* «بصمة ألعاب زاد» المرحلة ٤: المغامرات برسوم زاد المجسمة وزر ذهبي. لا تعمل إلا مع body.zb4 */
-body.zb4{--a-let:url(../images/zad/u_letters.webp);--a-num:url(../images/zad/1f680.webp);--a-ani:url(../images/zad/1f981.webp);--a-col:url(../images/zad/1f3a8.webp);--a-wrd:url(../images/zad/1f5dd.webp);--a-tim:url(../images/zad/23f0.webp);--a-rel:url(../images/zad/1f54c.webp)}
-body.zb4 .zav:has(a[href$="#a=let"]),body.zb4 .advcard[data-a="let"]{--art:var(--a-let)}
-body.zb4 .zav:has(a[href$="#a=num"]),body.zb4 .advcard[data-a="num"]{--art:var(--a-num)}
-body.zb4 .zav:has(a[href$="#a=ani"]),body.zb4 .advcard[data-a="ani"]{--art:var(--a-ani)}
-body.zb4 .zav:has(a[href$="#a=col"]),body.zb4 .advcard[data-a="col"]{--art:var(--a-col)}
-body.zb4 .zav:has(a[href$="#a=wrd"]),body.zb4 .advcard[data-a="wrd"]{--art:var(--a-wrd)}
-body.zb4 .zav:has(a[href$="#a=tim"]),body.zb4 .advcard[data-a="tim"]{--art:var(--a-tim)}
-body.zb4 .zav:has(a[href$="#a=rel"]),body.zb4 .advcard[data-a="rel"]{--art:var(--a-rel)}
+/* «بصمة ألعاب زاد» المرحلة ٤: المغامرات برسوم زاد المجسمة وزر ذهبي. لا تعمل إلا مع body.zbf4 */
+body.zbf4{--a-let:url(../images/zad/u_letters.webp);--a-num:url(../images/zad/1f680.webp);--a-ani:url(../images/zad/1f981.webp);--a-col:url(../images/zad/1f3a8.webp);--a-wrd:url(../images/zad/1f5dd.webp);--a-tim:url(../images/zad/23f0.webp);--a-rel:url(../images/zad/1f54c.webp)}
+body.zbf4 .zav:has(a[href$="#a=let"]),body.zbf4 .advcard[data-a="let"]{--art:var(--a-let)}
+body.zbf4 .zav:has(a[href$="#a=num"]),body.zbf4 .advcard[data-a="num"]{--art:var(--a-num)}
+body.zbf4 .zav:has(a[href$="#a=ani"]),body.zbf4 .advcard[data-a="ani"]{--art:var(--a-ani)}
+body.zbf4 .zav:has(a[href$="#a=col"]),body.zbf4 .advcard[data-a="col"]{--art:var(--a-col)}
+body.zbf4 .zav:has(a[href$="#a=wrd"]),body.zbf4 .advcard[data-a="wrd"]{--art:var(--a-wrd)}
+body.zbf4 .zav:has(a[href$="#a=tim"]),body.zbf4 .advcard[data-a="tim"]{--art:var(--a-tim)}
+body.zbf4 .zav:has(a[href$="#a=rel"]),body.zbf4 .advcard[data-a="rel"]{--art:var(--a-rel)}
 /* صفحة المغامرات: رسمة كبيرة فوق كل بطاقة وزر ذهبي */
-body.zb4 .zlistv .zav{grid-template-columns:minmax(0,1fr)!important}
-body.zb4 .zlistv .zav .zi{width:100%!important;height:132px!important;border-radius:18px!important;font-size:0!important;background-image:var(--art),linear-gradient(180deg,#efe7ff,#d9ccff)!important;background-repeat:no-repeat!important;background-position:center!important;background-size:auto 116px,cover!important}
-body.zb4 .zlistv .zav .zi>*{display:none!important}
-body.zb4 .zlistv .zav .zbtn,body.zb4 #app #stage #advgo,body.zb4 #advgo{background:linear-gradient(180deg,#ffd45c,#ffc533)!important;color:#2a0e66!important;box-shadow:0 4px 0 #d99a00!important;border:0!important}
-body.zb4 #advgo>*{display:none!important}
+body.zbf4 .zlistv .zav{grid-template-columns:minmax(0,1fr)!important}
+body.zbf4 .zlistv .zav .zi{width:100%!important;height:132px!important;border-radius:18px!important;font-size:0!important;background-image:var(--art),linear-gradient(180deg,#efe7ff,#d9ccff)!important;background-repeat:no-repeat!important;background-position:center!important;background-size:auto 116px,cover!important}
+body.zbf4 .zlistv .zav .zi>*{display:none!important}
+body.zbf4 .zlistv .zav .zbtn,body.zbf4 #app #stage #advgo,body.zbf4 #advgo{background:linear-gradient(180deg,#ffd45c,#ffc533)!important;color:#2a0e66!important;box-shadow:0 4px 0 #d99a00!important;border:0!important}
+body.zbf4 #advgo>*{display:none!important}
 /* داخل الألعاب: قائمة المغامرات وبطاقة المغامرة في العالم */
-body.zb4 #app .advcard[data-a] .ae{width:66px!important;height:66px!important;font-size:0!important;background:#fff var(--art) center/88% no-repeat!important}
-body.zb4 #app .advcard[data-a] .ae>*{display:none!important}
+body.zbf4 #app .advcard[data-a] .ae{width:66px!important;height:66px!important;font-size:0!important;background:#fff var(--art) center/88% no-repeat!important}
+body.zbf4 #app .advcard[data-a] .ae>*{display:none!important}
