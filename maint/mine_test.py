@@ -66,7 +66,7 @@ def mock(br, url, out, bad):
             card = pg.locator(".set:has-text('نسخة من')")
             card.locator("[data-del]").click(); card.locator("[data-del]").click(); pg.wait_for_selector("text=حُذفت المسابقة")
             if pg.locator(".set").count() != 1: errs.append("الحذف لم يعمل")
-            pg.click("[data-his]"); pg.click("summary"); step("8-history"); pg.click("#back")
+            pg.click("[data-his]"); pg.wait_for_selector("text=سجل الجولات"); pg.click("summary"); step("8-history"); pg.click("#back")
             pg.click("[data-run]"); pg.wait_for_selector("#go"); step("9-run"); pg.click("#back")
             pg.click("summary"); pg.click("#show"); step("10-code")
             code = pg.inner_text("#rc"); pg.evaluate("localStorage.removeItem('zc-lib-key');localStorage.removeItem('zc-lib')"); pg.reload()
@@ -113,7 +113,7 @@ def real(br, url, out, bad):
         host.wait_for_selector(".podium", timeout=30000); shot(host, "6-ended"); print("تشغيل جولة بلاعب: نجح")
         host.goto(mine); host.wait_for_selector("[data-his]", timeout=30000)
         host.click("[data-edit]"); host.fill("#qq", "سؤال بعد التعديل؟"); host.click("#save"); host.wait_for_selector("text=جاهزة للتشغيل", timeout=30000); host.click("#back")
-        host.click("[data-his]"); host.click("summary"); host.wait_for_selector("text=أي فاكهة لونها أصفر؟", timeout=15000)
+        host.click("[data-his]"); host.wait_for_selector("text=سجل الجولات", timeout=30000); host.click("summary"); host.wait_for_selector("text=أي فاكهة لونها أصفر؟", timeout=15000)
         if host.locator("text=سؤال بعد التعديل؟").count(): bad.append("تغيّر سجل الجولة بعد تعديل المسابقة")
         shot(host, "7-history"); print("السجل لا يتغيّر بعد التعديل: نجح")
     except Exception as e:
