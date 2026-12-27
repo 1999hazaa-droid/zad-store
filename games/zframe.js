@@ -101,6 +101,20 @@ function kid() {
   setTimeout(function () { img.remove(); }, 1300);
 }
 
+/* «اسقِ الزهرة»: أصيص زاد المعتمد مكان الأصيص المرسوم. الساق والزهرة وألوانها كما هي */
+function pots(stage) {
+  Array.prototype.forEach.call(stage.querySelectorAll(".zfl-pot svg:not([data-zf])"), function (svg, i) {
+    var drop = svg.querySelector(".nd"), img = document.createElementNS("http://www.w3.org/2000/svg", "image");
+    if (!drop) return;
+    svg.setAttribute("data-zf", "1");
+    var at = { href: "../images/zad/x_potonly.webp", x: 15, y: 115, width: 70, height: 55 };
+    for (var k in at) img.setAttribute(k, at[k]);
+    img.style.filter = ["none", "hue-rotate(-40deg)", "hue-rotate(-95deg)"][i % 3];
+    svg.insertBefore(img, drop);
+    Array.prototype.forEach.call(svg.querySelectorAll(':scope > rect, :scope > ellipse, :scope > path[d^="M22 128"]'), function (e) { e.style.display = "none"; });
+  });
+}
+
 function watchStage(stage, id) {
   if (current && current.stage === stage) { current.set(id); return; }
   if (current) current.stop();
@@ -111,7 +125,7 @@ function watchStage(stage, id) {
   if (dots) hudWatch.observe(dots, { childList: true });
   stars();
   var gidNow = id;
-  var cards = new MutationObserver(function () { picture(stage, gidNow); });
+  var cards = new MutationObserver(function () { picture(stage, gidNow); pots(stage); });
   cards.observe(stage, { childList: true, subtree: true });
   function set(gid) {
     gidNow = gid;

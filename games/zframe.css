@@ -108,3 +108,15 @@ body.znl #app #stage .tg-cv,body.znl #app #stage .tg-pic{box-shadow:0 0 0 6px #c
 body.znl.hur::before{background-image:linear-gradient(#ffffffb3,#ffffff40),url(../images/zad/h/hero_cottage.webp);background-position:left bottom}
 body.znl.hur .board{border-color:#ffc533;box-shadow:0 6px 0 #d99a00}
 body.znl.hur .ages button,body.znl.hur .grid button:not(.done),body.znl.hur .tool,body.znl.hur .ic{box-shadow:0 0 0 2px #ffc533,0 5px 0 #d99a00}
+/* ===== الألعاب الجديدة ١: اصطد السمك واسقِ الزهرة (رسومات زاد، دون تغيير مقاس أو طريقة لعب) ===== */
+body.znl #app #stage .zfs-pond{background:radial-gradient(ellipse 120% 16% at 50% 104%,#ffe3a3 0 70%,#ffe3a300 71%),repeating-linear-gradient(105deg,#ffffff1f 0 26px,#ffffff00 26px 90px),linear-gradient(180deg,#9fe3ff,#35a3e0 60%,#1f6fb8)}
+body.znl #app #stage .zfs-fish svg{opacity:0}
+body.znl #app #stage .zfs-fish::before{content:"";position:absolute;inset:-22% -6%;background:url(../images/zad/1f41f.webp) center/contain no-repeat;pointer-events:none;filter:drop-shadow(0 4px 2px #0003)}
+body.znl #app #stage .zfs-fish.flip::before{transform:scaleX(-1)}
+body.znl #app #stage .zfs-fish:nth-of-type(6n+2)::before{filter:hue-rotate(190deg) drop-shadow(0 4px 2px #0003)}
+body.znl #app #stage .zfs-fish:nth-of-type(6n+3)::before{filter:hue-rotate(85deg) drop-shadow(0 4px 2px #0003)}
+body.znl #app #stage .zfs-fish:nth-of-type(6n+4)::before{filter:hue-rotate(290deg) drop-shadow(0 4px 2px #0003)}
+body.znl #app #stage .zfs-fish:nth-of-type(6n+5)::before{filter:hue-rotate(35deg) drop-shadow(0 4px 2px #0003)}
+body.znl #app #stage .zfs-fish:nth-of-type(6n)::before{filter:hue-rotate(245deg) drop-shadow(0 4px 2px #0003)}
+body.znl #app #stage .zfs-fish b{box-shadow:0 0 0 2px #ffc533}
+body.znl #app #stage .zfs-fish.hint b{box-shadow:0 0 0 8px #ffc93c88}

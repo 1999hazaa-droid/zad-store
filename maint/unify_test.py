@@ -17,11 +17,11 @@ def check(c, m):
     if not c: fails.append(m); print("FAIL", m)
 ANS = "#stage #opts .opt:not(.dim), #stage .tgb.tg-opt, #stage .tgb.st-op"
 SIZES = [(390, 844), (375, 667), (844, 390), (820, 1180), (1180, 820), (1366, 768)]
-GAMES = ["k_bal", "z1_fruit", "z1_shapes", "k_fish", "k_meet", "k_bubble", "k_bal", "k4_draw", "k_paint", "k5_shpart", "k4_garden", "k4_detective", "k4_kitchen", "k5_zlab", "z3_garden", "k4_treasure", "huroofi", "adv", "ayahend"]
+GAMES = ["k_nfish", "k_flower"]
 with sync_playwright() as p:
     br = p.chromium.launch(args=["--no-sandbox"])
     for w, h in SIZES:
-        for flag in ((0, 1) if (w, h) in ((390, 844), (844, 390)) else (1,)):
+        for flag in (0, 1):
             c = br.new_context(viewport={"width": w, "height": h}, service_workers="block")
             c.route("**/*supabase.co/**", lambda r: r.abort())
             for gid in GAMES:
@@ -60,6 +60,13 @@ with sync_playwright() as p:
                             pg.evaluate("""()=>{const s=document.querySelector('#stage');window.ZSORT.play(s,{stage:'g1',level:1,img:n=>n.indexOf('owl:')===0?'../images/owl/sm/owl-'+n.slice(4)+'.webp':'../images/zad/'+n+'.webp',sound:p=>'audio/'+p,done:()=>{}})}""")
                     pg.wait_for_selector("#stage *", timeout=15000); pg.wait_for_timeout(1500)
                     pg.screenshot(path=f"{OUT}/{tag}.jpg", type="jpeg", quality=80)
+                    if gid == "k_flower":
+                        n = pg.evaluate("document.querySelectorAll('.zfl-pot svg image').length")
+                        check(n == (pg.locator('.zfl-pot').count() if flag else 0) and pg.locator('.zfl-pot').count() > 0, f"{tag} pots {n}")
+                    if gid == "k_nfish":
+                        pg.locator('.zfs-fish[data-n="1"]').click(force=True); pg.wait_for_timeout(900)
+                        check(pg.locator('.zfs-slots span.on').count() == 1, f"{tag} catch 1")
+                        pg.screenshot(path=f"{OUT}/{tag}-ok.jpg", type="jpeg", quality=80)
                     n = pg.evaluate("document.querySelectorAll('#dots .zf-stars img').length")
                     total = pg.evaluate("+((document.querySelector('#dots .hq')||{}).textContent||'').split(' ').pop()||0")
                     check(n == (total if flag and 1 < total <= 10 else 0), f"{tag} stars {n}/{total}")
