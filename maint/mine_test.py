@@ -71,9 +71,9 @@ def mock(br, url, out, bad):
             pg.click("summary"); pg.click("#show"); step("10-code")
             code = pg.inner_text("#rc"); pg.evaluate("localStorage.removeItem('zc-lib-key');localStorage.removeItem('zc-lib')"); pg.reload()
             pg.wait_for_selector("text=لا توجد مسابقات"); pg.click("summary"); pg.fill("#other", code.lower()); pg.click("#use"); pg.click("#use"); pg.wait_for_selector(".set")
-            # زائر بلا ?zm=1 لا يتغيّر عليه شيء
-            pg.goto(url + "live/host.html"); pg.wait_for_selector("#qq")
-            if pg.locator("text=مسابقاتي").count(): errs.append("ظهرت «مسابقاتي» لزائر عادي")
+            # زر «مسابقاتي» في صفحة الإنشاء يفتح القائمة
+            pg.goto(url + "live/host.html"); pg.wait_for_selector("#qq"); step("11-create")
+            pg.click("#mine"); pg.wait_for_selector("#new")
         except Exception as e:
             errs.append(str(e).split("\n")[0]); pg.screenshot(path=f"{out}/mine-fail-{w}x{h}.png", full_page=True)
         bad += [f"{w}x{h}: {e}" for e in errs]
@@ -89,7 +89,7 @@ def real(br, url, out, bad):
     def shot(pg, n): pg.screenshot(path=f"{out}/real-{n}.png", full_page=True)
     code = None
     try:
-        host.goto(mine); host.wait_for_selector("#new", timeout=30000); host.click("#new")
+        host.goto(url + "live/host.html"); host.click("#mine", timeout=30000); host.wait_for_selector("#new", timeout=30000); host.click("#new")
         host.fill("#ti", "تجربة آلية"); host.select_option("#lv", "g1"); host.click("[data-pic=cover]"); host.click("[data-code='1f431']")
         fill_question(host, "أي فاكهة لونها أصفر؟", "الموز", "التفاح"); host.click("#add"); fill_question(host, "كم عدد أيام الأسبوع؟", "سبعة", "خمسة")
         host.click("#save"); host.wait_for_selector("text=جاهزة للتشغيل", timeout=30000); shot(host, "1-edit"); host.click("#back")
