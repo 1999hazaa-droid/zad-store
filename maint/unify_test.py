@@ -67,6 +67,24 @@ with sync_playwright() as p:
                         pg.locator('.zfs-fish[data-n="1"]').click(force=True); pg.wait_for_timeout(900)
                         check(pg.locator('.zfs-slots span.on').count() == 1, f"{tag} catch 1")
                         pg.screenshot(path=f"{OUT}/{tag}-ok.jpg", type="jpeg", quality=80)
+                    if gid == "k_flower":
+                        # سقي فعلي في المستويات الثلاثة، ومنها المستوى الذي يسمّي لون الأصيص
+                        for li in range(3):
+                            pg.goto(f"{base}?zlk={flag}#g=k_flower"); pg.reload(); pg.wait_for_timeout(1500)
+                            if pg.locator(".zak-l").count() <= li: break
+                            pg.locator(".zak-l").nth(li).click(force=True); pg.wait_for_timeout(900)
+                            pots = pg.locator(".zfl-pot"); got = 0
+                            for k in range(pots.count()):
+                                box = pots.nth(k).bounding_box(); size = pg.locator(".zfl-can").bounding_box()["width"]
+                                x = box["x"] + box["width"] / 2 + .395 * size; y = box["y"] + box["height"] * .68 - 50 - .052 * size
+                                pg.mouse.move(x, y); pg.mouse.down(); pg.mouse.move(x + 1, y + 1)
+                                pg.wait_for_timeout(4500); pg.mouse.up()
+                                got = pg.locator(".zfl-slots span.on").count()
+                                if got: break
+                            check(got >= 1, f"{tag} level{li+1} water {got}")
+                            hrefs = pg.evaluate("[...document.querySelectorAll('.zfl-pot')].map(e=>[e.dataset.c,(e.querySelector('svg image')||{getAttribute:()=>''}).getAttribute('href')])")
+                            print("pots", tag, li + 1, hrefs)
+                            pg.screenshot(path=f"{OUT}/{tag}-L{li+1}.jpg", type="jpeg", quality=80)
                     n = pg.evaluate("document.querySelectorAll('#dots .zf-stars img').length")
                     total = pg.evaluate("+((document.querySelector('#dots .hq')||{}).textContent||'').split(' ').pop()||0")
                     check(n == (total if flag and 1 < total <= 10 else 0), f"{tag} stars {n}/{total}")

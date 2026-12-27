@@ -103,13 +103,15 @@ function kid() {
 
 /* «اسقِ الزهرة»: أصيص زاد المعتمد مكان الأصيص المرسوم. الساق والزهرة وألوانها كما هي */
 function pots(stage) {
-  Array.prototype.forEach.call(stage.querySelectorAll(".zfl-pot svg:not([data-zf])"), function (svg, i) {
+  Array.prototype.forEach.call(stage.querySelectorAll(".zfl-pot svg:not([data-zf])"), function (svg) {
     var drop = svg.querySelector(".nd"), img = document.createElementNS("http://www.w3.org/2000/svg", "image");
     if (!drop) return;
     svg.setAttribute("data-zf", "1");
-    var at = { href: "../images/zad/x_potonly.webp", x: 15, y: 115, width: 70, height: 55 };
+    /* في المستوى الذي يسمّي لون الأصيص يُلوَّن بصورة جاهزة (مرشحات CSS لا تعمل داخل SVG على الآيفون) */
+    var rim = svg.querySelector(":scope > rect"), plain = !rim || rim.getAttribute("fill").toUpperCase() === "#C45F2C";
+    var tint = plain ? "" : "_" + "rbyp".charAt(+svg.parentNode.getAttribute("data-c"));
+    var at = { href: "../images/zad/x_potonly" + tint + ".webp", x: 15, y: 115, width: 70, height: 55 };
     for (var k in at) img.setAttribute(k, at[k]);
-    img.style.filter = ["none", "hue-rotate(-40deg)", "hue-rotate(-95deg)"][i % 3];
     svg.insertBefore(img, drop);
     Array.prototype.forEach.call(svg.querySelectorAll(':scope > rect, :scope > ellipse, :scope > path[d^="M22 128"]'), function (e) { e.style.display = "none"; });
   });
