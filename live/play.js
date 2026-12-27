@@ -34,8 +34,8 @@
     }).join("") + "</ul></details>" : "";
   }
   /* البداية: خياران واضحان. الرمز في الرابط (مشاركة المعلم) يفتح الانضمام مباشرة */
-  /* المكتبة معاينة: لا تظهر للزوار إلا بـ ?lib=1 حتى يوافق المالك */
-  var LIB = /[?&]lib=1(?!\d)/.test(location.search);
+  /* مكتبة المسابقات منشورة للزوار (بموافقة المالك). لإخفائها: LIB = false، أو اجعل حالة الألعاب preview */
+  var LIB = true;
   var linked = (/[?&]code=(\d{6})(?!\d)/.exec(location.search) || [])[1] || "";
   function joinView(err) {
     if (err) return codeView(err);
