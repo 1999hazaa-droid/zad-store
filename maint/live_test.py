@@ -42,7 +42,7 @@ const HIS=[{ended_at:"2026-12-27T06:00:00Z",label:"الصف الأول · سهل
 const res=d=>Promise.resolve({data:d,error:null});
 const MQ=[{id:'q1',level:'g1',answer:1,why:'',body:{t:'mc',q:'ما عاصمة سلطنة عُمان؟ سؤال طويل للتأكد من التفاف النص',choices:[{t:'صلالة'},{t:'مسقط'}]}}];
 let saved=null;
-const sb={storage:{from:()=>({upload:(n)=>{saved=n;return res({})}})},rpc:(n,a)=>res(n==='zc_q_list'?MQ:n==='zc_q_save'?(MQ.unshift({id:'q2',sec:a.p_seconds,level:a.p_level,answer:a.p_answer,why:a.p_why,body:{t:'mc',q:a.p_q,img:a.p_img,choices:a.p_choices}}),{id:'q2'}):n==='is_admin'?true:n==='zc_open_create'?(window.sent=a,{token:'r',code:'482915',room:'x',total:1}):n==='zc_h'?(a.p_op==='zc_host_state'||a.p_op==='zc_host'?S:a.p_op==='zc_audio'?['v/sound.q','s/cat']:{}):n==='zc_games_list'?[{slug:'g1_living',title:'الكائنات الحية',descr:'النباتات والحيوانات وما تحتاج إليه',level:'g1',subject:'العلوم',cover:'1f98b',n:30}]:n==='zc_open_game'?(window.opened=a,{token:'r',code:'482915',room:'x',total:10}):n==='zc_join'?{token:'x',topic:'y'}:n==='zc_audio'?['v/sound.q','s/cat']:n==='zc_history'?HIS:n==='zc_code_list'?[{id:'1',kind:'teacher',label:'الأولى ب',active:true,expires_at:'2027-03-01T00:00:00Z'},{id:'2',kind:'family',label:'',active:false,expires_at:'2027-01-01T00:00:00Z'}]:n==='zc_code_create'?{code:'ABCDE23456'}:S),auth:{getUser:()=>res({user:{id:'u'}})},
+const sb={storage:{from:()=>({upload:(n)=>{saved=n;return res({})}})},rpc:(n,a)=>res(n==='zc_q_list'?MQ:n==='zc_q_save'?(MQ.unshift({id:'q2',sec:a.p_seconds,level:a.p_level,answer:a.p_answer,why:a.p_why,body:{t:'mc',q:a.p_q,img:a.p_img,choices:a.p_choices}}),{id:'q2'}):n==='is_admin'?true:n==='zc_open_create'?(window.sent=a,{token:'r',code:'482915',room:'x',total:1}):n==='zc_h'?(a.p_op==='zc_host_state'||a.p_op==='zc_host'?S:a.p_op==='zc_audio'?['v/sound.q','s/cat']:{}):n==='zc_games_list'?[{slug:'g1_living',title:'الكائنات الحية',descr:'النباتات والحيوانات وما تحتاج إليه',level:'g1',subject:'العلوم',cover:'1f98b',n:30},{slug:'g2_add',title:'جمع وطرح حتى ١٠٠',descr:'مسائل قصيرة وسريعة',level:'g2',subject:'الرياضيات',cover:'1f34e',n:25},{slug:'g3_words',title:'مفردات وقراءة',descr:'معاني الكلمات وأضدادها',level:'g3',subject:'اللغة العربية',cover:'1f4da',n:25},{slug:'a5_safe',title:'أخلاقي وسلامتي',descr:'مواقف من البيت والمدرسة',level:'a5',subject:'القيم والمهارات الحياتية',cover:'1f388',n:34}]:n==='zc_open_game'?(window.opened=a,{token:'r',code:'482915',room:'x',total:10}):n==='zc_join'?{token:'x',topic:'y'}:n==='zc_audio'?['v/sound.q','s/cat']:n==='zc_history'?HIS:n==='zc_code_list'?[{id:'1',kind:'teacher',label:'الأولى ب',active:true,expires_at:'2027-03-01T00:00:00Z'},{id:'2',kind:'family',label:'',active:false,expires_at:'2027-01-01T00:00:00Z'}]:n==='zc_code_create'?{code:'ABCDE23456'}:S),auth:{getUser:()=>res({user:{id:'u'}})},
  from:()=>({select:()=>({eq:()=>res([{slug:'a',difficulty:'easy',levels:['g1','a4'],questions:[{t:'mc'}]}])})}),
  channel:()=>({on(){return this},subscribe(){return this}}),removeChannel(){}};
 """
@@ -198,6 +198,24 @@ def mock(b, base_url, out, bad):
         pg.goto(base_url + "live/?lib=1"); pg.wait_for_selector(".game"); pg.wait_for_timeout(600)
         bad += [f"lib {w}x{h}: {p}" for p in pg.evaluate(CHECK)]
         pg.screenshot(path=f"{out}/child-library-{w}x{h}.png", full_page=True)
+        # التصفية: العمر ثم الصف ثم المادة ثم البحث
+        count = lambda: pg.locator(".game").count()
+        if count() != 1: errs.append("حسب العمر: %d" % count())
+        pg.click("[data-lv='a2']"); pg.wait_for_selector(".lempty a[href='family.html']")
+        pg.click("[data-by='g']")
+        if count() != 3: errs.append("حسب الصف: %d" % count())
+        if pg.locator("#llv button").count() != 5: errs.append("أزرار الصفوف")
+        pg.wait_for_timeout(600); bad += [f"lib-grades {w}x{h}: {p}" for p in pg.evaluate(CHECK)]
+        pg.screenshot(path=f"{out}/child-library-grades-{w}x{h}.png", full_page=True)
+        pg.click("[data-lv='g4']"); pg.wait_for_selector(".lempty"); pg.wait_for_timeout(500)
+        pg.screenshot(path=f"{out}/child-library-empty-{w}x{h}.png", full_page=True)
+        pg.click("#llv [data-lv='']"); pg.click("[data-sub='الرياضيات']")
+        if count() != 1: errs.append("المادة: %d" % count())
+        pg.click("#lsub [data-sub='']"); pg.fill("#lq", "اخلاقى")
+        if count() != 1 or "أخلاقي" not in pg.inner_text("#lg"): errs.append("البحث")
+        bad += [f"lib-search {w}x{h}: {p}" for p in pg.evaluate(CHECK)]
+        pg.screenshot(path=f"{out}/child-library-search-{w}x{h}.png", full_page=True)
+        pg.fill("#lq", ""); pg.click("[data-by='g']")
         pg.click("[data-g='0']"); pg.wait_for_selector("#gstart"); pg.wait_for_timeout(600)
         bad += [f"lib-detail {w}x{h}: {p}" for p in pg.evaluate(CHECK)]
         pg.screenshot(path=f"{out}/child-library-detail-{w}x{h}.png", full_page=True)
