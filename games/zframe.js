@@ -29,8 +29,8 @@ try {
   if (s2 !== null) B2 = s2 === "1";
 } catch (e) { B2 = B2 || /[?&]zb2=1/.test(location.search); }
 if (B2) document.body.classList.add("zb2");
-/* المرحلة ٣ (معاينة فقط، B3=false): الرسوم المسطحة تصير مجسمة، تظهر بـ ?zb3=1 */
-var B3 = false;
+/* المرحلة ٣: الرسوم المجسمة، مفعّلة للزوار (B3=true)، تُلغى للتبويب بـ ?zb3=0 */
+var B3 = true;
 try {
   var q3 = location.search.match(/[?&]zb3=([01])/);
   if (q3) sessionStorage.setItem("zb3", q3[1]);
