@@ -1,7 +1,7 @@
 /* شاشة الطفل: لا حساب ولا اسم حقيقي؛ تذكرة مؤقتة في هذا اللسان فقط */
 (function () {
   "use strict";
-  var app = document.getElementById("app"), C = window.ZC, KEY = "zc-play";
+  var app = document.getElementById("app"), C = window.ZC, KEY = "zc-play", LOG = "zc-progress";
   var sb = window.supabase.createClient(window.ATHR_SUPABASE_URL, window.ATHR_SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: false, autoRefreshToken: false, storageKey: "zc-kid" } });
   var party = "", me = null, ch = null, live = false, sig = "", deadline = 0, total = 0, busy = false, code = "", pick = { avatar: 0, w1: rnd(), w2: rnd() }, last = 0;
   function rnd() { return Math.floor(Math.random() * 10); }
@@ -10,10 +10,25 @@
   function owl(n) { return '<img class="owl" src="../images/owl/owl-' + n + '.webp" alt="بومة زاد">'; }
   var ERR = { not_found: "الرمز غير صحيح أو انتهت الغرفة", locked: "الغرفة مغلقة الآن", full: "الغرفة ممتلئة", slow_down: "محاولات كثيرة، انتظر دقيقة", removed: "أخرجك المقدّم من الغرفة", unknown: "انتهت الجلسة" };
 
+  /* تقدّم الطفل يبقى على جهازه فقط: تاريخ ونقاط ومركز، دون أي اسم حقيقي */
+  function history() { try { return JSON.parse(localStorage.getItem(LOG)) || []; } catch (e) { return []; } }
+  function remember(s) {
+    if (!s.rank || !s.me) return;
+    var list = history(), id = (me.token || "").slice(0, 8) + "-" + s.total;
+    list = list.filter(function (x) { return x.id !== id; });
+    list.unshift({ id: id, d: new Date().toISOString().slice(0, 10), s: s.me.score, r: s.rank });
+    try { localStorage.setItem(LOG, JSON.stringify(list.slice(0, 10))); } catch (e) { /* */ }
+  }
+  function mine() {
+    var list = history();
+    return list.length ? '<details class="card"><summary>مسابقاتي السابقة</summary><ul class="list">' + list.map(function (x) {
+      return '<li><span class="grow">' + C.esc(x.d) + "</span><span>مركز " + (x.r | 0) + "</span><b>⭐ " + (x.s | 0) + "</b></li>";
+    }).join("") + "</ul></details>" : "";
+  }
   function joinView(err) {
     app.innerHTML = owl("welcome") + "<h1>تحدي زاد المباشر</h1><div class='card panel'><p>اكتب رمز الغرفة</p>" +
       '<input class="code" id="code" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="رمز الغرفة">' +
-      '<p class="err" role="alert">' + C.esc(err || "") + '</p><button class="btn" id="go">دخول</button></div>';
+      '<p class="err" role="alert">' + C.esc(err || "") + '</p><button class="btn" id="go">دخول</button></div>' + mine();
     var i = $("#code"); i.value = code;
     var go = function () {
       code = i.value.replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }).replace(/\D/g, "");
@@ -55,21 +70,22 @@
       var s = r.data;
       if (s.error) return leave(ERR[s.error]);
       if (s.status === "question" && s.left_ms != null) { deadline = performance.now() + s.left_ms; total = s.seconds * 1000; } else deadline = 0;
-      var k = [s.status, s.approved, s.cur, s.my_choice, s.answer, s.me.score, JSON.stringify(s.top)].join("|");
+      var k = [s.status, s.approved, s.cur, s.my_choice, s.answer, s.me.score, s.my_team, JSON.stringify(s.top), JSON.stringify(s.team_scores)].join("|");
       if (k !== sig) { sig = k; render(s); }
     } finally { busy = false; }
   }
   function head(s) {
-    return C.brand + '<div class="top"><span class="chip"><img src="' + C.avatar(s.me.avatar) + '" alt="">' + C.esc(C.name(s.me)) + '</span><span class="chip">⭐ ' + s.me.score + "</span></div>" +
+    return C.brand + '<div class="top"><span class="chip"><img src="' + C.avatar(s.me.avatar) + '" alt="">' + C.esc(C.name(s.me)) + '</span><span class="chip">⭐ ' + s.me.score + "</span></div>" + (s.my_team ? "<p class='mt'>" + C.team(s.my_team) + "</p>" : "") +
       (s.cur >= 0 && s.status !== "ended" ? C.dots(s.cur, s.total) + '<p class="count">سؤال ' + (s.cur + 1) + " من " + s.total + "</p>" : "");
   }
-  function meCard(s) { return '<div class="card panel"><img class="hero" src="' + C.avatar(s.me.avatar) + '" alt=""><div class="name">' + C.esc(C.name(s.me)) + "</div></div>"; }
+  function meCard(s) { return '<div class="card panel"><img class="hero" src="' + C.avatar(s.me.avatar) + '" alt=""><div class="name">' + C.esc(C.name(s.me)) + "</div>" + C.team(s.my_team) + "</div>"; }
   function render(s) {
     var h = head(s), key = s.status + "|" + s.cur, fresh = key !== party;
     party = key;
     if (s.status === "ended") {
       var t = s.rank === 1 ? "أنت البطل!" : s.rank && s.rank <= 3 ? "من الأبطال!" : "أحسنتم جميعًا!";
-      h += owl("success") + "<h1>" + t + "</h1>" + (s.top ? C.podium(s.top) : "") + (s.rank ? '<p class="rank">مركزك ' + s.rank + "</p>" : "") + (s.top && s.top.length > 3 ? '<div class="card">' + C.board(s.top) + "</div>" : "") + '<button class="btn" id="out">خروج</button>';
+      remember(s);
+      h += owl("success") + "<h1>" + t + "</h1>" + (s.team_scores ? C.teamBoard(s.team_scores) : "") + (s.top ? C.podium(s.top) : "") + (s.rank ? '<p class="rank">مركزك ' + s.rank + "</p>" : "") + (s.top && s.top.length > 3 ? '<div class="card">' + C.board(s.top) + "</div>" : "") + '<button class="btn" id="out">خروج</button>';
     } else if (!s.approved) h += owl("waiting") + "<h2>انتظر موافقة المقدّم</h2>" + meCard(s);
     else if (s.status === "lobby") h += owl("welcome") + "<h2>أنت في الغرفة 👋</h2>" + meCard(s) + '<p class="pulse">تبدأ المسابقة بعد قليل</p>';
     else if (s.status === "paused") h += owl("waiting") + "<h2>توقّف مؤقت ⏸</h2><p>ارتح قليلًا، سنكمل بعد لحظات</p>";
@@ -80,7 +96,7 @@
       var ok = s.my_choice === s.answer;
       h += owl(ok ? "success" : "encouraging") + "<h2>" + (ok ? "أحسنت!" : s.my_choice == null ? "انتهى الوقت" : "حاول في السؤال القادم") + "</h2>" +
         (ok ? '<div class="pts pop">+' + s.points + "</div>" : "") + C.options(s.question, { answer: s.answer, mine: s.my_choice == null ? -1 : s.my_choice, off: true }) +
-        (s.why ? '<p class="card why">' + C.esc(s.why) + "</p>" : "") + '<p class="rank">مركزك الآن ' + s.rank + "</p>";
+        (s.why ? '<p class="card why">' + C.esc(s.why) + "</p>" : "") + '<p class="rank">مركزك الآن ' + s.rank + "</p>" + (s.team_scores ? C.teamBoard(s.team_scores) : "");
     }
     if (fresh && ((s.status === "ended") || (s.status === "reveal" && s.my_choice === s.answer))) C.confetti();
     app.innerHTML = h;

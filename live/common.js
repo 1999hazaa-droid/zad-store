@@ -54,6 +54,13 @@ window.ZC = (function () {
     document.body.appendChild(box);
     setTimeout(function () { box.remove(); }, 4800);
   }
+  var TEAMS = ["الأحمر", "الأزرق", "الأخضر", "الأصفر"];
+  function team(k) { return k ? '<span class="tm t' + k + '">الفريق ' + TEAMS[k - 1] + "</span>" : ""; }
+  function teamBoard(list) {
+    return '<ol class="teams">' + list.map(function (t, i) {
+      return '<li class="t' + t.team + '"><b>' + (["🥇", "🥈", "🥉"][i] || i + 1) + '</b><span class="grow">الفريق ' + TEAMS[t.team - 1] + "</span><b>" + t.score + "</b></li>";
+    }).join("") + "</ol>";
+  }
   var brand = '<div class="brand"><img src="../images/owl/owl-face.webp" alt=""><b>تحدي زاد المباشر</b></div>';
-  return { podium: podium, dots: dots, confetti: confetti, brand: brand, W1: W1, W2: W2, AV: AV, esc: esc, avatar: avatar, name: name, question: question, options: options, board: board };
+  return { team: team, teamBoard: teamBoard, TEAMS: TEAMS, podium: podium, dots: dots, confetti: confetti, brand: brand, W1: W1, W2: W2, AV: AV, esc: esc, avatar: avatar, name: name, question: question, options: options, board: board };
 })();
