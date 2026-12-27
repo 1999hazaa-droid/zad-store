@@ -2,6 +2,7 @@
 (function () {
   "use strict";
   var app = document.getElementById("app"), sb = null;
+  if (document.documentElement.hasAttribute("data-zds")) app.className = "zds zds-form zds-mine";
   async function call(body) {
     var s = await sb.auth.getSession(), t = s.data && s.data.session && s.data.session.access_token;
     if (!t) return { error: "not_admin" };

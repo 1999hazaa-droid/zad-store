@@ -102,9 +102,12 @@
     });
     form();
   }
+  var ZDS = document.documentElement.hasAttribute("data-zds");
+  function view(name) { app.className = ZDS && name ? "zds " + name : ""; }
   function form(note) {
+    view("zds-form");
     var own = d.mode !== "bank", e = d.ed, h;
-    h = '<img class="owl" src="../images/owl/owl-welcome.webp" alt="بومة زاد"><h1>أنشئ مسابقة</h1><p><a class="btn light mini" id="mine" href="host.html?zm=1">📚 مسابقاتي المحفوظة</a></p><div class="card panel"><label class="f">عنوان المسابقة<input class="note" id="ti" maxlength="80" placeholder="مثلاً: مسابقة العائلة" value="' + C.esc(d.title) + '"></label>' +
+    h = (ZDS ? '<header class="zds-head"><img src="../images/owl/owl-welcome.webp" alt="بومة زاد"><h1>أنشئ مسابقة</h1><a class="btn light mini" id="mine" href="host.html?zm=1">📚 مسابقاتي</a></header><div class="card panel zds-about">' : '<img class="owl" src="../images/owl/owl-welcome.webp" alt="بومة زاد"><h1>أنشئ مسابقة</h1><p><a class="btn light mini" id="mine" href="host.html?zm=1">📚 مسابقاتي المحفوظة</a></p><div class="card panel">') + '<label class="f">عنوان المسابقة<input class="note" id="ti" maxlength="80" placeholder="مثلاً: مسابقة العائلة" value="' + C.esc(d.title) + '"></label>' +
       '<div class="seg" role="group" aria-label="مصدر الأسئلة"><button type="button" class="btn mini' + (own ? " gold" : " light") + '" data-m="own" aria-pressed="' + own + '">أكتب أسئلتي</button> <button type="button" class="btn mini' + (own ? " light" : " gold") + '" data-m="bank" aria-pressed="' + !own + '">أسئلة جاهزة من زاد</button></div></div>';
     if (own) {
       h += (d.list.length ? '<div class="card"><p>أسئلتك: ' + d.list.length + '</p><ul class="list">' + d.list.map(function (q, k) {
@@ -121,10 +124,10 @@
         '<button type="button" class="btn light" id="add">' + (d.ei != null ? "حفظ التعديل" : "＋ أضف سؤالاً آخر") + "</button>" +
         (admin ? ' <button type="button" class="btn light mini" id="imp">أضف من أسئلتي المحفوظة</button>' : "") + "</div>";
     } else {
-      h += '<div class="card panel"><label class="f">المستوى<select id="lv">' + opt(Object.keys(LV).filter(function (l) { return by[l]; }).map(function (l) { return [l, LV[l]]; }), d.lv) + "</select></label>" +
+      h += '<div class="card panel zds-bank"><label class="f">المستوى<select id="lv">' + opt(Object.keys(LV).filter(function (l) { return by[l]; }).map(function (l) { return [l, LV[l]]; }), d.lv) + "</select></label>" +
         '<label class="f">عدد الأسئلة<select id="n">' + opt([["5", "5"], ["10", "10"], ["15", "15"], ["20", "20"]], d.n) + "</select></label></div>";
     }
-    h += '<div class="card panel"><label class="f">وقت الإجابة<select id="s">' + opt(TIMES, d.s) + "</select></label>" +
+    h += '<div class="card panel zds-set"><label class="f">وقت الإجابة<select id="s">' + opt(TIMES, d.s) + "</select></label>" +
       '<details id="more"' + (more ? " open" : "") + "><summary>خيارات إضافية</summary>" +
       '<label class="f">طريقة اللعب<select id="tm2">' + opt([["0", "فردي"], ["2", "فريقان"], ["3", "٣ فرق"], ["4", "٤ فرق"]], d.teams) + "</select></label>" +
       (own ? "" : '<label class="f">الصعوبة<select id="df">' + opt([["", "كل المستويات"], ["easy", "سهل"], ["mid", "متوسط"], ["adv", "متقدم"]], d.df) + '</select></label><label class="f">أسئلة الصوت<select id="au">' + opt([["", "بدون"], ["mix", "ثلث الأسئلة"], ["only", "كل الأسئلة"]], d.au) + "</select></label>") +
@@ -132,6 +135,7 @@
       '<p class="err" id="e" role="alert">' + C.esc(note || "") + '</p><button type="button" class="btn gold big" id="go">ابدأ المسابقة</button>' +
       "<p><small>لا تكتب أسماء أطفال حقيقية في الأسئلة</small></p><p><a class='btn light mini' href='./'>رجوع</a>" + (admin ? ' <a class="btn light mini" href="review.html">مراجعة الصور</a> <button type="button" class="btn light mini" id="his">سجل النتائج</button> <button type="button" class="btn light mini" id="myq">أسئلتي المحفوظة</button>' : "") + "</p>";
     app.innerHTML = h;
+    C.cols(app, ".zds-about, .zds-set", own ? ".card:not(.zds-about):not(.zds-set)" : ".zds-bank");
     app.oninput = app.onchange = read;
     app.querySelectorAll("[data-m]").forEach(function (b) { b.onclick = function () { read(); d.mode = b.dataset.m; saveDraft(); form(); }; });
     app.querySelectorAll("[data-pic]").forEach(function (b) { b.onclick = function () { read(); pick(b.dataset.pic); }; });
@@ -266,6 +270,7 @@
   async function reveal() { if (revealing) return; revealing = true; try { await act("reveal"); } finally { revealing = false; } }
   function btn(a, label, cls) { return '<button type="button" class="btn ' + (cls || "light") + '" data-a="' + a + '">' + label + "</button>"; }
   function render(s) {
+    view("");
     var ok = s.players.filter(function (p) { return p.approved; }), h = C.brand;
     var key = s.status + "|" + s.cur, fresh = key !== party;
     party = key;
@@ -333,6 +338,7 @@
       if (tab) return show(r.data);
       /* لسان جديد: قد يكون الجهاز مشتركاً، فنسأل قبل فتح التحكم */
       room = null;
+      view("zds-form");
       app.innerHTML = C.brand + '<div class="card panel"><h2>عندك مسابقة مفتوحة</h2><div class="bigcode sm">' + C.esc(r.data.code) + '</div><button type="button" class="btn gold" id="cont">تابعها</button> <button type="button" class="btn light" id="other">مسابقة جديدة</button></div>';
       $("#cont").onclick = function () { room = tok; store(tok); sig = ""; refresh(); };
       $("#other").onclick = function () { store(null); setup(); };

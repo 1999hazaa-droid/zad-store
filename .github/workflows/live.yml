@@ -22,6 +22,8 @@ jobs:
           else python3 -u maint/live_test.py --out live-shots 2>&1 | tee live-shots/run.log; fi
           code=${PIPESTATUS[0]}
           python3 -u maint/ds_test.py --out live-shots/ds 2>&1 | tee live-shots/ds.log || code=1
+          ZADDS=1 python3 -u maint/live_test.py --out live-shots/ds-live 2>&1 | tee live-shots/ds-live.log || code=1
+          ZADDS=1 python3 -u maint/mine_test.py --out live-shots/ds-mine 2>&1 | tee live-shots/ds-mine.log || code=1
           exit $code
       - if: always()
         name: حفظ الصور في فرع live-shots

@@ -51,9 +51,19 @@ CHECK = """() => { const vw = document.documentElement.clientWidth, out = [];
   for (const e of document.querySelectorAll('#app button,#app span,#app .q,#app .step,#app li,#app .bigcode,#app select,#app img')) {
     const r = e.getBoundingClientRect(); if (!r.width) continue;
     if (r.right > vw + 1.5 || r.left < -1.5) out.push('خارج الشاشة ' + e.className);
+    if (e.matches('button,select,input:not([type=radio]):not([type=checkbox])') && e.closest('.zds-form,.zds-home,.zds-detail') && r.height < 43.5) out.push('زر صغير ' + (e.textContent || e.id || e.tagName).slice(0, 20) + ' ' + Math.round(r.height));
     if (e.tagName === 'BUTTON' && e.scrollWidth > e.clientWidth + 2) out.push('نص مقصوص ' + e.textContent);
     if (e.tagName === 'IMG' && e.complete && !e.naturalWidth) out.push('صورة مفقودة ' + e.src); }
   return [...new Set(out)]; }"""
+
+
+def ds_on(b):
+    """ZADDS=1: نفس التجارب على معاينة معيار زاد"""
+    if not os.environ.get("ZADDS"): return
+    orig = b.new_context
+    def make(**kw):
+        cx = orig(**kw); cx.add_init_script("sessionStorage.setItem('zad-ds','1')"); return cx
+    b.new_context = make
 
 
 def mock(b, base_url, out, bad):
@@ -339,7 +349,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--out", default="live-shots"); ap.add_argument("--real", action="store_true"); ap.add_argument("--open", action="store_true"); ap.add_argument("--lib", action="store_true"); a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True); url = serve(); bad = []
     with sync_playwright() as p:
-        b = p.chromium.launch()
+        b = p.chromium.launch(); ds_on(b)
         (libroom if a.lib else openroom if a.open else real if a.real else mock)(b, url, a.out, bad)
         b.close()
     print("\n".join(bad) or "لا مشكلات")

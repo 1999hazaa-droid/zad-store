@@ -44,6 +44,8 @@
     fetchPic(code);
     return '<img data-my="' + code + '" src="' + C.esc(pics[code] ? pics[code].src : "../images/owl/owl-face.webp") + '" alt="">';
   }
+  var ZDS = document.documentElement.hasAttribute("data-zds");
+  if (ZDS) app.className = "zds zds-form zds-mine";
   var key = "", sets = {}, server = [], online = false, cur = null, qi = 0, view = "list", timer = 0, saving = {};
 
   function $(s) { return app.querySelector(s); }
@@ -149,7 +151,8 @@
   function oldDraft() { try { var v = JSON.parse(get(DRAFT)); return v && Array.isArray(v.list) && v.list.length && get("zc-lib-imported") !== JSON.stringify(v.list) ? v : null; } catch (e) { return null; } }
   function draw(note) {
     var c = cards(), d = oldDraft();
-    app.innerHTML = C.brand + "<h1>مسابقاتي</h1><button type='button' class='btn gold big' id='new'>➕ مسابقة جديدة</button>" +
+    var newBtn = "<button type='button' class='btn gold" + (ZDS ? "" : " big") + "' id='new'>➕ مسابقة جديدة</button>";
+    app.innerHTML = (ZDS ? "<header class='zds-head'><img src='../images/owl/owl-face.webp' alt=''><h1>مسابقاتي</h1>" + newBtn + "</header>" : C.brand + "<h1>مسابقاتي</h1>" + newBtn) +
       (d ? "<div class='card panel'><p>عندك مسودة على هذا الجهاز فيها " + d.list.length + " سؤال</p><button type='button' class='btn' id='imp'>أضفها إلى مسابقاتي</button></div>" : "") +
       "<p class='err' id='e' role='alert'>" + C.esc(note) + "</p>" +
       (c.length ? "<div class='sets'>" + c.map(function (s) {
@@ -246,6 +249,7 @@
       "<button type='button' class='btn' id='add'>➕ سؤال آخر</button></div>" +
       "<p class='pend' id='pn'>" + C.esc(picNote(s)) + "</p><p class='err' id='e' role='alert'>" + C.esc(note || "") + "</p><button type='button' class='btn gold' id='save'>حفظ</button> <button type='button' class='btn light' id='back'>رجوع إلى مسابقاتي</button>" +
       "<p><small>لا تكتب أسماء أطفال حقيقية في الأسئلة</small></p>";
+    C.cols(app, ".card:not(.qform)", ".qform");
     state();
     app.oninput = app.onchange = function (ev) {
       var t = ev.target;

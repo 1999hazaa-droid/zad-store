@@ -50,3 +50,60 @@
   :root[data-zds] .lib .zds-filters{max-width:none;margin-bottom:6px}
   :root[data-zds] .lib .game h3{font-size:13px}
 }
+
+/* ---------- المرحلة ٢: الإنشاء والتعديل و«مسابقاتي» والأسئلة والصور والمراجعة (main.zds-form) ---------- */
+:root[data-zds] body.host main.zds-form{max-width:min(var(--zds-max),960px);padding:var(--zds-pad);color:#fff;font-size:var(--zds-fs)}
+:root[data-zds] .zds-form h1{font-size:var(--zds-fs-h1);margin:2px 0 var(--zds-gap)}
+:root[data-zds] .zds-form h2{font-size:var(--zds-fs-h2);margin:0 0 2px}
+:root[data-zds] .zds-form p{margin:3px 0}
+:root[data-zds] .zds-form .zds-head h1{margin:0}
+:root[data-zds] .zds-form .zds-head .btn{flex:none;margin:0}
+:root[data-zds] .zds-form .brand{margin-bottom:4px;padding:2px 14px 2px 4px}
+:root[data-zds] .zds-form .brand img{width:30px;height:30px}
+:root[data-zds] .zds-form .owl{width:var(--zds-owl)}
+:root[data-zds] .zds-form .card{margin:var(--zds-gap) 0;padding:10px;border-radius:var(--zds-r);border-width:1.5px}
+:root[data-zds] .zds-form .panel{max-width:640px;margin-inline:auto}
+:root[data-zds] .zds-form .btn{font-size:var(--zds-fs);min-height:var(--zds-tap);padding:4px 14px;margin:2px}
+:root[data-zds] .zds-form .btn.big{font-size:var(--zds-fs-h2);min-height:48px}
+:root[data-zds] .zds-form label.f{margin:4px 0;font-size:var(--zds-fs-sm)}
+:root[data-zds] .zds-form input.note,:root[data-zds] .zds-form select,:root[data-zds] .zds-form textarea.note{min-height:var(--zds-tap);padding:4px 10px;font-size:16px;border-width:1.5px}
+:root[data-zds] .zds-form textarea.note{min-height:60px}
+:root[data-zds] .zds-form label.f:has(input[type=checkbox]){display:flex;align-items:center;gap:8px;min-height:var(--zds-tap)}
+:root[data-zds] .zds-form input[type=checkbox]{width:24px;height:24px}
+:root[data-zds] .zds-form .row{margin:6px 0;gap:6px}
+:root[data-zds] .zds-form .row input[type=radio]{width:28px;height:var(--zds-tap)}
+:root[data-zds] .zds-form .pic{width:var(--zds-tap);height:var(--zds-tap);font-size:1.1rem;padding:2px}
+:root[data-zds] .zds-form .pics{grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}
+:root[data-zds] .zds-form .pics .pic{width:100%;height:52px}
+:root[data-zds] .zds-form summary{padding:0;min-height:var(--zds-tap);display:flex;align-items:center;justify-content:center;gap:6px}
+:root[data-zds] .zds-form summary::before{content:"▾"}
+:root[data-zds] .zds-form small{font-size:max(12px,var(--zds-fs-sm))}
+:root[data-zds] .zds-form .list{max-height:34vh;overflow:auto}
+:root[data-zds] .zds-form .list li{padding:2px 0;gap:4px}
+:root[data-zds] .zds-form .list label{display:flex;align-items:center;gap:8px;min-height:var(--zds-tap)}
+/* «مسابقاتي»: بطاقة أفقية قصيرة */
+:root[data-zds] .zds-form .sets{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:var(--zds-gap);margin:var(--zds-gap) 0}
+:root[data-zds] .zds-mine .set{display:grid;grid-template-columns:var(--zds-cover) minmax(0,1fr) auto;grid-template-areas:"c t b" "c n n" "c d d" "w w w" "a a a";align-content:start;align-items:center;column-gap:8px;row-gap:0;padding:8px;border-radius:var(--zds-r);border-width:1.5px;text-align:right}
+:root[data-zds] .zds-mine .set .scover{grid-area:c;width:var(--zds-cover);height:var(--zds-cover)}
+:root[data-zds] .zds-mine .set .scover img{height:80%}
+:root[data-zds] .zds-mine .set h3{grid-area:t;font-size:var(--zds-fs)}
+:root[data-zds] .zds-mine .set .badge{grid-area:b}
+:root[data-zds] .zds-mine .set p{grid-area:n;margin:0;font-size:var(--zds-fs-sm)}
+:root[data-zds] .zds-mine .set small{grid-area:d}
+:root[data-zds] .zds-mine .set small.pend{grid-area:w}
+:root[data-zds] .zds-mine .set .acts{grid-area:a;margin-top:6px}
+:root[data-zds] .zds-mine .set .acts .btn{flex:1;padding-inline:6px;white-space:nowrap}
+:root[data-zds] .zds-mine .set>.preview,:root[data-zds] .zds-mine .set>.pend:not(small){grid-area:auto;grid-column:1/-1}
+/* عمودان على الآيباد والكمبيوتر */
+@media(min-width:600px){
+  :root[data-zds] .zds-form .zds-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--zds-gap);align-items:start}
+  :root[data-zds] .zds-form .zds-2 .panel{max-width:none}
+}
+:root[data-zds] .zds-form .card .btn.light{background:#efe7ff;color:#321078}
+/* الهاتف: السؤال قبل وقت الإجابة (كالترتيب الأصلي) */
+@media(max-width:599px){
+  :root[data-zds] .zds-form .zds-2{display:flex;flex-direction:column}
+  :root[data-zds] .zds-form .zds-2>div{display:contents}
+  :root[data-zds] .zds-form .zds-set{order:2}
+  :root[data-zds] .zds-form .zds-2 .card{width:100%;max-width:640px;min-width:0}
+}
