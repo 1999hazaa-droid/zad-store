@@ -26,7 +26,7 @@ with sync_playwright() as p:
     c.route("**/*supabase.co/**", lambda r: r.abort())
     pg = c.new_page()
     pg.add_init_script("window.ZEXT=[function(A){window.__A=A}]")
-    pg.goto(base + "?zlk=1"); pg.wait_for_function("window.__A && window.__A.K.length", timeout=30000); pg.wait_for_timeout(2000)
+    pg.goto(base); pg.wait_for_function("window.__A && window.__A.K.length", timeout=30000); pg.wait_for_timeout(2000)
     ids = pg.evaluate("[...new Set(window.__A.K.map(g=>g.id))]")
     pg.close()
     json.dump(sorted(ids), open(os.path.join(OUT, "ids.json"), "w"))
@@ -36,7 +36,7 @@ with sync_playwright() as p:
         if gid in look.get("exempt", {}): continue
         pg = c.new_page()
         try:
-            pg.goto(f"{base}?zlk=1#g={gid}", wait_until="domcontentloaded")
+            pg.goto(f"{base}#g={gid}", wait_until="domcontentloaded")
             try: pg.wait_for_function("document.body.classList.contains('znl')", timeout=8000)
             except Exception: pass
             pg.wait_for_timeout(300)

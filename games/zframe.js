@@ -1,9 +1,9 @@
 /* ===== «الشكل الجديد»: الإطار المشترك لكل الألعاب.
-   معاينة فقط: LIVE=false، وتظهر بـ games/?zlk=1 في متصفح واحد (?zlk=0 تعيد السابق).
+   منشور للزوار (LIVE=true) بموافقة المالك؛ games/?zlk=0 تعيد السابق في متصفح واحد، وللتراجع الكامل LIVE=false.
    شكل فقط: خلفية وبطاقات وأزرار وتقدّم ووضعيات البومة المعتمدة. لا يغيّر سؤالًا ولا مستوى ولا نجمة ولا طريقة لعب. ===== */
 (function () {
 "use strict";
-var LIVE = false, on = LIVE;
+var LIVE = true, on = LIVE;
 try {
   var m = location.search.match(/[?&]zlk=([01])/);
   if (m) sessionStorage.setItem("zlk", m[1]);

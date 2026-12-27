@@ -13,8 +13,8 @@
 </head>
 <body>
 <div id="zt"></div>
-<script>/* دليل زاد البصري: معاينة مخفية بنفس مفتاح games/zframe.js (?zlk=1) */
-(function(){var LIVE=false,on=LIVE;try{var m=location.search.match(/[?&]zlk=([01])/);if(m)sessionStorage.setItem("zlk",m[1]);var v=sessionStorage.getItem("zlk");if(v!==null)on=v==="1"}catch(e){}
+<script>/* دليل زاد البصري: منشور للزوار، بنفس مفتاح games/zframe.js (?zlk=0 يطفئه في متصفح واحد) */
+(function(){var LIVE=true,on=LIVE;try{var m=location.search.match(/[?&]zlk=([01])/);if(m)sessionStorage.setItem("zlk",m[1]);var v=sessionStorage.getItem("zlk");if(v!==null)on=v==="1"}catch(e){}
 if(!on)return;document.body.classList.add("znl","hur");var l=document.createElement("link");l.rel="stylesheet";l.href="../zframe.css?v=11";document.head.appendChild(l)})();</script>
 <script src="../../js/zbar.js?v=6"></script>
 <script src="huroofi.js?v=1"></script>
