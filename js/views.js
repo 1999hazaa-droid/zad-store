@@ -271,10 +271,10 @@ return`<section class="zm-hero" aria-labelledby="zm-h1"><div class="wrap zm-hg">
 <div class="zgc-v" aria-hidden="true"><img class="zgc-kid" src="${A("games/chars/poses/boy-joy-160.png")}" srcset="${A("games/chars/poses/boy-joy-160.png")} 116w, ${A("games/chars/poses/boy-joy-320.png")} 232w" sizes="(min-width:768px) 130px, 88px" alt="" width="116" height="160" decoding="async" fetchpriority="high"></div>
 </div></div></section>
 <section class="zm-sec zm-live" aria-labelledby="zm-lv"><div class="wrap"><div class="zch">
-<div class="zch-tx"><span class="zch-tag">${X("قريباً")}</span><h2 id="zm-lv" class="zch-t">${X("تحدي زاد المباشر")}</h2>
+<div class="zch-tx"><span class="zch-tag">${X("برمز الغرفة")}</span><h2 id="zm-lv" class="zch-t">${X("تحدي زاد المباشر")}</h2>
 <p class="zch-d">${X("تحدَّ أصدقاءك، أجب عن الأسئلة، واجمع النقاط في منافسات مباشرة!")}</p></div>
 <div class="zch-v" aria-hidden="true"><img class="zch-a" src="${A("games/chars/poses/girl2-point-160.png")}" alt="" loading="lazy" decoding="async"><img class="zch-b" src="${A("games/chars/poses/boy-joy-160.png")}" alt="" loading="lazy" decoding="async"><img class="zch-o" src="${A("images/owl/owl-success.webp")}" alt="" loading="lazy" decoding="async"></div>
-<a class="zch-go" href="${A("challenge/")}">${X("ادخل التحدي")}</a>
+<a class="zch-go" href="${A("live/")}">${X("ادخل التحدي")}</a>
 </div></div></section>
 <section class="zm-sec zm-shorts" aria-labelledby="zm-s"><div class="wrap">
 <div class="zm-head"><h2 id="zm-s">${X("اختصارات")} <em>${X("التعلّم")}</em></h2></div>

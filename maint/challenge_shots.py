@@ -45,9 +45,10 @@ def main():
                     if f: fails.append(f"home {w}x{h}: {f}")
                     pg.locator(".zch").scroll_into_view_if_needed(); pg.wait_for_timeout(600)
                     pg.screenshot(path=f"{a.out}/after-card-{w}x{h}.png")
-                    pg.click(".zch-go"); pg.wait_for_url("**/challenge/"); pg.wait_for_timeout(2000)
+                    pg.click(".zch-go"); pg.wait_for_url("**/live/"); pg.wait_for_selector("#code"); pg.screenshot(path=f"{a.out}/after-join-{w}x{h}.png", full_page=True)
+                    pg.goto(base + "challenge/"); pg.wait_for_timeout(2000)
                     f = pg.evaluate(CHECK) + errs
-                    if pg.locator("main a[href*='live/']").count(): f.append("رابط للعب المباشر")
+                    if not pg.locator("main a[href*='live/']").count(): f.append("لا رابط لصفحة الرمز")
                     if f: fails.append(f"challenge {w}x{h}: {f}")
                     pg.screenshot(path=f"{a.out}/after-page-{w}x{h}.png", full_page=True)
                     print(f"{w}x{h}: الرئيسية مرسومة بالسكربت={rendered}")
