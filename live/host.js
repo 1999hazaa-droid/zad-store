@@ -5,6 +5,28 @@
   var LV = { a2: "سنة إلى سنتين", a3: "٣ سنوات", a4: "٤ سنوات", a5: "٥ سنوات", a6: "٦ سنوات", g1: "الصف الأول", g2: "الصف الثاني", g3: "الصف الثالث", g4: "الصف الرابع" };
   var party = "", sure = 0, sb, room = null, sig = "", busy = false, last = 0, st = null, deadline = 0, qkey = "", revealing = false;
   function $(s) { return app.querySelector(s); }
+  var player = new Audio(), auKey = "", auList = [], auRun = 0;
+  var SILENT = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=";
+  var auUrl = function (f) { return "../games/audio/" + String(f).replace(/[^a-z0-9_./-]/g, "") + ".mp3"; };
+  /* آيفون لا يشغّل الصوت تلقائياً إلا بعد لمسة: نجهّز المشغّل عند أول ضغطة */
+  function unlock() { if (unlock.done) return; unlock.done = true; try { player.src = SILENT; var p = player.play(); if (p) p.catch(function () { unlock.done = false; }); } catch (e) { unlock.done = false; } }
+  function playAu(i, run) {
+    if (i === undefined) { i = 0; run = ++auRun; }
+    if (run !== auRun || i >= auList.length) return;
+    player.onended = function () { playAu(i + 1, run); };
+    player.src = auUrl(auList[i]);
+    var p = player.play(); if (p) p.catch(function () { /* زر «استمع» يبقى متاحاً */ });
+  }
+  function stopAu() { auRun++; try { player.pause(); } catch (e) { /* */ } }
+  async function audioFor(s) {
+    var k = room + "|" + s.cur + "|" + s.q_started;
+    if (k === auKey) return;
+    auKey = k; auList = []; stopAu();
+    var r = await rpc("zc_audio", { p_room: room });
+    if (auKey !== k) return;
+    if (r.error || !r.data) { auKey = ""; return; }
+    auList = r.data; playAu();
+  }
   var key = "", admin = false, SK = "zc-key";
   function saveKey(v) { key = v || ""; try { if (v) sessionStorage.setItem(SK, v); else sessionStorage.removeItem(SK); } catch (e) { /* */ } }
   /* المدير يستدعي الدوال مباشرة، وصاحب الكود عبر بوابة zc_k */
@@ -79,18 +101,24 @@
       '<label class="f">طريقة اللعب<select id="tm2"><option value="0">فردي</option><option value="2">فريقان</option><option value="3">٣ فرق</option><option value="4">٤ فرق</option></select></label>' +
       '<label class="f">عدد الأسئلة<select id="n"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label>' +
       '<label class="f">وقت السؤال<select id="s"><option value="0">بلا مؤقت</option><option value="10">10 ثوانٍ</option><option value="20" selected>20 ثانية</option><option value="30">30 ثانية</option><option value="60">60 ثانية</option></select></label>' +
+      '<label class="f">أسئلة الصوت<select id="au"><option value="">بدون</option><option value="mix">ثلث الأسئلة</option><option value="only">كل الأسئلة</option></select></label>' +
       '<label class="f"><input type="checkbox" id="sp" checked> نقاط إضافية للسرعة</label></div><p class="err" id="e" role="alert"></p><button class="btn gold" id="go">أنشئ الغرفة</button> <button class="btn light" id="his">سجل النتائج</button> ' + (admin ? '<button class="btn light" id="cds">أكواد المقدّمين</button>' : '<button class="btn light" id="bye">خروج</button>');
     if ($("#cds")) $("#cds").onclick = function () { codes(); };
     if ($("#bye")) $("#bye").onclick = function () { saveKey(""); room = null; store(null); gate(); };
     $("#his").onclick = history;
     $("#go").onclick = async function () {
       this.disabled = true;
-      var lv = $("#lv").value, df = $("#df").value, teams = +$("#tm2").value, slugs = df ? by[lv].diff[df] : by[lv].slugs;
+      unlock(); var au = $("#au").value, lv = $("#lv").value, df = $("#df").value, teams = +$("#tm2").value, slugs = df ? by[lv].diff[df] : by[lv].slugs;
       if (!slugs) { this.disabled = false; return msg("لا توجد أسئلة بهذه الصعوبة لهذا المستوى"); }
       var x = await rpc("zc_create_room", { p_quizzes: slugs, p_count: +$("#n").value, p_seconds: +$("#s").value, p_speed: $("#sp").checked });
       if (x.error) { this.disabled = false; return msg(why(x.error)); }
       var y = await rpc("zc_setup", { p_room: x.data.room, p_teams: teams, p_label: LV[lv] + (df ? " · " + DF[df] : "") });
-      room = x.data.room; store(room); sig = ""; await refresh(); if (y.error) msg("أُنشئت الغرفة دون فرق، أنشئ غرفة جديدة إن أردتها");
+      var z = null;
+      if (au) {
+        var small = lv === "a2" || lv === "a3", kinds = small ? ["sound", "color"] : lv.charAt(0) === "a" ? ["sound", "color", "letter"] : ["sound", "letter"];
+        z = await rpc("zc_audio_setup", { p_room: x.data.room, p_mode: au, p_kinds: kinds, p_opts: small ? 3 : 4 });
+      }
+      room = x.data.room; store(room); sig = ""; await refresh(); if (z && z.error) return msg("أُنشئت الغرفة دون أسئلة صوت، أنشئ غرفة جديدة إن أردتها"); if (y.error) msg("أُنشئت الغرفة دون فرق، أنشئ غرفة جديدة إن أردتها");
     };
   }
   async function history() {
@@ -136,6 +164,8 @@
     } else { deadline = 0; qkey = ""; }
     var key = [s.status, s.cur, s.locked, s.answered, JSON.stringify(s.players)].join("|");
     if (key !== sig) { sig = key; render(s); }
+    if (s.status === "question" && s.question && s.question.t === "au") audioFor(s);
+    else if (s.status !== "reveal") stopAu();
     var ok = s.players.filter(function (p) { return p.approved; }).length;
     if (s.status === "question" && ok && s.answered >= ok) reveal();
   }
@@ -160,7 +190,7 @@
     } else {
       h += '<div class="top"><span class="chip">سؤال ' + (s.cur + 1) + " / " + s.total + '</span><span class="chip big" id="tm"></span><span class="chip">أجاب ' + s.answered + " من " + ok.length + '</span><span class="chip" dir="ltr">' + C.esc(s.code) + "</span></div>" + C.dots(s.cur, s.total) +
         '<div class="bar"><i style="width:' + (ok.length ? Math.min(100, s.answered / ok.length * 100) : 0) + '%"></i></div>' +
-        (s.status === "paused" ? '<img class="owl" src="../images/owl/owl-waiting.webp" alt="بومة زاد"><h2>توقّف مؤقت ⏸</h2>' : '<div class="card qcard' + (fresh ? " enter" : "") + '">' + C.question(s.question) + "</div>" + C.options(s.question, { off: true, answer: s.status === "reveal" ? s.answer : null }));
+        (s.status === "paused" ? '<img class="owl" src="../images/owl/owl-waiting.webp" alt="بومة زاد"><h2>توقّف مؤقت ⏸</h2>' : '<div class="card qcard' + (fresh ? " enter" : "") + '">' + C.question(s.question) + (s.question.t === "au" ? '<button type="button" class="btn gold" id="play">🔊 استمع</button>' : "") + "</div>" + C.options(s.question, { off: true, answer: s.status === "reveal" ? s.answer : null }));
       if (s.status === "reveal") h += (s.why ? '<p class="card why">' + C.esc(s.why) + "</p>" : "") + (s.team_scores ? C.teamBoard(s.team_scores) : "") + '<div class="card">' + C.board(ok, 5) + "</div>" + btn("next", s.cur + 1 >= s.total ? "🏆 النتائج" : "السؤال التالي", "gold");
       else h += "<p>" + (s.status === "paused" ? btn("resume", "▶ استئناف", "gold") : btn("pause", "⏸ إيقاف مؤقت") + btn("reveal", "اكشف الإجابة", "gold")) + "</p>";
       h += btn("end", "إنهاء المسابقة") + (wait || s.status === "reveal" ? "<details><summary>اللاعبون" + (wait ? " (" + wait + " ينتظر)" : "") + "</summary>" + (wait ? btn("approve_all", "قبول الكل") : "") + people() + "</details>" : "");
@@ -168,10 +198,12 @@
     if (fresh && s.status === "ended" && ok.length) C.confetti();
     var was = !!app.querySelector("details[open]");
     app.innerHTML = h + '<p class="err" id="e" role="alert"></p>';
+    if ($("#play")) $("#play").onclick = function () { unlock.done = true; if (auList.length) playAu(); else { auKey = ""; audioFor(s); } };
     if (was && $("details")) $("details").open = true;
     app.querySelectorAll("[data-a]").forEach(function (b) {
       b.onclick = async function () {
         var a = b.dataset.a;
+        unlock();
         if (a === "new") { room = null; store(null); return setup(); }
         /* الإنهاء والإلغاء بضغطتين حتى لا يحدثا بالخطأ */
         if (a === "end" && Date.now() - sure > 4000) { sure = Date.now(); b.textContent = "اضغط مرة أخرى للتأكيد"; return; }
