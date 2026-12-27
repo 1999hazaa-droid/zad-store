@@ -23,10 +23,10 @@ M = r"""(rootSel)=>{const root=document.querySelector(rootSel)||document.body;
  let zad=0,other=0,svg=0;
  root.querySelectorAll('img').forEach(i=>{if(!vis(i))return;const u=i.getAttribute('src')||'';if(/images\/(zad|owl|ill|gm|categories|t\/|stories|guide)|chars\//.test(u))zad++;else other++});
  root.querySelectorAll('svg').forEach(v=>{const r=v.getBoundingClientRect();if(vis(v)&&r.width>=44&&r.height>=44)svg++});
- let small=0,btn=0;root.querySelectorAll('button,[role=button],a.btn,.opt').forEach(b=>{if(!vis(b))return;btn++;const r=b.getBoundingClientRect();if(Math.min(r.width,r.height)<40)small++});
+ let small=0,btn=0,sc=[],spk=[];root.querySelectorAll(".rep,.zrp,.zq1say,.z6say,.g2say,.g4say,.g3-say,.z5-say,.zt-say").forEach(b=>{if(vis(b)){const r=b.getBoundingClientRect();spk.push(Math.round(Math.min(r.width,r.height)))}});root.querySelectorAll('button,[role=button],a.btn,.opt').forEach(b=>{if(!vis(b))return;btn++;const r=b.getBoundingClientRect();if(Math.min(r.width,r.height)<40){small++;sc.push((String(b.className).split(/\s+/)[0]||b.tagName)+":"+Math.round(r.width)+"x"+Math.round(r.height))}});
  const play=root.querySelector('.tg,.zm,.zso,.zd,.zby,.zfl-garden,.zfs-pond,[class*="z3-"],[class*="z1-"],#opts,.eq,.board,canvas');
  const fam=play?(play.id==='opts'?'opts':(play.className&&play.className.baseVal===undefined?String(play.className):play.tagName).split(/\s+/).slice(0,2).join('.')):((root.firstElementChild||{}).className||'');
- return {znl:document.body.classList.contains('znl'),emo,bigemo,emos:[...new Set(emos)].join('').slice(0,12),zad,other,svg,small,btn,fonts:Object.keys(fonts),fam:String(fam),
+ return {sc:sc.slice(0,6),spk,zb1:document.body.classList.contains("zb1"),znl:document.body.classList.contains('znl'),emo,bigemo,emos:[...new Set(emos)].join('').slice(0,12),zad,other,svg,small,btn,fonts:Object.keys(fonts),fam:String(fam),
   hs:document.documentElement.scrollWidth-document.documentElement.clientWidth,vs:document.documentElement.scrollHeight-window.innerHeight,
   text:(root.innerText||'').replace(/\s+/g,' ').slice(0,80)}}"""
 START = ("#zstgo", '.lvcard[data-l="1"]', ".zak-lv", ".zak-l", "#stage .lvpick button:not([disabled])")
@@ -69,7 +69,7 @@ with sync_playwright() as p:
     for gid in ids[A.shard::A.shards]:
         r = res[gid] = {}; pg = phone.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)[:100]))
         try:
-            pg.goto(f"{site}games/#g={gid}"); 
+            pg.goto(f"{site}games/?zb1=1#g={gid}"); 
             try: pg.wait_for_selector("#stage *", timeout=10000)
             except Exception: r["noload"] = 1
             pg.wait_for_timeout(700); shot(pg, f"{gid}-1"); r["intro"] = pg.evaluate(M, "#stage")
@@ -83,7 +83,8 @@ with sync_playwright() as p:
                     try: hs[i % len(hs)].click(timeout=800)
                     except Exception: pass
                     i += 1; pg.wait_for_timeout(350)
-                pg.wait_for_timeout(900)
+                pg.wait_for_timeout(1500)
+                if pg.query_selector(".unlock"): r["pop"] = pg.evaluate("document.querySelector('.unlock .u-e').innerHTML")
                 if pg.query_selector("#stage .win, #stage .zso-win"):
                     shot(pg, f"{gid}-3"); r["end"] = pg.evaluate(M, "#stage"); fam_done[fam] = fam_done.get(fam, 0) + 1
         except Exception as e: r["err"] = str(e)[:150]
@@ -91,8 +92,8 @@ with sync_playwright() as p:
         for tag, c in (("land", land), ("desk", desk)):
             pg = c.new_page()
             try:
-                pg.goto(f"{site}games/#g={gid}"); pg.wait_for_timeout(900); start(pg); pg.wait_for_timeout(600)
-                m = pg.evaluate(M, "#stage"); r[tag] = {k: m[k] for k in ("hs", "vs", "small", "znl")}
+                pg.goto(f"{site}games/?zb1=1#g={gid}"); pg.wait_for_timeout(900); start(pg); pg.wait_for_timeout(600)
+                m = pg.evaluate(M, "#stage"); r[tag] = {k: m[k] for k in ("hs", "vs", "small", "znl", "sc", "spk", "zb1")}
                 if m["hs"] > 1 or m["vs"] > 40: shot(pg, f"{gid}-{tag}")
             except Exception as e: r[tag] = {"err": str(e)[:100]}
             pg.close()
