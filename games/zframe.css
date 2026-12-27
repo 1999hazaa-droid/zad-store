@@ -142,3 +142,15 @@ body.znl #app #stage .zd-dots i.on{background-image:url(../images/zad/i_star.web
 body.znl #app #stage .zm .zm-piece{--p:clamp(66px,18vw,138px);padding:3px}
 body.znl #app #stage .zm .zm-piece.word{padding:6px 10px}
 @media (max-height:500px){body.znl #app #stage .zm .zm-piece{--p:60px;padding:2px}body.znl #app #stage .zm .zm-piece.word{padding:2px 8px}}
+/* ===== بصمة ألعاب زاد، المرحلة ١ (معاينة ?zb1=1): الخط والسماعة وزر البدء والمكافأة ===== */
+body.zb1 #stage,body.zb1 #stage *,body.zb1 .unlock,body.zb1 .unlock *{font-family:Cairo,system-ui,sans-serif!important}
+:root body.zb1 #stage :is(.zq1say,.z6say,.g2say,.g4say,.g3-say,.z5-say,.zt-say):not([hidden]){width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;padding:0!important;border-radius:50%!important;border:1.5px solid #DCCFFF!important;background:#F6F1FF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237C3AED' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 9.5v5h3.6L12 18.6V5.4L7.6 9.5z' fill='%237C3AED'/%3E%3Cpath d='M15.2 9.2a3.8 3.8 0 0 1 0 5.6M17.8 6.8a7.5 7.5 0 0 1 0 10.4'/%3E%3C/svg%3E") center/24px no-repeat!important;box-shadow:0 2px 8px rgba(91,33,182,.16)!important;font-size:0!important;line-height:0!important}
+:root body.zb1 #stage :is(.zq1say,.z6say,.g2say,.g4say,.g3-say,.z5-say,.zt-say)>*{visibility:hidden}
+:root body.zb1 .lvcard:not(.lock) .lvgo{background:linear-gradient(180deg,#ffd45c,#ffc533);color:#2a0e66;box-shadow:0 3px 0 #d99a00;min-height:44px;min-width:64px;display:grid;place-items:center}
+:root body.zb1{--z-snd:46px}
+body.zb1 .unlock:not(.zaw){background:transparent;place-items:start center;padding-top:8px;pointer-events:none}
+body.zb1 .unlock:not(.zaw) .u-in{pointer-events:auto;display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;text-align:start;padding:8px 14px;max-width:min(92vw,400px);border:3px solid #ffc533;box-shadow:0 8px 24px #2b1b4f55}
+body.zb1 .unlock:not(.zaw) .u-e{grid-row:span 2;font-size:44px;animation:none}
+body.zb1 .unlock:not(.zaw) .u-e img{width:64px;height:64px;object-fit:contain;display:block}
+body.zb1 .unlock:not(.zaw) .u-in>b{font-size:17px;margin:0}
+body.zb1 .unlock:not(.zaw) .u-in>span{font-size:13px;margin:0}

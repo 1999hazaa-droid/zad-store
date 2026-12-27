@@ -11,6 +11,15 @@ try {
   if (v !== null) on = v === "1";
 } catch (e) { on = LIVE || /[?&]zlk=1/.test(location.search); }
 if (!on) return;
+/* «بصمة ألعاب زاد» المرحلة ١: معاينة فقط (B1=false)، تظهر بـ ?zb1=1 */
+var B1 = false;
+try {
+  var q = location.search.match(/[?&]zb1=([01])/);
+  if (q) sessionStorage.setItem("zb1", q[1]);
+  var sv = sessionStorage.getItem("zb1");
+  if (sv !== null) B1 = sv === "1";
+} catch (e) { B1 = B1 || /[?&]zb1=1/.test(location.search); }
+if (B1) { window.ZB1 = true; document.body.classList.add("zb1"); }
 
 var OWL = "../images/owl/";
 var current = null;
