@@ -1,8 +1,8 @@
 /* معاينة معيار زاد للصفحات القائمة: ?ds=1 يفعّلها في هذا اللسان و?ds=0 يوقفها.
-   للنشر على الزوار: LIVE = true. الزائر لا يتغير عليه شيء ما دامت LIVE = false.
+   النشر لكل صفحة على حدة: data-live="1" على وسم السكربت (للتراجع احذفه). بدونه لا يتغير على الزائر شيء.
    data-css: أنماط الصفحة المبنية على المعيار (بجانب الصفحة). */
 (function () {
-  var LIVE = false, on = LIVE, me = document.currentScript;
+  var me = document.currentScript, LIVE = me.getAttribute("data-live") === "1", on = LIVE;
   try {
     if (/[?&]ds=1\b/.test(location.search)) sessionStorage.setItem("zad-ds", "1");
     if (/[?&]ds=0\b/.test(location.search)) sessionStorage.setItem("zad-ds", "0");

@@ -197,6 +197,7 @@ def mock(b, base_url, out, bad):
         # المكتبة: ظاهرة للزوار من صفحة البداية، وفيها بطاقة ثم تفاصيل ثم غرفة المضيف
         cx = b.new_context(viewport={"width": w, "height": h}, locale="ar"); pg = cx.new_page(); errs = []; pg.route("**/*", route)
         pg.on("pageerror", lambda e: errs.append(str(e)))
+        cx.add_init_script("sessionStorage.setItem('zad-ds','0')")  # مكتبة معيار زاد يفحصها ds_test.py
         fake = FAKE % json.dumps(HOST["lobby"])
         pg.route("**/js/vendor/supabase.js", lambda r: r.fulfill(content_type="application/javascript", body=""))
         pg.route("**/js/supabase-config.js", lambda r: r.fulfill(content_type="application/javascript", body=fake + "window.supabase={createClient:()=>sb};window.athrLoadSupabase=()=>Promise.resolve(sb);"))
