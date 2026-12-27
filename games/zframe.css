@@ -120,3 +120,25 @@ body.znl #app #stage .zfs-fish:nth-of-type(6n+5)::before{filter:hue-rotate(35deg
 body.znl #app #stage .zfs-fish:nth-of-type(6n)::before{filter:hue-rotate(245deg) drop-shadow(0 4px 2px #0003)}
 body.znl #app #stage .zfs-fish b{box-shadow:0 0 0 2px #ffc533}
 body.znl #app #stage .zfs-fish.hint b{box-shadow:0 0 0 8px #ffc93c88}
+/* ===== الألعاب الجديدة ٢: الساخن والبارد (مشهد ونجوم)، الفروقات (صور أوضح)، قطع المطابقة أكبر. شكل فقط ===== */
+body.znl #app #stage .zso{background:linear-gradient(#ffffff99,#ffffff66),url(../images/zad/h/hero_cottage.webp) left bottom/cover no-repeat}
+body.znl #app #stage .zso-head{background:#ffffffd9;border-radius:20px}
+body.znl #app #stage .zso-tray{background:#ffffffcc;border-radius:20px}
+body.znl #app #stage .zso .zso-bin.hot{background:url(../images/zad/2600.webp) left -14px bottom -14px/46% no-repeat,radial-gradient(circle at 50% 0,#ffe27a 0 18%,#ffd1a800 55%),linear-gradient(#ffd9b0,#ffb27a 70%,#f7c873 70%,#ffe0a0)}
+body.znl #app #stage .zso .zso-bin.cold{background:url(../images/zad/x_ice.webp) right -10px bottom -10px/44% no-repeat,radial-gradient(circle at 18% 22%,#fff 0 3px,#fff0 4px),radial-gradient(circle at 80% 14%,#fff 0 4px,#fff0 5px),radial-gradient(circle at 66% 44%,#fff 0 2px,#fff0 3px),radial-gradient(circle at 30% 58%,#fff 0 3px,#fff0 4px),radial-gradient(ellipse 80% 22% at 25% 104%,#fff 0 70%,#fff0 71%),radial-gradient(ellipse 80% 26% at 80% 106%,#fff 0 70%,#fff0 71%),linear-gradient(#a9d8ff,#dff1ff)}
+body.znl #app #stage .zso .zso-bin.warm{background:radial-gradient(circle at 80% 8%,#ffe27a 0 12%,#ffe27a00 40%),linear-gradient(#ffe7c2,#ffc98a)}
+body.znl #app #stage .zso .zso-bin.mild{background:radial-gradient(ellipse 90% 30% at 50% 106%,#8fd47a 0 70%,#8fd47a00 71%),linear-gradient(#cdeeff,#eafff0)}
+body.znl #app #stage .zso .zso-bin.rain{background:repeating-linear-gradient(105deg,#fff0 0 16px,#6d8fe055 16px 19px),linear-gradient(#c9cdf7,#e8e6ff)}
+body.znl #app #stage .zso-bin .zso-lab{background:#ffffffd9;border-radius:16px}
+body.znl #app #stage .zso-dots i{width:18px;height:18px;border-radius:0;background:url(../images/zad/i_star0.webp) center/contain no-repeat}
+body.znl #app #stage .zso-dots i.on{background-image:url(../images/zad/i_star.webp)}
+body.znl #app #stage .zd-pic .zd-bg,body.znl #app #stage .zd.pre .zd-pic .zd-bg{opacity:.16}
+body.znl #app #stage .zd-pic{background:#fff;box-shadow:0 6px 0 #4c2bb055}
+body.znl #app #stage .zd-pic[data-side="b"]{box-shadow:0 6px 0 #d99a00}
+body.znl #app #stage .zd-grid{gap:2px;padding:2px}
+body.znl #app #stage .zd .zd-cell{padding:2%;background:radial-gradient(closest-side,#fff 55%,#fff0)}
+body.znl #app #stage .zd-dots i{width:18px;height:18px;border:0;border-radius:0;background:url(../images/zad/i_star0.webp) center/contain no-repeat}
+body.znl #app #stage .zd-dots i.on{background-image:url(../images/zad/i_star.webp)}
+body.znl #app #stage .zm .zm-piece{--p:clamp(66px,18vw,138px);padding:3px}
+body.znl #app #stage .zm .zm-piece.word{padding:6px 10px}
+@media (max-height:500px){body.znl #app #stage .zm .zm-piece{--p:60px;padding:2px}body.znl #app #stage .zm .zm-piece.word{padding:2px 8px}}

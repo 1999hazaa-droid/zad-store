@@ -17,7 +17,7 @@ def check(c, m):
     if not c: fails.append(m); print("FAIL", m)
 ANS = "#stage #opts .opt:not(.dim), #stage .tgb.tg-opt, #stage .tgb.st-op"
 SIZES = [(390, 844), (375, 667), (844, 390), (820, 1180), (1180, 820), (1366, 768)]
-GAMES = ["k_nfish", "k_flower"]
+GAMES = ["zs_hotcold", "zd_spot", "zm_homes", "zm_jobs", "zm_food", "zm_func", "zm_num", "zm_abc", "zm_shape"]
 with sync_playwright() as p:
     br = p.chromium.launch(args=["--no-sandbox"])
     for w, h in SIZES:
@@ -66,6 +66,13 @@ with sync_playwright() as p:
                     if gid == "k_nfish":
                         pg.locator('.zfs-fish[data-n="1"]').click(force=True); pg.wait_for_timeout(900)
                         check(pg.locator('.zfs-slots span.on').count() == 1, f"{tag} catch 1")
+                        pg.screenshot(path=f"{OUT}/{tag}-ok.jpg", type="jpeg", quality=80)
+                    if gid == "zd_spot":
+                        want = pg.locator("#stage .zd-dots i").count()
+                        for i in range(pg.locator('#stage .zd-pic[data-side="a"] .zd-cell').count()):
+                            pg.locator('#stage .zd-pic[data-side="a"] .zd-cell').nth(i).click(force=True); pg.wait_for_timeout(120)
+                            if pg.locator("#stage .zd-dots i.on").count() == want: break
+                        check(want > 0 and pg.locator("#stage .zd-dots i.on").count() == want, f"{tag} found all {want}")
                         pg.screenshot(path=f"{OUT}/{tag}-ok.jpg", type="jpeg", quality=80)
                     if gid == "k_flower":
                         # سقي فعلي في المستويات الثلاثة، ومنها المستوى الذي يسمّي لون الأصيص
