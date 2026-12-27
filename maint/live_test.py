@@ -10,6 +10,8 @@ Q = {"t": "mc", "q": "ما لون الموزة؟", "img": "1f34c", "choices": [{
 ME = {"w1": 0, "w2": 0, "num": 1, "avatar": 0, "score": 990}
 TS = [{"team": 1, "score": 745, "n": 2}, {"team": 2, "score": 700, "n": 1}]
 TOP = [dict(ME), {"w1": 1, "w2": 9, "num": 2, "avatar": 1, "score": 700}, {"w1": 8, "w2": 9, "num": 3, "avatar": 2, "score": 500}]
+AS = {"t": "au", "q": "استمع إلى المقدّم: من صاحب هذا الصوت؟", "choices": [{"i": "1f431", "nm": "القطة"}, {"i": "1f404", "nm": "البقرة"}, {"i": "1f418", "nm": "الفيل"}, {"i": "1f981", "nm": "الأسد"}]}
+AL = {"t": "au", "q": "استمع إلى المقدّم، ثم اختر الحرف", "choices": [{"t": "ج"}, {"t": "ر"}, {"t": "ل"}]}
 base = {"teams": 2, "my_team": 1, "approved": True, "cur": 0, "total": 10, "me": ME}
 CHILD = {
     "wait": dict(base, status="lobby", approved=False, cur=-1),
@@ -17,6 +19,8 @@ CHILD = {
     "reveal": dict(base, status="reveal", question=Q, my_choice=1, answer=1, points=990, rank=1, top=TOP, team_scores=TS, why="الموزة صفراء."),
     "ended": dict(base, status="ended", rank=1, top=TOP, team_scores=TS),
     "lobby": dict(base, status="lobby", cur=-1),
+    "sound": dict(base, status="question", question=AS, my_choice=None, seconds=20, left_ms=15000),
+    "letter": dict(base, status="question", question=AL, my_choice=None, seconds=20, left_ms=15000),
     "paused": dict(base, status="paused"),
 }
 PL = [dict(p, id=str(i), approved=i < 2, team=i % 2 + 1) for i, p in enumerate(TOP)]
@@ -27,6 +31,8 @@ HOST = {
     "question": dict(hb, status="question", question=Q),
     "reveal": dict(hb, status="reveal", team_scores=TS, question=Q, answer=1, why="الموزة صفراء."),
     "ended": dict(hb, status="ended", team_scores=TS),
+    "sound": dict(hb, status="question", question=AS),
+    "letter": dict(hb, status="question", question=AL),
     "history": "history",
     "codes": "codes",
     "paused": dict(hb, status="paused", question=Q),
@@ -34,7 +40,7 @@ HOST = {
 FAKE = """const S=%s;
 const HIS=[{ended_at:"2026-12-27T06:00:00Z",label:"الصف الأول · سهل",teams:2,played:2,players:[{w1:0,w2:0,num:1,avatar:0,team:1,score:990,correct:2},{w1:1,w2:9,num:2,avatar:1,team:2,score:700,correct:1}],questions:[{q:"ما لون الموزة؟",answered:2,correct:2}]}];
 const res=d=>Promise.resolve({data:d,error:null});
-const sb={rpc:(n)=>res(n==='is_admin'?true:n==='zc_join'?{token:'x',topic:'y'}:n==='zc_history'?HIS:n==='zc_code_list'?[{id:'1',kind:'teacher',label:'الأولى ب',active:true,expires_at:'2027-03-01T00:00:00Z'},{id:'2',kind:'family',label:'',active:false,expires_at:'2027-01-01T00:00:00Z'}]:n==='zc_code_create'?{code:'ABCDE23456'}:S),auth:{getUser:()=>res({user:{id:'u'}})},
+const sb={rpc:(n)=>res(n==='is_admin'?true:n==='zc_join'?{token:'x',topic:'y'}:n==='zc_audio'?['v/sound.q','s/cat']:n==='zc_history'?HIS:n==='zc_code_list'?[{id:'1',kind:'teacher',label:'الأولى ب',active:true,expires_at:'2027-03-01T00:00:00Z'},{id:'2',kind:'family',label:'',active:false,expires_at:'2027-01-01T00:00:00Z'}]:n==='zc_code_create'?{code:'ABCDE23456'}:S),auth:{getUser:()=>res({user:{id:'u'}})},
  from:()=>({select:()=>({eq:()=>res([{slug:'a',difficulty:'easy',levels:['g1','a4'],questions:[{t:'mc'}]}])})}),
  channel:()=>({on(){return this},subscribe(){return this}}),removeChannel(){}};
 """
@@ -55,6 +61,8 @@ def mock(b, base_url, out, bad):
                 cx = b.new_context(viewport={"width": w, "height": h}, locale="ar")
                 pg = cx.new_page(); errs = []
                 pg.on("pageerror", lambda e: errs.append(str(e)))
+                heard = []
+                pg.on("request", lambda r: heard.append(r.url) if ".mp3" in r.url else None)
                 pg.route("**/*", route)
                 fake = FAKE % json.dumps(s)
                 if who == "child":
@@ -69,6 +77,10 @@ def mock(b, base_url, out, bad):
                     pg.click('#his'); pg.wait_for_selector('details'); pg.click('summary'); pg.wait_for_timeout(300)
                 if name == 'codes':
                     pg.click('#cds'); pg.click('#mk'); pg.wait_for_selector('#new'); pg.wait_for_timeout(300)
+                if who == "host" and name == "sound":
+                    pg.click("#play"); pg.wait_for_timeout(9000)
+                    got = " ".join(heard)
+                    if "v/sound.q.mp3" not in got or "s/cat.mp3" not in got: errs.append("لم يُشغّل التسجيلان: " + got)
                 problems = pg.evaluate(CHECK) + errs
                 if problems: bad.append(f"{who} {name} {w}x{h}: {problems}")
                 pg.screenshot(path=f"{out}/{who}-{name}-{w}x{h}.png", full_page=True)
