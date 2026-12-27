@@ -12,6 +12,15 @@
   var BASE = "/zad-store/";
   try { BASE = new URL(D.currentScript.src).pathname.replace(/js\/zassist(?:-next)?\.js$/, ""); } catch (e) { /* */ }
   var SBURL = "https://zcnwzpevehudhnsuljdy.supabase.co";
+  /* المرحلة ٢ (معرفة المنصة وإخفاء المغلق، js/zowl-kb.js): معاينة فقط. ?zo2=1 يشغّلها في هذا اللسان و?zo2=0 يطفئها. النشر: ZO2_LIVE = true */
+  var ZO2_LIVE = false, ZO2 = ZO2_LIVE;
+  try {
+    var q2 = location.search.match(/[?&]zo2=([01])/);
+    if (q2) sessionStorage.setItem("zad-zo2", q2[1]);
+    var v2 = sessionStorage.getItem("zad-zo2");
+    if (v2 !== null) ZO2 = v2 === "1";
+  } catch (e) { /* */ }
+  function KB() { return ZO2 ? window.ZKB : null; }
   var KEY = (window.ATHR_SUPABASE_PUBLISHABLE_KEY) || "sb_publishable_BX7sdXrDSCMBBJVPGscMMg_jKbSmmam";
   var EN = function () { return H.lang === "en"; };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
@@ -407,7 +416,7 @@
   /* الاختصارات تأتي من إعدادات لوحة التحكم (CFG.shortcuts). كل اختصار مربوط بوظيفة حقيقية: game/file/learn/word/prac/act أو سؤال جاهز (ask) أو فتح قسم (link) */
   var BUILTIN = { game: "ابحث عن لعبة", file: "ابحث عن ملف", learn: "اشرح لي", word: "معنى كلمة", prac: "تدرّب معي", act: "نشاط اليوم" };
   function scAll() { return CFG.shortcuts; }
-  function scShown() { return CFG.shortcuts.filter(function (s) { return s.on !== false; }).slice(0, CFG.sc_max); }
+  function scShown() { return CFG.shortcuts.filter(function (s) { return s.on !== false && !(KB() && KB().hideShortcut(s)); }).slice(0, CFG.sc_max); }
   function scById(id) { var r = null; CFG.shortcuts.some(function (s) { if (s.id === id) { r = s; return true; } return false; }); return r; }
   function runShortcut(sc) {
     if (!sc) return;
@@ -621,6 +630,7 @@
     else { try { r = await fn(); } catch (e) { r = { mood: "apology", text: "عذرًا، حدث خطأ صغير عندي. جرّب مرة أخرى أو اختر أحد الاختصارات.", chips: homeChips() }; } }
     var dt = Date.now() - t0; if (dt < 450) await wait(450 - dt);
     if (!r) r = notFound();
+    if (KB()) r = KB().filter(r);
     if (!r.mood) r.mood = r.src === "site" ? (r.cards && r.cards.some(function (c) { return c.kd === "file"; }) ? "learning" : "explaining") : (r.src === "none" ? "apology" : "explaining");
     w.innerHTML = render(r);
     w.setAttribute("role", "status");
@@ -643,6 +653,7 @@
     msg("u", mx(priv ? "(أخفيت رسالتك لأنها قد تحتوي بيانات شخصية)" : (shown || text)));
     return reply(async function () {
       if (priv) return answer(text);
+      if (KB()) { await KB().ready; var k = KB().answer(text, norm(text)); if (k) { UI.prac && (UI.prac.open = false); UI.cq && (UI.cq.open = false); return k; } }
       var tr = tutorAnswer(text);
       if (tr && tr.meaning != null) return meaningReply(tr.meaning, tr.concept);
       if (tr) return tr;
@@ -659,6 +670,7 @@
     if (!rateOk()) { msg("a", render({ text: "لحظة صغيرة 🌿 ثم اختر مرة أخرى." })); setMood("waiting"); return; }
     return reply(function () {
       var lv = getLv(), r;
+      if (KB() && KB().filesClosed() && (a === "fsub" || a === "fmore" || (a === "s" && v === "file"))) return KB().closedReply("files");
       switch (a) {
         case "s":
           if (v === "game") return needLv({ a: "s", v: "game" }) || gamesReply(lv, null);
@@ -853,7 +865,7 @@
 
   window.ZASSIST = {
     ask: function (q) { return ask(q); }, open: open, close: close,
-    answer: function (q) { return startLoad().then(function () { var r = tutorAnswer(q); if (r && r.meaning != null) return meaningReply(r.meaning, r.concept); return r || answer(q); }); },
+    answer: function (q) { return startLoad().then(function () { var f = function (r) { return KB() ? KB().filter(r) : r; }; var k = KB() && KB().answer(q, norm(q)); if (k) return f(k); var r = tutorAnswer(q); if (r && r.meaning != null) return meaningReply(r.meaning, r.concept).then(f); return f(r || answer(q)); }); },
     minimize: function () { if (UI.open) minimize(); },
     shortcut: function (k) { if (!UI.open) open(); var s = scById(k); if (!s) CFG.shortcuts.some(function (x) { if (x.action === k) { s = x; return true; } return false; }); runShortcut(s); },
     shortcuts: function () { return scShown().map(function (s) { return s.label; }); },
@@ -952,7 +964,7 @@
   }
   function later() {
     if (window.ZAS_PREVIEW) { CFG = norm2(window.ZAS_PREVIEW_CFG || null); applyMoods(); idle(build); return; }
-    getCfg().then(function (c) { CFG = norm2(c); applyMoods(); if (!CFG.enabled || hiddenHere()) { UI.off = true; return; } idle(build); });
+    getCfg().then(function (c) { CFG = norm2(c); applyMoods(); if (!CFG.enabled || hiddenHere()) { UI.off = true; return; } if (ZO2) loadScript2(BASE + "js/zowl-kb.js?v=1").then(function () { idle(build); }, function () { idle(build); }); else idle(build); });
   }
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", later); else later();
 })();

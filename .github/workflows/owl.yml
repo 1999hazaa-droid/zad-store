@@ -1,0 +1,26 @@
+name: اختبار بومة زاد
+on:
+  push:
+    branches: ['owl/**']
+permissions:
+  contents: write
+jobs:
+  owl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji fonts-noto-core
+      - run: pip install playwright && playwright install --with-deps chromium
+      - run: |
+          mkdir -p owl-shots
+          set -o pipefail
+          python3 -u maint/owl_test.py --out owl-shots 2>&1 | tee owl-shots/run.log
+      - if: always()
+        name: حفظ الصور في فرع owl-shots
+        run: |
+          cd owl-shots
+          git init -q -b owl-shots
+          git config user.name "owl-test" && git config user.email "owl-test@users.noreply.github.com"
+          git add . && git commit -qm "صور ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" owl-shots
