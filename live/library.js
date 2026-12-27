@@ -4,18 +4,54 @@
   var C = window.ZC, LV = { a1: "عمر سنة", a2: "عمر سنتين", a3: "عمر ٣", a4: "عمر ٤", a5: "عمر ٥", a6: "عمر ٦", g1: "الصف الأول", g2: "الصف الثاني", g3: "الصف الثالث", g4: "الصف الرابع" };
   var ERR = { slow_down: "أُنشئت مسابقات كثيرة، انتظر قليلاً ثم حاول", closed: "إنشاء المسابقات متوقف حالياً", no_questions: "هذه اللعبة غير متاحة الآن" };
   var AR = function (n) { return String(n).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; }); };
+  /* الغلاف: بومة زاد المعتمدة بوضعية المادة، مع رسم اللعبة، ولون المادة */
+  var LOOK = { "العلوم": ["explaining", "c1"], "الرياضيات": ["thinking", "c2"], "اللغة العربية": ["learning", "c3"], "القيم والمهارات الحياتية": ["encouraging", "c4"] };
   function cover(g) {
-    var c = String(g.cover).replace(/[^A-Za-z0-9_-]/g, "");
-    return '<span class="cover" aria-hidden="true"><img src="../images/owl/owl-face.webp" alt="">' + (c ? '<img src="../images/zad/' + c + '.webp" alt="">' : "") + "</span>";
+    var c = String(g.cover).replace(/[^A-Za-z0-9_-]/g, ""), k = LOOK[g.subject] || ["welcome", "c0"];
+    return '<span class="cover ' + k[1] + '" aria-hidden="true"><img class="o" src="../images/owl/owl-' + k[0] + '.webp" alt="">' + (c ? '<img class="p" src="../images/zad/' + c + '.webp" alt="">' : "") + "</span>";
   }
+  /* بحث متسامح مع الهمزات والتاء المربوطة والتشكيل */
+  function plain(t) { return String(t || "").replace(/[\u064B-\u0652\u0640]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/\s+/g, " ").trim().toLowerCase(); }
+  var KEEP = "zc-lib";
   window.ZCLIB = async function (box, sb, app) {
     var r = await sb.rpc("zc_games_list", { p_preview: true });
     if (!box.isConnected || r.error || !r.data || !r.data.length) return;
-    box.innerHTML = "<h2>مكتبة المسابقات الجاهزة</h2><div class='games'>" + r.data.map(function (g, k) {
-      return '<article class="game">' + cover(g) + "<h3>" + C.esc(g.title) + "</h3><p>" + C.esc(g.descr) + "</p><small>" + C.esc(LV[g.level] || "") + " ، " + AR(g.n) + " سؤالاً</small>" +
-        '<button type="button" class="btn gold" data-g="' + k + '">العب الآن</button></article>';
-    }).join("") + "</div>";
-    box.querySelectorAll("[data-g]").forEach(function (b) { b.onclick = function () { detail(r.data[+b.dataset.g], sb, app); }; });
+    var games = r.data, f = { by: games.some(function (g) { return g.level[0] === "a"; }) ? "a" : "g", lv: "", sub: "", q: "" };
+    try { var v = JSON.parse(sessionStorage.getItem(KEEP)); if (v && (v.by === "a" || v.by === "g")) f = { by: v.by, lv: String(v.lv || ""), sub: String(v.sub || ""), q: String(v.q || "") }; } catch (e) { /* */ }
+    var subs = games.map(function (g) { return g.subject; }).filter(function (x, k, a) { return a.indexOf(x) === k; });
+    if (f.sub && subs.indexOf(f.sub) < 0) f.sub = "";
+    box.innerHTML = "<h2>مكتبة المسابقات الجاهزة</h2>" +
+      '<input type="search" class="lsearch" id="lq" placeholder="ابحث عن لعبة…" aria-label="ابحث عن لعبة" maxlength="40">' +
+      '<div class="ltabs" role="group" aria-label="طريقة التصفح"><button type="button" data-by="a">حسب العمر</button><button type="button" data-by="g">حسب الصف</button></div>' +
+      '<div class="lchips" id="llv" role="group" aria-label="العمر أو الصف"></div><div class="lchips sub" id="lsub" role="group" aria-label="المادة"></div>' +
+      '<p class="lcount" id="lc" aria-live="polite"></p><div class="games" id="lg"></div>';
+    var $ = function (x) { return box.querySelector(x); };
+    function chip(k, v, label) { return '<button type="button" data-' + k + '="' + C.esc(v) + '" aria-pressed="' + (f[k] === v) + '">' + C.esc(label) + "</button>"; }
+    function draw() {
+      try { sessionStorage.setItem(KEEP, JSON.stringify(f)); } catch (e) { /* */ }
+      box.querySelectorAll("[data-by]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.by === f.by); });
+      var ids = f.by === "a" ? ["a1", "a2", "a3", "a4", "a5", "a6"] : ["g1", "g2", "g3", "g4"];
+      $("#llv").innerHTML = chip("lv", "", "الكل") + ids.map(function (l) { return chip("lv", l, LV[l]); }).join("");
+      $("#lsub").innerHTML = subs.length > 1 ? chip("sub", "", "كل المواد") + subs.map(function (x) { return chip("sub", x, x); }).join("") : "";
+      var q = plain(f.q), list = games.filter(function (g) {
+        /* البحث يشمل كل الأعمار والصفوف، وبقية الأزرار تصفّي ما ظهر */
+        if (q) return plain([g.title, g.descr, g.subject, g.topic, LV[g.level]].join(" ")).indexOf(q) >= 0 && (!f.sub || g.subject === f.sub);
+        return g.level[0] === f.by && (!f.lv || g.level === f.lv) && (!f.sub || g.subject === f.sub);
+      });
+      $("#lc").textContent = q ? "نتائج البحث: " + AR(list.length) : "";
+      $("#lg").innerHTML = list.length ? list.map(function (g) {
+        return '<article class="game">' + cover(g) + "<h3>" + C.esc(g.title) + "</h3><p>" + C.esc(g.descr) + "</p><small>" + C.esc(LV[g.level] || "") + " ، " + AR(g.n) + " سؤالاً</small>" +
+          '<button type="button" class="btn gold" data-g="' + games.indexOf(g) + '">العب الآن</button></article>';
+      }).join("") : '<div class="lempty"><img src="../images/owl/owl-waiting.webp" alt=""><p>' + (q ? "ما لقينا لعبة بهذا الاسم" : "ألعاب هذه الفئة قريباً") + "</p>" +
+        (!q && /^a[123]$/.test(f.lv) ? '<a class="btn light mini" href="family.html">العبوا الآن في وضع العائلة</a>' : "") + "</div>";
+      box.querySelectorAll("#llv button").forEach(function (b) { b.onclick = function () { f.lv = b.dataset.lv; draw(); }; });
+      box.querySelectorAll("#lsub button").forEach(function (b) { b.onclick = function () { f.sub = b.dataset.sub; draw(); }; });
+      box.querySelectorAll("[data-g]").forEach(function (b) { b.onclick = function () { detail(games[+b.dataset.g], sb, app); }; });
+    }
+    $("#lq").value = f.q;
+    $("#lq").oninput = function () { f.q = this.value; draw(); };
+    box.querySelectorAll("[data-by]").forEach(function (b) { b.onclick = function () { f.by = b.dataset.by; f.lv = ""; f.q = ""; $("#lq").value = ""; draw(); }; });
+    draw();
   };
   function detail(g, sb, app) {
     var counts = [10, 20].filter(function (n) { return n < g.n; });
