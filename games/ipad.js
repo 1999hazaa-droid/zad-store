@@ -41,7 +41,7 @@
     if (low.matches) {
       /* من ارتفاع اللعبة الطبيعي، ولا نصغّر أقل من 0.75 كي تبقى الأزرار مقروءة للطفل */
       var r = stage.getBoundingClientRect(), z = (window.innerHeight - r.top - window.scrollY - 6) / r.height;
-      if (z < 1) stage.style.zoom = Math.max(0.75, z).toFixed(2);
+      if (z < 1) stage.style.zoom = Math.max(document.body.classList.contains("zb2") ? 0.9 : 0.75, z).toFixed(2);
       return;
     }
     var t = document.querySelector(".bar .title"), name = (t && t.textContent) + "|" + window.innerWidth + "x" + window.innerHeight;
