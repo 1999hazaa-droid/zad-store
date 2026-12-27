@@ -169,7 +169,7 @@ def mock(b, base_url, out, bad):
         cx.close()
         # العدّ التنازلي
         cx = b.new_context(viewport={"width": w, "height": h}); pg = cx.new_page(); pg.route("**/*", route)
-        pg.route("**/js/vendor/supabase.js", lambda r: r.fulfill(content_type="application/javascript", body=FAKE % json.dumps(dict(CHILD["question"], left_ms=23000)) + "window.supabase={createClient:()=>sb};"))
+        pg.route("**/js/vendor/supabase.js", lambda r: r.fulfill(content_type="application/javascript", body=FAKE % json.dumps(dict(CHILD["question"], left_ms=23000)) + "const t0=Date.now();sb.rpc=()=>res(Object.assign({},S,{left_ms:23000-(Date.now()-t0)}));window.supabase={createClient:()=>sb};"))
         cx.add_init_script("sessionStorage.setItem('zc-play', JSON.stringify({token:'x',topic:'y'}))")
         pg.goto(base_url + "live/"); pg.wait_for_selector("#cd", timeout=5000)
         pg.screenshot(path=f"{out}/child-countdown-{w}x{h}.png")
