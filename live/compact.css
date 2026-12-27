@@ -107,3 +107,74 @@
   :root[data-zds] .zds-form .zds-set{order:2}
   :root[data-zds] .zds-form .zds-2 .card{width:100%;max-width:640px;min-width:0}
 }
+
+/* ---------- المرحلة ٣: الانضمام والانتظار والمضيف والسؤال والنتائج ووضع العائلة (main.zds-play، مع data-zds3) ---------- */
+:root[data-zds3] body main.zds-play{max-width:720px;margin:0 auto;padding:var(--zds-pad);font-size:var(--zds-fs)}
+:root[data-zds3] body.host main.zds-play{max-width:960px;color:#fff}
+:root[data-zds3] .zds-play h1{font-size:var(--zds-fs-h1);margin:2px 0}
+:root[data-zds3] .zds-play h2{font-size:var(--zds-fs-h2);margin:2px 0}
+:root[data-zds3] .zds-play p{margin:2px 0}
+:root[data-zds3] .zds-play .brand{margin-bottom:4px;padding:1px 12px 1px 4px;font-size:var(--zds-fs-sm)}
+:root[data-zds3] .zds-play .brand img{width:28px;height:28px}
+:root[data-zds3] .zds-play .owl{width:auto;height:clamp(64px,11vh,110px)}
+:root[data-zds3] .zds-play .btn{font-size:var(--zds-fs);min-height:var(--zds-tap);padding:4px 16px;margin:2px}
+:root[data-zds3] .zds-play .btn.gold{font-size:var(--zds-fs-h2)}
+:root[data-zds3] .zds-play .card{margin:var(--zds-gap) 0;padding:8px 10px;border-radius:var(--zds-r)}
+:root[data-zds3] .zds-play .panel{max-width:420px;margin-inline:auto}
+:root[data-zds3] .zds-play .err{min-height:1.2em}
+:root[data-zds3] .zds-play input.code{font-size:1.7rem;width:min(100%,220px);border-radius:var(--zds-r);padding:2px}
+:root[data-zds3] .zds-play .avs{margin:4px 0;gap:8px}
+:root[data-zds3] .zds-play .av{width:76px;height:76px;padding:4px;border-width:3px}
+:root[data-zds3] .zds-play .name{font-size:var(--zds-fs-h2)}
+:root[data-zds3] .zds-play .hero{width:72px;height:72px}
+:root[data-zds3] .zds-play .chip{font-size:var(--zds-fs-sm);padding:0 10px}
+:root[data-zds3] .zds-play .chip img{width:24px;height:24px}
+:root[data-zds3] .zds-play .chip.big{font-size:var(--zds-fs-h2);min-width:72px}
+:root[data-zds3] .zds-play .mt{margin:2px 0}
+:root[data-zds3] .zds-play .dots{margin-top:4px;gap:4px}
+:root[data-zds3] .zds-play .dots i{width:8px;height:8px}
+:root[data-zds3] .zds-play .dots i.now{width:18px}
+:root[data-zds3] .zds-play .bar{height:8px;margin:4px 0}
+:root[data-zds3] .zds-play .timer b{min-width:36px;height:36px;font-size:1rem}
+/* السؤال يبقى كبيرًا واضحًا، والخيارات سهلة اللمس */
+:root[data-zds3] .zds-play .q{font-size:clamp(1.2rem,4.8vw,1.8rem);line-height:1.45;margin:2px 0}
+:root[data-zds3] .zds-play .vis{margin:2px 0}
+:root[data-zds3] .zds-play .qcard .vis img.one{width:clamp(72px,14vh,130px);height:clamp(72px,14vh,130px)}
+:root[data-zds3] .zds-play .opts{gap:8px;margin-top:var(--zds-gap)}
+:root[data-zds3] .zds-play .opt{min-height:68px;padding:6px;border-width:3px;border-radius:16px;font-size:clamp(1rem,4.2vw,1.2rem)}
+:root[data-zds3] .zds-play .opt img{width:clamp(48px,9vh,72px);height:clamp(48px,9vh,72px)}
+:root[data-zds3] .zds-play .pts{font-size:1.6rem;line-height:1.2}
+:root[data-zds3] .zds-play .rank{font-size:var(--zds-fs-h2)}
+:root[data-zds3] .zds-play .teams{margin:6px auto;gap:4px}
+:root[data-zds3] .zds-play .teams li{padding:3px 12px;font-size:var(--zds-fs);border-radius:12px}
+:root[data-zds3] .zds-play .list li{padding:2px 0}
+:root[data-zds3] .zds-play .list img{width:32px;height:32px}
+:root[data-zds3] .zds-play summary{min-height:var(--zds-tap);display:flex;align-items:center;justify-content:center;gap:6px}
+:root[data-zds3] .zds-play summary::before{content:"▾"}
+/* المنصة */
+:root[data-zds3] .zds-play .podium{margin:6px 0}
+:root[data-zds3] .zds-play .step img{width:clamp(48px,13vw,80px);height:clamp(48px,13vw,80px)}
+:root[data-zds3] .zds-play .p1 .block{height:84px}
+:root[data-zds3] .zds-play .p2 .block{height:66px}
+:root[data-zds3] .zds-play .p3 .block{height:56px}
+:root[data-zds3] .zds-play .block b{font-size:1.2rem}
+/* شاشة المضيف */
+:root[data-zds3] .zds-play .bigcode{font-size:clamp(2.2rem,10vw,4rem);border-radius:var(--zds-r);padding:0 18px;line-height:1.35}
+:root[data-zds3] .zds-play .bigcode.sm{font-size:clamp(1.5rem,7vw,2.4rem)}
+:root[data-zds3] .zds-play .url{font-size:12px}
+:root[data-zds3] .zds-play .top{gap:4px}
+:root[data-zds3] .zds-play .people{margin:6px 0;gap:6px;grid-template-columns:repeat(auto-fill,minmax(108px,1fr))}
+:root[data-zds3] .zds-play .people li{padding:4px;border-width:2px;border-radius:12px}
+:root[data-zds3] .zds-play .people img{width:40px;height:40px}
+:root[data-zds3] .zds-play .people span{font-size:var(--zds-fs-sm);line-height:1.35}
+:root[data-zds3] .zds-play .swap{min-height:var(--zds-tap)}
+/* الجوال الأفقي: الخيارات في صف واحد والعناصر الثانوية مخفية */
+@media(orientation:landscape) and (max-height:500px){
+  :root[data-zds3] .zds-play .brand,:root[data-zds3] .zds-play .dots,:root[data-zds3] .zds-play .count{display:none}
+  :root[data-zds3] .zds-play .owl{height:52px}
+  :root[data-zds3] .zds-play .qcard{margin:4px 0;padding:4px 8px}
+  :root[data-zds3] .zds-play .qcard .vis img.one{width:56px;height:56px}
+  :root[data-zds3] .zds-play .q{font-size:1.1rem}
+  :root[data-zds3] .zds-play .opt{min-height:56px}
+  :root[data-zds3] .zds-play .opt img{width:40px;height:40px}
+}

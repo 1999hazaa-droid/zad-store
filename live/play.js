@@ -58,8 +58,10 @@
     $("#join").onclick = function () { codeView(); };
     if (LIB) window.ZCLIB($("#lib"), sb, app);
   }
+  /* شاشات اللعب على معيار زاد (المرحلة ٣) */
+  function playView() { app.className = document.documentElement.hasAttribute("data-zds3") ? "zds zds-play" : ""; }
   function codeView(err) {
-    app.className = "";
+    playView();
     app.innerHTML = owl("welcome") + "<h1>انضم إلى مسابقة</h1><div class='card panel'><p>اكتب رمز الغرفة</p>" +
       '<input class="code" id="code" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="رمز الغرفة">' +
       '<p class="err" role="alert">' + C.esc(err || "") + '</p><button class="btn gold" id="go">دخول</button></div><p><button type="button" class="btn light mini" id="home">رجوع</button></p>';
@@ -78,6 +80,7 @@
     $("#home").onclick = function () { code = ""; joinView(); };
   }
   function pickView(err) {
+    playView();
     app.innerHTML = C.brand + "<div class='card panel'>" + (title ? "<p dir='auto'><b>" + C.esc(title) + "</b></p>" : "") + "<h2>اختر شخصيتك</h2><div class='avs'>" + C.AV.map(function (a, k) {
       return '<button type="button" class="av" data-a="' + k + '" aria-pressed="' + (k === pick.avatar) + '" aria-label="شخصية ' + (k + 1) + '"><img src="' + C.avatar(k) + '" alt=""></button>';
     }).join("") + "</div><p>اسمك في المسابقة</p><div class='name'>" + C.W1[pick.w1] + " " + C.W2[pick.w2] + "</div>" +
@@ -93,7 +96,7 @@
     };
   }
   function start() {
-    sig = ""; C.countdown(0);
+    sig = ""; C.countdown(0); playView();
     app.innerHTML = owl("waiting") + "<p>لحظة…</p>";
     ch = sb.channel("zc:" + me.topic).on("broadcast", { event: "ping" }, function () { refresh(); })
       .subscribe(function (s) { live = s === "SUBSCRIBED"; });
@@ -120,6 +123,7 @@
   }
   function meCard(s) { return '<div class="card panel"><img class="hero" src="' + C.avatar(s.me.avatar) + '" alt=""><div class="name">' + C.esc(C.name(s.me)) + "</div>" + C.team(s.my_team) + "</div>"; }
   function render(s) {
+    playView();
     var h = head(s), key = s.status + "|" + s.cur, fresh = key !== party;
     party = key;
     if (s.status === "ended") {
@@ -154,6 +158,7 @@
   }
   /* فتح جديد للصفحة: اعرض المتابعة ولا تدخل تلقائيًا (قد يكون الجهاز مشتركًا) */
   async function offer() {
+    playView();
     var v = saved();
     if (!v) return joinView();
     app.innerHTML = owl("waiting") + "<p>لحظة…</p>";

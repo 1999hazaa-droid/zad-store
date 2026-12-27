@@ -270,7 +270,7 @@
   async function reveal() { if (revealing) return; revealing = true; try { await act("reveal"); } finally { revealing = false; } }
   function btn(a, label, cls) { return '<button type="button" class="btn ' + (cls || "light") + '" data-a="' + a + '">' + label + "</button>"; }
   function render(s) {
-    view("");
+    view(document.documentElement.hasAttribute("data-zds3") ? "zds-play" : "");
     var ok = s.players.filter(function (p) { return p.approved; }), h = C.brand;
     var key = s.status + "|" + s.cur, fresh = key !== party;
     party = key;

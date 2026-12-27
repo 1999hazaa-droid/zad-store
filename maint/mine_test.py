@@ -11,7 +11,7 @@ CHECK = """() => { const vw = document.documentElement.clientWidth, out = [];
   for (const e of document.querySelectorAll('#app button,#app span,#app li,#app h3,#app select,#app img,#app input')) {
     const r = e.getBoundingClientRect(); if (!r.width) continue;
     if (r.right > vw + 1.5 || r.left < -1.5) out.push('خارج الشاشة ' + e.tagName + ' ' + e.className);
-    if (e.matches('button,select,input:not([type=radio]):not([type=checkbox])') && e.closest('.zds-form,.zds-home,.zds-detail') && r.height < 43.5) out.push('زر صغير ' + (e.textContent || e.id || e.tagName).slice(0, 20) + ' ' + Math.round(r.height));
+    if (e.matches('button,select,input:not([type=radio]):not([type=checkbox])') && e.closest('.zds-form,.zds-home,.zds-detail,.zds-play') && r.height < 43.5) out.push('زر صغير ' + (e.textContent || e.id || e.tagName).slice(0, 20) + ' ' + Math.round(r.height));
     if (e.tagName === 'BUTTON' && e.scrollWidth > e.clientWidth + 2) out.push('نص مقصوص ' + e.textContent);
     if (e.tagName === 'IMG' && e.complete && !e.naturalWidth) out.push('صورة مفقودة ' + e.src); }
   return [...new Set(out)]; }"""

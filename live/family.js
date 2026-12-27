@@ -5,6 +5,7 @@
   /* ?g=اسم لعبة من المكتبة: تُلعب أسئلتها هنا بدل أسئلة البنك العام */
   var GAME = (/[?&]g=([a-z0-9_]{1,40})(?:&|$)/.exec(location.search) || [])[1];
   function $(s) { return app.querySelector(s); }
+  if (document.documentElement.hasAttribute("data-zds3")) app.className = "zds zds-play";
   function owl(n) { return '<img class="owl" src="../images/owl/owl-' + n + '.webp" alt="بومة زاد">'; }
   function shuf(a) { for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)), t = a[k]; a[k] = a[j]; a[j] = t; } return a; }
   /* الخيار الأول في المصدر هو الصحيح */
