@@ -96,23 +96,32 @@
       (z.levels || []).forEach(function (l) { if (LV[l] && n) { by[l] = by[l] || { slugs: [], diff: {} }; by[l].slugs.push(z.slug); (by[l].diff[z.difficulty] = by[l].diff[z.difficulty] || []).push(z.slug); } });
     });
     app.innerHTML = '<img class="owl" src="../images/owl/owl-welcome.webp" alt="بومة زاد"><h1>غرفة مسابقة جديدة</h1><div class="card">' +
+      '<label class="f">الأسئلة<select id="src"><option value="">من بنك زاد</option><option value="own">من أسئلتي</option></select></label>' +
       '<label class="f">المستوى<select id="lv">' + Object.keys(LV).filter(function (l) { return by[l]; }).map(function (l) { return '<option value="' + l + '"' + (l === "g1" ? " selected" : "") + ">" + LV[l] + "</option>"; }).join("") + "</select></label>" +
       '<label class="f">الصعوبة<select id="df"><option value="">كل المستويات</option>' + Object.keys(DF).map(function (k) { return '<option value="' + k + '">' + DF[k] + "</option>"; }).join("") + "</select></label>" +
       '<label class="f">طريقة اللعب<select id="tm2"><option value="0">فردي</option><option value="2">فريقان</option><option value="3">٣ فرق</option><option value="4">٤ فرق</option></select></label>' +
       '<label class="f">عدد الأسئلة<select id="n"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label>' +
       '<label class="f">وقت السؤال<select id="s"><option value="0">بلا مؤقت</option><option value="10">10 ثوانٍ</option><option value="20" selected>20 ثانية</option><option value="30">30 ثانية</option><option value="60">60 ثانية</option></select></label>' +
       '<label class="f">أسئلة الصوت<select id="au"><option value="">بدون</option><option value="mix">ثلث الأسئلة</option><option value="only">كل الأسئلة</option></select></label>' +
-      '<label class="f"><input type="checkbox" id="sp" checked> نقاط إضافية للسرعة</label></div><p class="err" id="e" role="alert"></p><button class="btn gold" id="go">أنشئ الغرفة</button> <button class="btn light" id="his">سجل النتائج</button> ' + (admin ? '<button class="btn light" id="cds">أكواد المقدّمين</button>' : '<button class="btn light" id="bye">خروج</button>');
+      '<label class="f"><input type="checkbox" id="sp" checked> نقاط إضافية للسرعة</label></div><p class="err" id="e" role="alert"></p><button class="btn gold" id="go">أنشئ الغرفة</button> <button class="btn light" id="his">سجل النتائج</button> <button class="btn light" id="myq">أسئلتي</button> ' + (admin ? '<button class="btn light" id="cds">أكواد المقدّمين</button>' : '<button class="btn light" id="bye">خروج</button>');
     if ($("#cds")) $("#cds").onclick = function () { codes(); };
     if ($("#bye")) $("#bye").onclick = function () { saveKey(""); room = null; store(null); gate(); };
     $("#his").onclick = history;
+    $("#myq").onclick = function () { window.ZCQ({ app: app, rpc: rpc, sb: sb, admin: admin && !key, levels: LV, back: setup }); };
+    var bank = $("#lv").innerHTML;
+    $("#src").onchange = function () {
+      var own = this.value === "own";
+      /* أسئلتي: كل المستويات متاحة، ولا صعوبة ولا أسئلة صوت */
+      $("#lv").innerHTML = own ? Object.keys(LV).map(function (l) { return '<option value="' + l + '"' + (l === "g1" ? " selected" : "") + ">" + LV[l] + "</option>"; }).join("") : bank;
+      $("#df").parentNode.hidden = own; $("#au").parentNode.hidden = own; msg("");
+    };
     $("#go").onclick = async function () {
       this.disabled = true;
-      unlock(); var au = $("#au").value, lv = $("#lv").value, df = $("#df").value, teams = +$("#tm2").value, slugs = df ? by[lv].diff[df] : by[lv].slugs;
+      unlock(); var own = $("#src").value === "own", au = own ? "" : $("#au").value, lv = $("#lv").value, df = own ? "" : $("#df").value, teams = +$("#tm2").value, slugs = own ? [] : df ? by[lv].diff[df] : by[lv].slugs;
       if (!slugs) { this.disabled = false; return msg("لا توجد أسئلة بهذه الصعوبة لهذا المستوى"); }
-      var x = await rpc("zc_create_room", { p_quizzes: slugs, p_count: +$("#n").value, p_seconds: +$("#s").value, p_speed: $("#sp").checked });
+      var x = own ? await rpc("zc_create_own", { p_level: lv, p_count: +$("#n").value, p_seconds: +$("#s").value, p_speed: $("#sp").checked }) : await rpc("zc_create_room", { p_quizzes: slugs, p_count: +$("#n").value, p_seconds: +$("#s").value, p_speed: $("#sp").checked });
       if (x.error) { this.disabled = false; return msg(why(x.error)); }
-      var y = await rpc("zc_setup", { p_room: x.data.room, p_teams: teams, p_label: LV[lv] + (df ? " · " + DF[df] : "") });
+      var y = await rpc("zc_setup", { p_room: x.data.room, p_teams: teams, p_label: LV[lv] + (own ? " · أسئلتي" : df ? " · " + DF[df] : "") });
       var z = null;
       if (au) {
         var small = lv === "a2" || lv === "a3", kinds = small ? ["sound", "color"] : lv.charAt(0) === "a" ? ["sound", "color", "letter"] : ["sound", "letter"];
