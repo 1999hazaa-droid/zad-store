@@ -31,8 +31,8 @@
   if (v3 === "1") ZO2 = true;
   if (!ZO2) ZO3 = false;
   function KB() { return ZO2 ? window.ZKB : null; }
-  /* المرحلة ٤ (الكلام الدارج وأسئلة المتابعة، js/zowl-smart.js): معاينة. ?zo4=1 تشغّلها في هذا اللسان. للنشر: ZO4_LIVE = true */
-  var ZO4_LIVE = false, ZO4 = ZO4_LIVE;
+  /* المرحلة ٤ (الكلام الدارج وأسئلة المتابعة، js/zowl-smart.js): منشورة. ?zo4=0 تطفئها في هذا اللسان. للتراجع: ZO4_LIVE = false */
+  var ZO4_LIVE = true, ZO4 = ZO4_LIVE;
   try {
     var q4 = location.search.match(/[?&]zo4=([01])/);
     if (q4) sessionStorage.setItem("zad-zo4", q4[1]);
