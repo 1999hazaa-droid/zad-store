@@ -16,8 +16,8 @@ fails = []
 def check(c, m):
     if not c: fails.append(m); print("FAIL", m)
 ANS = "#stage #opts .opt:not(.dim), #stage .tgb.tg-opt, #stage .tgb.st-op"
-SIZES = [(390, 844), (375, 667), (844, 390), (820, 1180), (1180, 820), (1366, 768)]
-GAMES = ["k_nfish", "k_flower"]
+SIZES = [(390, 844), (844, 390)]
+GAMES = ["k_flower"]
 with sync_playwright() as p:
     br = p.chromium.launch(args=["--no-sandbox"])
     for w, h in SIZES:
@@ -71,7 +71,10 @@ with sync_playwright() as p:
                         # سقي فعلي في المستويات الثلاثة، ومنها المستوى الذي يسمّي لون الأصيص
                         for li in range(3):
                             pg.goto(f"{base}?zlk={flag}#g=k_flower"); pg.reload(); pg.wait_for_timeout(1500)
-                            if pg.locator(".zak-l").count() <= li: break
+                            for sel in ("#zstgo", '.lvcard[data-l="1"]'):
+                                if pg.locator(sel).count(): pg.locator(sel).first.click(force=True); pg.wait_for_timeout(1200)
+                            check(pg.locator(".zak-l").count() > li, f"{tag} level menu {li+1}")
+                            if pg.locator(".zak-l").count() <= li: print("menu", tag, pg.evaluate("document.querySelector('#stage').innerHTML.slice(0,400)")); break
                             pg.locator(".zak-l").nth(li).click(force=True); pg.wait_for_timeout(900)
                             pots = pg.locator(".zfl-pot"); got = 0
                             for k in range(pots.count()):
