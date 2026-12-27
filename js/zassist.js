@@ -20,6 +20,15 @@
     var v2 = sessionStorage.getItem("zad-zo2");
     if (v2 !== null) ZO2 = v2 === "1";
   } catch (e) { /* */ }
+  /* المرحلة ٣ (ردود من جدول المعرفة owl_kb): معاينة. ?zo3=1 تشغّلها في هذا اللسان. للنشر: ZO3_LIVE = true */
+  var ZO3_LIVE = false, ZO3 = ZO3_LIVE;
+  try {
+    var q3 = location.search.match(/[?&]zo3=([01])/);
+    if (q3) sessionStorage.setItem("zad-zo3", q3[1]);
+    var v3 = sessionStorage.getItem("zad-zo3");
+    if (v3 !== null) ZO3 = v3 === "1";
+  } catch (e) { /* */ }
+  if (ZO3) ZO2 = true;
   function KB() { return ZO2 ? window.ZKB : null; }
   var KEY = (window.ATHR_SUPABASE_PUBLISHABLE_KEY) || "sb_publishable_BX7sdXrDSCMBBJVPGscMMg_jKbSmmam";
   var EN = function () { return H.lang === "en"; };
@@ -964,7 +973,7 @@
   }
   function later() {
     if (window.ZAS_PREVIEW) { CFG = norm2(window.ZAS_PREVIEW_CFG || null); applyMoods(); idle(build); return; }
-    getCfg().then(function (c) { CFG = norm2(c); applyMoods(); if (!CFG.enabled || hiddenHere()) { UI.off = true; return; } if (ZO2) loadScript2(BASE + "js/zowl-kb.js?v=1").then(function () { idle(build); }, function () { idle(build); }); else idle(build); });
+    getCfg().then(function (c) { CFG = norm2(c); applyMoods(); if (!CFG.enabled || hiddenHere()) { UI.off = true; return; } if (ZO2) loadScript2(BASE + "js/zowl-kb.js?v=2").then(function () { if (ZO3 && window.ZKB) window.ZKB.useTable(SBURL, KEY); idle(build); }, function () { idle(build); }); else idle(build); });
   }
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", later); else later();
 })();

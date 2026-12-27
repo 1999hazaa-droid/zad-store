@@ -47,35 +47,82 @@
 
   function live(n) {
     var create = has(n, /(?:انشي|انشيء|انشاء|اسوي|اعمل|اصنع|اضيف)/) && has(n, /(?:تحدي|مسابقه)/);
-    if (create) return { mood: "explaining", title: "أنشئ مسابقة (متاحة الآن)", text: "أي زائر يقدر ينشئ مسابقة ويصير هو المضيف:", steps: ["افتح «تحدي زاد المباشر» واضغط «أنشئ مسابقة».", "اكتب عنوان المسابقة، واختر: أسئلتك أنت أو أسئلة جاهزة من زاد.", "شارك رمز الغرفة مع المشاركين، ووافق على دخولهم."], xlinks: [link("live/", "افتح تحدي زاد")], src: "site" };
+    if (create) return { key: "live_create", mood: "explaining", title: "أنشئ مسابقة (متاحة الآن)", text: "أي زائر يقدر ينشئ مسابقة ويصير هو المضيف:", steps: ["افتح «تحدي زاد المباشر» واضغط «أنشئ مسابقة».", "اكتب عنوان المسابقة، واختر: أسئلتك أنت أو أسئلة جاهزة من زاد.", "شارك رمز الغرفة مع المشاركين، ووافق على دخولهم."], xlinks: [link("live/", "افتح تحدي زاد")], src: "site" };
     if (has(n, /(?:تحدي|مسابقه)/) && has(n, /(?:زاد|مباشر|رمز|اشارك|ادخل|انضم|العب|مسابقه|كيف|ما هو|وش)/))
-      return { mood: "explaining", title: "تحدي زاد المباشر (متاح الآن)", text: "للمشاركة تحتاج رمز الغرفة من صاحب المسابقة:", steps: ["افتح «تحدي زاد المباشر» واختر «انضم إلى مسابقة».", "اكتب رمز الغرفة (ستة أرقام).", "اختر شخصيتك واسمك في المسابقة، ولا تكتب اسمك الحقيقي.", "انتظر موافقة صاحب المسابقة ثم أجب عن الأسئلة واجمع النقاط."], xlinks: [link("live/", "افتح تحدي زاد")], note: "وتقدر تنشئ مسابقتك من نفس الصفحة.", src: "site" };
+      return { key: "live_join", mood: "explaining", title: "تحدي زاد المباشر (متاح الآن)", text: "للمشاركة تحتاج رمز الغرفة من صاحب المسابقة:", steps: ["افتح «تحدي زاد المباشر» واختر «انضم إلى مسابقة».", "اكتب رمز الغرفة (ستة أرقام).", "اختر شخصيتك واسمك في المسابقة، ولا تكتب اسمك الحقيقي.", "انتظر موافقة صاحب المسابقة ثم أجب عن الأسئلة واجمع النقاط."], xlinks: [link("live/", "افتح تحدي زاد")], note: "وتقدر تنشئ مسابقتك من نفس الصفحة.", src: "site" };
     return null;
   }
 
+  /* ---------- المرحلة ٣: قاعدة المعرفة (جدول owl_kb) ---------- */
+  var ROWS = null;
+  function useTable(url, key) {
+    var ctl = window.AbortController ? new AbortController() : null;
+    if (ctl) setTimeout(function () { ctl.abort(); }, 4000);
+    var p = fetch(url + "/rest/v1/rpc/owl_kb_public", { method: "POST", headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json" }, body: "{}", signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { ROWS = Array.isArray(j) ? j : null; }, function () { ROWS = null; /* تبقى الردود المدمجة */ });
+    window.ZKB.ready = Promise.all([window.ZKB.ready, p]);
+    return window.ZKB.ready;
+  }
+  var ST = { building: "قيد التطوير", planned: "مخطط لها", stopped: "متوقفة حاليًا" };
+  function fromRow(row, n, base) {
+    var body = row.teacher && /(?:معلم|معلمه|مدرس|ولي امر|بالتفصيل|تفصيلي)/.test(n) ? row.teacher : row.child;
+    var lines = String(body).split("\n").map(function (x) { return x.trim(); }).filter(Boolean);
+    var r = { mood: "explaining", title: row.title, text: lines[0] || "", src: "site" };
+    if (lines.length > 1) r.steps = lines.slice(1);
+    if (ST[row.status]) r.title = row.title.replace(/\s*\(متاح[^)]*\)/, "") + " (" + ST[row.status] + ")";
+    if (row.link && row.status !== "planned" && row.status !== "stopped" && !/(^\/|\/\/|:|\.\.)/.test(row.link)) {
+      var same = base && base.xlinks && base.xlinks[0] && base.xlinks[0].href === BASE + row.link;
+      r.xlinks = same ? base.xlinks : [link(row.link, "افتح الصفحة")];
+    }
+    if (base) { if (base.note) r.note = base.note; if (base.chips) r.chips = base.chips; }
+    return r;
+  }
+  /* عبارة كتبها المالك: تطابق كلمات كاملة، والأطول تفوز */
+  function phraseRow(n) {
+    var norm = window.ZFIND && window.ZFIND.norm, best = null, len = 0;
+    if (!ROWS || !norm) return null;
+    ROWS.forEach(function (row) {
+      String(row.keywords || "").split(/[\n,،]+/).forEach(function (k) {
+        var t = norm(k).trim();
+        if (t.length >= 3 && t.length > len && (" " + n + " ").indexOf(" " + t + " ") >= 0) { best = row; len = t.length; }
+      });
+    });
+    return best;
+  }
+  function byKey(k) { return ROWS && ROWS.filter(function (x) { return x.key === k; })[0]; }
+
   function answer(raw, n) {
     if (!n || CHANGE.test(n)) return null;
+    var own = phraseRow(n);
+    if (own) return fromRow(own, n, null);
+    var r = builtin(n);
+    var row = r && r.key && byKey(r.key);
+    return row ? fromRow(row, n, r) : r;
+  }
+
+  function builtin(n) {
     var r;
     if ((r = live(n))) return r;
 
     var ach = has(n, /(?:انجاز|اوسمه|وسام|نجوم|نجومي|نقاط|نقاطي|رفيق|رفاق)/);
     if (ach && has(n, /(?:لم تظهر|ما تظهر|ما ظهرت|لا تظهر|اختفت|اختفي|ضاعت|ضاع|راحت|انمسحت|ما طلعت|ما تطلع|وين راحت)/))
-      return { mood: "explaining", title: "لماذا لا تظهر إنجازاتي؟", text: "الإنجازات تُحفظ على الجهاز والمتصفح الذي لعبت فيه. جرّب:", steps: ["افتح زاد من نفس الجهاز ونفس المتصفح.", "إذا عندك أكثر من لاعب، تأكد أنك اخترت ملفك.", "إذا مسحت بيانات المتصفح أو كنت في التصفح الخاص، فالتقدم غير المحفوظ في حساب لا يرجع.", "للمزامنة بين الأجهزة: سجّل دخول ولي الأمر من «حفظ التقدّم في حسابي»."], xlinks: [link("games/#ach", "إنجازاتي"), link("games/#more", "حفظ التقدّم")], src: "site" };
+      return { key: "achievements_missing", mood: "explaining", title: "لماذا لا تظهر إنجازاتي؟", text: "الإنجازات تُحفظ على الجهاز والمتصفح الذي لعبت فيه. جرّب:", steps: ["افتح زاد من نفس الجهاز ونفس المتصفح.", "إذا عندك أكثر من لاعب، تأكد أنك اخترت ملفك.", "إذا مسحت بيانات المتصفح أو كنت في التصفح الخاص، فالتقدم غير المحفوظ في حساب لا يرجع.", "للمزامنة بين الأجهزة: سجّل دخول ولي الأمر من «حفظ التقدّم في حسابي»."], xlinks: [link("games/#ach", "إنجازاتي"), link("games/#more", "حفظ التقدّم")], src: "site" };
     if (ach && has(n, HOW) && !has(n, /(?:تحدي|مسابقه)/))
-      return { mood: "explaining", title: "الإنجازات والنقاط (متاحة الآن)", text: "العب الألعاب لتجمع النجوم والأوسمة، وتشوفها كلها في صفحة «إنجازاتي»، ومعها رفاق زاد وأهدافك الأسبوعية.", xlinks: [link("games/#ach", "إنجازاتي"), GAMESLINK()], src: "site" };
+      return { key: "achievements", mood: "explaining", title: "الإنجازات والنقاط (متاحة الآن)", text: "العب الألعاب لتجمع النجوم والأوسمة، وتشوفها كلها في صفحة «إنجازاتي»، ومعها رفاق زاد وأهدافك الأسبوعية.", xlinks: [link("games/#ach", "إنجازاتي"), GAMESLINK()], src: "site" };
 
     if (has(n, /(?:تسجيل الدخول|اسجل|سجل دخول|حساب|حفظ التقدم|احفظ تقدم|كلمه المرور|كلمه السر)/))
-      return { mood: "explaining", title: "الحساب (متاح الآن)", text: "اللعب لا يحتاج حساب. الحساب لولي الأمر فقط إذا أراد أن يظهر تقدم الطفل على كل أجهزته:", steps: ["افتح صفحة الألعاب ثم «حفظ التقدّم في حسابي».", "يكتب ولي الأمر بريده وكلمة المرور هناك."], note: "لا تكتب بريدك أو كلمة المرور هنا في المحادثة.", xlinks: [link("games/#more", "حفظ التقدّم")], src: "site" };
+      return { key: "account", mood: "explaining", title: "الحساب (متاح الآن)", text: "اللعب لا يحتاج حساب. الحساب لولي الأمر فقط إذا أراد أن يظهر تقدم الطفل على كل أجهزته:", steps: ["افتح صفحة الألعاب ثم «حفظ التقدّم في حسابي».", "يكتب ولي الأمر بريده وكلمة المرور هناك."], note: "لا تكتب بريدك أو كلمة المرور هنا في المحادثة.", xlinks: [link("games/#more", "حفظ التقدّم")], src: "site" };
 
     if (has(n, /(?:جديد|الجديده|اخر التحديثات)/) && has(n, /(?:ميزه|مميزات|المميزات|زاد|المنصه|في)/))
-      return { mood: "explaining", title: "الجديد في زاد", text: "من المتاح الآن:", steps: ["«أنشئ مسابقة» في تحدي زاد المباشر.", "صفحة «إنجازاتي» للنجوم والأوسمة والأهداف."], xlinks: [link("live/", "تحدي زاد"), link("games/#ach", "إنجازاتي")], src: "site" };
+      return { key: "whats_new", mood: "explaining", title: "الجديد في زاد", text: "من المتاح الآن:", steps: ["«أنشئ مسابقة» في تحدي زاد المباشر.", "صفحة «إنجازاتي» للنجوم والأوسمة والأهداف."], xlinks: [link("live/", "تحدي زاد"), link("games/#ach", "إنجازاتي")], src: "site" };
     if (has(n, /(?:قادم|القادمه|مستقبل|تضيفون|متي ينزل|متي يفتح|متي تفتح|قريبا)/))
-      return { mood: "explaining", text: "ما عندي قائمة معتمدة أو مواعيد للمميزات القادمة، وما أحب أخمّن. أقدر أساعدك في المتاح الآن.", chips: [playChip], src: "site" };
+      return { key: "future", mood: "explaining", text: "ما عندي قائمة معتمدة أو مواعيد للمميزات القادمة، وما أحب أخمّن. أقدر أساعدك في المتاح الآن.", chips: [playChip], src: "site" };
 
     if (has(n, /(?:صوت)/) && has(n, /(?:ما|لا|مافي|مشكله|ليش|لماذا|ماشي)/))
-      return { mood: "explaining", title: "ما أسمع الصوت", text: "جرّب:", steps: ["تأكد أن زر «الصوت» أعلى صفحة الألعاب مفعّل.", "ارفع صوت الجهاز وتأكد أنه غير صامت.", "بعض الأسئلة بلا تسجيل صوتي، فاقرأها مع ولي الأمر."], links: ["help"], src: "general" };
+      return { key: "sound", mood: "explaining", title: "ما أسمع الصوت", text: "جرّب:", steps: ["تأكد أن زر «الصوت» أعلى صفحة الألعاب مفعّل.", "ارفع صوت الجهاز وتأكد أنه غير صامت.", "بعض الأسئلة بلا تسجيل صوتي، فاقرأها مع ولي الأمر."], links: ["help"], src: "general" };
     if (has(n, /(?:ما تفتح|لا تفتح|ما يفتح|ما تشتغل|لا تعمل|ما تعمل|معلقه|علقت|صفحه بيضا)/) && !has(n, /(?:ملف|pdf)/))
-      return { mood: "explaining", title: "اللعبة لا تفتح", text: "جرّب:", steps: ["تأكد من الإنترنت.", "حدّث الصفحة مرة.", "إذا استمرت المشكلة أرسل ملاحظة من صفحة المساعدة."], links: ["help"], src: "general" };
+      return { key: "game_not_open", mood: "explaining", title: "اللعبة لا تفتح", text: "جرّب:", steps: ["تأكد من الإنترنت.", "حدّث الصفحة مرة.", "إذا استمرت المشكلة أرسل ملاحظة من صفحة المساعدة."], links: ["help"], src: "general" };
 
     /* الأقسام المغلقة */
     var key = null;
@@ -124,7 +171,7 @@
   document.head.appendChild(st);
 
   window.ZKB = {
-    ready: ready, answer: answer, filter: filter, closedReply: closedReply,
+    ready: ready, useTable: useTable, answer: answer, filter: filter, closedReply: closedReply,
     filesClosed: function () { return closed(SEC.files.href); },
     hideShortcut: function (s) { return (s.action === "file" && closed(SEC.files.href)) || (s.action === "link" && !!NAVHREF[s.link] && closed(NAVHREF[s.link])); }
   };

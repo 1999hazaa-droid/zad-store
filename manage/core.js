@@ -161,7 +161,7 @@ const NAV = [
     ["noticesadm", "bell", "الإعلانات والتنبيهات"], ["searchadm", "search", "البحث في المكتبة"],
     ["savedadm", "layers", "محتواي المحفوظ"], ["recentadm", "clock", "تابع من حيث توقفت"]
   ] },
-  { k: "assist", t: "المساعد", items: [["assist", "owl", "إدارة مساعد بومة زاد", "الظهور والشخصية والاختصارات والمحادثة والخدمة مع معاينة مباشرة"]] },
+  { k: "assist", t: "المساعد", items: [["owlkb", "owl", "قاعدة معرفة البومة", "المعلومات التي ترد بها البومة وحالتها ومراجعتها"], ["assist", "owl", "إدارة مساعد بومة زاد", "الظهور والشخصية والاختصارات والمحادثة والخدمة مع معاينة مباشرة"]] },
   { k: "quality", t: "الجودة والمراجعة", items: [
     ["contentreviewadm", "check", "مراجعة المحتوى"], ["qualityadm", "check", "مركز جودة المحتوى"], ["libreviewadm", "check", "مراجعة المكتبة"],
     ["libtestadm", "check", "الاختبار النهائي للمكتبة"], ["versionsadm", "check", "تحديث المحتوى"], ["sourcesadm", "check", "المصادر والمراجع"],
@@ -176,7 +176,7 @@ const NAV = [
   { k: "acct", t: "الحساب", items: [["account", "user", "حسابي"]] }
 ];
 const NAVI = {}; NAV.forEach((g) => g.items.forEach((it) => { NAVI[it[0]] = { g, it }; }));
-const OWNER_ONLY = new Set(["heroadm", "achadm", "rifaqadm", "iconsadm", "assist", "accesslog", "services", "settings", "learn", "orders", "cats", "coupons", "customers", "reviews", "usersadm", "logadm", "backupadm", "siteadm", "taxadm"]);
+const OWNER_ONLY = new Set(["heroadm", "achadm", "rifaqadm", "iconsadm", "assist", "owlkb", "accesslog", "services", "settings", "learn", "orders", "cats", "coupons", "customers", "reviews", "usersadm", "logadm", "backupadm", "siteadm", "taxadm"]);
 const allowed = (k) => (OWNER_ONLY.has(k) ? isOwner() : canView(k)) && (VIEWS[k] || SUB[k]);
 const navHTML = (q = "") => {
   const qq = q.trim();

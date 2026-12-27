@@ -30,12 +30,13 @@ def quiet(route):
     route.continue_()
 
 
-def open_page(br, base, w, h, flag):
+def open_page(br, base, w, h, flag, extra="", route=None):
     ctx = br.new_context(viewport={"width": w, "height": h}, has_touch=w < 1200, is_mobile=w < 1200, service_workers="block", reduced_motion="reduce", locale="ar-OM")
     ctx.route("**/*", quiet)
+    if route: ctx.route("**/rpc/owl_kb_public", route)
     pg = ctx.new_page(); errs = []
     pg.on("pageerror", lambda e: errs.append(str(e)[:200]))
-    pg.goto(base + "index.html?zo2=" + flag, wait_until="load", timeout=30000)
+    pg.goto(base + "index.html?zo2=" + flag + extra, wait_until="load", timeout=30000)
     pg.wait_for_selector("#zas-btn", state="attached", timeout=15000)
     return ctx, pg, errs
 
@@ -47,6 +48,65 @@ def ask(pg, q):
     pg.wait_for_timeout(1000)
     last = pg.locator("#zas-log .zas-row").last
     return last.inner_text(), last.locator("a").evaluate_all("a => a.map(x => x.getAttribute('href'))")
+
+
+# المرحلة ٣: ردود من جدول المعرفة (بيانات وهمية لا تمس القاعدة)، ثم الجدول الفعلي، ثم لوحة المالك
+FAKE = [
+    {"key": "live_join", "title": "تحدي زاد المباشر (متاح الآن)", "keywords": "", "child": "رد من الجدول\nخطوة أولى", "teacher": "شرح مفصل للمعلم", "link": "live/", "status": "available"},
+    {"key": "custom1", "title": "الشهادات", "keywords": "شهادة\nشهادتي", "child": "لا توجد شهادات بعد.", "teacher": "", "link": "games/", "status": "planned"},
+    {"key": "custom2", "title": "أوراق للمعلم", "keywords": "دليل المعلم", "child": "دليل المعلم قيد الإعداد.", "teacher": "", "link": "library/", "status": "building"},
+]
+
+
+def stage3(br, base, out, bad, report):
+    def fake(route): route.fulfill(status=200, content_type="application/json", headers={"access-control-allow-origin": "*", "access-control-allow-headers": "*"}, body=json.dumps(FAKE, ensure_ascii=False))
+    def down(route): route.abort()
+    cases = [("fake", fake, [("كيف أشارك في تحدي زاد المباشر؟", "رد من الجدول", None), ("اشرح للمعلم كيف أشارك في تحدي زاد", "شرح مفصل", None),
+                             ("وين شهادتي", "مخطط لها", "games/"), ("أين دليل المعلم", "قيد التطوير", "library/"), ("اشرح لي الجمع", "نضم", None)]),
+             ("down", down, [("كيف أشارك في تحدي زاد المباشر؟", "رمز", None)]),
+             ("real", None, [(q, m, None) for q, m in QS])]
+    for name, route, qs in cases:
+        ctx, pg, errs = open_page(br, base, 390, 844, "1", "&zo3=1", route)
+        pg.evaluate("() => window.ZASSIST.open()"); pg.wait_for_timeout(1500)
+        rows = []
+        for q, must, nolink in qs:
+            try:
+                text, links = ask(pg, q)
+            except Exception as e:
+                bad.append(f"zo3 {name} {q}: {str(e).splitlines()[0]}"); continue
+            rows.append({"q": q, "a": text, "links": links})
+            if must and must not in text: bad.append(f"zo3 {name} {q}: الرد لا يحوي «{must}»: {text[:120]}")
+            if [x for x in links if x and CLOSED.search(x)]: bad.append(f"zo3 {name} {q}: رابط مغلق {links}")
+            if nolink and any(x and x.endswith(nolink) for x in links): bad.append(f"zo3 {name} {q}: يجب ألا يظهر رابط {nolink}")
+            if name == "fake": pg.screenshot(path=f"{out}/zo3_{len(rows)}.png")
+        report["answers"]["zo3-" + name] = rows
+        if errs: bad.append(f"zo3 {name} أخطاء: {errs[:3]}")
+        ctx.close()
+    # لوحة المالك بواجهة وهمية (بلا تسجيل دخول)
+    for w, h in ((375, 667), (1366, 768)):
+        ctx = br.new_context(viewport={"width": w, "height": h}, locale="ar-OM")
+        pg = ctx.new_page(); errs = []
+        pg.on("pageerror", lambda e: errs.append(str(e)[:200]))
+        pg.goto(base + "404.html", wait_until="domcontentloaded")
+        pg.set_content('<!doctype html><html dir="rtl"><body><div id="m"></div></body></html>')
+        pg.evaluate("""rows => { const q = (s, r) => (r || document).querySelector(s);
+          window.__saved = [];
+          window.__zp = { $: q, $$: (s, r) => [...(r || document).querySelectorAll(s)], SUB: {},
+            esc: s => String(s == null ? '' : s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'),
+            toast: t => window.__toast = t, fail: e => window.__toast = 'fail',
+            sheet: (html, on) => { const d = document.createElement('div'); d.id = 'ov'; d.innerHTML = html; document.body.appendChild(d); on && on(d); },
+            closeSheet: () => q('#ov') && q('#ov').remove(),
+            sb: { rpc: async (n, a) => { if (n === 'owl_kb_save') { window.__saved.push(a.p); return { data: a.p }; } return { data: rows }; } } }; }""", FAKE)
+        pg.add_script_tag(path=os.path.join(ROOT, "manage", "kbadm.js"))
+        pg.evaluate("() => window.__zp.SUB.owlkb.fn(document.getElementById('m'))")
+        pg.wait_for_selector("[data-kb]")
+        pg.screenshot(path=f"{out}/admin_{w}x{h}.png")
+        pg.locator("[data-kb]").first.click()
+        pg.fill("#kb-t", "عنوان معدّل"); pg.click("#kb-ok"); pg.wait_for_timeout(300)
+        saved = pg.evaluate("() => window.__saved")
+        if not saved or saved[0].get("title") != "عنوان معدّل" or saved[0].get("key") != "live_join": bad.append(f"لوحة المالك {w}: الحفظ {saved}")
+        if errs: bad.append(f"لوحة المالك {w}: {errs[:2]}")
+        ctx.close()
 
 
 def main():
@@ -90,6 +150,7 @@ def main():
                     bad.append(f"{tag} {w}x{h}: {str(e).splitlines()[0]}")
                 if errs: bad.append(f"{tag} {w}x{h} أخطاء: {errs[:2]}")
                 ctx.close()
+        stage3(br, base, a.out, bad, report)
         br.close()
     report["failures"] = bad
     json.dump(report, open(f"{a.out}/report.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
