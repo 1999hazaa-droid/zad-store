@@ -18,7 +18,7 @@ async function load(m) {
 function draw(m) {
   const due = ROWS.filter(old).length;
   m.innerHTML = `<div style="display:grid;gap:8px">
-    <p class="mut sm">الألعاب والأقسام المغلقة تعرفها البومة من الموقع تلقائيًا. هنا المعلومات المكتوبة. ${due ? `تحتاج مراجعة: ${due}.` : ""} الزوار يرون الردود القديمة إلى أن تُنشر هذه؛ جرّبها بإضافة ?zo3=1 لرابط الموقع.</p>
+    <p class="mut sm">الألعاب والأقسام المغلقة تعرفها البومة من الموقع تلقائيًا. هنا المعلومات المكتوبة. ${due ? `تحتاج مراجعة: ${due}.` : ""} الزوار يرون الردود القديمة إلى أن تُنشر هذه؛ جرّبها بإضافة <bdi dir="ltr">?zo3=1</bdi> لرابط الموقع.</p>
     <button class="btn" id="kb-add">＋ معلومة جديدة</button>
     ${ROWS.map((r, i) => `<button type="button" class="btn g" data-kb="${i}" style="display:block;text-align:right;white-space:normal"><b>${esc(r.title)}</b><br><small>${stName(r.status)}${r.published ? "" : " · غير منشورة"}${old(r) ? " · تحتاج مراجعة" : ""}</small></button>`).join("")}
   </div>`;
