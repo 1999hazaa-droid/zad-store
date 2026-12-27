@@ -42,7 +42,7 @@ const HIS=[{ended_at:"2026-12-27T06:00:00Z",label:"الصف الأول · سهل
 const res=d=>Promise.resolve({data:d,error:null});
 const MQ=[{id:'q1',level:'g1',answer:1,why:'',body:{t:'mc',q:'ما عاصمة سلطنة عُمان؟ سؤال طويل للتأكد من التفاف النص',choices:[{t:'صلالة'},{t:'مسقط'}]}}];
 let saved=null;
-const sb={storage:{from:()=>({upload:(n)=>{saved=n;return res({})}})},rpc:(n,a)=>res(n==='zc_q_list'?MQ:n==='zc_q_save'?(MQ.unshift({id:'q2',sec:a.p_seconds,level:a.p_level,answer:a.p_answer,why:a.p_why,body:{t:'mc',q:a.p_q,img:a.p_img,choices:a.p_choices}}),{id:'q2'}):n==='is_admin'?true:n==='zc_open_create'?(window.sent=a,{token:'r',code:'482915',room:'x',total:1}):n==='zc_h'?(a.p_op==='zc_host_state'||a.p_op==='zc_host'?S:a.p_op==='zc_audio'?['v/sound.q','s/cat']:{}):n==='zc_join'?{token:'x',topic:'y'}:n==='zc_audio'?['v/sound.q','s/cat']:n==='zc_history'?HIS:n==='zc_code_list'?[{id:'1',kind:'teacher',label:'الأولى ب',active:true,expires_at:'2027-03-01T00:00:00Z'},{id:'2',kind:'family',label:'',active:false,expires_at:'2027-01-01T00:00:00Z'}]:n==='zc_code_create'?{code:'ABCDE23456'}:S),auth:{getUser:()=>res({user:{id:'u'}})},
+const sb={storage:{from:()=>({upload:(n)=>{saved=n;return res({})}})},rpc:(n,a)=>res(n==='zc_q_list'?MQ:n==='zc_q_save'?(MQ.unshift({id:'q2',sec:a.p_seconds,level:a.p_level,answer:a.p_answer,why:a.p_why,body:{t:'mc',q:a.p_q,img:a.p_img,choices:a.p_choices}}),{id:'q2'}):n==='is_admin'?true:n==='zc_open_create'?(window.sent=a,{token:'r',code:'482915',room:'x',total:1}):n==='zc_h'?(a.p_op==='zc_host_state'||a.p_op==='zc_host'?S:a.p_op==='zc_audio'?['v/sound.q','s/cat']:{}):n==='zc_games_list'?[{slug:'g1_living',title:'الكائنات الحية',descr:'النباتات والحيوانات وما تحتاج إليه',level:'g1',subject:'العلوم',cover:'1f98b',n:30}]:n==='zc_open_game'?(window.opened=a,{token:'r',code:'482915',room:'x',total:10}):n==='zc_join'?{token:'x',topic:'y'}:n==='zc_audio'?['v/sound.q','s/cat']:n==='zc_history'?HIS:n==='zc_code_list'?[{id:'1',kind:'teacher',label:'الأولى ب',active:true,expires_at:'2027-03-01T00:00:00Z'},{id:'2',kind:'family',label:'',active:false,expires_at:'2027-01-01T00:00:00Z'}]:n==='zc_code_create'?{code:'ABCDE23456'}:S),auth:{getUser:()=>res({user:{id:'u'}})},
  from:()=>({select:()=>({eq:()=>res([{slug:'a',difficulty:'easy',levels:['g1','a4'],questions:[{t:'mc'}]}])})}),
  channel:()=>({on(){return this},subscribe(){return this}}),removeChannel(){}};
 """
@@ -187,6 +187,23 @@ def mock(b, base_url, out, bad):
         if pg.input_value("#code") != "482915": errs.append("رمز الرابط لم يُملأ")
         bad += [f"start {w}x{h}: {e}" for e in errs]
         cx.close()
+        # المكتبة: لا تظهر دون ?lib=1، ومعها بطاقة ثم تفاصيل ثم غرفة المضيف
+        cx = b.new_context(viewport={"width": w, "height": h}, locale="ar"); pg = cx.new_page(); errs = []; pg.route("**/*", route)
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        fake = FAKE % json.dumps(HOST["lobby"])
+        pg.route("**/js/vendor/supabase.js", lambda r: r.fulfill(content_type="application/javascript", body=fake + "window.supabase={createClient:()=>sb};"))
+        pg.route("**/js/supabase-config.js", lambda r: r.fulfill(content_type="application/javascript", body=fake + "window.athrLoadSupabase=()=>Promise.resolve(sb);"))
+        pg.goto(base_url + "live/"); pg.wait_for_selector("#join"); pg.wait_for_timeout(500)
+        if pg.locator(".game").count(): errs.append("المكتبة ظاهرة للزوار")
+        pg.goto(base_url + "live/?lib=1"); pg.wait_for_selector(".game"); pg.wait_for_timeout(600)
+        bad += [f"lib {w}x{h}: {p}" for p in pg.evaluate(CHECK)]
+        pg.screenshot(path=f"{out}/child-library-{w}x{h}.png", full_page=True)
+        pg.click("[data-g='0']"); pg.wait_for_selector("#gstart")
+        bad += [f"lib-detail {w}x{h}: {p}" for p in pg.evaluate(CHECK)]
+        pg.screenshot(path=f"{out}/child-library-detail-{w}x{h}.png", full_page=True)
+        pg.click("#gstart"); pg.wait_for_url("**/host.html"); pg.wait_for_selector(".bigcode")
+        bad += [f"lib {w}x{h}: {e}" for e in errs]
+        cx.close()
         # العدّ التنازلي
         cx = b.new_context(viewport={"width": w, "height": h}); pg = cx.new_page(); pg.route("**/*", route)
         pg.route("**/js/vendor/supabase.js", lambda r: r.fulfill(content_type="application/javascript", body=FAKE % json.dumps(dict(CHILD["question"], left_ms=23000)) + "const t0=Date.now();sb.rpc=()=>res(Object.assign({},S,{left_ms:23000-(Date.now()-t0)}));window.supabase={createClient:()=>sb};"))
@@ -258,12 +275,43 @@ def openroom(b, base_url, out, bad):
     print("مسابقة حقيقية بمضيف وثلاثة مشاركين: اكتملت")
 
 
+def libroom(b, base_url, out, bad):
+    """لعبة جاهزة حقيقية: البطاقة، ثم غرفة، وثلاثة مشاركين حتى النتائج"""
+    pages = [b.new_context(viewport={"width": w, "height": h}, locale="ar").new_page() for w, h in ((820, 1180), (390, 844), (375, 667), (844, 390))]
+    host, kids = pages[0], pages[1:]
+    for pg in pages: pg.on("pageerror", lambda e: bad.append(str(e)))
+    def shot(pg, n, full=False): pg.screenshot(path=f"{out}/lib-{n}.png", full_page=full)
+    host.goto(base_url + "live/?lib=1"); host.wait_for_selector(".game", timeout=30000); host.wait_for_timeout(1500); shot(host, "1-card", True)
+    host.click("[data-g='0']"); host.wait_for_selector("#gstart"); shot(host, "2-detail", True)
+    host.click("#gstart"); host.wait_for_selector(".bigcode", timeout=30000); code = host.inner_text(".bigcode").strip()
+    for i, k in enumerate(kids):
+        k.goto(base_url + "live/?code=" + code); k.click("#go"); k.locator(".av").nth(i).click(); k.click("#go")
+        k.wait_for_selector("text=أنت في الغرفة", timeout=30000)
+    host.wait_for_selector("text=3 في الغرفة", timeout=30000); shot(host, "3-lobby"); host.click("[data-a=start]")
+    n = 0
+    while True:
+        for i, k in enumerate(kids):
+            k.wait_for_selector(".opt:not([disabled])", timeout=40000); k.wait_for_timeout(300)
+            if n < 3 and i == 0: shot(k, f"4-question-{n}")
+            k.locator(".opt").nth(i % k.locator(".opt").count()).click()
+        host.wait_for_selector("[data-a=next]", timeout=60000)
+        if n == 0: shot(host, "5-reveal"); shot(kids[0], "6-player-reveal")
+        last = "النتائج" in host.inner_text("[data-a=next]")
+        host.click("[data-a=next]"); n += 1
+        if last: break
+        if n > 40: bad.append("لم تنته المسابقة"); break
+    host.wait_for_selector(".podium", timeout=30000)
+    for k in kids: k.wait_for_selector(".podium", timeout=30000)
+    host.wait_for_timeout(5000); shot(host, "7-results", True); shot(kids[0], "8-player-results", True)
+    print(f"لعبة جاهزة حقيقية: {n} أسئلة حتى النتائج |", " | ".join(host.locator(".step").all_inner_texts()).replace("\n", " "))
+
+
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--out", default="live-shots"); ap.add_argument("--real", action="store_true"); ap.add_argument("--open", action="store_true"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--out", default="live-shots"); ap.add_argument("--real", action="store_true"); ap.add_argument("--open", action="store_true"); ap.add_argument("--lib", action="store_true"); a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True); url = serve(); bad = []
     with sync_playwright() as p:
         b = p.chromium.launch()
-        (openroom if a.open else real if a.real else mock)(b, url, a.out, bad)
+        (libroom if a.lib else openroom if a.open else real if a.real else mock)(b, url, a.out, bad)
         b.close()
     print("\n".join(bad) or "لا مشكلات")
     sys.exit(1 if bad else 0)
