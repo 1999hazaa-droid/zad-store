@@ -1,0 +1,57 @@
+done k_nfish-390x844-zlk0
+pots k_flower-390x844-zlk0 2 [['1', ''], ['2', ''], ['0', '']]
+pots k_flower-390x844-zlk0 3 [['0', ''], ['3', ''], ['2', '']]
+done k_flower-390x844-zlk0
+done zd_spot-390x844-zlk0
+done huroofi-390x844-zlk0
+done adv-390x844-zlk0
+done k_nfish-390x844-zlk1
+pots k_flower-390x844-zlk1 2 [['1', '../images/zad/x_potonly.webp'], ['3', '../images/zad/x_potonly.webp'], ['2', '../images/zad/x_potonly.webp']]
+pots k_flower-390x844-zlk1 3 [['3', '../images/zad/x_potonly_p.webp'], ['0', '../images/zad/x_potonly_r.webp'], ['2', '../images/zad/x_potonly_y.webp']]
+done k_flower-390x844-zlk1
+done zd_spot-390x844-zlk1
+done huroofi-390x844-zlk1
+done adv-390x844-zlk1
+done k_nfish-375x667-zlk1
+pots k_flower-375x667-zlk1 2 [['2', '../images/zad/x_potonly.webp'], ['0', '../images/zad/x_potonly.webp'], ['1', '../images/zad/x_potonly.webp']]
+pots k_flower-375x667-zlk1 3 [['0', '../images/zad/x_potonly_r.webp'], ['2', '../images/zad/x_potonly_y.webp'], ['1', '../images/zad/x_potonly_b.webp']]
+done k_flower-375x667-zlk1
+done zd_spot-375x667-zlk1
+done huroofi-375x667-zlk1
+done adv-375x667-zlk1
+done k_nfish-844x390-zlk0
+pots k_flower-844x390-zlk0 2 [['2', ''], ['0', ''], ['3', '']]
+pots k_flower-844x390-zlk0 3 [['2', ''], ['0', ''], ['3', '']]
+done k_flower-844x390-zlk0
+done zd_spot-844x390-zlk0
+done huroofi-844x390-zlk0
+done adv-844x390-zlk0
+done k_nfish-844x390-zlk1
+pots k_flower-844x390-zlk1 2 [['2', '../images/zad/x_potonly.webp'], ['1', '../images/zad/x_potonly.webp'], ['3', '../images/zad/x_potonly.webp']]
+pots k_flower-844x390-zlk1 3 [['3', '../images/zad/x_potonly_p.webp'], ['2', '../images/zad/x_potonly_y.webp'], ['0', '../images/zad/x_potonly_r.webp']]
+done k_flower-844x390-zlk1
+done zd_spot-844x390-zlk1
+done huroofi-844x390-zlk1
+done adv-844x390-zlk1
+done k_nfish-820x1180-zlk1
+pots k_flower-820x1180-zlk1 2 [['1', '../images/zad/x_potonly.webp'], ['0', '../images/zad/x_potonly.webp'], ['3', '../images/zad/x_potonly.webp']]
+pots k_flower-820x1180-zlk1 3 [['3', '../images/zad/x_potonly_p.webp'], ['1', '../images/zad/x_potonly_b.webp'], ['2', '../images/zad/x_potonly_y.webp']]
+done k_flower-820x1180-zlk1
+done zd_spot-820x1180-zlk1
+done huroofi-820x1180-zlk1
+done adv-820x1180-zlk1
+done k_nfish-1180x820-zlk1
+pots k_flower-1180x820-zlk1 2 [['2', '../images/zad/x_potonly.webp'], ['1', '../images/zad/x_potonly.webp'], ['3', '../images/zad/x_potonly.webp']]
+pots k_flower-1180x820-zlk1 3 [['1', '../images/zad/x_potonly_b.webp'], ['0', '../images/zad/x_potonly_r.webp'], ['2', '../images/zad/x_potonly_y.webp']]
+done k_flower-1180x820-zlk1
+done zd_spot-1180x820-zlk1
+done huroofi-1180x820-zlk1
+done adv-1180x820-zlk1
+done k_nfish-1366x768-zlk1
+pots k_flower-1366x768-zlk1 2 [['0', '../images/zad/x_potonly.webp'], ['2', '../images/zad/x_potonly.webp'], ['1', '../images/zad/x_potonly.webp']]
+pots k_flower-1366x768-zlk1 3 [['2', '../images/zad/x_potonly_y.webp'], ['3', '../images/zad/x_potonly_p.webp'], ['1', '../images/zad/x_potonly_b.webp']]
+done k_flower-1366x768-zlk1
+done zd_spot-1366x768-zlk1
+done huroofi-1366x768-zlk1
+done adv-1366x768-zlk1
+OK 0
