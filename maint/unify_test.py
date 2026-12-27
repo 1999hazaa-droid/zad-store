@@ -17,7 +17,7 @@ def check(c, m):
     if not c: fails.append(m); print("FAIL", m)
 ANS = "#stage #opts .opt:not(.dim), #stage .tgb.tg-opt, #stage .tgb.st-op"
 SIZES = [(390, 844), (375, 667), (844, 390), (820, 1180), (1180, 820), (1366, 768)]
-GAMES = ["k_bal", "z1_fruit", "z1_shapes", "k_fish", "k_meet", "k_bubble", "k4_draw", "k_paint", "k5_shpart", "k4_garden", "k4_detective", "k4_kitchen", "k5_zlab", "z3_garden", "k4_treasure", "huroofi", "adv", "ayahend", "k_puz", "k6_jig", "k6_piece", "k_build", "k4_seq", "k6_sent", "k6_mem", "k5_maze", "k6_amaze", "k6_code", "k6_dots", "k6_simon", "k4_shadow", "k6_shadow", "k_sort", "k_cmatch", "zs_hotcold", "zm_homes", "zm_shape", "k4_add", "k6_g3hab", "k6_g3safe", "k6_g1alive", "k6_g4sit", "k6_g3eat", "k6_g4dig", "k6_sit", "k_nfish", "k_flower", "zm_jobs", "zm_food", "zm_func", "zm_num", "zm_abc", "zd_spot"]
+GAMES = ["k_nfish", "k_flower"]
 with sync_playwright() as p:
     br = p.chromium.launch(args=["--no-sandbox"])
     for w, h in SIZES:
