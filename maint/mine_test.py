@@ -20,7 +20,7 @@ FAKE = """(() => {
 const db=()=>JSON.parse(localStorage.getItem('fake-db')||'{}'), wr=d=>localStorage.setItem('fake-db',JSON.stringify(d));
 const res=d=>Promise.resolve({data:d,error:null});
 const ready=s=>!!s.title&&s.questions.length>0&&s.questions.every(q=>q.q.trim().length>1&&q.c.filter(c=>c.t||c.i).length>1);
-const sb={auth:{getUser:()=>res({user:null})},from:()=>({select:()=>({eq:()=>res([])})}),rpc:(n,a)=>{
+const sb={auth:{getUser:()=>res({user:null}),getSession:()=>res({session:sessionStorage.getItem('adm')?{access_token:'t'.repeat(30)}:null})},from:()=>({select:()=>({eq:()=>res([])})}),rpc:(n,a)=>{
   if(sessionStorage.getItem('off'))return Promise.resolve({data:null,error:{message:'Failed to fetch',code:''}});
   const d=db(), now=new Date().toISOString();
   if(n==='zc_set_save'){const o=d[a.p_id]; if(o&&o.updated_at!==a.p_base)return res({error:'stale'}); if(!o&&a.p_base)return res({error:'gone'});
@@ -94,6 +94,7 @@ def mock(br, url, out, bad):
             pg.goto(url + "live/host.html?zm=1"); pg.wait_for_selector("#new"); pg.click("#new"); pg.click("[data-pic=q]"); pg.wait_for_selector(".pics")
             if pg.locator("#up").count(): errs.append("ظهر زر الرفع خارج المعاينة")
             pg.goto(url + "live/review.html"); pg.wait_for_selector("text=سجّل دخولك"); step("16-review-login")
+            pg.evaluate("sessionStorage.setItem('adm','1')"); pg.reload(); pg.wait_for_selector("text=بانتظارك: 1"); step("17-review"); pg.click("[data-ok='1']"); pg.wait_for_selector("text=بانتظارك: 1")
             # زر «مسابقاتي» في صفحة الإنشاء يفتح القائمة
             pg.goto(url + "live/host.html"); pg.wait_for_selector("#qq"); step("11-create")
             pg.click("#mine"); pg.wait_for_selector("#new")
