@@ -54,6 +54,14 @@
     draw();
   };
   function detail(g, sb, app) {
+    /* الأعمار ١–٣ لا تقرأ ولا تُدخل رمزاً: جهاز واحد مع الأهل، بلا غرفة ولا مؤقت */
+    if (/^a[123]$/.test(g.level)) {
+      app.innerHTML = C.brand + '<div class="card panel">' + cover(g) + "<h1>" + C.esc(g.title) + "</h1><p>" + C.esc(g.descr) + "</p><p><b>" + C.esc(LV[g.level]) + " ، " + AR(g.n) + " سؤالاً</b></p>" +
+        "<p>جهاز واحد: اقرأ السؤال لطفلك، ودعه يلمس الإجابة</p>" +
+        '<a class="btn gold big" href="family.html?g=' + encodeURIComponent(g.slug) + '">العبوا معًا</a></div><p><a class="btn light mini" href="./?lib=1">رجوع</a></p>';
+      window.scrollTo(0, 0);
+      return;
+    }
     var counts = [10, 20].filter(function (n) { return n < g.n; });
     app.innerHTML = C.brand + '<div class="card panel">' + cover(g) + "<h1>" + C.esc(g.title) + "</h1><p>" + C.esc(g.descr) + "</p><p><b>" + C.esc(LV[g.level] || "") + " ، " + C.esc(g.subject) + " ، " + AR(g.n) + " سؤالاً</b></p>" +
       '<label class="f">عدد الأسئلة<select id="gn">' + counts.map(function (n) { return '<option value="' + n + '">' + AR(n) + "</option>"; }).join("") + '<option value="">كل الأسئلة (' + AR(g.n) + ")</option></select></label>" +

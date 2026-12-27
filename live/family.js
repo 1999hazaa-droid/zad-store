@@ -2,6 +2,8 @@
 (function () {
   "use strict";
   var app = document.getElementById("app"), C = window.ZC, list = [], i = 0, by = {};
+  /* ?g=اسم لعبة من المكتبة: تُلعب أسئلتها هنا بدل أسئلة البنك العام */
+  var GAME = (/[?&]g=([a-z0-9_]{1,40})(?:&|$)/.exec(location.search) || [])[1];
   function $(s) { return app.querySelector(s); }
   function owl(n) { return '<img class="owl" src="../images/owl/owl-' + n + '.webp" alt="بومة زاد">'; }
   function shuf(a) { for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)), t = a[k]; a[k] = a[j]; a[j] = t; } return a; }
@@ -17,10 +19,18 @@
       [["a2", "سنة إلى سنتين"], ["a3", "٣ سنوات"]].filter(function (l) { return by[l[0]]; }).map(function (l) { return '<button class="btn gold" data-l="' + l[0] + '">' + l[1] + "</button>"; }).join("");
     app.querySelectorAll("[data-l]").forEach(function (b) { b.onclick = function () { list = shuf(by[b.dataset.l].slice()).slice(0, 8).map(prep); i = 0; show(); }; });
   }
+  function prepLib(q) {
+    var o = {}; for (var p in q) o[p] = q[p];
+    o.choices = shuf(q.choices.map(function (c, k) { return { t: c.t, i: c.i, nm: c.nm, ok: k === q.answer }; })); return o;
+  }
+  function gameHome(z) {
+    app.innerHTML = C.brand + owl("welcome") + "<h1>" + C.esc(z.title) + "</h1><p>اقرأ السؤال لطفلك، ودعه يلمس الإجابة</p><button class='btn gold' id='go'>ابدأ</button><p><a class='btn light mini' href='./?lib=1'>رجوع للمكتبة</a></p>";
+    $("#go").onclick = function () { list = shuf(z.questions.slice()).slice(0, 8).map(prepLib); i = 0; show(); };
+  }
   function show() {
     var q = list[i], done = false;
     app.innerHTML = C.brand + C.dots(i, list.length) + '<div class="card qcard enter">' + C.question(q) + "</div>" + C.options(q) + '<p class="rank" id="fb" aria-live="polite"></p><button class="btn light mini" id="out">إنهاء</button>';
-    $("#out").onclick = home;
+    $("#out").onclick = back;
     app.querySelectorAll(".opt").forEach(function (b) {
       b.onclick = function () {
         if (done) return;
@@ -36,10 +46,17 @@
   }
   function end() {
     app.innerHTML = C.brand + owl("success") + "<h1>أحسنتم جميعًا! 🎉</h1><button class=\'btn gold\' id=\'again\'>نلعب مرة أخرى</button>";
-    $("#again").onclick = home; C.confetti();
+    $("#again").onclick = back; C.confetti();
   }
+  var back = home;
   (async function () {
     try {
+      if (GAME) {
+        var g = await fetch(window.ATHR_SUPABASE_URL + "/rest/v1/rpc/zc_family_game", { method: "POST", headers: { apikey: window.ATHR_SUPABASE_PUBLISHABLE_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ p_game: GAME }) });
+        if (!g.ok) throw new Error(g.status);
+        var z = await g.json();
+        if (z && z.questions.length) { back = function () { gameHome(z); }; back(); return; }
+      }
       var r = await fetch(window.ATHR_SUPABASE_URL + "/rest/v1/qz_quizzes?select=levels,questions&status=eq.published&levels=ov.%7Ba2,a3%7D", { headers: { apikey: window.ATHR_SUPABASE_PUBLISHABLE_KEY } });
       if (!r.ok) throw new Error(r.status);
       (await r.json()).forEach(function (z) {

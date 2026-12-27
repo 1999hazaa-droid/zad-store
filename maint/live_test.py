@@ -98,6 +98,13 @@ def mock(b, base_url, out, bad):
         pg.locator(".opt:has-text('أحمر')").click(); pg.wait_for_selector("text=أحسنت"); pg.wait_for_timeout(5000)
         bad += [f"family-q {w}x{h}: {p}" for p in pg.evaluate(CHECK) + errs]
         pg.screenshot(path=f"{out}/family-question-{w}x{h}.png", full_page=True)
+        # لعبة من المكتبة للأعمار ١–٣ في وضع العائلة (?g=)
+        lib = {"title": "أصدقائي الحيوانات", "questions": [{"t": "mc", "q": "أين القطة؟", "answer": 0, "choices": [{"i": "1f431"}, {"i": "1f418"}]}]}
+        pg.route("**/rest/v1/rpc/zc_family_game", lambda r: r.fulfill(content_type="application/json", headers={"access-control-allow-origin": "*", "access-control-allow-headers": "*"}, body=json.dumps(lib)))
+        pg.goto(base_url + "live/family.html?g=a1_animals"); pg.click("#go"); pg.wait_for_selector(".opt img"); pg.wait_for_timeout(500)
+        bad += [f"family-lib {w}x{h}: {p}" for p in pg.evaluate(CHECK) + errs]
+        pg.screenshot(path=f"{out}/family-lib-{w}x{h}.png", full_page=True)
+        pg.locator(".opt:has(img[src*='1f431'])").click(); pg.wait_for_selector("text=أحسنت")
         pg.click("text=التالي"); pg.wait_for_selector("#again")
         cx.close()
         # العودة بعد إغلاق الصفحة
