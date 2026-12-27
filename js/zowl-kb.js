@@ -86,7 +86,8 @@
     if (key && closed(SEC[key].href)) return closedReply(key);
 
     /* لعبة بالاسم: «كيف ألعب …؟» */
-    if (GAMES && has(n, /(?:كيف|طريقه|شرح|العب|وش هي|ما هي|لعبه)/)) {
+    /* لا تخطف «اشرح لي الجمع»: لا بد أن يكون السؤال عن اللعب نفسه */
+    if (GAMES && has(n, /(?:كيف العب|كيف نلعب|كيف تلعب|طريقه لعب|طريقه اللعب|شرح لعبه|لعبه )/)) {
       var best = null, len = 0;
       var norm = window.ZFIND && window.ZFIND.norm;
       if (norm) GAMES.forEach(function (g) {
