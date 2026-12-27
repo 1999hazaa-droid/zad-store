@@ -20,6 +20,15 @@ try {
   if (sv !== null) B1 = sv === "1";
 } catch (e) { B1 = B1 || /[?&]zb1=1/.test(location.search); }
 if (B1) { window.ZB1 = true; document.body.classList.add("zb1"); }
+/* المرحلة ٢ (معاينة فقط، B2=false): الجوال العرضي، تظهر بـ ?zb2=1 */
+var B2 = false;
+try {
+  var q2 = location.search.match(/[?&]zb2=([01])/);
+  if (q2) sessionStorage.setItem("zb2", q2[1]);
+  var s2 = sessionStorage.getItem("zb2");
+  if (s2 !== null) B2 = s2 === "1";
+} catch (e) { B2 = B2 || /[?&]zb2=1/.test(location.search); }
+if (B2) document.body.classList.add("zb2");
 
 var OWL = "../images/owl/";
 var current = null;

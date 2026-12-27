@@ -154,3 +154,21 @@ body.zb1 .unlock:not(.zaw) .u-e{grid-row:span 2;font-size:44px;animation:none}
 body.zb1 .unlock:not(.zaw) .u-e img{width:64px;height:64px;object-fit:contain;display:block}
 body.zb1 .unlock:not(.zaw) .u-in>b{font-size:17px;margin:0}
 body.zb1 .unlock:not(.zaw) .u-in>span{font-size:13px;margin:0}
+/* ===== بصمة ألعاب زاد، المرحلة ٢ (معاينة ?zb2=1): الجوال العرضي: السؤال بجانب الإجابات، دون تصغير الأزرار ===== */
+@media (max-height:500px) and (orientation:landscape){
+:root:root body.zb2{--z-snd:48px}
+:root:root body.zb2:has(#stage) #app{max-width:860px!important}
+html.zst:root body.zb2 .buddy,:root:root body.zb2 #app .buddy{height:38px!important;min-height:38px!important}
+:root:root body.zb2 #app .buddy img{max-height:36px!important;height:36px!important}
+:root:root body.zb2 #app #stage:has(>.rep),:root:root body.zb2 #app #stage:has(>.zrp){padding-top:6px!important;padding-inline:60px!important}
+:root:root body.zb2 #stage .tg:has(>.tg-top):has(>.tg-ch){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px;row-gap:6px;align-items:center;width:100%}
+:root:root body.zb2 #stage .tg:has(>.tg-top):has(>.tg-ch)>*{grid-column:1/-1}
+:root:root body.zb2 #stage .tg:has(>.tg-top):has(>.tg-ch)>.tg-top{grid-column:1;grid-row:1;margin:0;min-width:0}
+:root:root body.zb2 #stage .tg:has(>.tg-top):has(>.tg-ch)>.tg-ch{grid-column:2;grid-row:1;margin:0;min-width:0;width:100%}
+:root:root body.zb2 #stage .tg>.tg-ch .tg-opt{max-height:150px}
+:root:root body.zb2 #stage:has(>.prompt):has(>#opts){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px;row-gap:6px;align-content:center;align-items:center}
+:root:root body.zb2 #stage:has(>.prompt):has(>#opts)>*{grid-column:1;min-width:0}
+:root:root body.zb2 #stage:has(>.prompt):has(>#opts)>#opts{grid-column:2;grid-row:1/span 4;margin:0}
+:root:root body.zb2 #stage .hintbtn{min-height:46px;margin-block:2px}
+:root:root body.zb2 #stage :is(.zq1say,.z6say,.g2say,.g4say,.g3-say,.z5-say,.zt-say):not([hidden]){width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important}
+}
