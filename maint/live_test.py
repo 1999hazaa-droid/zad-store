@@ -198,7 +198,7 @@ def mock(b, base_url, out, bad):
         pg.goto(base_url + "live/?lib=1"); pg.wait_for_selector(".game"); pg.wait_for_timeout(600)
         bad += [f"lib {w}x{h}: {p}" for p in pg.evaluate(CHECK)]
         pg.screenshot(path=f"{out}/child-library-{w}x{h}.png", full_page=True)
-        pg.click("[data-g='0']"); pg.wait_for_selector("#gstart")
+        pg.click("[data-g='0']"); pg.wait_for_selector("#gstart"); pg.wait_for_timeout(600)
         bad += [f"lib-detail {w}x{h}: {p}" for p in pg.evaluate(CHECK)]
         pg.screenshot(path=f"{out}/child-library-detail-{w}x{h}.png", full_page=True)
         pg.click("#gstart"); pg.wait_for_url("**/host.html"); pg.wait_for_selector(".bigcode")
