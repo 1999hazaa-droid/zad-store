@@ -42,7 +42,7 @@
   function gate(err) {
     app.innerHTML = '<img class="owl" src="../images/owl/owl-welcome.webp" alt="بومة زاد"><h1>مقدّم المسابقة</h1><div class="card panel"><p>اكتب كود المقدّم</p>' +
       '<input class="code" id="key" maxlength="14" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-label="كود المقدّم">' +
-      '<p class="err" id="e" role="alert">' + C.esc(err || "") + '</p><button class="btn gold" id="ok">دخول</button></div><p><a class="btn light mini" href="../manage/">أنا المدير</a></p>';
+      '<p class="err" id="e" role="alert">' + C.esc(err || "") + '</p><button class="btn gold" id="ok">دخول</button></div><p><a class="btn light mini" href="./">رجوع</a> <a class="btn light mini" href="../manage/">أنا المدير</a></p><p><small>الكود يعطيه لك صاحب المنصة. بعد دخول المدير ارجع إلى هذه الصفحة.</small></p>';
     $("#ok").onclick = async function () {
       var v = $("#key").value.replace(/[^A-Za-z0-9]/g, "").toUpperCase();
       if (v.length !== 10) return msg("الكود عشرة رموز");
@@ -95,7 +95,7 @@
       var n = (z.questions || []).filter(function (q) { return /^(mc|pic|tf)$/.test(q.t); }).length;
       (z.levels || []).forEach(function (l) { if (LV[l] && n) { by[l] = by[l] || { slugs: [], diff: {} }; by[l].slugs.push(z.slug); (by[l].diff[z.difficulty] = by[l].diff[z.difficulty] || []).push(z.slug); } });
     });
-    app.innerHTML = '<img class="owl" src="../images/owl/owl-welcome.webp" alt="بومة زاد"><h1>غرفة مسابقة جديدة</h1><div class="card">' +
+    app.innerHTML = '<img class="owl" src="../images/owl/owl-welcome.webp" alt="بومة زاد"><h1>إنشاء تحدٍّ</h1><ol class="steps"><li>اختر الأسئلة</li><li>أنشئ الغرفة</li><li>شارك الرمز</li></ol><div class="card">' +
       '<label class="f">الأسئلة<select id="src"><option value="">من بنك زاد</option><option value="own">من أسئلتي</option></select></label>' +
       '<label class="f">المستوى<select id="lv">' + Object.keys(LV).filter(function (l) { return by[l]; }).map(function (l) { return '<option value="' + l + '"' + (l === "g1" ? " selected" : "") + ">" + LV[l] + "</option>"; }).join("") + "</select></label>" +
       '<label class="f">الصعوبة<select id="df"><option value="">كل المستويات</option>' + Object.keys(DF).map(function (k) { return '<option value="' + k + '">' + DF[k] + "</option>"; }).join("") + "</select></label>" +
@@ -127,6 +127,7 @@
         var small = lv === "a2" || lv === "a3", kinds = small ? ["sound", "color"] : lv.charAt(0) === "a" ? ["sound", "color", "letter"] : ["sound", "letter"];
         z = await rpc("zc_audio_setup", { p_room: x.data.room, p_mode: au, p_kinds: kinds, p_opts: small ? 3 : 4 });
       }
+      await rpc("zc_countdown", { p_room: x.data.room });
       room = x.data.room; store(room); sig = ""; await refresh(); if (z && z.error) return msg("أُنشئت الغرفة دون أسئلة صوت، أنشئ غرفة جديدة إن أردتها"); if (y.error) msg("أُنشئت الغرفة دون فرق، أنشئ غرفة جديدة إن أردتها");
     };
   }
@@ -169,7 +170,7 @@
     st = s;
     if (s.status === "question" && s.seconds) {
       var k = s.cur + "|" + s.q_started;
-      if (k !== qkey) { qkey = k; deadline = Date.parse(s.q_started) + s.seconds * 1000; if (deadline > Date.now() + s.seconds * 1000) deadline = Date.now() + s.seconds * 1000; }
+      if (k !== qkey) { qkey = k; deadline = Date.parse(s.q_started) + s.seconds * 1000; if (deadline > Date.now() + s.seconds * 1000 + 3000) deadline = Date.now() + s.seconds * 1000 + 3000; }
     } else { deadline = 0; qkey = ""; }
     var key = [s.status, s.cur, s.locked, s.answered, JSON.stringify(s.players)].join("|");
     if (key !== sig) { sig = key; render(s); }
@@ -192,7 +193,7 @@
     };
     var url = location.href.replace(/host\.html.*$/, "");
     if (s.status === "lobby") {
-      h += "<p>رمز الدخول</p><div class='bigcode'>" + C.esc(s.code) + "</div><p dir='ltr' class='url'>" + C.esc(url) + "</p><p>" + ok.length + " مقبول · " + wait + " ينتظر</p>" +
+      h += "<p>رمز الدخول</p><div class='bigcode'>" + C.esc(s.code) + "</div><p dir='ltr' class='url'>" + C.esc(url) + "</p><p><button type='button' class='btn gold' id='share'>📤 شارك الرمز</button></p><p>" + ok.length + " مقبول · " + wait + " ينتظر</p>" +
         (wait ? btn("approve_all", "قبول الكل") : "") + btn(s.locked ? "unlock" : "lock", s.locked ? "🔒 فتح الغرفة" : "قفل الغرفة") + btn("start", "▶ ابدأ", "gold") + people() + btn("end", "إلغاء الغرفة");
     } else if (s.status === "ended") {
       h += '<img class="owl" src="../images/owl/owl-success.webp" alt="بومة زاد"><h1>الأبطال 🎉</h1>' + (s.team_scores ? C.teamBoard(s.team_scores) : "") + C.podium(ok) + '<div class="card">' + C.board(ok, 40) + "</div>" + btn("restart", "↻ إعادة بنفس الأسئلة", "gold") + btn("new", "غرفة جديدة");
@@ -207,6 +208,11 @@
     if (fresh && s.status === "ended" && ok.length) C.confetti();
     var was = !!app.querySelector("details[open]");
     app.innerHTML = h + '<p class="err" id="e" role="alert"></p>';
+    if ($("#share")) $("#share").onclick = async function () {
+      var link = location.href.replace(/host\.html.*$/, "") + "?code=" + s.code, text = "ادخل «تحدي زاد المباشر» برمز الغرفة " + s.code;
+      try { if (navigator.share) await navigator.share({ text: text, url: link }); else { await navigator.clipboard.writeText(text + "\n" + link); msg("نُسخ الرابط والرمز"); } }
+      catch (e) { if (e.name !== "AbortError") msg("تعذّرت المشاركة، اكتب الرمز للطلاب"); }
+    };
     if ($("#play")) $("#play").onclick = function () { unlock.done = true; if (auList.length) playAu(); else { auKey = ""; audioFor(s); } };
     if (was && $("details")) $("details").open = true;
     app.querySelectorAll("[data-a]").forEach(function (b) {
@@ -223,7 +229,9 @@
   }
   setInterval(function () {
     var t = document.getElementById("tm");
-    if (t) t.textContent = deadline ? "⏱ " + Math.max(0, Math.ceil((deadline - Date.now()) / 1000)) : "⏱ —";
+    var rem = deadline ? deadline - Date.now() : 0, full = deadline && st ? st.seconds * 1000 : 0;
+    C.countdown(deadline && st.status === "question" ? rem - full : 0);
+    if (t) t.textContent = deadline ? "⏱ " + Math.max(0, Math.ceil(Math.min(rem, full) / 1000)) : "⏱ —";
     if (deadline && st && st.status === "question" && Date.now() > deadline + 1600) reveal();
     if (room && Date.now() - last > 1500) refresh();
   }, 250);
