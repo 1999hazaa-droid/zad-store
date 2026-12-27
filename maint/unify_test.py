@@ -81,7 +81,7 @@ with sync_playwright() as p:
                                 box = pots.nth(k).bounding_box(); size = pg.locator(".zfl-can").bounding_box()["width"]
                                 x = box["x"] + box["width"] / 2 + .395 * size; y = box["y"] + box["height"] * .68 - 50 - .052 * size
                                 pg.mouse.move(x, y); pg.mouse.down(); pg.mouse.move(x + 1, y + 1)
-                                pg.wait_for_timeout(4500); pg.mouse.up()
+                                pg.wait_for_timeout(4500 if li else 12000); pg.screenshot(path=f"{OUT}/{tag}-W{li+1}.jpg", type="jpeg", quality=80); pg.mouse.up(); pg.wait_for_timeout(600)
                                 got = pg.locator(".zfl-slots span.on").count()
                                 if got: break
                             check(got >= 1, f"{tag} level{li+1} water {got}")
