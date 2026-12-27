@@ -11,8 +11,8 @@ try {
   if (v !== null) on = v === "1";
 } catch (e) { on = LIVE || /[?&]zlk=1/.test(location.search); }
 if (!on) return;
-/* «بصمة ألعاب زاد» المرحلة ١: معاينة فقط (B1=false)، تظهر بـ ?zb1=1 */
-var B1 = false;
+/* «بصمة ألعاب زاد» المرحلة ١: مفعّلة للزوار (B1=true)، تُلغى للتبويب بـ ?zb1=0 */
+var B1 = true;
 try {
   var q = location.search.match(/[?&]zb1=([01])/);
   if (q) sessionStorage.setItem("zb1", q[1]);
