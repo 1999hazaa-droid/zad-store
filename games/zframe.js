@@ -20,8 +20,8 @@ try {
   if (sv !== null) B1 = sv === "1";
 } catch (e) { B1 = B1 || /[?&]zb1=1/.test(location.search); }
 if (B1) { window.ZB1 = true; document.body.classList.add("zb1"); }
-/* المرحلة ٢ (معاينة فقط، B2=false): الجوال العرضي، تظهر بـ ?zb2=1 */
-var B2 = false;
+/* المرحلة ٢: الجوال العرضي، مفعّلة للزوار (B2=true)، تُلغى للتبويب بـ ?zb2=0 */
+var B2 = true;
 try {
   var q2 = location.search.match(/[?&]zb2=([01])/);
   if (q2) sessionStorage.setItem("zb2", q2[1]);
