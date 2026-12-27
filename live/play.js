@@ -5,7 +5,15 @@
   var sb = window.supabase.createClient(window.ATHR_SUPABASE_URL, window.ATHR_SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: false, autoRefreshToken: false, storageKey: "zc-kid" } });
   var party = "", me = null, ch = null, live = false, sig = "", deadline = 0, total = 0, busy = false, code = "", pick = { avatar: 0, w1: rnd(), w2: rnd() }, last = 0;
   function rnd() { return Math.floor(Math.random() * 10); }
-  function store(v) { try { if (v) sessionStorage.setItem(KEY, JSON.stringify(v)); else sessionStorage.removeItem(KEY); } catch (e) { /* */ } }
+  /* التذكرة في اللسان، ونسخة على الجهاز ٦ ساعات حتى يعود الطفل لنقاطه إن أغلق الصفحة */
+  var SAVE = "zc-resume";
+  function saved() { try { var v = JSON.parse(localStorage.getItem(SAVE)); return v && v.token && Date.now() - v.at < 216e5 ? v : null; } catch (e) { return null; } }
+  function forget(token) { try { var v = saved(); if (!v || v.token === token) localStorage.removeItem(SAVE); } catch (e) { /* */ } }
+  function store(v) {
+    try { if (v) sessionStorage.setItem(KEY, JSON.stringify(v)); else sessionStorage.removeItem(KEY); } catch (e) { /* */ }
+    if (v) { try { localStorage.setItem(SAVE, JSON.stringify({ token: v.token, topic: v.topic, at: Date.now() })); } catch (e) { /* */ } }
+    else if (me) forget(me.token);
+  }
   function $(s) { return app.querySelector(s); }
   function owl(n) { return '<img class="owl" src="../images/owl/owl-' + n + '.webp" alt="بومة زاد">'; }
   var ERR = { not_found: "الرمز غير صحيح أو انتهت الغرفة", locked: "الغرفة مغلقة الآن", full: "الغرفة ممتلئة", slow_down: "محاولات كثيرة، انتظر دقيقة", removed: "أخرجك المقدّم من الغرفة", unknown: "انتهت الجلسة" };
@@ -112,6 +120,19 @@
       };
     });
   }
+  /* فتح جديد للصفحة: اعرض المتابعة ولا تدخل تلقائيًا (قد يكون الجهاز مشتركًا) */
+  async function offer() {
+    var v = saved();
+    if (!v) return joinView();
+    app.innerHTML = owl("waiting") + "<p>لحظة…</p>";
+    var r = await sb.rpc("zc_state", { p_token: v.token });
+    if (r.error) return joinView();
+    var s = r.data;
+    if (s.error || s.status === "ended") { forget(v.token); return joinView(); }
+    app.innerHTML = C.brand + '<div class="card panel"><h2>كنت في مسابقة</h2><img class="hero" src="' + C.avatar(s.me.avatar) + '" alt=""><div class="name">' + C.esc(C.name(s.me)) + "</div><p>⭐ " + (s.me.score | 0) + '</p><button class="btn gold" id="resume">أكمل اللعب</button> <button class="btn light" id="fresh">لست أنا، دخول جديد</button></div>';
+    $("#resume").onclick = function () { me = { token: v.token, topic: v.topic }; store(me); start(); };
+    $("#fresh").onclick = function () { forget(v.token); joinView(); };
+  }
   setInterval(function () {
     var t = document.getElementById("t"), n = document.getElementById("sec");
     if (n && deadline) n.textContent = Math.max(0, Math.ceil((deadline - performance.now()) / 1000));
@@ -120,5 +141,5 @@
   }, 250);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) refresh(); });
   try { me = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) { me = null; }
-  if (me && me.token) start(); else joinView();
+  if (me && me.token) start(); else offer();
 })();
