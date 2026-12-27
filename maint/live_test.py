@@ -194,14 +194,14 @@ def mock(b, base_url, out, bad):
         if pg.input_value("#code") != "482915": errs.append("رمز الرابط لم يُملأ")
         bad += [f"start {w}x{h}: {e}" for e in errs]
         cx.close()
-        # المكتبة: لا تظهر دون ?lib=1، ومعها بطاقة ثم تفاصيل ثم غرفة المضيف
+        # المكتبة: ظاهرة للزوار من صفحة البداية، وفيها بطاقة ثم تفاصيل ثم غرفة المضيف
         cx = b.new_context(viewport={"width": w, "height": h}, locale="ar"); pg = cx.new_page(); errs = []; pg.route("**/*", route)
         pg.on("pageerror", lambda e: errs.append(str(e)))
         fake = FAKE % json.dumps(HOST["lobby"])
         pg.route("**/js/vendor/supabase.js", lambda r: r.fulfill(content_type="application/javascript", body=""))
         pg.route("**/js/supabase-config.js", lambda r: r.fulfill(content_type="application/javascript", body=fake + "window.supabase={createClient:()=>sb};window.athrLoadSupabase=()=>Promise.resolve(sb);"))
         pg.goto(base_url + "live/"); pg.wait_for_selector("#join"); pg.wait_for_timeout(500)
-        if pg.locator(".game").count(): errs.append("المكتبة ظاهرة للزوار")
+        if not pg.locator(".game").count(): errs.append("المكتبة لا تظهر للزوار")
         pg.goto(base_url + "live/?lib=1"); pg.wait_for_selector(".game"); pg.wait_for_timeout(600)
         bad += [f"lib {w}x{h}: {p}" for p in pg.evaluate(CHECK)]
         pg.screenshot(path=f"{out}/child-library-{w}x{h}.png", full_page=True)
