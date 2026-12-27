@@ -20,15 +20,16 @@
     var v2 = sessionStorage.getItem("zad-zo2");
     if (v2 !== null) ZO2 = v2 === "1";
   } catch (e) { /* */ }
-  /* المرحلة ٣ (ردود من جدول المعرفة owl_kb): معاينة. ?zo3=1 تشغّلها في هذا اللسان. للنشر: ZO3_LIVE = true */
-  var ZO3_LIVE = false, ZO3 = ZO3_LIVE;
+  /* المرحلة ٣ (ردود من جدول المعرفة owl_kb): منشورة. ?zo3=0 تطفئها في هذا اللسان. للتراجع: ZO3_LIVE = false */
+  var ZO3_LIVE = true, ZO3 = ZO3_LIVE;
   try {
     var q3 = location.search.match(/[?&]zo3=([01])/);
     if (q3) sessionStorage.setItem("zad-zo3", q3[1]);
     var v3 = sessionStorage.getItem("zad-zo3");
     if (v3 !== null) ZO3 = v3 === "1";
   } catch (e) { /* */ }
-  if (ZO3) ZO2 = true;
+  if (v3 === "1") ZO2 = true;
+  if (!ZO2) ZO3 = false;
   function KB() { return ZO2 ? window.ZKB : null; }
   var KEY = (window.ATHR_SUPABASE_PUBLISHABLE_KEY) || "sb_publishable_BX7sdXrDSCMBBJVPGscMMg_jKbSmmam";
   var EN = function () { return H.lang === "en"; };
