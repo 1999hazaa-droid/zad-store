@@ -28,7 +28,7 @@
   function joinView(err) {
     app.innerHTML = owl("welcome") + "<h1>تحدي زاد المباشر</h1><div class='card panel'><p>اكتب رمز الغرفة</p>" +
       '<input class="code" id="code" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="رمز الغرفة">' +
-      '<p class="err" role="alert">' + C.esc(err || "") + '</p><button class="btn" id="go">دخول</button></div>' + mine();
+      '<p class="err" role="alert">' + C.esc(err || "") + '</p><button class="btn" id="go">دخول</button></div>' + mine() + '<p><a class="btn light mini" href="family.html">وضع العائلة (سنة إلى ٣)</a></p>';
     var i = $("#code"); i.value = code;
     var go = function () {
       code = i.value.replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }).replace(/\D/g, "");

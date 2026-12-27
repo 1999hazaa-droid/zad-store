@@ -28,12 +28,13 @@ HOST = {
     "reveal": dict(hb, status="reveal", team_scores=TS, question=Q, answer=1, why="الموزة صفراء."),
     "ended": dict(hb, status="ended", team_scores=TS),
     "history": "history",
+    "codes": "codes",
     "paused": dict(hb, status="paused", question=Q),
 }
 FAKE = """const S=%s;
 const HIS=[{ended_at:"2026-12-27T06:00:00Z",label:"الصف الأول · سهل",teams:2,played:2,players:[{w1:0,w2:0,num:1,avatar:0,team:1,score:990,correct:2},{w1:1,w2:9,num:2,avatar:1,team:2,score:700,correct:1}],questions:[{q:"ما لون الموزة؟",answered:2,correct:2}]}];
 const res=d=>Promise.resolve({data:d,error:null});
-const sb={rpc:(n)=>res(n==='is_admin'?true:n==='zc_join'?{token:'x',topic:'y'}:n==='zc_history'?HIS:S),auth:{getUser:()=>res({user:{id:'u'}})},
+const sb={rpc:(n)=>res(n==='is_admin'?true:n==='zc_join'?{token:'x',topic:'y'}:n==='zc_history'?HIS:n==='zc_code_list'?[{id:'1',kind:'teacher',label:'الأولى ب',active:true,expires_at:'2027-03-01T00:00:00Z'},{id:'2',kind:'family',label:'',active:false,expires_at:'2027-01-01T00:00:00Z'}]:n==='zc_code_create'?{code:'ABCDE23456'}:S),auth:{getUser:()=>res({user:{id:'u'}})},
  from:()=>({select:()=>({eq:()=>res([{slug:'a',difficulty:'easy',levels:['g1','a4'],questions:[{t:'mc'}]}])})}),
  channel:()=>({on(){return this},subscribe(){return this}}),removeChannel(){}};
 """
@@ -66,10 +67,30 @@ def mock(b, base_url, out, bad):
                 pg.wait_for_timeout(5200 if name == 'ended' else 900)
                 if name == 'history':
                     pg.click('#his'); pg.wait_for_selector('details'); pg.click('summary'); pg.wait_for_timeout(300)
+                if name == 'codes':
+                    pg.click('#cds'); pg.click('#mk'); pg.wait_for_selector('#new'); pg.wait_for_timeout(300)
                 problems = pg.evaluate(CHECK) + errs
                 if problems: bad.append(f"{who} {name} {w}x{h}: {problems}")
                 pg.screenshot(path=f"{out}/{who}-{name}-{w}x{h}.png", full_page=True)
                 cx.close()
+        cx = b.new_context(viewport={"width": w, "height": h}); pg = cx.new_page(); errs = []
+        pg.on("pageerror", lambda e: errs.append(str(e))); pg.route("**/*", route)
+        pg.route("**/js/supabase-config.js", lambda r: r.fulfill(content_type="application/javascript", body=FAKE % "{}" + "sb.auth.getUser=()=>res({user:null});window.athrLoadSupabase=()=>Promise.resolve(sb);"))
+        pg.goto(base_url + "live/host.html"); pg.wait_for_selector("#key")
+        bad += [f"gate {w}x{h}: {p}" for p in pg.evaluate(CHECK)]
+        pg.screenshot(path=f"{out}/host-gate-{w}x{h}.png", full_page=True)
+        pg.route("**/js/supabase-config.js", lambda r: r.fulfill(content_type="application/javascript", body="window.ATHR_SUPABASE_URL='https://x.invalid';window.ATHR_SUPABASE_PUBLISHABLE_KEY='x';"))
+        data = [{"levels": ["a2", "a3"], "questions": [{"t": "pic", "q": "أين اللون الأحمر؟", "o": ["rd_circle_red", "rd_circle_blue", "rd_circle_green"], "nm": ["أحمر", "أزرق", "أخضر"]}]}]
+        pg.route("**/rest/v1/qz_quizzes*", lambda r: r.fulfill(content_type="application/json", headers={"access-control-allow-origin": "*"}, body=json.dumps(data)))
+        pg.goto(base_url + "live/family.html"); pg.wait_for_selector("[data-l]")
+        bad += [f"family {w}x{h}: {p}" for p in pg.evaluate(CHECK)]
+        pg.screenshot(path=f"{out}/family-home-{w}x{h}.png", full_page=True)
+        pg.click("[data-l=a3]"); pg.locator(".opt:has-text('أزرق')").click(); pg.wait_for_selector("text=حاول مرة أخرى")
+        pg.locator(".opt:has-text('أحمر')").click(); pg.wait_for_selector("text=أحسنت"); pg.wait_for_timeout(5000)
+        bad += [f"family-q {w}x{h}: {p}" for p in pg.evaluate(CHECK) + errs]
+        pg.screenshot(path=f"{out}/family-question-{w}x{h}.png", full_page=True)
+        pg.click("text=التالي"); pg.wait_for_selector("#again")
+        cx.close()
         # شاشتا الدخول
         cx = b.new_context(viewport={"width": w, "height": h}); pg = cx.new_page(); pg.route("**/*", route)
         pg.goto(base_url + "live/"); pg.wait_for_selector("#code")
@@ -109,12 +130,33 @@ def real(b, base_url, out, bad):
     print(f"التحديث اللحظي: وصلت {len(pings)} إشارة")
 
 
+def keyhost(b, base_url, out, bad):
+    """مقدّم حقيقي بكود وطفل حقيقي، كلاهما من الواجهة"""
+    host = b.new_context(viewport={"width": 390, "height": 844}).new_page(); kid = b.new_context(viewport={"width": 390, "height": 844}).new_page()
+    for pg in (host, kid): pg.on("pageerror", lambda e: bad.append(str(e)))
+    host.goto(base_url + "live/host.html"); host.fill("#key", os.environ["ZC_KEY"]); host.click("#ok")
+    host.wait_for_selector("#go", timeout=30000); host.select_option("#n", "5"); host.select_option("#s", "0"); host.select_option("#tm2", "2"); host.click("#go")
+    host.wait_for_selector(".bigcode", timeout=30000); code = host.inner_text(".bigcode").strip()
+    host.screenshot(path=f"{out}/key-lobby.png")
+    kid.goto(base_url + "live/"); kid.fill("#code", code); kid.click("#go"); kid.click("#go")
+    host.click("[data-a=approve_all]", timeout=30000); host.click("[data-a=start]", timeout=30000)
+    for n in range(5):
+        kid.wait_for_selector(".opt:not([disabled])", timeout=30000); kid.locator(".opt").first.click()
+        host.wait_for_selector("[data-a=next]", timeout=30000)
+        if n == 0: host.screenshot(path=f"{out}/key-reveal.png")
+        host.click("[data-a=next]")
+    host.wait_for_selector(".podium", timeout=30000); kid.wait_for_selector(".podium", timeout=30000)
+    host.click("[data-a=new]"); host.click("#his"); host.wait_for_selector("details", timeout=30000); host.click("summary")
+    host.screenshot(path=f"{out}/key-history.png", full_page=True)
+    print("المقدّم بالكود: مسابقة كاملة نجحت")
+
+
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--out", default="live-shots"); ap.add_argument("--real", action="store_true"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--out", default="live-shots"); ap.add_argument("--real", action="store_true"); ap.add_argument("--key", action="store_true"); a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True); url = serve(); bad = []
     with sync_playwright() as p:
         b = p.chromium.launch()
-        (real if a.real else mock)(b, url, a.out, bad)
+        (keyhost if a.key else real if a.real else mock)(b, url, a.out, bad)
         b.close()
     print("\n".join(bad) or "لا مشكلات")
     sys.exit(1 if bad else 0)
