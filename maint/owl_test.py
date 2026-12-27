@@ -18,9 +18,11 @@ QS = [("كيف أشارك في تحدي زاد المباشر؟", "رمز"), ("�
 def serve():
     class Q(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *a): pass
+        def translate_path(self, path):  # الموقع الحي تحت /zad-store/
+            return super().translate_path(re.sub(r"^/zad-store(?=/)", "", path))
     s = http.server.ThreadingHTTPServer(("127.0.0.1", 8790), functools.partial(Q, directory=ROOT))
     threading.Thread(target=s.serve_forever, daemon=True).start()
-    return "http://127.0.0.1:8790/"
+    return "http://127.0.0.1:8790/zad-store/"
 
 
 def quiet(route):
