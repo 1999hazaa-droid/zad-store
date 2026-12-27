@@ -31,6 +31,15 @@
   if (v3 === "1") ZO2 = true;
   if (!ZO2) ZO3 = false;
   function KB() { return ZO2 ? window.ZKB : null; }
+  /* المرحلة ٤ (الكلام الدارج وأسئلة المتابعة، js/zowl-smart.js): معاينة. ?zo4=1 تشغّلها في هذا اللسان. للنشر: ZO4_LIVE = true */
+  var ZO4_LIVE = false, ZO4 = ZO4_LIVE;
+  try {
+    var q4 = location.search.match(/[?&]zo4=([01])/);
+    if (q4) sessionStorage.setItem("zad-zo4", q4[1]);
+    var v4 = sessionStorage.getItem("zad-zo4");
+    if (v4 !== null) ZO4 = v4 === "1";
+  } catch (e) { /* */ }
+  function SM() { return ZO4 ? window.ZSMART : null; }
   var KEY = (window.ATHR_SUPABASE_PUBLISHABLE_KEY) || "sb_publishable_BX7sdXrDSCMBBJVPGscMMg_jKbSmmam";
   var EN = function () { return H.lang === "en"; };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
@@ -661,8 +670,23 @@
     var mathOnly = /^[\s\d٠-٩۰-۹+\-−–×xX*÷\/=؟?كم]+$/.test(text) && /[+\-−–×xX*÷\/]/.test(text);
     var priv = !mathOnly && PERSONAL.test(text);
     msg("u", mx(priv ? "(أخفيت رسالتك لأنها قد تحتوي بيانات شخصية)" : (shown || text)));
+    if (SM() && !priv && !mathOnly && !(UI.prac && UI.prac.open) && !(UI.cq && UI.cq.open)) {
+      var fw = SM().follow(SM().rewrite(text));
+      if (fw && fw.more) return reply(function () {
+        var m = gamesReply((fw.more.lv && parseLevels(Z.norm(fw.more.lv)).lv[0]) || getLv() || "g1", fw.more.dom);
+        SM().remember(m, fw.more.q); return m;
+      });
+      if (fw && fw.r) return reply(function () { return fw.r; });
+      text = fw ? fw.q : SM().rewrite(text);
+    }
     return reply(async function () {
       if (priv) return answer(text);
+      var r = await route(text);
+      if (SM()) { SM().remember(r, text); r = SM().suggest(r); }
+      return r;
+    });
+  }
+  async function route(text) {
       if (KB()) { await KB().ready; var k = KB().answer(text, norm(text)); if (k) { UI.prac && (UI.prac.open = false); UI.cq && (UI.cq.open = false); return k; } }
       var tr = tutorAnswer(text);
       if (tr && tr.meaning != null) return meaningReply(tr.meaning, tr.concept);
@@ -671,14 +695,19 @@
       var r = answer(text);
       if (r && r.cards) r.cards.forEach(function (c) { if (c.kd === "game") c.play = true; });
       return r;
-    });
   }
   /* الاختصارات والأزرار داخل الردود */
   function act(a, v, label) {
+    if (a === "ask") return ask(v, label);
     begin();
     if (label) msg("u", esc(label));
     if (!rateOk()) { msg("a", render({ text: "لحظة صغيرة 🌿 ثم اختر مرة أخرى." })); setMood("waiting"); return; }
     return reply(function () {
+      var r0 = pressed(a, v);
+      if (SM() && r0 && !r0.then) SM().remember(r0, label || "");
+      return r0;
+    });
+    function pressed(a, v) {
       var lv = getLv(), r;
       if (KB() && KB().filesClosed() && (a === "fsub" || a === "fmore" || (a === "s" && v === "file"))) return KB().closedReply("files");
       switch (a) {
@@ -713,7 +742,7 @@
         case "find": return answer(v + (lv ? " " + LVA[lv] : ""));
       }
       return null;
-    });
+    }
   }
   function act2(nx) { var lv = getLv(); if (nx.v === "game") return gamesReply(lv, null); if (nx.v === "file") return filesReply(lv, null); if (nx.v === "act") return actReply(lv); if (nx.v === "prac") return startPractice(O.problem(lv), null); return null; }
   function paintLv() {
@@ -835,6 +864,7 @@
     else if (UI.inp) UI.inp.focus();
   }
   function reset(again) {
+    if (SM()) SM().forget();
     UI.talked = false; UI.btn.classList.remove("has-chat"); H.classList.remove("zas-has"); UI.prac = null; UI.cq = null; UI.pending = null; UI.score = 0; UI.wordMode = false;
     UI.log.innerHTML = welcomeHtml(again);
     UI.panel.querySelector("#zas-ch").hidden = true;
@@ -974,7 +1004,7 @@
   }
   function later() {
     if (window.ZAS_PREVIEW) { CFG = norm2(window.ZAS_PREVIEW_CFG || null); applyMoods(); idle(build); return; }
-    getCfg().then(function (c) { CFG = norm2(c); applyMoods(); if (!CFG.enabled || hiddenHere()) { UI.off = true; return; } if (ZO2) loadScript2(BASE + "js/zowl-kb.js?v=2").then(function () { if (ZO3 && window.ZKB) window.ZKB.useTable(SBURL, KEY); idle(build); }, function () { idle(build); }); else idle(build); });
+    getCfg().then(function (c) { CFG = norm2(c); applyMoods(); if (!CFG.enabled || hiddenHere()) { UI.off = true; return; } if (ZO4) loadScript2(BASE + "js/zowl-smart.js?v=1").then(null, function () { /* تبقى البومة بدونها */ }); if (ZO2) loadScript2(BASE + "js/zowl-kb.js?v=3").then(function () { if (ZO3 && window.ZKB) window.ZKB.useTable(SBURL, KEY); idle(build); }, function () { idle(build); }); else idle(build); });
   }
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", later); else later();
 })();

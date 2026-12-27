@@ -76,6 +76,8 @@
       r.xlinks = same ? base.xlinks : [link(row.link, "افتح الصفحة")];
     }
     if (base) { if (base.note) r.note = base.note; if (base.chips) r.chips = base.chips; }
+    r.key = row.key;
+    if (row.teacher && body !== row.teacher) r.more = fromRow(row, "بالتفصيل", base);
     return r;
   }
   /* عبارة كتبها المالك: تطابق كلمات كاملة، والأطول تفوز */
