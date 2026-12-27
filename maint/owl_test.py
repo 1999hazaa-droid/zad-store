@@ -109,6 +109,43 @@ def stage3(br, base, out, bad, report):
         ctx.close()
 
 
+# المرحلة ٤: كلام دارج وأسئلة متابعة (محادثة متصلة)، وكل الأسئلة السابقة لا تتغير
+def stage4(br, base, out, bad, report):
+    talks = [("dialect", [("شلون ادخل تحدي زاد", "رمز"), ("طيب كيف اسوي وحده", "المضيف"), ("وين", "تفضّل"), ("ليش ما اسمع الصوت", "الصوت"),
+                          ("وين انجازتي راحت", "نفس الجهاز"), ("ابغى العاب رياضيت للصف الثاني", "الصف الثاني"), ("غيرها", "ألعاب مناسبة"),
+                          ("والانجليزي", None), ("ما معنى قمر؟", None)]),
+             ("regress", [(q, m) for q, m in QS])]
+    for name, qs in talks:
+        ctx, pg, errs = open_page(br, base, 390, 844, "1", "&zo4=1")
+        pg.evaluate("() => window.ZASSIST.open()"); pg.wait_for_timeout(1500)
+        if not pg.evaluate("() => !!window.ZSMART"): bad.append("zo4: لم يُحمّل zowl-smart")
+        rows = []
+        for i, (q, must) in enumerate(qs):
+            try:
+                text, links = ask(pg, q)
+            except Exception as e:
+                bad.append(f"zo4 {name} {q}: {str(e).splitlines()[0]}"); continue
+            rows.append({"q": q, "a": text, "links": links})
+            if must and must not in text: bad.append(f"zo4 {name} {q}: الرد لا يحوي «{must}»: {text[:120]}")
+            if [x for x in links if x and CLOSED.search(x)]: bad.append(f"zo4 {name} {q}: رابط مغلق {links}")
+            if name == "dialect": pg.screenshot(path=f"{out}/zo4_{i}.png")
+        if name == "dialect":
+            # زر «السؤال التالي» يعمل (بلا رسالة «لحظة صغيرة»)
+            text, _ = ask(pg, "كيف أشارك في تحدي زاد؟")
+            pg.wait_for_timeout(1200)
+            pg.locator("#zas-log [data-x=ask]").last.click(); pg.wait_for_timeout(2500)
+            last = pg.locator("#zas-log .zas-row").last.inner_text()
+            if "المضيف" not in last: bad.append(f"zo4 زر المتابعة: {last[:120]}")
+            pg.screenshot(path=f"{out}/zo4_chip.png")
+        report["answers"]["zo4-" + name] = rows
+        if errs: bad.append(f"zo4 {name} أخطاء: {errs[:3]}")
+        ctx.close()
+    ctx, pg, errs = open_page(br, base, 390, 844, "1", "&zo4=0")
+    pg.evaluate("() => window.ZASSIST.open()"); pg.wait_for_timeout(1500)
+    if pg.evaluate("() => !!window.ZSMART"): bad.append("zo4 مطفأ لكن zowl-smart حُمّل")
+    ctx.close()
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--out", default="owl-shots"); a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
@@ -151,6 +188,7 @@ def main():
                 if errs: bad.append(f"{tag} {w}x{h} أخطاء: {errs[:2]}")
                 ctx.close()
         stage3(br, base, a.out, bad, report)
+        stage4(br, base, a.out, bad, report)
         br.close()
     report["failures"] = bad
     json.dump(report, open(f"{a.out}/report.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
