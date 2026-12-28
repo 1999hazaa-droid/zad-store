@@ -1,23 +1,20 @@
 /* «العب جماعياً» داخل اللعبة نفسها: تولَّد الأسئلة من مولّد اللعبة (دون نسخها) وتُفتح بها غرفة تحدي زاد.
-   منشور للزوار (بقرار المالك «انشر لعبة الجمع» ثم «انشر الألعاب الـ٣٤»).
-   للتراجع: ALL = false (تبقى «الجمع» وحدها)، أو LIVE = false (بلا زر) */
+   منشور للزوار (بقرار المالك «انشر لعبة الجمع» ثم «انشر الألعاب الـ٣٤» ثم «انشر ألعاب الصور»).
+   للتراجع: ALL = false (تبقى «الجمع» وحدها)، أو PICTURES = false (بلا ألعاب الصور)، أو LIVE = false (بلا زر) */
 (function () {
   "use strict";
-  var LIVE = true, ALL = true;
+  var LIVE = true, ALL = true, PICTURES = true;
   var GAMES = { add: 10 }; /* معرّف اللعبة وعدد الأسئلة */
   /* بقية ألعاب الإجابات المكتوبة التي يُفهم سؤالها دون صوت أو رسم */
   var MORE = ("add2 sub2 add3 sub3 add4 sub4 sub count len skip seq even place2 place3 place4 big2 big4 mul3 mul4 div3 div4 " +
     "round3 round4 cmp plural fem first missing opp ayahend whichsurah duaend daynext monthnext").split(" ");
   if (ALL) MORE.forEach(function (id) { GAMES[id] = 10; });
-  /* ألعاب الإجابات المصوّرة (معاينة ?p5=1 فقط): السؤال المكتوب لكل لعبة، لأن غرفة المسابقة بلا صوت */
+  /* ألعاب الإجابات المصوّرة: السؤال المكتوب لكل لعبة، لأن غرفة المسابقة بلا صوت */
   var PICS = {
     k_baby: "أين صغير هذا الحيوان؟", k_odd: "ما الصورة المختلفة؟", k4_lpic: "أي صورة تبدأ بهذا الحرف؟",
     k5_rel: "ما الذي يناسبها؟", k6_g1read: "اقرأ الكلمة واختر صورتها", k6_g1riddle: "من أنا؟", k6_g2pic: "اقرأ واختر الصورة"
   };
-  try {
-    if (/[?&]p5=1(&|$)/.test(location.search)) sessionStorage.setItem("zc-p5", "1");
-    if (sessionStorage.getItem("zc-p5")) Object.keys(PICS).forEach(function (id) { GAMES[id] = 10; });
-  } catch (e) { /* */ }
+  if (PICTURES) Object.keys(PICS).forEach(function (id) { GAMES[id] = 10; });
   if (!LIVE) return;
 
   function node(h) { var t = document.createElement("template"); t.innerHTML = h || ""; return t.content; }
