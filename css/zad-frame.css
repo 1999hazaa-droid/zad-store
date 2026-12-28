@@ -24,7 +24,7 @@
   --zf-r:18px;                 /* زوايا البطاقات */
   --zf-font:Cairo,Tajawal,system-ui,sans-serif;
   /* الشعار الرسمي: مربع أبيض بزوايا مستديرة + شعار زاد (نفس شعار الصفحة الرئيسية) */
-  --zf-logo:url(../images/logo-zad-s.png) center/80% no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='white'/%3E%3C/svg%3E") center/100% no-repeat;
+  --zf-logo:url(../images/logo-zad-s.png) center/33px 33px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='white'/%3E%3C/svg%3E") center/100% no-repeat;
   --zas-b:12px;
 }
 
@@ -316,7 +316,7 @@
 
 /* ---------- 4.2 الشريط العلوي (صفحات المتجر والرئيسية) ---------- */
 :root[data-zf=s][data-zx] .top .brand-logo{width:34px;height:34px;border-radius:10px;background:#fff}
-:root[data-zf=s][data-zx] .top .brand-logo img{width:28px;height:28px}
+:root[data-zf=s][data-zx] .top .brand-logo img{width:33px;height:33px}
 /* البحث في المتجر: زر صغير في الشريط يفتح خانة البحث نفسها بدل سطر ثانٍ دائم */
 @media(max-width:700px){
   :root[data-zf=s][data-zx] .top-row:not(.hide-s):not(.zx-so){grid-template-columns:auto 1fr auto auto auto;grid-template-areas:"menu brand cur srch cart"}
@@ -464,7 +464,7 @@
 @media(max-width:899px){body.has-buybar #footer.footer:has(>.zfo){padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}}
 .zfo{box-sizing:border-box;width:100%;max-width:1120px;margin:0 auto;padding:22px 16px 14px;display:grid;justify-items:center;gap:14px;text-align:center;font-family:var(--zf-font,Cairo,Tajawal,system-ui,sans-serif);color:#EDE6FF;line-height:1.5}
 .zfo-b{display:inline-flex;flex-direction:column;align-items:center;gap:8px;color:#fff;text-decoration:none;border-radius:14px}
-.zfo-b img{width:52px;height:52px;border-radius:14px;background:#fff;flex:none;object-fit:contain;box-shadow:0 6px 16px #0000003d}
+.zfo-b img{width:52px;height:52px;border-radius:14px;background:#fff;flex:none;object-fit:contain}
 .zfo-b span{display:grid;text-align:center}
 .zfo-b b{font-size:17px;font-weight:800;color:#fff;line-height:1.4}
 .zfo-b small{font-size:13px;font-weight:700;color:#FFD34D;line-height:1.5}

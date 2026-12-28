@@ -9,7 +9,7 @@ refs = re.findall(r'(?:href|src)="([^"]+)"', html)
 for r in refs:
     if r.startswith(("http", "#", "data:")): continue
     core.append("../" + r[len("/zad-store/"):] if r.startswith("/zad-store/") else r)
-core += ["../fonts/cairo-regular.woff", "../fonts/cairo-bold.woff", "../images/logo.png", "../images/logo-zad-s.png", "icon-192.png", "icon-512.png"]
+core += ["../fonts/cairo-regular.woff", "../fonts/cairo-bold.woff", "../images/logo.png", "../images/logo-zad-s.png", "../images/logo-zad-mini.png", "icon-192.png", "icon-512.png"]
 seen = []; [seen.append(x) for x in core if x not in seen]; core = seen
 files = []; h = hashlib.sha1()
 def add(u, kind):
@@ -38,7 +38,7 @@ add("compact.css", "core")
 add("ill.js", "core")
 add("emo.js", "core")
 add("home2.css?v=7", "core")
-for u in ["huroofi/index.html", "huroofi/huroofi.js?v=1", "huroofi/huroofi.css?v=1", "../js/zbar.js?v=1", "../fonts/amiri-regular.woff",
+for u in ["huroofi/index.html", "huroofi/huroofi.js?v=1", "huroofi/huroofi.css?v=1", "../js/zbar.js?v=7", "../fonts/amiri-regular.woff",
           "../images/owl/owl-welcome.webp", "../images/owl/owl-success.webp", "../images/owl/owl-face.webp", "../images/owl/owl-learning.webp"]: add(u, "core")
 add("ipad.css?v=2", "core")
 ZD = os.path.join(G, "..", "images", "zad")

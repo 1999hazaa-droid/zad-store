@@ -80,7 +80,7 @@ main.zw{background:#F7F4FF;border-radius:26px 26px 0 0;margin-top:14px;padding-b
 .zem{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.28em;object-fit:contain;flex:none}
 i>.zem,.zim>.zem,.zi>.zem{width:1.35em;height:1.35em;vertical-align:middle}
 .ztab a b .zem{width:26px;height:26px;vertical-align:middle}
-.ztop .zlogo:before{content:"";display:inline-block;width:36px;height:36px;border-radius:10px;background:#fff url(../images/logo-zad-s.png) center/80% no-repeat}
+.ztop .zlogo:before{content:"";display:inline-block;width:36px;height:36px;border-radius:10px;background:#fff url(../images/logo-zad-s.png) center/33px 33px no-repeat}
 main.zw{background:#fff}
 .zsec h2{color:#241A45}
 .zb1{background:linear-gradient(180deg,#FFE27A,#FFC83A);color:#241154;box-shadow:0 4px 0 #D9A91C}

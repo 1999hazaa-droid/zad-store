@@ -15,7 +15,7 @@
   if (!d.getAttribute("data-zf")) d.setAttribute("data-zf", "z");
   d.setAttribute("data-zx", "");
   if (!document.querySelector('link[href*="zad-frame.css"]')) {
-    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = base + "css/zad-frame.css?v=30"; l.setAttribute("blocking", "render"); document.head.appendChild(l);
+    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = base + "css/zad-frame.css?v=31"; l.setAttribute("blocking", "render"); document.head.appendChild(l);
   }
   var s = document.createElement("script"); s.src = base + "js/zshell.js?v=13"; s.defer = true; document.head.appendChild(s);
 })();
@@ -29,4 +29,4 @@
 (function(){var DS_LIVE=true,on=DS_LIVE;try{if(/[?&]ds=1\b/.test(location.search))sessionStorage.setItem("zad-ds","1");if(/[?&]ds=0\b/.test(location.search))sessionStorage.setItem("zad-ds","0");var v=sessionStorage.getItem("zad-ds");if(v)on=v==="1"}catch(e){}var d=document.documentElement;if(!on||d.hasAttribute("data-zds4"))return;var b="/zad-store/";try{var c=document.currentScript;if(c&&c.src)b=new URL(c.src).pathname.replace(/js\/[^\/]+$/,"")}catch(e){}d.setAttribute("data-zds4","");var l=document.createElement("link");l.rel="stylesheet";l.href=b+"css/zad-ds-site.css?v=1";l.setAttribute("blocking","render");document.head.appendChild(l);
 /* الدفعة الثانية: منشورة. للتراجع عنها وحدها: احذف السطر التالي. */{d.setAttribute("data-zds5","");var n=document.createElement("link");n.rel="stylesheet";n.href=b+"css/zad-ds-next.css?v=1";n.setAttribute("blocking","render");document.head.appendChild(n)}})();
 /* الشريط العلوي الموحّد (js/zbar.js). ?ztb=0 يعيد الرؤوس السابقة. */
-(function(){if(window.__zbar||document.querySelector('script[src*="zbar.js"]'))return;var b="/zad-store/";try{var c=document.currentScript;if(c&&c.src)b=new URL(c.src).pathname.replace(/js\/[^\/]+$/,"")}catch(e){}var s=document.createElement("script");s.src=b+"js/zbar.js?v=6";document.head.appendChild(s)})();
+(function(){if(window.__zbar||document.querySelector('script[src*="zbar.js"]'))return;var b="/zad-store/";try{var c=document.currentScript;if(c&&c.src)b=new URL(c.src).pathname.replace(/js\/[^\/]+$/,"")}catch(e){}var s=document.createElement("script");s.src=b+"js/zbar.js?v=7";document.head.appendChild(s)})();

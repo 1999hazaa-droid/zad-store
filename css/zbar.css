@@ -29,7 +29,7 @@
 #ztb:not(.play) .ztb-title{visibility:hidden}
 /* اسم المنصة: سطران في الشاشات الضيقة، ويترك المكان لاسم اللعبة أثناء اللعب على الجوال والآيباد العمودي */
 @media (max-width:599px){#ztb .ztb-logo{gap:5px}#ztb .ztb-name{font-size:12.5px;line-height:1.35;text-align:center}#ztb .ztb-name span{display:block}}
-@media (max-width:359px){#ztb .ztb-r1{gap:3px}#ztb .ztb-b{width:31px;height:31px}#ztb.store .ztb-b{width:31px;height:31px}#ztb.store .ztb-r1{gap:3px}#ztb .ztb-logo{gap:4px}#ztb .ztb-logo img,#ztb.store .ztb-logo img{width:32px;height:32px}#ztb .ztb-name{font-size:11px}#ztb svg{width:19px;height:19px}}
+@media (max-width:359px){#ztb .ztb-r1{gap:3px}#ztb .ztb-b{width:31px;height:31px}#ztb.store .ztb-b{width:31px;height:31px}#ztb.store .ztb-r1{gap:3px}#ztb .ztb-logo{gap:4px}#ztb .ztb-logo img,#ztb.store .ztb-logo img{width:32px;height:32px;content:url(../images/logo-zad-mini.png)}#ztb .ztb-name{font-size:11px}#ztb svg{width:19px;height:19px}}
 @media (max-width:899px){#ztb.play .ztb-name{display:none}}
 /* زر الرجوع: صغير، السهم ثم كلمة «رجوع» إلى يساره، ومساحة لمس 44px */
 #ztb .ztb-b.ztb-back{display:inline-flex;align-items:center;justify-content:center;gap:2px;width:auto;height:32px;padding:0 11px 0 7px;border-radius:999px;font:700 12px/1 Cairo,Tajawal,system-ui,sans-serif;white-space:nowrap}

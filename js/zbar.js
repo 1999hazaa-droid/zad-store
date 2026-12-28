@@ -15,7 +15,7 @@
   var INGAMES = /^games\//.test(REL); /* زرا الصوت والموسيقى يظهران داخل قسم الألعاب فقط */
 
   H.classList.add("ztb-on");
-  var l = D.createElement("link"); l.rel = "stylesheet"; l.href = BASE + "css/zbar.css?v=5"; l.setAttribute("blocking", "render"); D.head.appendChild(l);
+  var l = D.createElement("link"); l.rel = "stylesheet"; l.href = BASE + "css/zbar.css?v=6"; l.setAttribute("blocking", "render"); D.head.appendChild(l);
 
   /* لون أعلى الشاشة (شريط حالة الآيفون) بلون الشريط نفسه، فلا تظهر طبقة فاتحة ضبابية فوقه */
   var tc = D.querySelector('meta[name="theme-color"]') || D.head.appendChild(D.createElement("meta"));
