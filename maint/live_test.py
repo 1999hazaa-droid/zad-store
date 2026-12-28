@@ -293,6 +293,25 @@ def mock(b, base_url, out, bad):
             bad += [f"new-host-{name} {w}x{h}: {p}" for p in pg.evaluate(CHECK) + errs]
             pg.screenshot(path=f"{out}/new-host-{name}-{w}x{h}.png", full_page=True)
             cx.close()
+        # معاينة ?p2=1: المكتبة من «أنشئ مسابقة»، وطريقة النقاط، وتغيّر الافتراضات حسب العمر
+        for lv, sec, mode in (("a1", "0", "right"), ("g1", "30", "speed"), ("g4", "20", "speed")):
+            cx = b.new_context(viewport={"width": w, "height": h}, locale="ar"); pg = cx.new_page(); errs = []; pg.route("**/*", route)
+            pg.on("pageerror", lambda e: errs.append(str(e)))
+            fake = FAKE % json.dumps(HOST["lobby"]) + "sb.auth.getUser=()=>res({user:null});const r0=sb.rpc;window.calls=[];sb.rpc=(n,a)=>{if(n==='zc_h'&&a.p_op==='speed')sessionStorage.setItem('spd',JSON.stringify(a.p_args));return n==='zc_games_list'?res([{slug:'x',title:'لعبة تجربة',descr:'وصف',level:'%s',subject:'العلوم',cover:'1f431',n:28}]):r0(n,a)};" % lv
+            pg.route("**/js/supabase-config.js", lambda r: r.fulfill(content_type="application/javascript", body=fake + "window.athrLoadSupabase=()=>Promise.resolve(sb);"))
+            pg.goto(base_url + "live/host.html?p2=1"); pg.wait_for_selector("#fromlib"); pg.click("#fromlib"); pg.wait_for_selector("#lq")
+            pg.fill("#lq", "تجربة"); pg.wait_for_selector("[data-g='0']")
+            if lv == "a1": bad += [f"p2-lib {w}x{h}: {p}" for p in pg.evaluate(CHECK)]; pg.screenshot(path=f"{out}/p2-lib-{w}x{h}.png", full_page=True)
+            pg.click("[data-g='0']"); pg.wait_for_selector("#gp"); pg.wait_for_timeout(600)
+            if pg.input_value("#gs") != sec or pg.input_value("#gp") != mode: errs.append("افتراضات %s: %s %s" % (lv, pg.input_value("#gs"), pg.input_value("#gp")))
+            bad += [f"p2-detail-{lv} {w}x{h}: {p}" for p in pg.evaluate(CHECK)]
+            pg.screenshot(path=f"{out}/p2-detail-{lv}-{w}x{h}.png", full_page=True)
+            pg.click("[data-back]"); pg.wait_for_selector("#lq"); pg.wait_for_selector("[data-g='0']"); pg.click("[data-g='0']")
+            pg.click("#gstart"); pg.wait_for_selector(".bigcode")
+            spd = pg.evaluate("sessionStorage.getItem('spd')")
+            if (mode == "right") != bool(spd and '"on": false' in spd.replace('":', '": ')): errs.append("طريقة النقاط لم تُضبط: %s" % spd)
+            bad += [f"p2-{lv} {w}x{h}: {e}" for e in errs]
+            cx.close()
         # العدّ التنازلي
         cx = b.new_context(viewport={"width": w, "height": h}); pg = cx.new_page(); pg.route("**/*", route)
         pg.route("**/js/vendor/supabase.js", lambda r: r.fulfill(content_type="application/javascript", body=FAKE % json.dumps(dict(CHILD["question"], left_ms=23000)) + "const t0=Date.now();sb.rpc=()=>res(Object.assign({},S,{left_ms:23000-(Date.now()-t0)}));window.supabase={createClient:()=>sb};"))

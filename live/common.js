@@ -23,6 +23,10 @@ window.ZC = (function () {
   var face = function (p, cls) { return p.nick ? "" : '<img' + (cls ? ' class="' + cls + '"' : "") + ' src="' + avatar(p.avatar) + '" alt="">'; };
   /* اسم يكتبه المشارك ونتائج حسب الدور، وغرف جماعية للأعمار ١–٣ (منشورة). للتراجع: false */
   var NEW = true;
+  /* معاينة ?p2=1 (المكتبة من «أنشئ مسابقة»، وطريقة النقاط والوقت حسب العمر): تبقى في اللسان */
+  var P2 = false;
+  try { if (/[?&]p2=1(?!\d)/.test(location.search)) sessionStorage.setItem("zc-p2", "1"); P2 = sessionStorage.getItem("zc-p2") === "1"; }
+  catch (e) { P2 = /[?&]p2=1(?!\d)/.test(location.search); }
   function question(q) {
     var h = q.ps ? '<p dir="auto">' + esc(q.ps) + "</p>" : "";
     h += '<div class="q" dir="auto">' + esc(q.q) + "</div>";
@@ -94,5 +98,5 @@ window.ZC = (function () {
     first.parentNode.insertBefore(box, first);
     [a, b].forEach(function (sel) { var col = document.createElement("div"); root.querySelectorAll(sel).forEach(function (n) { col.appendChild(n); }); box.appendChild(col); });
   }
-  return { cols: cols, countdown: countdown, team: team, teamBoard: teamBoard, TEAMS: TEAMS, podium: podium, dots: dots, confetti: confetti, brand: brand, W1: W1, W2: W2, AV: AV, esc: esc, avatar: avatar, face: face, NEW: NEW, name: name, question: question, options: options, board: board };
+  return { cols: cols, countdown: countdown, team: team, teamBoard: teamBoard, TEAMS: TEAMS, podium: podium, dots: dots, confetti: confetti, brand: brand, W1: W1, W2: W2, AV: AV, esc: esc, avatar: avatar, face: face, NEW: NEW, P2: P2, name: name, question: question, options: options, board: board };
 })();

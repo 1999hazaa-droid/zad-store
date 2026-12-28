@@ -108,7 +108,7 @@
     view("zds-form");
     var own = d.mode !== "bank", e = d.ed, h;
     h = (ZDS ? '<header class="zds-head"><img src="../images/owl/owl-welcome.webp" alt="بومة زاد"><h1>أنشئ مسابقة</h1><a class="btn light mini" id="mine" href="host.html?zm=1">📚 مسابقاتي</a></header><div class="card panel zds-about">' : '<img class="owl" src="../images/owl/owl-welcome.webp" alt="بومة زاد"><h1>أنشئ مسابقة</h1><p><a class="btn light mini" id="mine" href="host.html?zm=1">📚 مسابقاتي المحفوظة</a></p><div class="card panel">') + '<label class="f">عنوان المسابقة<input class="note" id="ti" maxlength="80" placeholder="مثلاً: مسابقة العائلة" value="' + C.esc(d.title) + '"></label>' +
-      '<div class="seg" role="group" aria-label="مصدر الأسئلة"><button type="button" class="btn mini' + (own ? " gold" : " light") + '" data-m="own" aria-pressed="' + own + '">أكتب أسئلتي</button> <button type="button" class="btn mini' + (own ? " light" : " gold") + '" data-m="bank" aria-pressed="' + !own + '">أسئلة جاهزة من زاد</button></div></div>';
+      '<div class="seg" role="group" aria-label="مصدر الأسئلة"><button type="button" class="btn mini' + (own ? " gold" : " light") + '" data-m="own" aria-pressed="' + own + '">أكتب أسئلتي</button> <button type="button" class="btn mini' + (own ? " light" : " gold") + '" data-m="bank" aria-pressed="' + !own + '">أسئلة جاهزة من زاد</button>' + (C.P2 ? ' <button type="button" class="btn mini light" id="fromlib">📚 لعبة من المكتبة</button>' : "") + "</div></div>";
     if (own) {
       h += (d.list.length ? '<div class="card"><p>أسئلتك: ' + d.list.length + '</p><ul class="list">' + d.list.map(function (q, k) {
         return '<li><span class="grow" dir="auto">' + (k + 1) + ". " + C.esc(q.q) + '</span><button type="button" class="btn mini" data-ed="' + k + '">تعديل</button><button type="button" class="btn mini light" data-del="' + k + '">حذف</button></li>';
@@ -156,9 +156,22 @@
       d.ei = null; d.ed = blank(); saveDraft(); form();
     };
     if ($("#imp")) $("#imp").onclick = importSaved;
+    if ($("#fromlib")) $("#fromlib").onclick = library;
     if ($("#his")) $("#his").onclick = history;
     if ($("#myq")) $("#myq").onclick = function () { read(); app.oninput = app.onchange = null; window.ZCQ({ app: app, rpc: function (n, a) { return sb.rpc(n, a); }, sb: sb, admin: true, levels: LV, back: form }); };
     $("#go").onclick = create;
+  }
+  /* ألعاب المكتبة نفسها داخل «أنشئ مسابقة» */
+  function library() {
+    read(); app.oninput = app.onchange = null;
+    var show = function () {
+      app.className = ZDS ? "zds zds-home" : "";
+      app.innerHTML = C.brand + '<p><button type="button" class="btn light mini" id="back">رجوع</button></p><section id="lib" class="lib"></section>';
+      $("#back").onclick = function () { form(); };
+      window.ZCLIB($("#lib"), sb, app, show);
+      window.scrollTo(0, 0);
+    };
+    show();
   }
   /* للمدير: أسئلته المحفوظة في الخادم تُنسخ إلى هذه المسابقة */
   async function importSaved() {
