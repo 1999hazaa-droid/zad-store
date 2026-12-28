@@ -11,10 +11,13 @@
   }
   async function show() {
     var r, v;
-    try { if (!sb) sb = await window.athrLoadSupabase(); r = await call({ action: "pending" }); v = await call({ action: "pending" }, "zc-vid"); } catch (e) { r = { error: "offline" }; }
+    try { if (!sb) sb = await window.athrLoadSupabase(); r = await call({ action: "pending" }); } catch (e) { r = { error: "offline" }; }
+    /* تعذّر المقاطع لا يوقف مراجعة الصور */
+    try { v = r.error ? {} : await call({ action: "pending" }, "zc-vid"); } catch (e) { v = { error: "offline" }; }
+    var vfail = !!v.error; if (vfail) v = { total: 0, items: [] };
     if (r.error === "not_admin") { app.innerHTML = "<h1>مراجعة الصور</h1><p>سجّل دخولك في لوحة المالك ثم ارجع لهذه الصفحة</p><a class='btn gold' href='../admin.html'>لوحة المالك</a>"; return; }
-    if (r.error || v.error) { app.innerHTML = "<p>تعذّر التحميل</p><button type='button' class='btn gold' id='re'>حاول مرة أخرى</button>"; document.getElementById("re").onclick = show; return; }
-    app.innerHTML = "<h1>مراجعة الصور والمقاطع</h1><p>بانتظارك: " + (r.total | 0) + " صور، " + (v.total | 0) + " مقاطع</p><div class='sets'>" + v.items.map(function (x) {
+    if (r.error) { app.innerHTML = "<p>تعذّر التحميل</p><button type='button' class='btn gold' id='re'>حاول مرة أخرى</button>"; document.getElementById("re").onclick = show; return; }
+    app.innerHTML = "<h1>مراجعة الصور والمقاطع</h1><p>بانتظارك: " + (r.total | 0) + " صور، " + (v.total | 0) + " مقاطع</p>" + (vfail ? "<p class='pend'>تعذّر تحميل المقاطع، أعد تحميل الصفحة</p>" : "") + "<div class='sets'>" + v.items.map(function (x) {
       return "<article class='set' data-fn='zc-vid' data-id='" + String(x.id).replace(/[^0-9a-f]/g, "") + "'>" + (/^https:\/\/[^'\"<>\s]+$/.test(x.url || "") ? "<video class='preview' controls muted playsinline preload='metadata' src='" + x.url + "#t=0.001'></video>" : "<p>تعذّر عرض المقطع</p>") +
         "<p><small>ارفض أي مقطع فيه وجوه أطفال أو أصواتهم</small></p>" + (x.reports ? "<p class='pend'>أبلغ عنه أحد المشاركين</p>" : "") + "<div class='acts'><button type='button' class='btn gold' data-ok='1'>اعتمد</button><button type='button' class='btn light2' data-ok=''>ارفض واحذف</button></div></article>";
     }).join("") + r.items.map(function (x) {

@@ -38,6 +38,11 @@ window.athrLoadSupabase=()=>Promise.resolve(sb);
 })();"""
 
 
+def fake_vid(r):
+    h = {"access-control-allow-origin": "*", "access-control-allow-headers": "*"}
+    r.fulfill(status=200, headers=h, content_type="application/json", body=json.dumps({"total": 0, "items": [], "ok": True}))
+
+
 def fake_img(r):
     body = json.loads(r.request.post_data or "{}")
     h = {"access-control-allow-origin": "*", "access-control-allow-headers": "*"}
@@ -93,7 +98,7 @@ def mock(br, url, out, bad):
             pg.wait_for_selector("text=لا توجد مسابقات"); pg.click("summary"); pg.fill("#other", code.lower()); pg.click("#use"); pg.click("#use"); pg.wait_for_selector(".set")
             # رفع صورة من الجهاز
             png = pg.screenshot()
-            pg.route("**/functions/v1/zc-img*", fake_img)
+            pg.route("**/functions/v1/zc-img*", fake_img); pg.route("**/functions/v1/zc-vid*", fake_vid)
             pg.goto(url + "live/host.html?zm=1&zi=1"); pg.click("#new"); pg.fill("#ti", "صور")
             pg.click("[data-pic=q]"); pg.wait_for_selector("#up", state="attached"); step("12-upload")
             pg.set_input_files("#up", files=[{"name": "x.png", "mimeType": "image/png", "buffer": b"not an image"}]); pg.wait_for_selector("text=تعذّر قراءة الصورة")
