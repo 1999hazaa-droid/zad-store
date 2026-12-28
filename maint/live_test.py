@@ -312,6 +312,33 @@ def mock(b, base_url, out, bad):
             if (mode == "right") != bool(spd and '"on": false' in spd.replace('":', '": ')): errs.append("طريقة النقاط لم تُضبط: %s" % spd)
             bad += [f"p2-{lv} {w}x{h}: {e}" for e in errs]
             cx.close()
+        # معاينة ?p3=1: التحدي الذاتي — تحويل الغرفة، حل الطالب بوقته، ثم لوحة المنشئ والنتيجة النهائية
+        st = {"mode": "self", "code": "482915", "deadline": "2099-01-01T10:00:00Z", "title": "تحدي العائلة", "total": 3, "done": 0, "correct": 0, "me": dict(ME, nick="سالم", score=0), "status": "question", "idx": 0, "question": Q}
+        hs = {"code": "482915", "title": "تحدي العائلة", "deadline": "2099-01-01T10:00:00Z", "ended": False, "total": 3, "questions": ["س١", "س٢", "س٣"], "players": [dict(PL[0], nick="سالم", done=3, correct=2, score=1000, marks={"0": True, "1": False, "2": True}), dict(PL[1], nick="مريم الشجاعة الصغيرة", done=1, correct=1, score=500, marks={"0": True})]}
+        final = dict(st, status="ended", done=3, rank=1, top=[dict(TOP[0], nick="سالم"), dict(TOP[1], nick="مريم")])
+        fake = """const ST=%s,HS=%s,FN=%s;let n=0;const res=d=>Promise.resolve({data:d,error:null});const sb={auth:{getUser:()=>res({user:null})},from:()=>({select:()=>({eq:()=>res([])})}),channel:()=>({on(){return this},subscribe(){return this}}),removeChannel(){},rpc:(f,a)=>res(f==='zc_check'?{ok:true}:f==='zc_join_named'?{token:'x',topic:'y'}:f==='zc_state2'?ST:f==='zc_self_state'?(n===0?ST:n===1?Object.assign({},ST,{status:'done',done:3,correct:2,me:Object.assign({},ST.me,{score:1000})}):FN):f==='zc_self_answer'?(n++,{correct:true,answer:1,why:'الموزة صفراء.',points:500,score:500}):f==='zc_self_open'?{ok:true,code:'482915',deadline:HS.deadline}:f==='zc_self_host'?HS:f==='zc_h'?{room:'r',code:'482915',status:'lobby',cur:-1,total:3,seconds:0,players:[]}:{})};""" % (json.dumps(st), json.dumps(hs), json.dumps(final))
+        cx = b.new_context(viewport={"width": w, "height": h}, locale="ar"); pg = cx.new_page(); errs = []; pg.route("**/*", route)
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg.route("**/js/vendor/supabase.js", lambda r: r.fulfill(content_type="application/javascript", body=fake + "window.supabase={createClient:()=>sb};"))
+        def shot(n):
+            pg.wait_for_timeout(500); errs.extend(f"{n}: {p}" for p in pg.evaluate(CHECK)); pg.screenshot(path=f"{out}/p3-{n}-{w}x{h}.png", full_page=True)
+        pg.goto(base_url + "live/?code=482915&p3=1"); pg.click("#go"); pg.fill("#nm", "سالم"); pg.click("#go")
+        pg.wait_for_selector("text=سؤال 1 من 3"); shot("1-question")
+        pg.locator(".opt").nth(1).click(); pg.wait_for_selector("#nx"); shot("2-answer")
+        if "مريم" in pg.inner_text("#app") or "مركزك" in pg.inner_text("#app"): errs.append("ظهرت نتائج غيره")
+        pg.click("#nx"); pg.wait_for_selector("text=أنهيت التحدي"); shot("3-done")
+        pg.evaluate("sessionStorage.clear()"); pg.goto(base_url + "live/?code=482915"); pg.wait_for_selector("text=أنهيت التحدي")  # العودة بالرابط دون رمز أو اسم
+        pg.goto(base_url + "live/"); pg.wait_for_selector("text=تحدياتي")
+        cx.close()
+        cx = b.new_context(viewport={"width": w, "height": h}, locale="ar"); pg = cx.new_page(); pg.route("**/*", route)
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg.route("**/js/supabase-config.js", lambda r: r.fulfill(content_type="application/javascript", body=fake + "window.athrLoadSupabase=()=>Promise.resolve(sb);"))
+        cx.add_init_script("if(!sessionStorage.getItem('once')){sessionStorage.setItem('once','1');localStorage.setItem('zc-own', JSON.stringify({token:'r',at:Date.now()}));sessionStorage.setItem('zc-own-tab','1')}")
+        pg.goto(base_url + "live/host.html?p3=1"); pg.wait_for_selector("summary"); pg.click("summary"); shot("4-host-choose")
+        pg.click("#selfgo"); pg.wait_for_selector("text=أنهى"); shot("5-host-board")
+        pg.click("#back"); pg.wait_for_selector("#selfs"); pg.click("#selfs"); pg.click("[data-self='0']"); pg.wait_for_selector("text=أنهى")
+        cx.close()
+        bad += [f"p3 {w}x{h}: {e}" for e in errs]
         # العدّ التنازلي
         cx = b.new_context(viewport={"width": w, "height": h}); pg = cx.new_page(); pg.route("**/*", route)
         pg.route("**/js/vendor/supabase.js", lambda r: r.fulfill(content_type="application/javascript", body=FAKE % json.dumps(dict(CHILD["question"], left_ms=23000)) + "const t0=Date.now();sb.rpc=()=>res(Object.assign({},S,{left_ms:23000-(Date.now()-t0)}));window.supabase={createClient:()=>sb};"))

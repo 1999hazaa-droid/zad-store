@@ -132,7 +132,7 @@
       '<label class="f">طريقة اللعب<select id="tm2">' + opt([["0", "فردي"], ["2", "فريقان"], ["3", "٣ فرق"], ["4", "٤ فرق"]], d.teams) + "</select></label>" +
       (own ? "" : '<label class="f">الصعوبة<select id="df">' + opt([["", "كل المستويات"], ["easy", "سهل"], ["mid", "متوسط"], ["adv", "متقدم"]], d.df) + '</select></label><label class="f">أسئلة الصوت<select id="au">' + opt([["", "بدون"], ["mix", "ثلث الأسئلة"], ["only", "كل الأسئلة"]], d.au) + "</select></label>") +
       '<label class="f"><input type="checkbox" id="sp"' + (d.sp ? " checked" : "") + "> نقاط إضافية للسرعة</label></details></div>" +
-      '<p class="err" id="e" role="alert">' + C.esc(note || "") + '</p><button type="button" class="btn gold big" id="go">ابدأ المسابقة</button>' +
+      '<p class="err" id="e" role="alert">' + C.esc(note || "") + '</p>' + (C.P3 && window.ZCSELF.mine().length ? '<p><button type="button" class="btn light" id="selfs">📅 تحدياتي الذاتية</button></p>' : "") + '<button type="button" class="btn gold big" id="go">ابدأ المسابقة</button>' +
       "<p><small>لا تكتب أسماء أطفال حقيقية في الأسئلة</small></p><p><a class='btn light mini' href='./'>رجوع</a>" + (admin ? ' <a class="btn light mini" href="review.html">مراجعة الصور</a> <button type="button" class="btn light mini" id="his">سجل النتائج</button> <button type="button" class="btn light mini" id="myq">أسئلتي المحفوظة</button>' : "") + "</p>";
     app.innerHTML = h;
     C.cols(app, ".zds-about, .zds-set", own ? ".card:not(.zds-about):not(.zds-set)" : ".zds-bank");
@@ -160,6 +160,7 @@
     if ($("#his")) $("#his").onclick = history;
     if ($("#myq")) $("#myq").onclick = function () { read(); app.oninput = app.onchange = null; window.ZCQ({ app: app, rpc: function (n, a) { return sb.rpc(n, a); }, sb: sb, admin: true, levels: LV, back: form }); };
     $("#go").onclick = create;
+    if ($("#selfs")) $("#selfs").onclick = selfList;
   }
   /* ألعاب المكتبة نفسها داخل «أنشئ مسابقة» */
   function library() {
@@ -307,7 +308,7 @@
     var url = location.href.replace(/host\.html.*$/, "");
     if (s.status === "lobby") {
       h += "<p>رمز الانضمام</p><div class='bigcode'>" + C.esc(s.code) + "</div><p dir='ltr' class='url'>" + C.esc(url) + "</p><p><button type='button' class='btn gold' id='share'>📤 شارك رابط المسابقة</button></p><p>" + ok.length + " في الغرفة</p>" +
-        btn("start", "▶ السؤال الأول", "gold") + people() + btn(s.locked ? "unlock" : "lock", s.locked ? "🔒 فتح الغرفة" : "قفل الغرفة") + btn("end", "إلغاء المسابقة");
+        btn("start", "▶ السؤال الأول", "gold") + (C.P3 ? '<details class="card"><summary>📅 أو اجعلها تحدياً ذاتياً</summary><label class="f">ينتهي بعد<select id="sd"><option value="1">يوم</option><option value="3" selected>٣ أيام</option><option value="7">أسبوع</option><option value="14">أسبوعين</option></select></label><button type="button" class="btn gold" id="selfgo">ابدأ التحدي الذاتي</button><p><small>كل طالب يحل في وقته، والأسماء تبقى حتى يوم بعد الموعد</small></p></details>' : "") + people() + btn(s.locked ? "unlock" : "lock", s.locked ? "🔒 فتح الغرفة" : "قفل الغرفة") + btn("end", "إلغاء المسابقة");
     } else if (s.status === "ended") {
       h += '<img class="owl" src="../images/owl/owl-success.webp" alt="بومة زاد"><h1>الأبطال 🎉</h1>' + (s.team_scores ? C.teamBoard(s.team_scores) : "") + C.podium(ok) + '<div class="card">' + C.board(ok, 40) + "</div>" + btn("restart", "↻ إعادة بنفس الأسئلة", "gold") + btn("new", "مسابقة جديدة");
     } else {
@@ -326,6 +327,7 @@
       try { if (navigator.share) await navigator.share({ text: text, url: link }); else { await navigator.clipboard.writeText(text + "\n" + link); msg("نُسخ الرابط والرمز"); } }
       catch (e) { if (e.name !== "AbortError") msg("تعذّرت المشاركة، اقرأ الرمز للمشاركين"); }
     };
+    if ($("#selfgo")) $("#selfgo").onclick = selfStart;
     if ($("#play")) $("#play").onclick = function () { unlock.done = true; if (auList.length) playAu(); else { auKey = ""; audioFor(s); } };
     if (was && $("details")) $("details").open = true;
     app.querySelectorAll("[data-a]").forEach(function (b) {
@@ -339,6 +341,23 @@
         if (!(await act(a, b.dataset.p))) b.disabled = false;
       };
     });
+  }
+  /* التحدي الذاتي: الغرفة نفسها تُفتح للحل في أي وقت حتى الموعد */
+  async function selfStart() {
+    var go = $("#selfgo"), t = room; go.disabled = true;
+    var r = await sb.rpc("zc_self_open", { p_token: t, p_days: +$("#sd").value });
+    if (r.error || r.data.error) { go.disabled = false; return msg(r.data && r.data.error === "audio" ? "أسئلة الصوت لا تصلح للتحدي الذاتي" : "تعذّر التنفيذ، حاول مرة أخرى"); }
+    window.ZCSELF.saveHost(t, r.data.deadline, "");
+    room = null; store(null); selfView(t);
+  }
+  function selfView(t) { app.oninput = app.onchange = null; window.ZCSELF.host({ app: app, sb: sb, token: t, back: form }); }
+  function selfList() {
+    app.oninput = app.onchange = null;
+    app.innerHTML = C.brand + '<div class="card panel"><h2>تحدياتي الذاتية</h2>' + window.ZCSELF.mine().map(function (x, k) {
+      return '<p><button type="button" class="btn light" data-self="' + k + '">📅 ينتهي ' + C.esc(window.ZCSELF.when(x.deadline)) + "</button></p>";
+    }).join("") + '<button type="button" class="btn gold" id="back">رجوع</button></div>';
+    $("#back").onclick = function () { form(); };
+    app.querySelectorAll("[data-self]").forEach(function (b) { b.onclick = function () { selfView(window.ZCSELF.mine()[+b.dataset.self].token); }; });
   }
   setInterval(function () {
     var t = document.getElementById("tm");

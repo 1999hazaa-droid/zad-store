@@ -25,6 +25,10 @@ window.ZC = (function () {
   var NEW = true;
   /* المكتبة من «أنشئ مسابقة»، وطريقة النقاط والوقت حسب العمر (منشورة). للتراجع: false */
   var P2 = true;
+  /* معاينة ?p3=1 (التحدي الذاتي بموعد نهائي): تبقى في اللسان */
+  var P3 = false;
+  try { if (/[?&]p3=1(?!\d)/.test(location.search)) sessionStorage.setItem("zc-p3", "1"); P3 = sessionStorage.getItem("zc-p3") === "1"; }
+  catch (e) { P3 = /[?&]p3=1(?!\d)/.test(location.search); }
   function question(q) {
     var h = q.ps ? '<p dir="auto">' + esc(q.ps) + "</p>" : "";
     h += '<div class="q" dir="auto">' + esc(q.q) + "</div>";
@@ -96,5 +100,5 @@ window.ZC = (function () {
     first.parentNode.insertBefore(box, first);
     [a, b].forEach(function (sel) { var col = document.createElement("div"); root.querySelectorAll(sel).forEach(function (n) { col.appendChild(n); }); box.appendChild(col); });
   }
-  return { cols: cols, countdown: countdown, team: team, teamBoard: teamBoard, TEAMS: TEAMS, podium: podium, dots: dots, confetti: confetti, brand: brand, W1: W1, W2: W2, AV: AV, esc: esc, avatar: avatar, face: face, NEW: NEW, P2: P2, name: name, question: question, options: options, board: board };
+  return { cols: cols, countdown: countdown, team: team, teamBoard: teamBoard, TEAMS: TEAMS, podium: podium, dots: dots, confetti: confetti, brand: brand, W1: W1, W2: W2, AV: AV, esc: esc, avatar: avatar, face: face, NEW: NEW, P2: P2, P3: P3, name: name, question: question, options: options, board: board };
 })();

@@ -29,9 +29,9 @@
   }
   function mine() {
     var list = history();
-    return list.length ? '<details class="card"><summary>مسابقاتي السابقة</summary><ul class="list">' + list.map(function (x) {
+    return window.ZCSELF.links() + (list.length ? '<details class="card"><summary>مسابقاتي السابقة</summary><ul class="list">' + list.map(function (x) {
       return '<li><span class="grow">' + C.esc(x.d) + "</span><span>مركز " + (x.r | 0) + "</span><b>⭐ " + (x.s | 0) + "</b></li>";
-    }).join("") + "</ul></details>" : "";
+    }).join("") + "</ul></details>" : "");
   }
   /* البداية: خياران واضحان. الرمز في الرابط (مشاركة المعلم) يفتح الانضمام مباشرة */
   /* مكتبة المسابقات منشورة للزوار (بموافقة المالك). لإخفائها: LIB = false، أو اجعل حالة الألعاب preview */
@@ -133,6 +133,8 @@
       if (r.error) return;
       var s = r.data;
       if (s.error) return leave(ERR[s.error]);
+      /* تحدٍّ ذاتي: نترك القناة المباشرة ونكمل في self.js */
+      if (s.mode === "self") { var t = me.token; if (ch) sb.removeChannel(ch); ch = null; store(null); me = null; C.countdown(0); return window.ZCSELF.play({ app: app, sb: sb, token: t }); }
       if (s.status === "question" && s.left_ms != null) { deadline = performance.now() + s.left_ms; total = s.seconds * 1000; } else deadline = 0;
       var k = [s.status, s.approved, s.cur, s.my_choice, s.answer, s.me.score, s.my_team, JSON.stringify(s.top), JSON.stringify(s.team_scores), s.points].join("|");
       if (k !== sig) { sig = k; render(s); }
@@ -201,5 +203,6 @@
   }, 250);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) refresh(); });
   try { me = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) { me = null; }
-  if (me && me.token) start(); else if (linked && !saved()) { code = linked; codeView(); } else offer();
+  var k = linked && window.ZCSELF.kid(linked);
+  if (k) window.ZCSELF.play({ app: app, sb: sb, token: k.token }); else if (me && me.token) start(); else if (linked && !saved()) { code = linked; codeView(); } else offer();
 })();
