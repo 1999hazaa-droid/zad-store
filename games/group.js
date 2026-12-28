@@ -1,8 +1,8 @@
 /* «العب جماعياً» داخل اللعبة نفسها: تولَّد الأسئلة من مولّد اللعبة (دون نسخها) وتُفتح بها غرفة تحدي زاد.
-   معاينة: games/?p5=1 (لا يظهر للزوار). للنشر: LIVE = true */
+   منشور للزوار (بقرار المالك «انشر لعبة الجمع»). للتراجع: LIVE = false */
 (function () {
   "use strict";
-  var LIVE = false, on = LIVE;
+  var LIVE = true, on = LIVE;
   var GAMES = { add: 10 }; /* معرّف اللعبة: عدد الأسئلة */
   try {
     if (/[?&]p5=1(&|$)/.test(location.search)) sessionStorage.setItem("zc-p5", "1");
