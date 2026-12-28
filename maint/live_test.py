@@ -323,7 +323,7 @@ def mock(b, base_url, out, bad):
         def shot(n):
             pg.wait_for_timeout(500); errs.extend(f"{n}: {p}" for p in pg.evaluate(CHECK)); pg.screenshot(path=f"{out}/p3-{n}-{w}x{h}.png", full_page=True)
         pg.goto(base_url + "live/?code=482915&p3=1"); pg.click("#go"); pg.fill("#nm", "سالم"); pg.click("#go")
-        pg.wait_for_selector("text=سؤال 1 من 3"); shot("1-question")
+        pg.wait_for_selector(".opt:not([disabled])"); shot("1-question")
         pg.locator(".opt").nth(1).click(); pg.wait_for_selector("#nx"); shot("2-answer")
         if "مريم" in pg.inner_text("#app") or "مركزك" in pg.inner_text("#app"): errs.append("ظهرت نتائج غيره")
         pg.click("#nx"); pg.wait_for_selector("text=أنهيت التحدي"); shot("3-done")
