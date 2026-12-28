@@ -42,9 +42,13 @@ def main():
             except urllib.error.HTTPError as e: return e.code, b""
         ok(status(url)[0] == 404, "قبل المراجعة: المقطع لا يُفتح لأحد")
         host.click("#save"); host.wait_for_function("document.querySelector('#st').textContent.includes('محفوظ ✓')")
+        seen = []
         def run():
             host.goto(BASE + "host.html?zm=1"); host.wait_for_selector("[data-run]:not([disabled])"); host.locator("[data-run]").first.click()
-            host.wait_for_selector("#go"); host.wait_for_timeout(1500); t = host.inner_text("#app"); host.click("#go"); host.wait_for_selector(".bigcode")
+            host.wait_for_selector("#go")
+            try: host.wait_for_selector("text=لم تُعتمد", timeout=25000 if not seen else 3000)
+            except Exception: pass
+            seen.append(1); t = host.inner_text("#app"); host.click("#go"); host.wait_for_selector(".bigcode")
             return host.inner_text(".bigcode").strip(), t
         def join(pg, code, name):
             pg.goto(BASE + f"?code={code}"); pg.wait_for_selector("#code"); pg.click("#go"); pg.wait_for_selector("#nm"); pg.fill("#nm", name); pg.click("#go"); pg.wait_for_selector("text=أنت في الغرفة")
@@ -54,6 +58,9 @@ def main():
         host.click("[data-a=start]"); a.wait_for_selector(".opt:not([disabled])")
         ok(a.locator("video.qvid").count() == 0 and host.locator("video.qvid").count() == 0, "قبل المراجعة: السؤال بلا فيديو")
         for _ in range(2): host.click("[data-a=end]"); host.wait_for_timeout(700)
+        if os.environ.get("ZC_NOTE"):
+            host.goto(BASE + "host.html?zm=1"); host.wait_for_selector("[data-del]"); host.locator("[data-del]").first.click(); host.locator("[data-del]").first.click(); host.wait_for_selector("text=حُذفت المسابقة")
+            b.close(); print("\n".join(bad) or "لا مشكلات"); sys.exit(1 if bad else 0)
         print("ينتظر الاعتماد " + vid, flush=True)
         for _ in range(90):
             if status(url)[0] == 200: break
