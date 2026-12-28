@@ -23,10 +23,8 @@ window.ZC = (function () {
   var face = function (p, cls) { return p.nick ? "" : '<img' + (cls ? ' class="' + cls + '"' : "") + ' src="' + avatar(p.avatar) + '" alt="">'; };
   /* اسم يكتبه المشارك ونتائج حسب الدور، وغرف جماعية للأعمار ١–٣ (منشورة). للتراجع: false */
   var NEW = true;
-  /* معاينة ?p2=1 (المكتبة من «أنشئ مسابقة»، وطريقة النقاط والوقت حسب العمر): تبقى في اللسان */
-  var P2 = false;
-  try { if (/[?&]p2=1(?!\d)/.test(location.search)) sessionStorage.setItem("zc-p2", "1"); P2 = sessionStorage.getItem("zc-p2") === "1"; }
-  catch (e) { P2 = /[?&]p2=1(?!\d)/.test(location.search); }
+  /* المكتبة من «أنشئ مسابقة»، وطريقة النقاط والوقت حسب العمر (منشورة). للتراجع: false */
+  var P2 = true;
   function question(q) {
     var h = q.ps ? '<p dir="auto">' + esc(q.ps) + "</p>" : "";
     h += '<div class="q" dir="auto">' + esc(q.q) + "</div>";
