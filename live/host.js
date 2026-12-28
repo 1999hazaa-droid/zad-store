@@ -166,7 +166,7 @@
     read(); app.oninput = app.onchange = null;
     var show = function () {
       app.className = ZDS ? "zds zds-home" : "";
-      app.innerHTML = C.brand + '<p><button type="button" class="btn light mini" id="back">رجوع</button></p><section id="lib" class="lib"></section>';
+      app.innerHTML = C.brand + '<p><button type="button" class="btn light mini" id="back" style="min-height:44px">رجوع</button></p><section id="lib" class="lib"></section>';
       $("#back").onclick = function () { form(); };
       window.ZCLIB($("#lib"), sb, app, show);
       window.scrollTo(0, 0);
