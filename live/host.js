@@ -273,7 +273,7 @@
   function results(s, ok) {
     var right = 0, wrong = 0, none = 0;
     ok.forEach(function (p) { if (p.choice == null) none++; else if (p.correct) right++; else wrong++; });
-    return '<div class="top"><span class="chip">✅ صحيحة ' + right + '</span><span class="chip">❌ خاطئة ' + wrong + '</span><span class="chip">⏳ لم يجب ' + none + "</span></div>" +
+    return '<div class="top" style="margin-top:14px"><span class="chip">✅ صحيحة ' + right + '</span><span class="chip">❌ خاطئة ' + wrong + '</span><span class="chip">⏳ لم يجب ' + none + "</span></div>" +
       '<div class="card"><ol class="list">' + ok.map(function (p, i) {
         var c = p.choice == null ? null : s.question.choices[p.choice];
         var said = !c ? "لم يجب" : (p.correct ? "✅ " : "❌ ") + (c.i ? '<img src="' + C.esc(icon(c.i)) + '" alt="" style="width:28px;height:28px;object-fit:contain;vertical-align:middle">' : "") + (c.t || c.nm ? '<span dir="auto">' + C.esc(c.t || c.nm) + "</span>" : "");
