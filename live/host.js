@@ -321,7 +321,7 @@
     }
     if (fresh && s.status === "ended" && ok.length) C.confetti();
     var was = !!app.querySelector("details[open]");
-    app.innerHTML = h + '<p class="err" id="e" role="alert"></p>';
+    C.keep(app, h + '<p class="err" id="e" role="alert"></p>');
     if ($("#share")) $("#share").onclick = async function () {
       var link = location.href.replace(/host\.html.*$/, "") + "?code=" + s.code + (C.NEW ? "&new=1" : ""), text = "انضم إلى مسابقتي في «تحدي زاد المباشر» بالرمز " + s.code;
       try { if (navigator.share) await navigator.share({ text: text, url: link }); else { await navigator.clipboard.writeText(text + "\n" + link); msg("نُسخ الرابط والرمز"); } }

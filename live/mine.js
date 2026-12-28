@@ -8,7 +8,7 @@
   var ABC = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
   var LV = { "": "بدون تحديد", a2: "سنة إلى سنتين", a3: "٣ سنوات", a4: "٤ سنوات", a5: "٥ سنوات", a6: "٦ سنوات", g1: "الصف الأول", g2: "الصف الثاني", g3: "الصف الثالث", g4: "الصف الرابع" };
   var TIMES = [["0", "بلا مؤقت"], ["10", "10 ثوانٍ"], ["20", "20 ثانية"], ["30", "30 ثانية"], ["60", "60 ثانية"]];
-  var ERR = { slow_down: "حُفظت مسابقات كثيرة، انتظر قليلاً ثم حاول", too_many: "وصلت إلى ٥٠ مسابقة، احذف بعضها", bad_image: "إحدى الصور غير مقبولة", bad_data: "المسابقة كبيرة جداً، قلّل الأسئلة", draft: "المسابقة مسودة: أكمل العنوان وكل سؤال", gone: "هذه المسابقة لم تعد موجودة", pending_images: "اختيار فيه صورة فقط لم تُعتمد بعد: اكتب له نصاً أو انتظر المراجعة", closed: "إنشاء المسابقات متوقف حالياً" };
+  var ERR = { slow_down: "حُفظت مسابقات كثيرة، انتظر قليلاً ثم حاول", too_many: "وصلت إلى ٥٠ مسابقة، احذف بعضها", bad_image: "إحدى الصور غير مقبولة", bad_data: "المسابقة كبيرة جداً، قلّل الأسئلة", draft: "المسابقة مسودة: أكمل العنوان وكل سؤال", bad_video: "مقطع مرفوض أو محذوف: أزله من سؤاله", gone: "هذه المسابقة لم تعد موجودة", pending_images: "اختيار فيه صورة فقط لم تُعتمد بعد: اكتب له نصاً أو انتظر المراجعة", closed: "إنشاء المسابقات متوقف حالياً" };
   /* رفع صور الجهاز (منشور؛ للإيقاف: UP = false) */
   var UP = true, pics = {}, asking = {};
   var STATE = { pending: "بانتظار المراجعة", rejected: "هذه الصورة غير مناسبة، جرّب صورة ثانية", approved: "" };
@@ -29,6 +29,72 @@
     app.querySelectorAll('img[data-my="' + code + '"]').forEach(function (i) { i.src = pics[code].src; i.title = STATE[r.status]; });
     var n = $("#pn"); if (n && cur && sets[cur]) n.textContent = picNote(sets[cur]);
   }
+  /* فيديو السؤال: يرفعه المنشئ (معاينة ?p4=1)، ولا يراه المشاركون قبل المراجعة */
+  var vids = {}, VMAX = 8 * 1024 * 1024;
+  var VSTATE = { pending: "بانتظار المراجعة", approved: "معتمد ✓", rejected: "مرفوض، أزله" };
+  var VERR = { slow_down: "رفعت مقاطع كثيرة، انتظر ساعة", offline: "الرفع يحتاج اتصالاً", too_big: "المقطع أكبر من ٨ م.ب، قصّره", too_long: "المقطع أطول من ١٠ ثوانٍ، قصّره", codec: "صيغة المقطع غير مدعومة. في آيفون: الإعدادات ← الكاميرا ← التنسيقات ← «الأكثر توافقاً» ثم صوّر من جديد" };
+  function vurl() { return window.ATHR_SUPABASE_URL + "/functions/v1/zc-vid"; }
+  async function vidCall(body) {
+    try {
+      var r = await fetch(vurl(), { method: "POST", headers: { "Content-Type": "application/json", apikey: window.ATHR_SUPABASE_PUBLISHABLE_KEY }, body: JSON.stringify(body) });
+      return await r.json();
+    } catch (e) { return { error: "offline" }; }
+  }
+  async function fetchVid(code) {
+    if (!vids[code]) {
+      var r = await vidCall({ action: "mine", key: key, id: code.slice(3) });
+      if (r.status) vids[code] = r;
+    }
+    var n = $("#vs"); if (n && n.dataset.vid === code && vids[code]) n.textContent = VSTATE[vids[code].status] || "";
+    var p = $("#pn"); if (p && cur && sets[cur]) p.textContent = picNote(sets[cur]);
+    return vids[code];
+  }
+  function vcodes(s) { return s.questions.map(function (q) { return q.vid; }).filter(Boolean); }
+  function vidRow(e) {
+    if (!C.P4 && !e.vid) return "";
+    if (e.vid) fetchVid(e.vid);
+    return "<div class='row'><span class='grow'>🎬 فيديو للسؤال" + (e.vid ? " <small id='vs' data-vid='" + C.esc(e.vid) + "'>" + (vids[e.vid] ? VSTATE[vids[e.vid].status] : "…") + "</small>" : " (اختياري)") + "</span>" +
+      (e.vid ? "<button type='button' class='btn mini light2' id='vdel'>أزل المقطع</button>" : "<button type='button' class='btn mini' id='vadd'>أضف</button>") + "</div>";
+  }
+  /* مدة المقطع من الجهاز قبل الرفع (الخادم يتحقق أيضاً) */
+  function duration(url) {
+    return new Promise(function (ok) {
+      var v = document.createElement("video"), t = setTimeout(function () { ok(0); }, 5000);
+      v.preload = "metadata"; v.onloadedmetadata = function () { clearTimeout(t); ok(v.duration); }; v.onerror = function () { clearTimeout(t); ok(0); };
+      v.src = url;
+    });
+  }
+  function pickVideo() {
+    var s = sets[cur], id = cur, q = s.questions[qi]; app.oninput = app.onchange = null;
+    app.innerHTML = C.brand + "<div class='card panel'><h2>فيديو السؤال</h2><p><b>لا نقبل مقاطع فيها وجوه أطفال أو أصواتهم.</b></p><p><small>حتى ١٠ ثوانٍ و٨ م.ب. يُمسح الصوت وبيانات الموقع، ولا يراه المشاركون إلا بعد المراجعة.</small></p><div id='vp'></div><p class='err' id='e' role='alert'></p>" +
+      "<label class='btn gold'>🎬 اختر مقطعاً<input type='file' id='vf' accept='video/mp4,video/quicktime' hidden></label> <button type='button' class='btn light2' id='back'>رجوع</button></div>";
+    $("#back").onclick = function () { editor(); };
+    var url = "";
+    $("#vf").onchange = async function () {
+      var f = this.files && this.files[0];
+      this.value = "";
+      if (!f) return;
+      $("#vp").innerHTML = ""; msg("");
+      if (f.size > VMAX) return msg(VERR.too_big);
+      if (url) URL.revokeObjectURL(url);
+      url = URL.createObjectURL(f);
+      var sec = await duration(url);
+      if (sec > 10.5) return msg(VERR.too_long);
+      $("#vp").innerHTML = "<video class='preview' src='" + url + "' muted playsinline controls preload='metadata'></video><button type='button' class='btn gold' id='vok'>ارفع المقطع</button>";
+      $("#vok").onclick = async function () {
+        var b = this; b.disabled = true; msg("جارٍ الرفع…");
+        var r;
+        try {
+          var res = await fetch(vurl(), { method: "POST", headers: { "Content-Type": "video/mp4", "x-zc-key": key, apikey: window.ATHR_SUPABASE_PUBLISHABLE_KEY }, body: f });
+          r = await res.json();
+        } catch (e) { r = { error: "offline" }; }
+        if (!r.code) { b.disabled = false; return msg(VERR[r.error] || "تعذّر قبول المقطع، جرّب مقطعاً آخر"); }
+        vids[r.code] = { status: "pending" }; q.vid = r.code; URL.revokeObjectURL(url);
+        if (cur !== id) return;
+        touch(); editor();
+      };
+    };
+  }
   function codes(s) {
     var a = [s.cover];
     s.questions.forEach(function (q) { a.push(q.img); q.c.forEach(function (c) { a.push(c.i); }); });
@@ -37,7 +103,8 @@
   function picNote(s) {
     var p = 0, x = 0;
     codes(s).forEach(function (c) { var v = pics[c]; if (v && v.status === "pending") p++; if (v && v.status === "rejected") x++; });
-    return (p ? "صور بانتظار المراجعة: " + p + ". تشوفها أنت، ولا تظهر للمشاركين حتى تُعتمد. " : "") + (x ? "صور غير مناسبة: " + x + "، بدّلها." : "");
+    var w = vcodes(s).filter(function (c) { return vids[c] && vids[c].status === "pending"; }).length;
+    return (p ? "صور بانتظار المراجعة: " + p + ". تشوفها أنت، ولا تظهر للمشاركين حتى تُعتمد. " : "") + (x ? "صور غير مناسبة: " + x + "، بدّلها. " : "") + (w ? "مقاطع بانتظار المراجعة: " + w + ". لا تظهر للمشاركين حتى تُعتمد." : "");
   }
   function tag(code) {
     if (!isMine(code)) return '<img src="' + C.esc(icon(code)) + '" alt="">';
@@ -67,8 +134,8 @@
   function opt(list, v) { return list.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === v ? " selected" : "") + ">" + x[1] + "</option>"; }).join(""); }
   function levels(v) { return opt(Object.keys(LV).map(function (k) { return [k, LV[k]]; }), v); }
   function day(t) { return t ? new Date(t).toLocaleDateString("ar-OM", { day: "numeric", month: "long" }) : ""; }
-  function blankQ() { return { q: "", img: "", c: [{ t: "" }, { t: "" }, { t: "" }, { t: "" }], answer: 0, why: "", sec: "" }; }
-  function emptyQ(q) { return !q.q.trim() && !q.img && !q.why && !q.c.some(function (c) { return (c.t || "").trim() || c.i; }); }
+  function blankQ() { return { q: "", img: "", vid: "", c: [{ t: "" }, { t: "" }, { t: "" }, { t: "" }], answer: 0, why: "", sec: "" }; }
+  function emptyQ(q) { return !q.q.trim() && !q.img && !q.vid && !q.why && !q.c.some(function (c) { return (c.t || "").trim() || c.i; }); }
   function doneQ(q) { var a = q.c[q.answer]; return q.q.trim().length > 1 && q.c.filter(function (c) { return (c.t || "").trim() || c.i; }).length > 1 && !!a && !!((a.t || "").trim() || a.i); }
   function filled(s) { return s.questions.filter(function (q) { return !emptyQ(q); }); }
   function isReady(s) { var q = filled(s); return !!s.title.trim() && q.length > 0 && q.every(doneQ); }
@@ -201,7 +268,7 @@
         this.disabled = true;
         var r = await rpc("zc_set_delete", { p_key: key, p_id: id });
         if (!r.data && r.error !== "gone") { this.disabled = false; return msg("الحذف يحتاج اتصالاً"); }
-        delete sets[id]; server = server.filter(function (x) { return x.id !== id; }); persist(); fnCall({ action: "clean", key: key }); list("حُذفت المسابقة");
+        delete sets[id]; server = server.filter(function (x) { return x.id !== id; }); persist(); fnCall({ action: "clean", key: key }); vidCall({ action: "clean", key: key }); list("حُذفت المسابقة");
       };
       if (q("[data-his]")) q("[data-his]").onclick = function () { history(id); };
     });
@@ -220,7 +287,7 @@
       if (r.data) {
         var d = r.data;
         s = sets[id] = { title: d.title, cover: d.cover || "", level: d.level, base: d.updated_at, dirty: false, v: 0, updated_at: d.updated_at, created_at: (server.filter(function (x) { return x.id === id; })[0] || {}).created_at,
-          questions: d.questions.map(function (q) { var x = blankQ(); x.q = q.q; x.img = q.img; x.answer = q.answer; x.why = q.why; x.sec = q.sec; q.c.forEach(function (c, k) { x.c[k] = { t: c.t || "", i: c.i }; }); return x; }) };
+          questions: d.questions.map(function (q) { var x = blankQ(); x.q = q.q; x.img = q.img; x.vid = q.vid || ""; x.answer = q.answer; x.why = q.why; x.sec = q.sec; q.c.forEach(function (c, k) { x.c[k] = { t: c.t || "", i: c.i }; }); return x; }) };
         persist();
       } else if (!s) return msg(ERR[r.error] || "فتح المسابقة يحتاج اتصالاً");
     }
@@ -241,7 +308,7 @@
         return "<li" + (k === qi ? " class='on'" : "") + "><span class='grow' dir='auto'>" + (k + 1) + ". " + C.esc(q.q || "(سؤال جديد)") + (emptyQ(q) || doneQ(q) ? "" : " <small>ناقص</small>") + "</span><button type='button' class='btn mini' data-q='" + k + "'>تعديل</button><button type='button' class='btn mini light2' data-qdel='" + k + "'>حذف</button></li>";
       }).join("") + "</ul></div>" +
       "<div class='card panel qform'><h2>السؤال " + (qi + 1) + "</h2><label class='f'>السؤال<textarea class='note' id='qq' maxlength='200' rows='2'>" + C.esc(e.q) + "</textarea></label>" +
-      "<div class='row'><span class='grow'>صورة للسؤال (اختيارية)</span>" + picBtn("q", e.img, "صورة السؤال") + "</div><p><small>اضغط الدائرة بجانب الإجابة الصحيحة</small></p>" +
+      "<div class='row'><span class='grow'>صورة للسؤال (اختيارية)</span>" + picBtn("q", e.img, "صورة السؤال") + "</div>" + vidRow(e) + "<p><small>اضغط الدائرة بجانب الإجابة الصحيحة</small></p>" +
       e.c.map(function (c, k) {
         return "<div class='row'><input type='radio' name='ok' value='" + k + "'" + (e.answer === k ? " checked" : "") + " aria-label='الإجابة الصحيحة " + (k + 1) + "'><input class='note grow' data-c='" + k + "' maxlength='60' placeholder='اختيار " + (k + 1) + (k > 1 ? " (اختياري)" : "") + "' value='" + C.esc(c.t || "") + "'>" + picBtn(k, c.i, "صورة الاختيار " + (k + 1)) + "</div>";
       }).join("") +
@@ -263,6 +330,8 @@
       else return;
       touch();
     };
+    if ($("#vadd")) $("#vadd").onclick = pickVideo;
+    if ($("#vdel")) $("#vdel").onclick = function () { e.vid = ""; touch(); editor(); };
     all("[data-pic]", function (b) { b.onclick = function () { pick(b.dataset.pic); }; });
     all("[data-q]", function (b) { b.onclick = function () { qi = +b.dataset.q; editor(); }; });
     all("[data-qdel]", function (b) {
@@ -370,7 +439,10 @@
     a = a.slice(1).filter(isMine);
     await Promise.all(a.map(fetchPic));
     var n = a.filter(function (c) { return !pics[c] || pics[c].status !== "approved"; }).length;
-    if (n && view === "run") msg("صور لم تُعتمد بعد ولن تظهر للمشاركين: " + n);
+    var vc = r.data.questions.map(function (q) { return q.vid; }).filter(Boolean);
+    await Promise.all(vc.map(fetchVid));
+    var w = vc.filter(function (c) { return !vids[c] || vids[c].status !== "approved"; }).length;
+    if ((n || w) && view === "run") msg((n ? "صور لم تُعتمد بعد ولن تظهر للمشاركين: " + n + ". " : "") + (w ? "مقاطع لم تُعتمد بعد ولن تظهر للمشاركين: " + w : ""));
   }
   async function history(id) {
     var r = await rpc("zc_set_history", { p_key: key, p_id: id });

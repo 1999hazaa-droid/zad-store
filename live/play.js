@@ -166,7 +166,7 @@
         (s.why ? '<p class="card why">' + C.esc(s.why) + "</p>" : "") + (C.NEW ? "" : '<p class="rank">مركزك الآن ' + s.rank + "</p>" + (s.team_scores ? C.teamBoard(s.team_scores) : ""));
     }
     if (fresh && ((s.status === "ended") || (s.status === "reveal" && s.my_choice === s.answer))) C.confetti();
-    app.innerHTML = h;
+    C.keep(app, h);
     var out = $("#out"); if (out) out.onclick = function () { leave(); };
     if (s.status === "question" && s.my_choice == null) app.querySelectorAll(".opt").forEach(function (b) {
       b.onclick = async function () {
