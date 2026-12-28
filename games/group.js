@@ -2,32 +2,54 @@
    منشور للزوار (بقرار المالك «انشر لعبة الجمع»). للتراجع: LIVE = false */
 (function () {
   "use strict";
-  var LIVE = true, on = LIVE;
-  var GAMES = { add: 10 }; /* معرّف اللعبة: عدد الأسئلة */
+  var LIVE = true, more = false;
+  var GAMES = { add: 10 }; /* منشور: معرّف اللعبة وعدد الأسئلة */
+  /* معاينة فقط (?p5=1): بقية ألعاب الإجابات المكتوبة التي يُفهم سؤالها دون صوت أو رسم */
+  var MORE = ("add2 sub2 add3 sub3 add4 sub4 sub count len skip seq even place2 place3 place4 big2 big4 mul3 mul4 div3 div4 " +
+    "round3 round4 cmp plural fem first missing opp ayahend whichsurah duaend daynext monthnext").split(" ");
   try {
     if (/[?&]p5=1(&|$)/.test(location.search)) sessionStorage.setItem("zc-p5", "1");
-    on = on || !!sessionStorage.getItem("zc-p5");
+    more = !!sessionStorage.getItem("zc-p5");
   } catch (e) { /* */ }
-  if (!on) return;
+  if (more) MORE.forEach(function (id) { GAMES[id] = 10; });
+  if (!LIVE && !more) return;
 
   function node(h) { var t = document.createElement("template"); t.innerHTML = h || ""; return t.content; }
   function text(n) { return n ? n.textContent.replace(/\s+/g, " ").trim() : ""; }
+  /* المعادلة والمتسلسلة تبقيان من اليسار لليمين داخل الصفحة العربية */
+  function ltr(s) { return s ? "\u2066" + s + "\u2069" : ""; }
+  /* نص السؤال من شاشة اللعبة: المطلوب أولاً، ثم المعادلة أو الكلمة أو الآية، ثم رسوم العدّ */
+  function words(h) {
+    var head = [], body = [], tail = [];
+    Array.prototype.forEach.call(node(h).children, function (el) {
+      var c = el.classList;
+      if (el.querySelector(".cal")) return; /* ورقة تقويم للزينة */
+      if (c.contains("seq")) body.push(ltr(Array.prototype.map.call(el.children, text).join("  ")));
+      else if (c.contains("eq")) body.push(ltr(text(el)));
+      else if (c.contains("count-box")) tail.push(text(el));
+      else (c.contains("prompt") ? head : body).push(text(el));
+    });
+    return head.concat(body, tail).filter(Boolean).join("  ");
+  }
   function item(r) {
-    var d = node(r.html), eq = text(d.querySelector(".eq")), pics = text(d.querySelector(".count-box"));
-    var ok = -1, choices = r.answers.slice(0, 4).map(function (a, i) { if (a.ok) ok = i; return { t: text(node(a.label)) }; });
-    /* المعادلة تبقى من اليسار لليمين داخل الصفحة العربية */
-    var q = (eq ? "\u2066" + eq + "\u2069" : text(d)) + (pics ? "  " + pics : "");
-    return ok < 0 || !q ? null : { q: q.slice(0, 200), choices: choices, answer: ok };
+    var q = words(r.html), ok = -1;
+    var choices = r.answers.slice(0, 4).map(function (a, i) { if (a.ok) ok = i; return { t: text(node(a.label)) }; });
+    /* لا نقصّ سؤالاً أبداً (آية أو دعاء): إن طال عن حدّ الخادم نتركه */
+    if (ok < 0 || !q || q.length > 200 || choices.length < 2 || choices.some(function (c) { return !c.t || c.t.length > 60; })) return null;
+    return { q: q, choices: choices, answer: ok };
   }
   function build(game) {
-    var gen = null;
-    window.__zgc = function (s) { gen = s; };
+    var gen = null, rounds = 10;
+    window.__zgc = function (s, n) { gen = s; rounds = n || 10; };
     try { game.run(document.createElement("div")); } finally { delete window.__zgc; }
     if (!gen) return [];
-    var list = [], seen = {};
-    for (var i = 0; list.length < GAMES[game.id] && i < 80; i++) {
-      var q = item(gen(list.length));
-      if (q && !seen[q.q]) { seen[q.q] = 1; list.push(q); }
+    var list = [], seen = {}, max = Math.min(GAMES[game.id], rounds);
+    for (var i = 0; list.length < max && i < 80; i++) {
+      var q = null;
+      try { q = item(gen(list.length)); } catch (e) { /* */ }
+      if (!q) continue;
+      var key = q.q + "|" + q.choices.map(function (c) { return c.t; }).sort().join("|");
+      if (!seen[key]) { seen[key] = 1; list.push(q); }
     }
     return list;
   }
