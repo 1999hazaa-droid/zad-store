@@ -228,7 +228,7 @@
       var ts = Object.keys(sum).map(function (k) { return { team: +k, score: Math.round(sum[k].reduce(function (a, b) { return a + b; }, 0) / sum[k].length) }; }).sort(function (a, b) { return b.score - a.score; });
       return '<details class="card"><summary><b>' + C.esc(new Date(g.ended_at).toLocaleDateString("ar-OM", { day: "numeric", month: "long" })) + "</b> · " + C.esc(g.label || "") + " · " + g.players.length + " لاعب</summary>" +
         (ts.length ? C.teamBoard(ts) : "") + '<ul class="list">' + g.players.map(function (p) {
-          return '<li><img src="' + C.avatar(p.avatar) + '" alt=""><span class="grow">' + C.esc(C.name(p)) + "</span><span>✓ " + p.correct + " من " + g.played + "</span><b>" + p.score + "</b></li>";
+          return '<li>' + C.face(p) + '<span class="grow">' + C.esc(C.name(p)) + "</span><span>✓ " + p.correct + " من " + g.played + "</span><b>" + p.score + "</b></li>";
         }).join("") + '</ul><h2>الأسئلة</h2><ul class="list">' + g.questions.map(function (q) {
           return '<li><span class="grow">' + C.esc(q.q) + "</span><b>" + q.correct + " / " + q.answered + " صحيحة</b></li>";
         }).join("") + "</ul></details>";
@@ -269,6 +269,17 @@
   }
   async function reveal() { if (revealing) return; revealing = true; try { await act("reveal"); } finally { revealing = false; } }
   function btn(a, label, cls) { return '<button type="button" class="btn ' + (cls || "light") + '" data-a="' + a + '">' + label + "</button>"; }
+  /* بعد كل سؤال على جهاز المنشئ: الإحصائية ثم كل متسابق: إجابته ونقاط السؤال والمجموع، مرتبين */
+  function results(s, ok) {
+    var right = 0, wrong = 0, none = 0;
+    ok.forEach(function (p) { if (p.choice == null) none++; else if (p.correct) right++; else wrong++; });
+    return '<div class="top"><span class="chip">✅ صحيحة ' + right + '</span><span class="chip">❌ خاطئة ' + wrong + '</span><span class="chip">⏳ لم يجب ' + none + "</span></div>" +
+      '<div class="card"><ol class="list">' + ok.map(function (p, i) {
+        var c = p.choice == null ? null : s.question.choices[p.choice];
+        var said = !c ? "لم يجب" : (p.correct ? "✅ " : "❌ ") + (c.i ? '<img src="' + C.esc(icon(c.i)) + '" alt="" style="width:28px;height:28px;object-fit:contain;vertical-align:middle">' : "") + (c.t || c.nm ? '<span dir="auto">' + C.esc(c.t || c.nm) + "</span>" : "");
+        return "<li><b>" + (i + 1) + "</b>" + C.face(p) + '<span class="grow" dir="auto">' + C.esc(C.name(p)) + "<br><small>" + said + "</small></span><small>+" + (p.points || 0) + "</small><b>" + p.score + "</b></li>";
+      }).join("") + "</ol></div>";
+  }
   function render(s) {
     view(document.documentElement.hasAttribute("data-zds3") ? "zds-play" : "");
     var ok = s.players.filter(function (p) { return p.approved; }), h = C.brand;
@@ -276,7 +287,7 @@
     party = key;
     var people = function () {
       return s.players.length ? '<ul class="people">' + s.players.map(function (p) {
-        return '<li class="in"><img src="' + C.avatar(p.avatar) + '" alt=""><span>' + C.esc(C.name(p)) + "</span>" + (p.team ? '<button type="button" class="swap" data-a="swap" data-p="' + p.id + '"' + (s.status === "lobby" ? "" : " disabled") + ">" + C.team(p.team) + "</button>" : "") +
+        return '<li class="in">' + C.face(p) + '<span>' + C.esc(C.name(p)) + "</span>" + (p.team ? '<button type="button" class="swap" data-a="swap" data-p="' + p.id + '"' + (s.status === "lobby" ? "" : " disabled") + ">" + C.team(p.team) + "</button>" : "") +
           '<div><button class="btn mini light" data-a="kick" data-p="' + p.id + '">إخراج</button></div></li>';
       }).join("") + "</ul>" : '<p class="pulse">بانتظار المشاركين…</p>';
     };
@@ -290,7 +301,7 @@
       h += '<div class="top"><span class="chip">سؤال ' + (s.cur + 1) + " / " + s.total + '</span><span class="chip big" id="tm"></span><span class="chip">أجاب ' + s.answered + " من " + ok.length + '</span><span class="chip" dir="ltr">' + C.esc(s.code) + "</span></div>" + C.dots(s.cur, s.total) +
         '<div class="bar"><i style="width:' + (ok.length ? Math.min(100, s.answered / ok.length * 100) : 0) + '%"></i></div>' +
         (s.status === "paused" ? '<img class="owl" src="../images/owl/owl-waiting.webp" alt="بومة زاد"><h2>توقّف مؤقت ⏸</h2>' : '<div class="card qcard' + (fresh ? " enter" : "") + '">' + C.question(s.question) + (s.question.t === "au" ? '<button type="button" class="btn gold" id="play">🔊 استمع</button>' : "") + "</div>" + C.options(s.question, { off: true, answer: s.status === "reveal" ? s.answer : null }));
-      if (s.status === "reveal") h += (s.why ? '<p class="card why">' + C.esc(s.why) + "</p>" : "") + (s.team_scores ? C.teamBoard(s.team_scores) : "") + '<div class="card">' + C.board(ok, 5) + "</div>" + btn("next", s.cur + 1 >= s.total ? "🏆 النتائج" : "السؤال التالي", "gold");
+      if (s.status === "reveal") h += (s.why ? '<p class="card why">' + C.esc(s.why) + "</p>" : "") + (s.team_scores ? C.teamBoard(s.team_scores) : "") + (C.NEW ? results(s, ok) : '<div class="card">' + C.board(ok, 5) + "</div>") + btn("next", s.cur + 1 >= s.total ? "🏆 النتائج" : "السؤال التالي", "gold");
       else h += "<p>" + (s.status === "paused" ? btn("resume", "▶ استئناف", "gold") : btn("pause", "⏸ إيقاف مؤقت") + btn("reveal", "اكشف الإجابة", "gold")) + "</p>";
       h += btn("end", "إنهاء المسابقة") + (s.status === "reveal" ? "<details><summary>المشاركون</summary>" + people() + "</details>" : "");
     }
@@ -298,7 +309,7 @@
     var was = !!app.querySelector("details[open]");
     app.innerHTML = h + '<p class="err" id="e" role="alert"></p>';
     if ($("#share")) $("#share").onclick = async function () {
-      var link = location.href.replace(/host\.html.*$/, "") + "?code=" + s.code, text = "انضم إلى مسابقتي في «تحدي زاد المباشر» بالرمز " + s.code;
+      var link = location.href.replace(/host\.html.*$/, "") + "?code=" + s.code + (C.NEW ? "&new=1" : ""), text = "انضم إلى مسابقتي في «تحدي زاد المباشر» بالرمز " + s.code;
       try { if (navigator.share) await navigator.share({ text: text, url: link }); else { await navigator.clipboard.writeText(text + "\n" + link); msg("نُسخ الرابط والرمز"); } }
       catch (e) { if (e.name !== "AbortError") msg("تعذّرت المشاركة، اقرأ الرمز للمشاركين"); }
     };

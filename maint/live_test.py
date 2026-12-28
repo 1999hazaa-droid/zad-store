@@ -241,7 +241,7 @@ def mock(b, base_url, out, bad):
         bad += [f"lib {w}x{h}: {e}" for e in errs]
         cx.close()
         # معاينة ?live13=1: لعبة عمر سنة تفتح غرفة جماعية، ودون الرابط تبقى وضع العائلة
-        for q in ("", "?live13=1"):
+        for q in ("", "?new=1"):
             cx = b.new_context(viewport={"width": w, "height": h}, locale="ar"); pg = cx.new_page(); errs = []; pg.route("**/*", route)
             pg.on("pageerror", lambda e: errs.append(str(e)))
             small = FAKE % json.dumps(HOST["lobby"]) + "const r0=sb.rpc;sb.rpc=(n,a)=>n==='zc_games_list'?res([{slug:'a1_animals',title:'أصدقائي الحيوانات',descr:'أين الحيوان؟',level:'a1',subject:'العلوم',cover:'1f431',n:28}]):r0(n,a);"
@@ -259,6 +259,43 @@ def mock(b, base_url, out, bad):
                 pg.screenshot(path=f"{out}/child-small-detail-{w}x{h}.png", full_page=True)
                 pg.click("#gstart"); pg.wait_for_url("**/host.html")
             bad += [f"small{q} {w}x{h}: {e}" for e in errs]
+            cx.close()
+        # معاينة ?new=1: «اكتب اسمك»، ونتيجة الطالب وحده بعد السؤال، وتفاصيل الجميع للمنشئ، ثم النهائية
+        named = [dict(PL[0], nick="سالم", choice=1, correct=True, points=990), dict(PL[1], nick="مريم الشجاعة الصغيرة", approved=True, choice=0, correct=False, points=0), dict(PL[2], nick="Ali", approved=True, choice=None, correct=None, points=0)]
+        mine = dict(ME, nick="سالم")
+        cx = b.new_context(viewport={"width": w, "height": h}, locale="ar"); pg = cx.new_page(); errs = []; pg.route("**/*", route)
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg.route("**/js/vendor/supabase.js", lambda r: r.fulfill(content_type="application/javascript", body="const sb={rpc:(n,a)=>{if(n==='zc_join_named')window.sentName=a.p_name;return Promise.resolve({data:n==='zc_check'?{ok:true}:n==='zc_join_named'?{token:'x',topic:'y'}:%s,error:null})},channel:()=>({on(){return this},subscribe(){return this}}),removeChannel(){}};window.supabase={createClient:()=>sb};" % json.dumps(dict(CHILD["lobby"], me=mine, teams=0))))
+        pg.goto(base_url + "live/?code=482915&new=1"); pg.wait_for_selector("#code"); pg.click("#go"); pg.wait_for_selector("#nm")
+        if pg.locator(".av").count() or pg.locator("#re").count(): errs.append("بقيت الشخصيات أو الأسماء المستعارة")
+        bad += [f"name {w}x{h}: {p}" for p in pg.evaluate(CHECK)]
+        pg.screenshot(path=f"{out}/new-name-{w}x{h}.png", full_page=True)
+        pg.fill("#nm", "سالم"); pg.click("#go"); pg.wait_for_selector("text=أنت في الغرفة")
+        if pg.evaluate("window.sentName") != "سالم": errs.append("الاسم لم يُرسل")
+        bad += [f"name {w}x{h}: {e}" for e in errs]
+        cx.close()
+        for name, st in (("reveal", dict(CHILD["reveal"], me=mine, teams=0, team_scores=None, top=None, rank=None)), ("ended", dict(CHILD["ended"], me=mine, teams=0, team_scores=None, top=[dict(TOP[0], nick="سالم"), dict(TOP[1], nick="مريم"), dict(TOP[2], nick="Ali")]))):
+            cx = b.new_context(viewport={"width": w, "height": h}, locale="ar"); pg = cx.new_page(); errs = []; pg.route("**/*", route)
+            pg.on("pageerror", lambda e: errs.append(str(e)))
+            pg.route("**/js/vendor/supabase.js", lambda r: r.fulfill(content_type="application/javascript", body=FAKE % json.dumps(st) + "window.supabase={createClient:()=>sb};"))
+            cx.add_init_script("sessionStorage.setItem('zc-play', JSON.stringify({token:'x',topic:'y'}))")
+            pg.goto(base_url + "live/?new=1"); pg.wait_for_selector("text=سالم"); pg.wait_for_timeout(5200 if name == "ended" else 900)
+            txt = pg.inner_text("#app")
+            if name == "reveal" and ("مركزك" in txt or "مجموع نقاطك" not in txt): errs.append("شاشة الطالب بعد السؤال")
+            if name == "ended" and ("مريم" not in txt or "Ali" not in txt): errs.append("النتيجة النهائية ناقصة")
+            bad += [f"new-child-{name} {w}x{h}: {p}" for p in pg.evaluate(CHECK) + errs]
+            pg.screenshot(path=f"{out}/new-child-{name}-{w}x{h}.png", full_page=True)
+            cx.close()
+        for name, st in (("reveal", dict(HOST["reveal"], players=named, teams=0, team_scores=None)), ("ended", dict(HOST["ended"], players=named, team_scores=None))):
+            cx = b.new_context(viewport={"width": w, "height": h}, locale="ar"); pg = cx.new_page(); errs = []; pg.route("**/*", route)
+            pg.on("pageerror", lambda e: errs.append(str(e)))
+            pg.route("**/js/supabase-config.js", lambda r: r.fulfill(content_type="application/javascript", body=FAKE % json.dumps(st) + "window.athrLoadSupabase=()=>Promise.resolve(sb);"))
+            cx.add_init_script("localStorage.setItem('zc-own', JSON.stringify({token:'r',at:Date.now()}));sessionStorage.setItem('zc-own-tab','1')")
+            pg.goto(base_url + "live/host.html?new=1"); pg.wait_for_selector("text=سالم"); pg.wait_for_timeout(5200 if name == "ended" else 900)
+            txt = pg.inner_text("#app")
+            if name == "reveal" and ("لم يجب 1" not in txt or "+990" not in txt): errs.append("تفاصيل المنشئ ناقصة")
+            bad += [f"new-host-{name} {w}x{h}: {p}" for p in pg.evaluate(CHECK) + errs]
+            pg.screenshot(path=f"{out}/new-host-{name}-{w}x{h}.png", full_page=True)
             cx.close()
         # العدّ التنازلي
         cx = b.new_context(viewport={"width": w, "height": h}); pg = cx.new_page(); pg.route("**/*", route)

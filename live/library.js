@@ -12,8 +12,8 @@
   }
   /* بحث متسامح مع الهمزات والتاء المربوطة والتشكيل */
   function plain(t) { return String(t || "").replace(/[\u064B-\u0652\u0640]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/\s+/g, " ").trim().toLowerCase(); }
-  /* معاينة ?live13=1: لعبة نموذجية للأعمار ١–٣ كمسابقة جماعية. الزوار لا يتغير عليهم شيء */
-  var LIVE13 = /[?&]live13=1(?!\d)/.test(location.search) ? ["a1_animals"] : [];
+  /* معاينة ?new=1: لعبة نموذجية للأعمار ١–٣ كمسابقة جماعية. الزوار لا يتغير عليهم شيء */
+  var LIVE13 = C.NEW ? ["a1_animals"] : [];
   var KEEP = "zc-lib";
   window.ZCLIB = async function (box, sb, app) {
     var r = await sb.rpc("zc_games_list", { p_preview: false });

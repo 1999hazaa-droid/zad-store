@@ -79,7 +79,28 @@
     $("#go").onclick = go; i.onkeydown = function (e) { if (e.key === "Enter") go(); };
     $("#home").onclick = function () { code = ""; joinView(); };
   }
+  /* حقل واحد: الاسم الذي يريده المشارك لهذه المسابقة فقط */
+  var typed = "";
+  function nameView(err) {
+    playView();
+    app.innerHTML = C.brand + "<div class='card panel'>" + (title ? "<p dir='auto'><b>" + C.esc(title) + "</b></p>" : "") + '<h2><label for="nm">اكتب اسمك</label></h2>' +
+      '<input class="note" id="nm" maxlength="20" autocomplete="off" enterkeyhint="go" dir="auto" style="text-align:center;font-size:20px;width:100%">' +
+      "<p><small>اسمك الأول أو أي اسم تحبه</small></p>" +
+      '<p class="err" role="alert">' + C.esc(err || "") + '</p><button class="btn gold big" id="go">دخول</button></div>';
+    var i = $("#nm"); i.value = typed;
+    var go = async function () {
+      typed = i.value.trim();
+      if (!typed) return nameView("اكتب اسمك أولاً");
+      $("#go").disabled = true;
+      var r = await sb.rpc("zc_join_named", { p_code: code, p_name: typed });
+      if (r.error) return nameView("تعذّر الاتصال، حاول مرة أخرى");
+      if (r.data.error) return r.data.error === "not_found" ? codeView(ERR.not_found) : nameView(r.data.error === "bad_name" ? "اكتب اسماً آخر" : ERR[r.data.error] || "تعذّر الدخول");
+      me = { token: r.data.token, topic: r.data.topic }; store(me); start();
+    };
+    $("#go").onclick = go; i.onkeydown = function (e) { if (e.key === "Enter") go(); };
+  }
   function pickView(err) {
+    if (C.NEW) return nameView(err);
     playView();
     app.innerHTML = C.brand + "<div class='card panel'>" + (title ? "<p dir='auto'><b>" + C.esc(title) + "</b></p>" : "") + "<h2>اختر شخصيتك</h2><div class='avs'>" + C.AV.map(function (a, k) {
       return '<button type="button" class="av" data-a="' + k + '" aria-pressed="' + (k === pick.avatar) + '" aria-label="شخصية ' + (k + 1) + '"><img src="' + C.avatar(k) + '" alt=""></button>';
@@ -107,21 +128,21 @@
     if (!me || busy) return;
     busy = true; last = Date.now();
     try {
-      var r = await sb.rpc("zc_state", { p_token: me.token });
+      var r = await sb.rpc(C.NEW ? "zc_state2" : "zc_state", { p_token: me.token });
       if (!me) return;
       if (r.error) return;
       var s = r.data;
       if (s.error) return leave(ERR[s.error]);
       if (s.status === "question" && s.left_ms != null) { deadline = performance.now() + s.left_ms; total = s.seconds * 1000; } else deadline = 0;
-      var k = [s.status, s.approved, s.cur, s.my_choice, s.answer, s.me.score, s.my_team, JSON.stringify(s.top), JSON.stringify(s.team_scores)].join("|");
+      var k = [s.status, s.approved, s.cur, s.my_choice, s.answer, s.me.score, s.my_team, JSON.stringify(s.top), JSON.stringify(s.team_scores), s.points].join("|");
       if (k !== sig) { sig = k; render(s); }
     } finally { busy = false; }
   }
   function head(s) {
-    return C.brand + '<div class="top"><span class="chip"><img src="' + C.avatar(s.me.avatar) + '" alt="">' + C.esc(C.name(s.me)) + '</span><span class="chip">⭐ ' + s.me.score + "</span></div>" + (s.my_team ? "<p class='mt'>" + C.team(s.my_team) + "</p>" : "") +
+    return C.brand + '<div class="top"><span class="chip">' + C.face(s.me) + '' + C.esc(C.name(s.me)) + '</span><span class="chip">⭐ ' + s.me.score + "</span></div>" + (s.my_team ? "<p class='mt'>" + C.team(s.my_team) + "</p>" : "") +
       (s.cur >= 0 && s.status !== "ended" ? C.dots(s.cur, s.total) + '<p class="count">سؤال ' + (s.cur + 1) + " من " + s.total + "</p>" : "");
   }
-  function meCard(s) { return '<div class="card panel"><img class="hero" src="' + C.avatar(s.me.avatar) + '" alt=""><div class="name">' + C.esc(C.name(s.me)) + "</div>" + C.team(s.my_team) + "</div>"; }
+  function meCard(s) { return '<div class="card panel">' + C.face(s.me, "hero") + '<div class="name">' + C.esc(C.name(s.me)) + "</div>" + C.team(s.my_team) + "</div>"; }
   function render(s) {
     playView();
     var h = head(s), key = s.status + "|" + s.cur, fresh = key !== party;
@@ -129,7 +150,7 @@
     if (s.status === "ended") {
       var t = s.rank === 1 ? "أنت البطل!" : s.rank && s.rank <= 3 ? "من الأبطال!" : "أحسنتم جميعًا!";
       remember(s);
-      h += owl("success") + "<h1>" + t + "</h1>" + (s.team_scores ? C.teamBoard(s.team_scores) : "") + (s.top ? C.podium(s.top) : "") + (s.rank ? '<p class="rank">مركزك ' + s.rank + "</p>" : "") + (s.top && s.top.length > 3 ? '<div class="card">' + C.board(s.top) + "</div>" : "") + '<button class="btn" id="out">خروج</button>';
+      h += owl("success") + "<h1>" + t + "</h1>" + (s.team_scores ? C.teamBoard(s.team_scores) : "") + (s.top ? C.podium(s.top) : "") + (s.rank ? '<p class="rank">مركزك ' + s.rank + "</p>" : "") + (s.top && (C.NEW || s.top.length > 3) ? '<div class="card">' + C.board(s.top, C.NEW ? 40 : 5) + "</div>" : "") + (C.NEW ? '<p class="rank">' + C.esc(C.name(s.me)) + " : ⭐ " + s.me.score + "</p>" : "") + '<button class="btn" id="out">خروج</button>';
     } else if (!s.approved) h += owl("waiting") + "<h2>انتظر موافقة صاحب المسابقة</h2>" + meCard(s);
     else if (s.status === "lobby") h += owl("welcome") + "<h2>أنت في الغرفة 👋</h2>" + meCard(s) + '<p class="pulse">تبدأ المسابقة بعد قليل</p>';
     else if (s.status === "paused") h += owl("waiting") + "<h2>توقّف مؤقت ⏸</h2><p>ارتح قليلًا، سنكمل بعد لحظات</p>";
@@ -139,8 +160,8 @@
     } else {
       var ok = s.my_choice === s.answer;
       h += owl(ok ? "success" : "encouraging") + "<h2>" + (ok ? "أحسنت!" : s.my_choice == null ? "انتهى الوقت" : "حاول في السؤال القادم") + "</h2>" +
-        (ok ? '<div class="pts pop">+' + s.points + "</div>" : "") + C.options(s.question, { answer: s.answer, mine: s.my_choice == null ? -1 : s.my_choice, off: true }) +
-        (s.why ? '<p class="card why">' + C.esc(s.why) + "</p>" : "") + '<p class="rank">مركزك الآن ' + s.rank + "</p>" + (s.team_scores ? C.teamBoard(s.team_scores) : "");
+        (C.NEW ? '<div class="pts pop">+' + s.points + '</div><p class="rank">مجموع نقاطك ⭐ ' + s.me.score + "</p>" : ok ? '<div class="pts pop">+' + s.points + "</div>" : "") + C.options(s.question, { answer: s.answer, mine: s.my_choice == null ? -1 : s.my_choice, off: true }) +
+        (s.why ? '<p class="card why">' + C.esc(s.why) + "</p>" : "") + (C.NEW ? "" : '<p class="rank">مركزك الآن ' + s.rank + "</p>" + (s.team_scores ? C.teamBoard(s.team_scores) : ""));
     }
     if (fresh && ((s.status === "ended") || (s.status === "reveal" && s.my_choice === s.answer))) C.confetti();
     app.innerHTML = h;
@@ -166,7 +187,7 @@
     if (r.error) return joinView();
     var s = r.data;
     if (s.error || s.status === "ended") { forget(v.token); return joinView(); }
-    app.innerHTML = C.brand + '<div class="card panel"><h2>كنت في مسابقة</h2><img class="hero" src="' + C.avatar(s.me.avatar) + '" alt=""><div class="name">' + C.esc(C.name(s.me)) + "</div><p>⭐ " + (s.me.score | 0) + '</p><button class="btn gold" id="resume">أكمل اللعب</button> <button class="btn light" id="fresh">لست أنا، دخول جديد</button></div>';
+    app.innerHTML = C.brand + '<div class="card panel"><h2>كنت في مسابقة</h2>' + C.face(s.me, "hero") + '<div class="name">' + C.esc(C.name(s.me)) + "</div><p>⭐ " + (s.me.score | 0) + '</p><button class="btn gold" id="resume">أكمل اللعب</button> <button class="btn light" id="fresh">لست أنا، دخول جديد</button></div>';
     $("#resume").onclick = function () { me = { token: v.token, topic: v.topic }; store(me); start(); };
     $("#fresh").onclick = function () { forget(v.token); joinView(); };
   }

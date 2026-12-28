@@ -378,7 +378,7 @@
     view = "history";
     app.innerHTML = C.brand + "<h1>سجل الجولات</h1>" + r.data.map(function (g) {
       return "<details class='card'><summary><b>" + day(g.ended_at) + "</b> · " + g.players.length + " لاعب</summary><ul class='list'>" + g.players.map(function (p) {
-        return "<li><img src='" + C.avatar(p.avatar) + "' alt=''><span class='grow'>" + C.esc(C.name(p)) + "</span><span>✓ " + p.correct + " من " + g.played + "</span><b>" + p.score + "</b></li>";
+        return "<li>" + C.face(p) + "<span class='grow'>" + C.esc(C.name(p)) + "</span><span>✓ " + p.correct + " من " + g.played + "</span><b>" + p.score + "</b></li>";
       }).join("") + "</ul><h2>الأسئلة</h2><ul class='list'>" + g.questions.map(function (q) {
         return "<li><span class='grow' dir='auto'>" + C.esc(q.q) + "</span><b>" + q.correct + " / " + q.answered + " صحيحة</b></li>";
       }).join("") + "</ul></details>";

@@ -18,7 +18,13 @@ window.ZC = (function () {
   });
   var img = function (c, cls) { return '<img class="' + (cls || "") + '" src="' + icon(c) + '" alt="">'; };
   var avatar = function (i) { return "../games/chars/" + AV[(i | 0) % AV.length] + "-160.png"; };
-  var name = function (p) { return W1[p.w1] + " " + W2[p.w2] + " " + p.num; };
+  /* الاسم الذي كتبه المشارك؛ ومن دخل من الصفحة القديمة يظهر باسمه القديم */
+  var name = function (p) { return p.nick || W1[p.w1] + " " + W2[p.w2] + " " + p.num; };
+  var face = function (p, cls) { return p.nick ? "" : '<img' + (cls ? ' class="' + cls + '"' : "") + ' src="' + avatar(p.avatar) + '" alt="">'; };
+  /* معاينة ?new=1 (اسم يكتبه المشارك ونتائج حسب الدور): تبقى في اللسان حتى بعد الانتقال للمضيف */
+  var NEW = false;
+  try { if (/[?&]new=1(?!\d)/.test(location.search)) sessionStorage.setItem("zc-new", "1"); NEW = sessionStorage.getItem("zc-new") === "1"; }
+  catch (e) { NEW = /[?&]new=1(?!\d)/.test(location.search); }
   function question(q) {
     var h = q.ps ? '<p dir="auto">' + esc(q.ps) + "</p>" : "";
     h += '<div class="q" dir="auto">' + esc(q.q) + "</div>";
@@ -38,14 +44,14 @@ window.ZC = (function () {
   }
   function board(list, max) {
     return '<ol class="list">' + list.slice(0, max || 5).map(function (p, i) {
-      return "<li><b>" + (["🥇", "🥈", "🥉"][i] || i + 1) + '</b><img src="' + avatar(p.avatar) + '" alt=""><span class="grow">' + esc(name(p)) + "</span><b>" + p.score + "</b></li>";
+      return "<li><b>" + (["🥇", "🥈", "🥉"][i] || i + 1) + '</b>' + face(p) + '<span class="grow">' + esc(name(p)) + "</span><b>" + p.score + "</b></li>";
     }).join("") + "</ol>";
   }
   function podium(list) {
     var top = list.slice(0, 3), order = [1, 0, 2].filter(function (i) { return top[i]; });
     return '<div class="podium">' + order.map(function (i) {
       var p = top[i];
-      return '<div class="step p' + (i + 1) + '"><img src="' + avatar(p.avatar) + '" alt=""><span class="pn">' + esc(name(p)) + '</span><div class="block"><b>' + ["🥇", "🥈", "🥉"][i] + "</b><span>" + p.score + "</span></div></div>";
+      return '<div class="step p' + (i + 1) + '">' + face(p) + '<span class="pn">' + esc(name(p)) + '</span><div class="block"><b>' + ["🥇", "🥈", "🥉"][i] + "</b><span>" + p.score + "</span></div></div>";
     }).join("") + "</div>";
   }
   function dots(cur, total) {
@@ -90,5 +96,5 @@ window.ZC = (function () {
     first.parentNode.insertBefore(box, first);
     [a, b].forEach(function (sel) { var col = document.createElement("div"); root.querySelectorAll(sel).forEach(function (n) { col.appendChild(n); }); box.appendChild(col); });
   }
-  return { cols: cols, countdown: countdown, team: team, teamBoard: teamBoard, TEAMS: TEAMS, podium: podium, dots: dots, confetti: confetti, brand: brand, W1: W1, W2: W2, AV: AV, esc: esc, avatar: avatar, name: name, question: question, options: options, board: board };
+  return { cols: cols, countdown: countdown, team: team, teamBoard: teamBoard, TEAMS: TEAMS, podium: podium, dots: dots, confetti: confetti, brand: brand, W1: W1, W2: W2, AV: AV, esc: esc, avatar: avatar, face: face, NEW: NEW, name: name, question: question, options: options, board: board };
 })();
