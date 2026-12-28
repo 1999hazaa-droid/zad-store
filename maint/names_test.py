@@ -30,12 +30,12 @@ def main():
             return cx, pg
         def shot(pg, n): pg.screenshot(path=f"{out}/real-{n}.png", full_page=True)
         def open_room(pg):
-            pg.goto(BASE + "?new=1"); pg.wait_for_selector("#lq"); pg.fill("#lq", "أصدقائي الحيوانات")
+            pg.goto(BASE); pg.wait_for_selector("#lq"); pg.fill("#lq", "أصدقائي الحيوانات")
             pg.click("[data-g]"); pg.wait_for_selector("#gstart"); pg.click("#gstart")
             pg.wait_for_url("**/host.html"); pg.wait_for_selector(".bigcode")
             return pg.inner_text(".bigcode").strip()
         def join(pg, code, name):
-            pg.goto(BASE + f"?code={code}&new=1"); pg.wait_for_selector("#code"); pg.click("#go")
+            pg.goto(BASE + f"?code={code}"); pg.wait_for_selector("#code"); pg.click("#go")
             pg.wait_for_selector("#nm"); pg.fill("#nm", name); pg.click("#go"); pg.wait_for_selector("text=أنت في الغرفة")
 
         hcx, host = device("host"); h2cx, host2 = device("host2")
@@ -59,7 +59,7 @@ def main():
                 P["p3"][1].reload(); P["p3"][1].wait_for_selector(".opt:not([disabled])")
                 P["p1"][1].close()
                 pg = P["p1"][0].new_page(); pg.set_default_timeout(30000); pg.on("pageerror", lambda e: errs.append(f"p1: {e}"))
-                pg.goto(BASE + "?new=1"); pg.wait_for_selector("#resume"); pg.click("#resume"); pg.wait_for_selector(".opt:not([disabled])")
+                pg.goto(BASE); pg.wait_for_selector("#resume"); pg.click("#resume"); pg.wait_for_selector(".opt:not([disabled])")
                 P["p1"] = (P["p1"][0], pg)
                 ok(True, "الانقطاع وتحديث الصفحة والإغلاق: عاد الثلاثة إلى السؤال")
             P["p1"][1].locator(".opt").nth(0).click()
