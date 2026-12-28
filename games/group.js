@@ -1,18 +1,15 @@
 /* «العب جماعياً» داخل اللعبة نفسها: تولَّد الأسئلة من مولّد اللعبة (دون نسخها) وتُفتح بها غرفة تحدي زاد.
-   منشور للزوار (بقرار المالك «انشر لعبة الجمع»). للتراجع: LIVE = false */
+   منشور للزوار (بقرار المالك «انشر لعبة الجمع» ثم «انشر الألعاب الـ٣٤»).
+   للتراجع: ALL = false (تبقى «الجمع» وحدها)، أو LIVE = false (بلا زر) */
 (function () {
   "use strict";
-  var LIVE = true, more = false;
-  var GAMES = { add: 10 }; /* منشور: معرّف اللعبة وعدد الأسئلة */
-  /* معاينة فقط (?p5=1): بقية ألعاب الإجابات المكتوبة التي يُفهم سؤالها دون صوت أو رسم */
+  var LIVE = true, ALL = true;
+  var GAMES = { add: 10 }; /* معرّف اللعبة وعدد الأسئلة */
+  /* بقية ألعاب الإجابات المكتوبة التي يُفهم سؤالها دون صوت أو رسم */
   var MORE = ("add2 sub2 add3 sub3 add4 sub4 sub count len skip seq even place2 place3 place4 big2 big4 mul3 mul4 div3 div4 " +
     "round3 round4 cmp plural fem first missing opp ayahend whichsurah duaend daynext monthnext").split(" ");
-  try {
-    if (/[?&]p5=1(&|$)/.test(location.search)) sessionStorage.setItem("zc-p5", "1");
-    more = !!sessionStorage.getItem("zc-p5");
-  } catch (e) { /* */ }
-  if (more) MORE.forEach(function (id) { GAMES[id] = 10; });
-  if (!LIVE && !more) return;
+  if (ALL) MORE.forEach(function (id) { GAMES[id] = 10; });
+  if (!LIVE) return;
 
   function node(h) { var t = document.createElement("template"); t.innerHTML = h || ""; return t.content; }
   function text(n) { return n ? n.textContent.replace(/\s+/g, " ").trim() : ""; }
