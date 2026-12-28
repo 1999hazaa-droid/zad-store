@@ -34,12 +34,18 @@ def main():
             pg.click("[data-g]"); pg.wait_for_selector("#gstart"); pg.click("#gstart")
             pg.wait_for_url("**/host.html"); pg.wait_for_selector(".bigcode")
             return pg.inner_text(".bigcode").strip()
+        def lib_room(pg):
+            pg.goto(BASE + "host.html?p2=1"); pg.wait_for_selector("#fromlib"); pg.click("#fromlib")
+            pg.wait_for_selector("#lq"); pg.fill("#lq", "أصدقائي الحيوانات"); pg.click("[data-g]"); pg.wait_for_selector("#gp")
+            ok(pg.input_value("#gp") == "right" and pg.input_value("#gs") == "0", "افتراضات عمر سنة: صحة فقط وبلا مؤقت")
+            pg.select_option("#gs", "60"); pg.click("#gstart"); pg.wait_for_selector(".bigcode")
+            return pg.inner_text(".bigcode").strip()
         def join(pg, code, name):
             pg.goto(BASE + f"?code={code}"); pg.wait_for_selector("#code"); pg.click("#go")
             pg.wait_for_selector("#nm"); pg.fill("#nm", name); pg.click("#go"); pg.wait_for_selector("text=أنت في الغرفة")
 
         hcx, host = device("host"); h2cx, host2 = device("host2")
-        code = open_room(host); code2 = open_room(host2)
+        code = lib_room(host); code2 = open_room(host2)
         ok(code != code2, f"غرفتان برمزين مختلفين ({code} و{code2})")
         P = {}
         for k in ("p1", "p2", "p3"):
@@ -88,6 +94,7 @@ def main():
         ends = {k: [d for f, d in seen[k] if d.get("status") == "ended"][-1] for k in P}
         boards = {k: [(x["nick"], x["score"]) for x in ends[k]["top"]] for k in P}
         ok(boards["p1"] == boards["p2"] == boards["p3"] and len(boards["p1"]) == 3, "النتيجة النهائية واحدة على الأجهزة الثلاثة: " + json.dumps(boards["p1"], ensure_ascii=False))
+        ok(all(v % 500 == 0 for _, v in boards["p1"]) and any(v for _, v in boards["p1"]), "«الصحة فقط»: ٥٠٠ لكل صحيحة دون نقاط سرعة")
         ok(all(n in final_host and str(s) in final_host for n, s in boards["p1"]), "المنشئ يرى النتيجة النهائية نفسها")
         for k in P:
             early = [d for f, d in seen[k] if d.get("status") != "ended"]
