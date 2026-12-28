@@ -9,6 +9,15 @@
   var MORE = ("add2 sub2 add3 sub3 add4 sub4 sub count len skip seq even place2 place3 place4 big2 big4 mul3 mul4 div3 div4 " +
     "round3 round4 cmp plural fem first missing opp ayahend whichsurah duaend daynext monthnext").split(" ");
   if (ALL) MORE.forEach(function (id) { GAMES[id] = 10; });
+  /* ألعاب الإجابات المصوّرة (معاينة ?p5=1 فقط): السؤال المكتوب لكل لعبة، لأن غرفة المسابقة بلا صوت */
+  var PICS = {
+    k_baby: "أين صغير هذا الحيوان؟", k_odd: "ما الصورة المختلفة؟", k4_lpic: "أي صورة تبدأ بهذا الحرف؟",
+    k5_rel: "ما الذي يناسبها؟", k6_g1read: "اقرأ الكلمة واختر صورتها", k6_g1riddle: "من أنا؟", k6_g2pic: "اقرأ واختر الصورة"
+  };
+  try {
+    if (/[?&]p5=1(&|$)/.test(location.search)) sessionStorage.setItem("zc-p5", "1");
+    if (sessionStorage.getItem("zc-p5")) Object.keys(PICS).forEach(function (id) { GAMES[id] = 10; });
+  } catch (e) { /* */ }
   if (!LIVE) return;
 
   function node(h) { var t = document.createElement("template"); t.innerHTML = h || ""; return t.content; }
@@ -40,7 +49,51 @@
     if (ok < 0 || !q || q.length > 200 || choices.length < 2 || choices.some(function (c) { return !c.t || c.t.length > 60; })) return null;
     return { q: q, choices: choices, answer: ok };
   }
+  /* صورة واحدة من صور زاد التي يقبلها خادم المسابقات (رمز الإيموجي)، وإلا فلا */
+  function pic(n) {
+    var list = n.querySelectorAll("img");
+    if (list.length !== 1) return "";
+    var m = /(?:^|\/)([0-9a-f]{4,6}(?:-[0-9a-f]{4,6})*)\.webp/.exec(list[0].getAttribute("src") || "");
+    return m ? m[1] : "";
+  }
+  function touchItem(r, id) {
+    if (!r || !r.opts || r.pre || r.hide) return null;
+    var top = node(r.top), has = top.querySelectorAll("img").length, img = pic(top);
+    if (top.querySelector("svg") || has > 1 || (has && !img)) return null;
+    var ok = -1, bad = false, choices = r.opts.slice(0, 4).map(function (o, i) {
+      if (o.ok) ok = i;
+      var d = node(o.h), t = text(d), n = d.querySelectorAll("img").length, p = pic(d);
+      if (o.st || d.querySelector("svg") || (n && (!p || t)) || (!n && !t) || t.length > 60) bad = true;
+      return n ? { i: p } : { t: t };
+    });
+    var shown = text(top).replace(/^[?؟]$|\s[?؟]$/g, "").trim();
+    var q = PICS[id] + (shown ? "\n" + shown : "");
+    if (bad || ok < 0 || choices.length < 2 || q.length > 200) return null;
+    var out = { q: q, choices: choices, answer: ok };
+    if (img) out.img = img;
+    return out;
+  }
+  function touch(game) {
+    var list = [], seen = {};
+    /* كل تشغيل يختار مجموعة جديدة، فنكرر حتى تكتمل الأسئلة */
+    for (var run = 0; list.length < GAMES[game.id] && run < 12; run++) {
+      var mk = null, n = 0;
+      window.__zgt = function (f, rounds) { mk = f; n = rounds; };
+      window.__zgc = function () { };
+      try { game.run(document.createElement("div")); } catch (e) { /* */ } finally { delete window.__zgt; delete window.__zgc; }
+      if (!mk) break;
+      for (var i = 0; list.length < GAMES[game.id] && i < n; i++) {
+        var q = null;
+        try { q = touchItem(mk(i, 2), game.id); } catch (e) { /* */ }
+        if (!q) continue;
+        var key = q.q + "|" + q.img + "|" + q.choices.map(function (c) { return c.i || c.t; }).sort().join("|");
+        if (!seen[key]) { seen[key] = 1; list.push(q); }
+      }
+    }
+    return list;
+  }
   function build(game) {
+    if (PICS[game.id]) return touch(game);
     var gen = null, rounds = 10;
     window.__zgc = function (s, n) { gen = s; rounds = n || 10; };
     try { game.run(document.createElement("div")); } finally { delete window.__zgc; }
@@ -56,7 +109,7 @@
     return list;
   }
   window.zgroup = function (stage, game) {
-    var box = stage && game && GAMES[game.id] && stage.querySelector(".lvpick"), at = box && box.querySelector(".lvsub");
+    var box = stage && game && GAMES[game.id] && stage.querySelector(".lvpick"), at = box && (box.querySelector(".lvsub") || box.querySelector(".zst-go"));
     if (!at || box.querySelector(".zgrp")) return;
     var b = document.createElement("button");
     b.type = "button"; b.className = "zgrp";
