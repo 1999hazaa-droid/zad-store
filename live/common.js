@@ -21,10 +21,8 @@ window.ZC = (function () {
   /* الاسم الذي كتبه المشارك؛ ومن دخل من الصفحة القديمة يظهر باسمه القديم */
   var name = function (p) { return p.nick || W1[p.w1] + " " + W2[p.w2] + " " + p.num; };
   var face = function (p, cls) { return p.nick ? "" : '<img' + (cls ? ' class="' + cls + '"' : "") + ' src="' + avatar(p.avatar) + '" alt="">'; };
-  /* معاينة ?new=1 (اسم يكتبه المشارك ونتائج حسب الدور): تبقى في اللسان حتى بعد الانتقال للمضيف */
-  var NEW = false;
-  try { if (/[?&]new=1(?!\d)/.test(location.search)) sessionStorage.setItem("zc-new", "1"); NEW = sessionStorage.getItem("zc-new") === "1"; }
-  catch (e) { NEW = /[?&]new=1(?!\d)/.test(location.search); }
+  /* اسم يكتبه المشارك ونتائج حسب الدور، وغرف جماعية للأعمار ١–٣ (منشورة). للتراجع: false */
+  var NEW = true;
   function question(q) {
     var h = q.ps ? '<p dir="auto">' + esc(q.ps) + "</p>" : "";
     h += '<div class="q" dir="auto">' + esc(q.q) + "</div>";

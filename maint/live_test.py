@@ -197,7 +197,7 @@ def mock(b, base_url, out, bad):
         pg.click("#join"); pg.fill("#code", "123456"); pg.click("#go"); pg.wait_for_selector("text=الرمز غير صحيح")
         bad += [f"join {w}x{h}: {p}" for p in pg.evaluate(CHECK)]
         pg.screenshot(path=f"{out}/child-join-{w}x{h}.png", full_page=True)
-        pg.fill("#code", "123456"); pg.click("#go"); pg.wait_for_selector(".av")
+        pg.fill("#code", "123456"); pg.click("#go"); pg.wait_for_selector("#nm")
         bad += [f"pick {w}x{h}: {p}" for p in pg.evaluate(CHECK)]
         pg.screenshot(path=f"{out}/child-pick-{w}x{h}.png", full_page=True)
         pg.goto(base_url + "live/?code=482915"); pg.wait_for_selector("#code")
@@ -240,27 +240,23 @@ def mock(b, base_url, out, bad):
         pg.click("#gstart"); pg.wait_for_url("**/host.html"); pg.wait_for_selector(".bigcode")
         bad += [f"lib {w}x{h}: {e}" for e in errs]
         cx.close()
-        # معاينة ?live13=1: لعبة عمر سنة تفتح غرفة جماعية، ودون الرابط تبقى وضع العائلة
-        for q in ("", "?new=1"):
+        # لعبة عمر سنة تفتح غرفة جماعية، ووضع العائلة باقٍ خياراً ثانياً
+        for q in ("",):
             cx = b.new_context(viewport={"width": w, "height": h}, locale="ar"); pg = cx.new_page(); errs = []; pg.route("**/*", route)
             pg.on("pageerror", lambda e: errs.append(str(e)))
             small = FAKE % json.dumps(HOST["lobby"]) + "const r0=sb.rpc;sb.rpc=(n,a)=>n==='zc_games_list'?res([{slug:'a1_animals',title:'أصدقائي الحيوانات',descr:'أين الحيوان؟',level:'a1',subject:'العلوم',cover:'1f431',n:28}]):r0(n,a);"
             pg.route("**/js/vendor/supabase.js", lambda r: r.fulfill(content_type="application/javascript", body=""))
             pg.route("**/js/supabase-config.js", lambda r: r.fulfill(content_type="application/javascript", body=small + "window.supabase={createClient:()=>sb};window.athrLoadSupabase=()=>Promise.resolve(sb);"))
             pg.goto(base_url + "live/" + q); pg.wait_for_selector("[data-g='0']"); pg.click("[data-g='0']")
-            if not q:
-                pg.wait_for_selector("a[href='family.html?g=a1_animals']")
-                if pg.locator("#gstart").count(): errs.append("ظهرت الغرفة دون رابط المعاينة")
-            else:
-                pg.wait_for_selector("#gstart"); pg.wait_for_timeout(600)
-                if pg.input_value("#gs") != "0" or pg.input_value("#gn") != "5": errs.append("افتراضات الصغار")
-                if not pg.locator("a[href='family.html?g=a1_animals']").count(): errs.append("اختفى وضع العائلة")
-                bad += [f"small-detail {w}x{h}: {p}" for p in pg.evaluate(CHECK)]
-                pg.screenshot(path=f"{out}/child-small-detail-{w}x{h}.png", full_page=True)
-                pg.click("#gstart"); pg.wait_for_url("**/host.html")
+            pg.wait_for_selector("#gstart"); pg.wait_for_timeout(600)
+            if pg.input_value("#gs") != "0" or pg.input_value("#gn") != "5": errs.append("افتراضات الصغار")
+            if not pg.locator("a[href='family.html?g=a1_animals']").count(): errs.append("اختفى وضع العائلة")
+            bad += [f"small-detail {w}x{h}: {p}" for p in pg.evaluate(CHECK)]
+            pg.screenshot(path=f"{out}/child-small-detail-{w}x{h}.png", full_page=True)
+            pg.click("#gstart"); pg.wait_for_url("**/host.html")
             bad += [f"small{q} {w}x{h}: {e}" for e in errs]
             cx.close()
-        # معاينة ?new=1: «اكتب اسمك»، ونتيجة الطالب وحده بعد السؤال، وتفاصيل الجميع للمنشئ، ثم النهائية
+        # «اكتب اسمك»، ونتيجة الطالب وحده بعد السؤال، وتفاصيل الجميع للمنشئ، ثم النهائية
         named = [dict(PL[0], nick="سالم", choice=1, correct=True, points=990), dict(PL[1], nick="مريم الشجاعة الصغيرة", approved=True, choice=0, correct=False, points=0), dict(PL[2], nick="Ali", approved=True, choice=None, correct=None, points=0)]
         mine = dict(ME, nick="سالم")
         cx = b.new_context(viewport={"width": w, "height": h}, locale="ar"); pg = cx.new_page(); errs = []; pg.route("**/*", route)
@@ -314,7 +310,7 @@ def real(b, base_url, out, bad):
         pg.on("pageerror", lambda e: bad.append(str(e)))
         pg.on("websocket", lambda ws, i=i: ws.on("framereceived", lambda f: 'zc:' in str(f) and 'ping' in str(f) and pings.append(i)))
         pg.goto(base_url + "live/"); pg.click("#join"); pg.fill("#code", code); pg.click("#go"); pg.wait_for_timeout(1500); pg.screenshot(path=f"{out}/real-{i}-pick.png")
-        pg.locator(".av").nth(i).click(); pg.click("#go")
+        pg.fill("#nm", f"تجربة {i+1}"); pg.click("#go")
         pg.wait_for_selector("text=أنت في الغرفة", timeout=20000)
         kids.append(pg)
     print("JOINED", flush=True)
@@ -323,7 +319,7 @@ def real(b, base_url, out, bad):
         pg.locator(".opt").nth(i).click(); pg.wait_for_selector("text=وصلت إجابتك", timeout=15000)
         print("ANSWERED", i, flush=True)
     for i, pg in enumerate(kids):
-        pg.wait_for_selector("text=مركزك", timeout=300000); pg.screenshot(path=f"{out}/real-{i}-reveal.png")
+        pg.wait_for_selector("text=مجموع نقاطك", timeout=300000); pg.screenshot(path=f"{out}/real-{i}-reveal.png")
     for i, pg in enumerate(kids):
         pg.wait_for_selector(".podium", timeout=300000); pg.wait_for_timeout(1500); pg.screenshot(path=f"{out}/real-{i}-ended.png")
     for i, pg in enumerate(kids):
@@ -349,7 +345,7 @@ def openroom(b, base_url, out, bad):
     shot(host, "1-create"); host.click("#go")
     host.wait_for_selector(".bigcode", timeout=30000); code = host.inner_text(".bigcode").strip()
     for i, k in enumerate(kids):
-        k.goto(base_url + "live/?code=" + code); k.click("#go"); k.locator(".av").nth(i).click(); k.click("#go")
+        k.goto(base_url + "live/?code=" + code); k.click("#go"); k.fill("#nm", f"تجربة {i+1}"); k.click("#go")
         k.wait_for_selector("text=أنت في الغرفة", timeout=30000)
     host.wait_for_selector("text=3 في الغرفة", timeout=30000); shot(host, "2-lobby"); shot(kids[0], "3-player-lobby")
     host.click("[data-a=start]")
@@ -381,7 +377,7 @@ def libroom(b, base_url, out, bad):
     host.wait_for_selector("#gstart"); shot(host, "2-detail", True)
     host.click("#gstart"); host.wait_for_selector(".bigcode", timeout=30000); code = host.inner_text(".bigcode").strip()
     for i, k in enumerate(kids):
-        k.goto(base_url + "live/?code=" + code); k.click("#go"); k.locator(".av").nth(i).click(); k.click("#go")
+        k.goto(base_url + "live/?code=" + code); k.click("#go"); k.fill("#nm", f"تجربة {i+1}"); k.click("#go")
         k.wait_for_selector("text=أنت في الغرفة", timeout=30000)
     host.wait_for_selector("text=3 في الغرفة", timeout=30000); shot(host, "3-lobby"); host.click("[data-a=start]")
     n = 0
