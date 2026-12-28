@@ -183,7 +183,7 @@
     var v = saved();
     if (!v) return joinView();
     app.innerHTML = owl("waiting") + "<p>لحظة…</p>";
-    var r = await sb.rpc("zc_state", { p_token: v.token });
+    var r = await sb.rpc(C.NEW ? "zc_state2" : "zc_state", { p_token: v.token });
     if (r.error) return joinView();
     var s = r.data;
     if (s.error || s.status === "ended") { forget(v.token); return joinView(); }
