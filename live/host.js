@@ -233,6 +233,28 @@
     }
     await refresh(); window.scrollTo(0, 0); if (note) msg(note);
   }
+  /* مسابقة من لعبة في «ألعاب زاد» (زر «العب جماعياً» داخل اللعبة): الأسئلة من مولّد اللعبة نفسها */
+  function fromGame() {
+    if (!/[?&]zg=1(&|$)/.test(location.search)) return null;
+    try { var g = JSON.parse(sessionStorage.getItem("zc-game")); return g && g.list && g.list.length ? g : null; } catch (e) { return null; }
+  }
+  function gameSetup(g, note) {
+    view("zds-form");
+    app.oninput = app.onchange = null;
+    app.innerHTML = C.brand + '<div class="card panel"><h2>' + C.esc(g.title) + " · لعب جماعي</h2><p>" + g.list.length + ' أسئلة، وكل طفل يجيب من جهازه.</p><p class="q" dir="auto">' + C.esc(g.list[0].q) + "</p>" +
+      '<label class="f">وقت الإجابة<select id="s">' + opt(TIMES, d.s) + "</select></label>" +
+      '<button type="button" class="btn gold" id="go">أنشئ الغرفة</button><p class="err" id="e" role="alert">' + C.esc(note || "") + '</p><p><a class="btn light mini" href="../games/">رجوع للألعاب</a></p></div>';
+    $("#go").onclick = async function () {
+      unlock(); var go = $("#go"), secs = +$("#s").value; go.disabled = true;
+      var r = await sb.rpc("zc_open_create", { p_title: g.title, p_questions: g.list, p_level: null, p_count: g.list.length, p_seconds: secs });
+      if (r.error || r.data.error) { go.disabled = false; return msg(why(r.error || { message: r.data.error })); }
+      d.s = String(secs);
+      try { sessionStorage.removeItem("zc-game"); history_replace(); } catch (e) { /* */ }
+      room = r.data.token; store(room); sig = ""; party = "";
+      await refresh(); window.scrollTo(0, 0);
+    };
+  }
+  function history_replace() { window.history.replaceState(null, "", "host.html"); }
   async function history() {
     var r = await rpc("zc_history");
     if (r.error) return msg("تعذّر تحميل السجل");
@@ -372,19 +394,19 @@
     try {
       sb = await window.athrLoadSupabase();
       try { var u = await sb.auth.getUser(), ad = u.data && u.data.user ? await sb.rpc("is_admin") : null; admin = !!ad && ad.data === true; } catch (e) { admin = false; }
-      var tok = owned(), tab = false;
-      if (!tok) return setup();
+      var tok = owned(), tab = false, g = fromGame(), start = g ? function () { gameSetup(g); } : setup;
+      if (!tok) return start();
       try { tab = !!sessionStorage.getItem(TAB); } catch (e) { /* */ }
       room = tok;
       var r = await rpc("zc_host_state");
-      if (r.error || (!tab && r.data.status === "ended")) { room = null; store(null); return setup(); }
-      if (tab) return show(r.data);
+      if (r.error || (!tab && r.data.status === "ended") || (g && r.data.status === "ended")) { room = null; store(null); return start(); }
+      if (tab && !g) return show(r.data);
       /* لسان جديد: قد يكون الجهاز مشتركاً، فنسأل قبل فتح التحكم */
       room = null;
       view("zds-form");
       app.innerHTML = C.brand + '<div class="card panel"><h2>عندك مسابقة مفتوحة</h2><div class="bigcode sm">' + C.esc(r.data.code) + '</div><button type="button" class="btn gold" id="cont">تابعها</button> <button type="button" class="btn light" id="other">مسابقة جديدة</button></div>';
       $("#cont").onclick = function () { room = tok; store(tok); sig = ""; refresh(); };
-      $("#other").onclick = function () { store(null); setup(); };
+      $("#other").onclick = function () { store(null); start(); };
     } catch (e) { app.innerHTML = "<p>تعذّر الاتصال</p>"; }
   })();
 })();
