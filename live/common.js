@@ -25,10 +25,8 @@ window.ZC = (function () {
   var NEW = true;
   /* المكتبة من «أنشئ مسابقة»، وطريقة النقاط والوقت حسب العمر (منشورة). للتراجع: false */
   var P2 = true;
-  /* معاينة ?p3=1 (التحدي الذاتي بموعد نهائي): تبقى في اللسان */
-  var P3 = false;
-  try { if (/[?&]p3=1(?!\d)/.test(location.search)) sessionStorage.setItem("zc-p3", "1"); P3 = sessionStorage.getItem("zc-p3") === "1"; }
-  catch (e) { P3 = /[?&]p3=1(?!\d)/.test(location.search); }
+  /* التحدي الذاتي بموعد نهائي (منشور). للتراجع: false */
+  var P3 = true;
   function question(q) {
     var h = q.ps ? '<p dir="auto">' + esc(q.ps) + "</p>" : "";
     h += '<div class="q" dir="auto">' + esc(q.q) + "</div>";
