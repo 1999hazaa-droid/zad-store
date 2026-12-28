@@ -36,10 +36,8 @@ window.ZC = (function () {
   var P2 = true;
   /* التحدي الذاتي بموعد نهائي (منشور). للتراجع: false */
   var P3 = true;
-  /* معاينة ?p4=1 (فيديو في السؤال، عند المنشئ): تبقى في اللسان */
-  var P4 = false;
-  try { if (/[?&]p4=1(?!\d)/.test(location.search)) sessionStorage.setItem("zc-p4", "1"); P4 = sessionStorage.getItem("zc-p4") === "1"; }
-  catch (e) { P4 = /[?&]p4=1(?!\d)/.test(location.search); }
+  /* فيديو في السؤال، يرفعه المنشئ من «مسابقاتي» (منشور). للتراجع: false */
+  var P4 = true;
   function question(q) {
     var h = q.ps ? '<p dir="auto">' + esc(q.ps) + "</p>" : "";
     h += '<div class="q" dir="auto">' + esc(q.q) + "</div>";
