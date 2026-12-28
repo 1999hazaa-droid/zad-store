@@ -12,6 +12,8 @@
   }
   /* بحث متسامح مع الهمزات والتاء المربوطة والتشكيل */
   function plain(t) { return String(t || "").replace(/[\u064B-\u0652\u0640]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/\s+/g, " ").trim().toLowerCase(); }
+  /* معاينة ?live13=1: لعبة نموذجية للأعمار ١–٣ كمسابقة جماعية. الزوار لا يتغير عليهم شيء */
+  var LIVE13 = /[?&]live13=1(?!\d)/.test(location.search) ? ["a1_animals"] : [];
   var KEEP = "zc-lib";
   window.ZCLIB = async function (box, sb, app) {
     var r = await sb.rpc("zc_games_list", { p_preview: false });
@@ -72,19 +74,24 @@
   function detail(g, sb, app) {
     var zds = document.documentElement.hasAttribute("data-zds");
     app.className = zds ? "zds zds-detail" : "";
+    var small = /^a[123]$/.test(g.level), family = "family.html?g=" + encodeURIComponent(g.slug);
     /* الأعمار ١–٣ لا تقرأ ولا تُدخل رمزاً: جهاز واحد مع الأهل، بلا غرفة ولا مؤقت */
-    if (/^a[123]$/.test(g.level)) {
+    if (small && LIVE13.indexOf(g.slug) < 0) {
       app.innerHTML = C.brand + '<div class="card panel">' + cover(g) + "<h1>" + C.esc(g.title) + "</h1><p>" + C.esc(g.descr) + "</p><p><b>" + C.esc(LV[g.level]) + " ، " + AR(g.n) + " سؤالاً</b></p>" +
         "<p>جهاز واحد: اقرأ السؤال لطفلك، ودعه يلمس الإجابة</p>" +
-        '<a class="btn gold big" href="family.html?g=' + encodeURIComponent(g.slug) + '">العبوا معًا</a></div><p><a class="btn light mini" href="./">رجوع</a></p>';
+        '<a class="btn gold big" href="' + family + '">العبوا معًا</a></div><p><a class="btn light mini" href="./">رجوع</a></p>';
       window.scrollTo(0, 0);
       return;
     }
-    var counts = [10, 20].filter(function (n) { return n < g.n; });
+    /* الصغار: جولة قصيرة وبلا مؤقت افتراضاً */
+    var counts = (small ? [5, 10] : [10, 20]).filter(function (n) { return n < g.n; });
+    var times = [["20", "٢٠ ثانية"], ["30", "٣٠ ثانية"], ["60", "٦٠ ثانية"], ["0", "بلا مؤقت"]];
+    if (small) times.unshift(times.pop());
     app.innerHTML = C.brand + '<div class="card panel">' + cover(g) + "<h1>" + C.esc(g.title) + "</h1><p>" + C.esc(g.descr) + "</p><p><b>" + C.esc(LV[g.level] || "") + " ، " + C.esc(g.subject) + " ، " + AR(g.n) + " سؤالاً</b></p>" +
       (zds ? '<div class="zds-opts">' : "") + '<label class="f">عدد الأسئلة<select id="gn">' + counts.map(function (n) { return '<option value="' + n + '">' + AR(n) + "</option>"; }).join("") + '<option value="">كل الأسئلة (' + AR(g.n) + ")</option></select></label>" +
-      '<label class="f">وقت الإجابة<select id="gs"><option value="20">٢٠ ثانية</option><option value="30">٣٠ ثانية</option><option value="60">٦٠ ثانية</option><option value="0">بلا مؤقت</option></select></label>' + (zds ? "</div>" : "") +
-      '<p class="err" id="ge" role="alert"></p><button type="button" class="btn gold big" id="gstart">ابدأ المسابقة</button></div><p><a class="btn light mini" href="./">رجوع</a></p>';
+      '<label class="f">وقت الإجابة<select id="gs">' + times.map(function (t) { return '<option value="' + t[0] + '">' + t[1] + "</option>"; }).join("") + '</select></label>' + (zds ? "</div>" : "") +
+      (small ? "<p>كل طفل بجهازه، ومعه أحد الكبار يقرأ له السؤال</p>" : "") +
+      '<p class="err" id="ge" role="alert"></p><button type="button" class="btn gold big" id="gstart">ابدأ المسابقة</button></div>' + (small ? '<p><a class="btn light mini" href="' + family + '">أو العبوا على جهاز واحد</a></p>' : "") + '<p><a class="btn light mini" href="./">رجوع</a></p>';
     window.scrollTo(0, 0);
     var go = app.querySelector("#gstart");
     go.onclick = async function () {

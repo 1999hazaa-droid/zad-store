@@ -240,6 +240,26 @@ def mock(b, base_url, out, bad):
         pg.click("#gstart"); pg.wait_for_url("**/host.html"); pg.wait_for_selector(".bigcode")
         bad += [f"lib {w}x{h}: {e}" for e in errs]
         cx.close()
+        # معاينة ?live13=1: لعبة عمر سنة تفتح غرفة جماعية، ودون الرابط تبقى وضع العائلة
+        for q in ("", "?live13=1"):
+            cx = b.new_context(viewport={"width": w, "height": h}, locale="ar"); pg = cx.new_page(); errs = []; pg.route("**/*", route)
+            pg.on("pageerror", lambda e: errs.append(str(e)))
+            small = FAKE % json.dumps(HOST["lobby"]) + "const r0=sb.rpc;sb.rpc=(n,a)=>n==='zc_games_list'?res([{slug:'a1_animals',title:'أصدقائي الحيوانات',descr:'أين الحيوان؟',level:'a1',subject:'العلوم',cover:'1f431',n:28}]):r0(n,a);"
+            pg.route("**/js/vendor/supabase.js", lambda r: r.fulfill(content_type="application/javascript", body=""))
+            pg.route("**/js/supabase-config.js", lambda r: r.fulfill(content_type="application/javascript", body=small + "window.supabase={createClient:()=>sb};window.athrLoadSupabase=()=>Promise.resolve(sb);"))
+            pg.goto(base_url + "live/" + q); pg.wait_for_selector("[data-g='0']"); pg.click("[data-g='0']")
+            if not q:
+                pg.wait_for_selector("a[href='family.html?g=a1_animals']")
+                if pg.locator("#gstart").count(): errs.append("ظهرت الغرفة دون رابط المعاينة")
+            else:
+                pg.wait_for_selector("#gstart"); pg.wait_for_timeout(600)
+                if pg.input_value("#gs") != "0" or pg.input_value("#gn") != "5": errs.append("افتراضات الصغار")
+                if not pg.locator("a[href='family.html?g=a1_animals']").count(): errs.append("اختفى وضع العائلة")
+                bad += [f"small-detail {w}x{h}: {p}" for p in pg.evaluate(CHECK)]
+                pg.screenshot(path=f"{out}/child-small-detail-{w}x{h}.png", full_page=True)
+                pg.click("#gstart"); pg.wait_for_url("**/host.html")
+            bad += [f"small{q} {w}x{h}: {e}" for e in errs]
+            cx.close()
         # العدّ التنازلي
         cx = b.new_context(viewport={"width": w, "height": h}); pg = cx.new_page(); pg.route("**/*", route)
         pg.route("**/js/vendor/supabase.js", lambda r: r.fulfill(content_type="application/javascript", body=FAKE % json.dumps(dict(CHILD["question"], left_ms=23000)) + "const t0=Date.now();sb.rpc=()=>res(Object.assign({},S,{left_ms:23000-(Date.now()-t0)}));window.supabase={createClient:()=>sb};"))
