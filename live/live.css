@@ -123,3 +123,6 @@ details>summary{cursor:pointer;padding:10px 0;font-weight:700}
 .lchips button[aria-pressed=true]{background:#ffc93c;border-color:#ffc93c;color:#2a1d55}
 .lcount{margin:4px;min-height:1em;font-weight:700}
 .lempty{padding:8px}.lempty img{width:110px;height:auto}
+
+/* سؤال من عدة أسطر (ألعاب «العب جماعياً») */
+.q{white-space:pre-line}

@@ -19,7 +19,7 @@
   /* المعادلة والمتسلسلة تبقيان من اليسار لليمين داخل الصفحة العربية */
   function ltr(s) { return s ? "\u2066" + s + "\u2069" : ""; }
   /* نص السؤال من شاشة اللعبة: المطلوب أولاً، ثم المعادلة أو الكلمة أو الآية، ثم رسوم العدّ */
-  function words(h) {
+  function words(h, id) {
     var head = [], body = [], tail = [];
     Array.prototype.forEach.call(node(h).children, function (el) {
       var c = el.classList;
@@ -27,12 +27,17 @@
       if (c.contains("seq")) body.push(ltr(Array.prototype.map.call(el.children, text).join("  ")));
       else if (c.contains("eq")) body.push(ltr(text(el)));
       else if (c.contains("count-box")) tail.push(text(el));
-      else (c.contains("prompt") ? head : body).push(text(el));
+      else if (c.contains("ayah")) {
+        /* الآية بين قوسيها، والدعاء بين علامتي تنصيص، وفراغه لا ينكسر على سطرين */
+        var a = text(el).replace(/\uff3f+/g, function (m) { return m.split("").join("\u2060"); });
+        body.push(id === "duaend" ? "«" + a + "»" : "\ufd3f" + a + "\ufd3e");
+      } else (c.contains("prompt") ? head : body).push(text(el));
     });
-    return head.concat(body, tail).filter(Boolean).join("  ");
+    /* كل جزء في سطر كما في شاشة اللعبة؛ «الجمع» المنشورة تبقى كما هي */
+    return head.concat(body, tail).filter(Boolean).join(id === "add" ? "  " : "\n");
   }
-  function item(r) {
-    var q = words(r.html), ok = -1;
+  function item(r, id) {
+    var q = words(r.html, id), ok = -1;
     var choices = r.answers.slice(0, 4).map(function (a, i) { if (a.ok) ok = i; return { t: text(node(a.label)) }; });
     /* لا نقصّ سؤالاً أبداً (آية أو دعاء): إن طال عن حدّ الخادم نتركه */
     if (ok < 0 || !q || q.length > 200 || choices.length < 2 || choices.some(function (c) { return !c.t || c.t.length > 60; })) return null;
@@ -46,7 +51,7 @@
     var list = [], seen = {}, max = Math.min(GAMES[game.id], rounds);
     for (var i = 0; list.length < max && i < 80; i++) {
       var q = null;
-      try { q = item(gen(list.length)); } catch (e) { /* */ }
+      try { q = item(gen(list.length), game.id); } catch (e) { /* */ }
       if (!q) continue;
       var key = q.q + "|" + q.choices.map(function (c) { return c.t; }).sort().join("|");
       if (!seen[key]) { seen[key] = 1; list.push(q); }
