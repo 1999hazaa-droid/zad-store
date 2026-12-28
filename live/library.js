@@ -13,7 +13,7 @@
   /* بحث متسامح مع الهمزات والتاء المربوطة والتشكيل */
   function plain(t) { return String(t || "").replace(/[\u064B-\u0652\u0640]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/\s+/g, " ").trim().toLowerCase(); }
   var KEEP = "zc-lib";
-  window.ZCLIB = async function (box, sb, app) {
+  window.ZCLIB = async function (box, sb, app, back) {
     var r = await sb.rpc("zc_games_list", { p_preview: false });
     if (!box.isConnected || r.error || !r.data || !r.data.length) return;
     var games = r.data, f = { by: games.some(function (g) { return g.level[0] === "a"; }) ? "a" : "g", lv: "", sub: "", q: "" };
@@ -58,7 +58,7 @@
         (!q && /^a[123]$/.test(f.lv) ? '<a class="btn light mini" href="family.html">العبوا الآن في وضع العائلة</a>' : "") + "</div>";
       box.querySelectorAll("#llv button").forEach(function (b) { b.onclick = function () { f.lv = b.dataset.lv; draw(); }; });
       box.querySelectorAll("#lsub button").forEach(function (b) { b.onclick = function () { f.sub = b.dataset.sub; draw(); }; });
-      box.querySelectorAll("[data-g]").forEach(function (b) { b.onclick = function () { detail(games[+b.dataset.g], sb, app); }; });
+      box.querySelectorAll("[data-g]").forEach(function (b) { b.onclick = function () { detail(games[+b.dataset.g], sb, app, back); }; });
     }
     if (zds) {
       $("#llv").onchange = function () { var v = this.value.split(":"); f.by = v[0]; f.lv = v[1]; f.q = ""; $("#lq").value = ""; draw(); };
@@ -69,7 +69,9 @@
     box.querySelectorAll("[data-by]").forEach(function (b) { b.onclick = function () { f.by = b.dataset.by; f.lv = ""; f.q = ""; $("#lq").value = ""; draw(); }; });
     draw();
   };
-  function detail(g, sb, app) {
+  function detail(g, sb, app, back) {
+    var backRow = '<p><a class="btn light mini" data-back href="./">رجوع</a></p>';
+    function wire() { var a = app.querySelector("[data-back]"); if (back) a.onclick = function (e) { e.preventDefault(); back(); }; }
     var zds = document.documentElement.hasAttribute("data-zds");
     app.className = zds ? "zds zds-detail" : "";
     var small = /^a[123]$/.test(g.level), family = "family.html?g=" + encodeURIComponent(g.slug);
@@ -77,26 +79,33 @@
     if (small && !C.NEW) {
       app.innerHTML = C.brand + '<div class="card panel">' + cover(g) + "<h1>" + C.esc(g.title) + "</h1><p>" + C.esc(g.descr) + "</p><p><b>" + C.esc(LV[g.level]) + " ، " + AR(g.n) + " سؤالاً</b></p>" +
         "<p>جهاز واحد: اقرأ السؤال لطفلك، ودعه يلمس الإجابة</p>" +
-        '<a class="btn gold big" href="' + family + '">العبوا معًا</a></div><p><a class="btn light mini" href="./">رجوع</a></p>';
-      window.scrollTo(0, 0);
+        '<a class="btn gold big" href="' + family + '">العبوا معًا</a></div>' + backRow;
+      wire(); window.scrollTo(0, 0);
       return;
     }
     /* الصغار: جولة قصيرة وبلا مؤقت افتراضاً */
     var counts = (small ? [5, 10] : [10, 20]).filter(function (n) { return n < g.n; });
     var times = [["20", "٢٠ ثانية"], ["30", "٣٠ ثانية"], ["60", "٦٠ ثانية"], ["0", "بلا مؤقت"]];
     if (small) times.unshift(times.pop());
+    else if (C.P2 && /^(a[456]|g[12])$/.test(g.level)) times.unshift(times.splice(1, 1)[0]);
     app.innerHTML = C.brand + '<div class="card panel">' + cover(g) + "<h1>" + C.esc(g.title) + "</h1><p>" + C.esc(g.descr) + "</p><p><b>" + C.esc(LV[g.level] || "") + " ، " + C.esc(g.subject) + " ، " + AR(g.n) + " سؤالاً</b></p>" +
       (zds ? '<div class="zds-opts">' : "") + '<label class="f">عدد الأسئلة<select id="gn">' + counts.map(function (n) { return '<option value="' + n + '">' + AR(n) + "</option>"; }).join("") + '<option value="">كل الأسئلة (' + AR(g.n) + ")</option></select></label>" +
-      '<label class="f">وقت الإجابة<select id="gs">' + times.map(function (t) { return '<option value="' + t[0] + '">' + t[1] + "</option>"; }).join("") + '</select></label>' + (zds ? "</div>" : "") +
+      '<label class="f">وقت الإجابة<select id="gs">' + times.map(function (t) { return '<option value="' + t[0] + '">' + t[1] + "</option>"; }).join("") + '</select></label>' +
+      (C.P2 ? '<label class="f">النقاط<select id="gp">' + (small ? '<option value="right">الصحة فقط</option><option value="speed">الصحة والسرعة</option>' : '<option value="speed">الصحة والسرعة</option><option value="right">الصحة فقط</option>') + "</select></label>" : "") + (zds ? "</div>" : "") +
+      (C.P2 ? "<p><small>الصحيحة ٥٠٠ نقطة، والسرعة تزيد حتى ٥٠٠</small></p>" : "") +
       (small ? "<p>كل طفل بجهازه، ومعه أحد الكبار يقرأ له السؤال</p>" : "") +
-      '<p class="err" id="ge" role="alert"></p><button type="button" class="btn gold big" id="gstart">ابدأ المسابقة</button></div>' + (small ? '<p><a class="btn light mini" href="' + family + '">أو العبوا على جهاز واحد</a></p>' : "") + '<p><a class="btn light mini" href="./">رجوع</a></p>';
-    window.scrollTo(0, 0);
+      '<p class="err" id="ge" role="alert"></p><button type="button" class="btn gold big" id="gstart">ابدأ المسابقة</button></div>' + (small ? '<p><a class="btn light mini" href="' + family + '">أو العبوا على جهاز واحد</a></p>' : "") + backRow;
+    wire(); window.scrollTo(0, 0);
     var go = app.querySelector("#gstart");
     go.onclick = async function () {
       go.disabled = true;
       var n = app.querySelector("#gn").value;
       var r = await sb.rpc("zc_open_game", { p_game: g.slug, p_count: n ? +n : null, p_seconds: +app.querySelector("#gs").value });
       if (r.error || r.data.error) { go.disabled = false; app.querySelector("#ge").textContent = (r.data && ERR[r.data.error]) || "تعذّر التنفيذ، حاول مرة أخرى"; return; }
+      if (C.P2 && app.querySelector("#gp").value === "right") {
+        var p = await sb.rpc("zc_h", { p_token: r.data.token, p_op: "speed", p_args: { on: false } });
+        if (p.error || (p.data && p.data.error)) { go.disabled = false; app.querySelector("#ge").textContent = "تعذّر ضبط النقاط، حاول مرة أخرى"; return; }
+      }
       /* نفس تذكرة المضيف التي تقرأها host.js */
       try { localStorage.setItem("zc-own", JSON.stringify({ token: r.data.token, at: Date.now() })); sessionStorage.setItem("zc-own-tab", "1"); }
       catch (e) { go.disabled = false; app.querySelector("#ge").textContent = "المتصفح يمنع الحفظ، أغلق التصفح الخاص ثم حاول"; return; }
