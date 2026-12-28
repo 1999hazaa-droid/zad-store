@@ -35,7 +35,7 @@ def main():
             pg.wait_for_url("**/host.html"); pg.wait_for_selector(".bigcode")
             return pg.inner_text(".bigcode").strip()
         def lib_room(pg):
-            pg.goto(BASE + "host.html?p2=1"); pg.wait_for_selector("#fromlib"); shot(pg, "p2-1-create"); pg.click("#fromlib")
+            pg.goto(BASE + "host.html"); pg.wait_for_selector("#fromlib"); shot(pg, "p2-1-create"); pg.click("#fromlib")
             pg.wait_for_selector("#lq"); pg.fill("#lq", "أصدقائي الحيوانات"); pg.wait_for_timeout(1500); shot(pg, "p2-2-library"); pg.click("[data-g]"); pg.wait_for_selector("#gp"); pg.wait_for_timeout(1000); shot(pg, "p2-3-points")
             ok(pg.input_value("#gp") == "right" and pg.input_value("#gs") == "0", "افتراضات عمر سنة: صحة فقط وبلا مؤقت")
             pg.select_option("#gs", "60"); pg.click("#gstart"); pg.wait_for_selector(".bigcode")
