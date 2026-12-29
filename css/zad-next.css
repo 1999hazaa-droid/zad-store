@@ -1,4 +1,4 @@
-/* معاينة الرئيسية على المرجع الرسمي الجديد: تعمل فقط مع html[data-zn]. العناوين والأزرار Rubik والنصوص Cairo (دليل الهوية). */
+/* هوية زاد الرسمية الجديدة (مرجع المالك + دليل الهوية): الرأس والتنقل والرئيسية والألعاب وتحدي زاد.: تعمل فقط مع html[data-zn]. العناوين والأزرار Rubik والنصوص Cairo (دليل الهوية). */
 @font-face{font-family:ZRubik;src:url(../fonts/rubik/rubik-arabic-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
 @font-face{font-family:ZRubik;src:url(../fonts/rubik/rubik-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
 @font-face{font-family:ZRubik;src:url(../fonts/rubik/rubik-arabic-800-normal.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
@@ -122,3 +122,36 @@ html[data-zn] #view .zch-t{font-size:18px!important}
 /* رسمة التحدي تبقى داخل بطاقتها في وضع العمودين */
 @media (min-width:1200px),(min-width:600px) and (orientation:landscape){html[data-zn] #view .zch{overflow:hidden}html[data-zn] #view .zch .zch-v{transform:scale(.68);transform-origin:right center}}
 @media (min-width:600px) and (max-width:1199px) and (orientation:landscape){html[data-zn] #view .zch .zch-v{transform:scale(.5)}}
+
+/* صفحة الألعاب وشاشة المستوى وتحدي زاد: نفس البنر والأزرار */
+html[data-zn] body :is(.h3kid b,.h3hero h2,.h3hero b,.h3hero button,.h3chips button,.lvhero b,.lvgo,.zst-go,.zds-head h1,.zds-h2,.zds-btn){font-family:var(--zn-head)!important}
+html[data-zn]:has(body.zh3) body,html[data-zn]:has(main.zds-home) body{background:#fff!important}
+html[data-zn] body.zh3 .h3kid,html[data-zn] body .lvpick .lvhero,html[data-zn] main.zds-home .zds-head{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27160%27%20height%3D%27160%27%20viewBox%3D%270%200%20160%20160%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFFFFF%27%20stroke-width%3D%2711%27%20stroke-linecap%3D%27round%27%20opacity%3D%270.28%27%3E%3Cpath%20d%3D%27M12%2042A30%2030%200%200%201%2042%2012%27/%3E%3Cpath%20d%3D%27M96%2014v30%27/%3E%3Cpath%20d%3D%27M150%2078a30%2030%200%200%201-30%2030%27/%3E%3Cpath%20d%3D%27M14%20104h30%27/%3E%3Cpath%20d%3D%27M62%20148a30%2030%200%200%201%2030-30%27/%3E%3C/g%3E%3Cpath%20fill%3D%27%23FFFFFF%27%20opacity%3D%270.28%27%20d%3D%27M76%2058q3%2015%2018%2018-15%203-18%2018-3-15-18-18%2015-3%2018-18Z%27/%3E%3C/svg%3E") repeat,var(--zn-y)!important;border:0!important;border-radius:18px}
+html[data-zn] body.zh3 .h3kh img{background:var(--zn-p)!important;border-color:#fff!important}
+html[data-zn] body.zh3 .h3kh b,html[data-zn] body.zh3 .h3kh small,html[data-zn] body .lvpick .lvhero b,html[data-zn] body .lvpick .lvhero small,html[data-zn] main.zds-home .zds-head h1{color:var(--zn-p)!important;-webkit-text-fill-color:var(--zn-p);text-shadow:none!important}
+html[data-zn] body.zh3 .h3stats>span{background:#fff!important;border-color:transparent!important;color:var(--zn-p)}
+html[data-zn] body.zh3 .h3stats small{color:var(--zn-p)!important}
+html[data-zn] body.zh3 .h3hero{border:2px solid var(--zn-y)!important}
+html[data-zn] body.zh3 .h3hero em{background:var(--zn-soft)!important}
+html[data-zn] body.zh3 .h3hero button,html[data-zn] body .lvpick .lvcard:not(.lock) .lvgo,html[data-zn] body .lvpick .zst-go{background:var(--zn-p)!important;color:#fff!important;box-shadow:0 3px 0 var(--zn-ink)!important;border-radius:999px!important}
+html[data-zn] body.zh3 .h3chips button.on{background:var(--zn-p)!important;border-color:var(--zn-p)!important;color:#fff!important}
+html[data-zn] body .lvpick .lvhero{padding:10px 12px;width:100%;box-sizing:border-box}
+html[data-zn] body .lvpick .lvhero .lvsk{background:#fff!important;color:var(--zn-p)!important}
+html[data-zn] main.zds-home .zds-head{padding:10px 12px}
+html[data-zn][data-zn] body #ztb-cap{background:var(--zn-y)!important}
+/* شريط صفحة الألعاب بالأقسام الستة */
+html[data-zn] body .zhub .h3nav>*{flex:1;min-width:0;border-radius:14px}
+html[data-zn] body .zhub .h3nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 0;min-height:44px;text-decoration:none;font:700 12px var(--zn-head);color:#8a82a8}
+html[data-zn] body .zhub .h3nav a img{width:22px;height:22px}
+html[data-zn] body .zhub .h3nav a[data-zn="home"]{order:1}
+html[data-zn] body .zhub .h3nav button:nth-child(1){order:2}
+html[data-zn] body .zhub .h3nav a[data-zn="books"]{order:3}
+html[data-zn] body .zhub .h3nav a[data-zn="trophy"]{order:4}
+html[data-zn] body .zhub .h3nav button:nth-child(2){display:none!important}
+html[data-zn] body .zhub .h3nav button:nth-child(3){order:5}
+html[data-zn] body .zhub .h3nav button:nth-child(4){order:6}
+html[data-zn] body .zhub .h3nav button{font-family:var(--zn-head)!important}
+html[data-zn] body .zhub .h3nav button.on{background:var(--zn-p)!important;color:#fff!important}
+@media (min-width:600px){html[data-zn] body .zhub .h3nav{justify-content:center}html[data-zn] body .zhub .h3nav>*{flex:0 1 150px}}
+@media (min-width:1200px){html[data-zn] body .zhub .h3nav{display:none}}
+html[data-zn][data-zn] body #zsb{background:var(--zn-y)!important}
