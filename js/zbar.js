@@ -15,11 +15,11 @@
   var INGAMES = /^games\//.test(REL); /* زرا الصوت والموسيقى يظهران داخل قسم الألعاب فقط */
 
   H.classList.add("ztb-on");
-  var l = D.createElement("link"); l.rel = "stylesheet"; l.href = BASE + "css/zbar.css?v=6"; l.setAttribute("blocking", "render"); D.head.appendChild(l);
+  var l = D.createElement("link"); l.rel = "stylesheet"; l.href = BASE + "css/zbar.css?v=7"; l.setAttribute("blocking", "render"); D.head.appendChild(l);
 
   /* لون أعلى الشاشة (شريط حالة الآيفون) بلون الشريط نفسه، فلا تظهر طبقة فاتحة ضبابية فوقه */
   var tc = D.querySelector('meta[name="theme-color"]') || D.head.appendChild(D.createElement("meta"));
-  tc.name = "theme-color"; tc.content = "#2a0e66";
+  tc.name = "theme-color"; tc.content = "#2A1157";
 
   var $ = function (s, r) { return (r || D).querySelector(s); };
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }

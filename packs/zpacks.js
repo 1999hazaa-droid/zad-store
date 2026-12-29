@@ -120,7 +120,7 @@ async function bar() {
   const link = (it, label, cls) => it ? `<a class="${cls}" href="${esc(itemUrl(it, slug, pos(it)))}" aria-label="${label}: ${esc(it.title)}">${label}</a>` : `<span class="${cls} dis" aria-disabled="true">${label}</span>`;
   const el = D.createElement("nav"); el.className = "zpk-bar"; el.setAttribute("aria-label", "التنقل داخل الحزمة"); el.dir = "rtl";
   el.innerHTML = `<div class="zpk-t"><b>${esc(p.title)}</b><span>المورد ${AD(idx + 1)} من ${AD(items.length)}</span></div><div class="zpk-b">${link(prev, "المورد السابق", "zpk-p")}${link(next, "المورد التالي", "zpk-n")}<a class="zpk-h" href="${ROOT}packs/view/?p=${encodeURIComponent(slug)}">العودة إلى الحزمة</a><a class="zpk-l" href="${ROOT}library/">العودة إلى المكتبة</a></div>`;
-  if (!D.getElementById("zpk-css")) { const l = D.createElement("link"); l.id = "zpk-css"; l.rel = "stylesheet"; l.href = ROOT + "packs/packs.css?v=1"; D.head.appendChild(l); }
+  if (!D.getElementById("zpk-css")) { const l = D.createElement("link"); l.id = "zpk-css"; l.rel = "stylesheet"; l.href = ROOT + "packs/packs.css?v=2"; D.head.appendChild(l); }
   D.body.insertBefore(el, D.body.firstChild);
 }
 if (/[?&]pk=/.test(location.search)) { if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", bar); else bar(); }

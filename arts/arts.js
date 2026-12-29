@@ -12,7 +12,7 @@ const AD = (n) => String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
 const norm = (s) => String(s || "").replace(/[ً-ٰٟـ]/g, "").replace(/[إأآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").toLowerCase();
 const SU = (u) => (/^https?:/.test(u || "") ? u : ROOT + String(u || ""));
 const icon = (c) => `${ROOT}images/zad/${c}.webp`;
-const CATS = { color: ["عالم التلوين", "1f3a8", "#fde3ee"], draw: ["عالم الرسم", "i_pencil", "#e3f0ff"], craft: ["الأشغال اليدوية", "x_scissors", "#e3f6e3"], cutpaste: ["عالم القص واللصق", "x_paper", "#fff3c9"], design: ["عالم التصميم والإبداع", "i_palette", "#efe3ff"] };
+const CATS = { color: ["عالم التلوين", "1f3a8", "#fde3ee"], draw: ["عالم الرسم", "i_pencil", "#e3f0ff"], craft: ["الأشغال اليدوية", "x_scissors", "#e3f6e3"], cutpaste: ["عالم القص واللصق", "x_paper", "#FFF6D6"], design: ["عالم التصميم والإبداع", "i_palette", "#F1EAFB"] };
 const ADULT = { none: ["متابعة بسيطة من كبير", "ok"], near: ["بحضور شخص كبير بجانب الطفل", "mid"], required: ["بإشراف مباشر من شخص كبير", "req"] };
 const LV = { a2: "سنة إلى سنتين", a3: "٣ سنوات", a4: "٤ سنوات", a5: "٥ سنوات", a6: "٦ سنوات", g1: "الصف الأول", g2: "الصف الثاني", g3: "الصف الثالث", g4: "الصف الرابع" };
 const AGES = ["a2", "a3", "a4", "a5", "a6"], GRADES = ["g1", "g2", "g3", "g4"];
@@ -39,7 +39,7 @@ function base(skip) {
     (!q || norm([a.title, a.summary, a.skill, a.sub, (CATS[a.category] || [])[0]].join(" ")).includes(q)));
 }
 function card(a) {
-  const c = CATS[a.category] || ["", "1f3a8", "#f3eeff"], sh = startHref(a);
+  const c = CATS[a.category] || ["", "1f3a8", "#F1EAFB"], sh = startHref(a);
   const mats = (a.materials || []).slice(0, 3).map((m) => m[0]).join("، ");
   return `<article class="tc"><a class="im" style="--bg:${c[2]}" href="view/?s=${encodeURIComponent(a.slug)}" aria-label="${esc(a.title)}"><img src="${esc(icon(a.icon))}" alt="" loading="lazy" width="96" height="96"></a><div class="bd"><h3><a href="view/?s=${encodeURIComponent(a.slug)}" style="color:inherit;text-decoration:none">${esc(a.title)}</a></h3><span class="mt"><span>${esc(lvText(a.levels))}</span></span><p>${esc(a.summary)}</p><p style="-webkit-line-clamp:1"><b>المهارة:</b> ${esc(a.skill)}</p><p style="-webkit-line-clamp:2"><b>الأدوات:</b> ${esc(mats)}</p>${abadge(a.adult)}<div class="btns"><a class="abtn go" href="view/?s=${encodeURIComponent(a.slug)}">ابدأ النشاط</a><a class="abtn" href="${esc(SU(a.pdf_url))}" download>تحميل / طباعة</a></div></div></article>`;
 }
@@ -89,7 +89,7 @@ async function tplSvg(id) {
 }
 async function drawView(t) {
   D.title = t.title + " | عالم الإبداع والفنون | منصة زاد التعليمية"; const bc = $("#abc"); if (bc) bc.textContent = t.title;
-  const c = CATS[t.category] || ["", "1f3a8", "#f3eeff"], ad = ADULT[t.adult] || ADULT.near, sh = startHref(t);
+  const c = CATS[t.category] || ["", "1f3a8", "#F1EAFB"], ad = ADULT[t.adult] || ADULT.near, sh = startHref(t);
   const pic = await tplSvg(t.template);
   $("#aview").innerHTML = `<div class="hero" style="--bg:${c[2]}"><img src="${esc(icon(t.icon))}" alt=""><div><div class="mt"><span>${esc(c[0])}</span><span>${esc(t.sub || "")}</span><span>${esc(lvText(t.levels))}</span></div><h1>${esc(t.title)}</h1><p>${esc(t.summary)}</p></div></div>
 <section class="safe" role="note"><h2>السلامة أولًا</h2><p class="adl"><b>${esc(ad[0])}</b>${t.adult !== "none" ? " — لا ينفّذ الطفل هذا النشاط بمفرده." : ""}</p><ul><li>نستعمل أقلامًا وألوانًا وصمغًا آمنة للأطفال فقط.</li><li>لا نستعمل المقص إلا مقص أطفال بحواف دائرية وبوجود شخص كبير بجانبنا${t.levels && t.levels.includes("a2") ? "، والصغار جدًا يمزّقون الورق بأيديهم أو يقصّه الكبير" : ""}.</li><li>لا نضع الأقلام أو الورق أو الصمغ في الفم، ونغسل أيدينا بعد النشاط.</li></ul></section>
@@ -109,7 +109,7 @@ async function drawGallery() {
   const box = $("#aview");
   let rows = [];
   try { rows = await rest("art_gallery?status=eq.approved&order=created_at.desc&select=id,image,activity_slug&limit=60"); } catch { box.innerHTML = `<div class="sempty"><h3>تعذّر تحميل المعرض</h3><p>تحقّق من الاتصال ثم أعد المحاولة.</p></div>`; return; }
-  box.innerHTML = `<div class="hero" style="--bg:#efe3ff"><img src="${icon("i_palette")}" alt=""><div><h1>معرض إبداعات زاد</h1><p>أعمال فنية أرسلها أولياء الأمور بعد موافقتهم، وراجعها فريق زاد قبل العرض.</p></div></div>
+  box.innerHTML = `<div class="hero" style="--bg:#F1EAFB"><img src="${icon("i_palette")}" alt=""><div><h1>معرض إبداعات زاد</h1><p>أعمال فنية أرسلها أولياء الأمور بعد موافقتهم، وراجعها فريق زاد قبل العرض.</p></div></div>
 <section class="safe" role="note"><h2>كيف يعمل المعرض؟</h2><ul><li>المشاركة اختيارية تمامًا، ويحتفظ الطفل بعمله خاصًّا على جهازه إن لم يرد المشاركة.</li><li>لا نعرض أسماء الأطفال ولا أي معلومات شخصية.</li><li>لا يُنشر أي عمل تلقائيًا: يلزم موافقة ولي الأمر ثم مراجعة قبل النشر.</li><li>ترسل العمل من <a href="${ROOT}arts/studio/">الاستوديو</a> بعد الانتهاء من الرسم.</li></ul></section>
 ${rows.length ? `<div class="gal">${rows.map((r) => `<figure style="margin:0"><img src="${esc(r.image)}" alt="عمل فني من معرض إبداعات زاد" loading="lazy"></figure>`).join("")}</div>` : `<div class="sempty"><h3>لا توجد أعمال معروضة بعد</h3><p>ستظهر هنا الأعمال التي يوافق عليها أولياء الأمور وتجتاز المراجعة.</p><p><a class="abtn go" href="${ROOT}arts/studio/">افتح الاستوديو</a></p></div>`}
 <p style="margin-top:12px"><a class="abtn" href="${ROOT}arts/">العودة إلى عالم الإبداع والفنون</a></p>`;

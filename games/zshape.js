@@ -28,11 +28,11 @@ var SHAPES = {
   circle: ["دائرة", '<circle cx="50" cy="50" r="44" fill="#ef4444"/>'],
   square: ["مربع", '<rect x="10" y="10" width="80" height="80" fill="#3b82f6"/>'],
   triangle: ["مثلث", P("M50 8L94 88H6Z", "#22c55e")],
-  rect: ["مستطيل", '<rect x="4" y="24" width="92" height="52" fill="#f59e0b"/>'],
-  tall: ["مستطيل", '<rect x="24" y="4" width="52" height="92" fill="#f59e0b"/>'],
-  star: ["نجمة", P("M50 4L62 37 97 38 69 59 79 93 50 73 21 93 31 59 3 38 38 37Z", "#eab308")],
+  rect: ["مستطيل", '<rect x="4" y="24" width="92" height="52" fill="#FFC700"/>'],
+  tall: ["مستطيل", '<rect x="24" y="4" width="52" height="92" fill="#FFC700"/>'],
+  star: ["نجمة", P("M50 4L62 37 97 38 69 59 79 93 50 73 21 93 31 59 3 38 38 37Z", "#FFC700")],
   heart: ["قلب", P("M50 90C10 62 4 44 8 30 14 8 40 6 50 26 60 6 86 8 92 30 96 44 90 62 50 90Z", "#ec4899")],
-  oval: ["شكل بيضوي", '<ellipse cx="50" cy="50" rx="46" ry="30" fill="#8b5cf6"/>'],
+  oval: ["شكل بيضوي", '<ellipse cx="50" cy="50" rx="46" ry="30" fill="#4B1E91"/>'],
   hexagon: ["سداسي", P("M27 10H73L96 50 73 90H27L4 50Z", "#14b8a6")],
   pentagon: ["خماسي", P("M50 5L95 39 78 92H22L5 39Z", "#f97316")],
   semi: ["نصف دائرة", P("M4 72A46 46 0 0 1 96 72Z", "#06b6d4")],
@@ -40,8 +40,8 @@ var SHAPES = {
   sphere: ["كرة", '<circle cx="50" cy="50" r="44" fill="#ef4444"/><ellipse cx="36" cy="34" rx="14" ry="10" fill="#fca5a5"/>'],
   cube: ["مكعب", P("M14 34H68V88H14Z", "#3b82f6") + P("M14 34L34 14H88L68 34Z", "#93c5fd") + P("M68 34L88 14V68L68 88Z", "#1d4ed8")],
   cylinder: ["أسطوانة", P("M22 18V82C22 97 78 97 78 82V18Z", "#22c55e") + '<ellipse cx="50" cy="18" rx="28" ry="11" fill="#86efac"/>'],
-  cone: ["مخروط", P("M50 6L86 80C86 96 14 96 14 80Z", "#f59e0b") + P("M50 6L86 80C86 88 70 92 58 92Z", "#d97706")],
-  cuboid: ["متوازي مستطيلات", P("M6 42H76V80H6Z", "#8b5cf6") + P("M6 42L24 24H94L76 42Z", "#c4b5fd") + P("M76 42L94 24V62L76 80Z", "#6d28d9")],
+  cone: ["مخروط", P("M50 6L86 80C86 96 14 96 14 80Z", "#FFC700") + P("M50 6L86 80C86 88 70 92 58 92Z", "#d97706")],
+  cuboid: ["متوازي مستطيلات", P("M6 42H76V80H6Z", "#4B1E91") + P("M6 42L24 24H94L76 42Z", "#D3C0F2") + P("M76 42L94 24V62L76 80Z", "#4B1E91")],
   pyramid: ["هرم قاعدته مربعة", P("M50 8L10 76 60 92Z", "#f97316") + P("M50 8L60 92 92 68Z", "#c2410c")]
 };
 var FLAT = ["circle", "square", "triangle", "rect", "star", "heart", "oval", "hexagon", "pentagon", "semi", "trap"];
@@ -126,7 +126,7 @@ if (window.document && window.ZMatch) {
   st.textContent = ".zm.shp img.zsh{filter:brightness(0);opacity:.82}.zm.shp img.zmir{transform:scaleX(-1)}" +
     '.zm.shp .zm-piece[data-key^="s|"] img,.zm.shp .zm-piece[data-key^="m|"] img{filter:brightness(0);opacity:.82}' +
     '.zm.shp .zm-piece[data-key^="m|"] img{transform:scaleX(-1)}' +
-    ".zm.shp .zm-text small{display:block;font-weight:700;color:#7c3aed;font-size:.85em}.zm.shp.find .zm-who{display:flex;align-items:center;justify-content:center}" +
+    ".zm.shp .zm-text small{display:block;font-weight:700;color:#4B1E91;font-size:.85em}.zm.shp.find .zm-who{display:flex;align-items:center;justify-content:center}" +
     ".zm.shp.sent .zm-who{flex-basis:34%}.zm.shp.sent .zm-text{text-align:center}.zm.shp.sent .zm-piece{--p:clamp(54px,14vw,86px)}";
   document.head.appendChild(st);
 }

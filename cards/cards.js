@@ -73,7 +73,7 @@ function actDone(acc) {
   S.acts[ACT].t = Date.now(); save();
 }
 let toastT = 0;
-function toast(t) { let e = $("#ctoast"); if (!e) { e = D.createElement("div"); e.id = "ctoast"; e.setAttribute("role", "status"); e.style.cssText = "position:fixed;bottom:90px;inset-inline:12px;margin:auto;max-width:360px;background:#351078;color:#fff;border-radius:14px;padding:10px 14px;font:800 15px Cairo,sans-serif;text-align:center;z-index:99"; D.body.appendChild(e); } e.textContent = t; e.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => (e.hidden = true), 3200); }
+function toast(t) { let e = $("#ctoast"); if (!e) { e = D.createElement("div"); e.id = "ctoast"; e.setAttribute("role", "status"); e.style.cssText = "position:fixed;bottom:90px;inset-inline:12px;margin:auto;max-width:360px;background:#2A1157;color:#fff;border-radius:14px;padding:10px 14px;font:800 15px Cairo,sans-serif;text-align:center;z-index:99"; D.body.appendChild(e); } e.textContent = t; e.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => (e.hidden = true), 3200); }
 
 /* ===== الصوت: مصدر واحد في كل مرة، بلا تكرار متراكب، لا تشغيل تلقائي ===== */
 const Snd = (() => {
@@ -136,7 +136,7 @@ function head() {
   const L = learned(), n = all.length, a = counts(all);
   const kids = Object.keys(DB.kids);
   $("#cprog").innerHTML = (kids.length > 1 ? `<select id="ckid" aria-label="الطفل">${kids.map((k) => `<option value="${esc(k)}"${k === DB.cur ? " selected" : ""}>${esc(DB.kids[k].name || "الطفل " + (kids.indexOf(k) + 1))}</option>`).join("")}</select>` : (S.name ? `<span class="pc">👤 ${esc(S.name)}</span>` : "")) +
-    `<span class="pc">⭐ ${AD(S.stars || 0)}</span><span class="pc">🏅 ${AD(S.cards.bd.length)}</span><span class="pc">✅ تعلّمت ${AD(L)} من ${AD(n)}</span>${a.r ? `<span class="pc" style="background:#fff3e0;color:#e65100">↻ تحتاج مراجعة ${AD(a.r)}</span>` : ""}<button type="button" class="go" id="cmy">تقدّمي</button>`;
+    `<span class="pc">⭐ ${AD(S.stars || 0)}</span><span class="pc">🏅 ${AD(S.cards.bd.length)}</span><span class="pc">✅ تعلّمت ${AD(L)} من ${AD(n)}</span>${a.r ? `<span class="pc" style="background:#FFF6D6;color:#e65100">↻ تحتاج مراجعة ${AD(a.r)}</span>` : ""}<button type="button" class="go" id="cmy">تقدّمي</button>`;
   $("#cstat").innerHTML = `<span>${AD(n)} بطاقة</span><span>${AD(Object.keys(CATS).filter((k) => all.some((c) => c.cat === k)).length)} تصنيفات</span>`;
 }
 function render() {

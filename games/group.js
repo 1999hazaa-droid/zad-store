@@ -110,7 +110,7 @@
     if (!at || box.querySelector(".zgrp")) return;
     var b = document.createElement("button");
     b.type = "button"; b.className = "zgrp";
-    b.style.cssText = "display:inline-block;margin:0 auto 4px;min-height:44px;padding:8px 18px;border:0;border-radius:999px;background:linear-gradient(135deg,#6D4BD1,#4B2BB5);color:#fff;font:800 15px Cairo,system-ui,sans-serif;box-shadow:0 4px 0 #33208a;cursor:pointer";
+    b.style.cssText = "display:inline-block;margin:0 auto 4px;min-height:44px;padding:8px 18px;border:0;border-radius:999px;background:linear-gradient(135deg,#4B1E91,#4B1E91);color:#fff;font:800 15px Cairo,system-ui,sans-serif;box-shadow:0 4px 0 #4B1E91;cursor:pointer";
     b.innerHTML = "العب جماعياً · كلٌّ من جهازه";
     b.onclick = function () {
       var list = build(game);

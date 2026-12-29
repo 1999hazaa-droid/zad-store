@@ -8,7 +8,7 @@
 .sm .sc p{font:500 13.5px/1.6 var(--z-font);color:var(--z-ink2);margin:0}
 .sm .mt{display:flex;flex-wrap:wrap;gap:6px}
 .sm .mt span{font:700 12px var(--z-font);background:var(--z-tint);color:var(--z-pri);border-radius:99px;padding:3px 10px}
-.sm .mt span.k{background:#fff3e0;color:#8a4b00}
+.sm .mt span.k{background:#FFF6D6;color:#8a4b00}
 .sm .sc .bt{display:flex;gap:8px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
 .sm .sc .abtn{min-height:42px;font-size:13.5px;flex:1 1 auto}
 .sm .hd{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center;background:#fff;border:1px solid var(--z-line);border-radius:20px;padding:14px;box-shadow:var(--z-sh-1)}

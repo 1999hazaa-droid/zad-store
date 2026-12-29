@@ -515,10 +515,10 @@ function gSpell(t) {
 
 /* ٤) مغامرة العلوم: عدسة المستكشف، وظائف النبات، مختبر الحواس، أنقذ الحديقة */
 var PLANT = '<svg class="zq1plant" viewBox="0 0 220 260" aria-hidden="false"><rect x="0" y="180" width="220" height="80" rx="14" fill="#c98f5a"/><rect x="0" y="180" width="220" height="10" fill="#a9713f"/>' +
-  '<g class="pp" data-p="root" tabindex="0" role="button" aria-label="الجذر"><rect x="60" y="188" width="100" height="70" fill="transparent"/><path d="M110 186v58M110 196c-16 8-24 22-36 30M110 204c18 8 24 20 38 28M110 222c-10 8-14 16-18 26M110 220c8 8 12 14 16 24" stroke="#fff3df" stroke-width="7" fill="none" stroke-linecap="round"/></g>' +
+  '<g class="pp" data-p="root" tabindex="0" role="button" aria-label="الجذر"><rect x="60" y="188" width="100" height="70" fill="transparent"/><path d="M110 186v58M110 196c-16 8-24 22-36 30M110 204c18 8 24 20 38 28M110 222c-10 8-14 16-18 26M110 220c8 8 12 14 16 24" stroke="#FFF6D6" stroke-width="7" fill="none" stroke-linecap="round"/></g>' +
   '<g class="pp" data-p="stem" tabindex="0" role="button" aria-label="الساق"><rect x="92" y="78" width="36" height="102" fill="transparent"/><path d="M110 184V70" stroke="#2e8b3d" stroke-width="13" fill="none" stroke-linecap="round"/></g>' +
   '<g class="pp" data-p="leaf" tabindex="0" role="button" aria-label="الورقة"><path d="M108 140C70 148 44 128 36 100c32-8 66 6 72 40z" fill="#4cbb5a"/><path d="M112 122c38 8 64-12 72-40-32-8-66 6-72 40z" fill="#5fca6b"/></g>' +
-  '<g class="pp" data-p="flower" tabindex="0" role="button" aria-label="الزهرة"><g fill="#ff7fb0"><circle cx="110" cy="30" r="22"/><circle cx="84" cy="50" r="22"/><circle cx="136" cy="50" r="22"/><circle cx="94" cy="76" r="22"/><circle cx="126" cy="76" r="22"/></g><circle cx="110" cy="56" r="19" fill="#ffc93c"/></g></svg>';
+  '<g class="pp" data-p="flower" tabindex="0" role="button" aria-label="الزهرة"><g fill="#ff7fb0"><circle cx="110" cy="30" r="22"/><circle cx="84" cy="50" r="22"/><circle cx="136" cy="50" r="22"/><circle cx="94" cy="76" r="22"/><circle cx="126" cy="76" r="22"/></g><circle cx="110" cy="56" r="19" fill="#FFC700"/></g></svg>';
 var PART = { root: "الجذر", stem: "الساق", leaf: "الورقة", flower: "الزهرة" };
 function gSci(t) {
   var L = level();
@@ -765,11 +765,11 @@ function gQuest(t) {
 
 /* ---------- البطاقات والقسم والربط بالصف الأول ---------- */
 var G = [
-  ["k1_zread", "🦸", "أبطال القراءة", "اقرأ وجِد الدليل", ["#8B5CF6", "#5B21B6"], gRead, "zad/i_books.webp", "arabic", ["القراءة", "الفهم القرائي"]],
-  ["k1_zops", "🚀", "تحدي العمليات", "جمع وطرح بسرعة", ["#F59E0B", "#B45309"], gOps, "zad/i_rocket.webp", "math", ["العمليات الحسابية", "حل المسائل"]],
-  ["k1_zspell", "🎣", "صياد الأخطاء", "اصطد الخطأ وصحّحه", ["#6D28D9", "#4C1D95"], gSpell, "zad/i_target.webp", "arabic", ["الإملاء", "الكتابة"]],
-  ["k1_zsci", "🔬", "مغامرة العلوم", "لاحظ وافهم واكتشف", ["#7C3AED", "#0F766E"], gSci, "zad/i_microscope.webp", "science", ["الملاحظة", "مفاهيم علمية"]],
-  ["k1_zquest", "🧭", "مهمة المستكشف", "محطات في رحلة واحدة", ["#D97706", "#7C3AED"], gQuest, "zad/1f9ed.webp", "think", ["حل المشكلات", "التفكير المنطقي"]]
+  ["k1_zread", "🦸", "أبطال القراءة", "اقرأ وجِد الدليل", ["#4B1E91", "#4B1E91"], gRead, "zad/i_books.webp", "arabic", ["القراءة", "الفهم القرائي"]],
+  ["k1_zops", "🚀", "تحدي العمليات", "جمع وطرح بسرعة", ["#FFC700", "#B45309"], gOps, "zad/i_rocket.webp", "math", ["العمليات الحسابية", "حل المسائل"]],
+  ["k1_zspell", "🎣", "صياد الأخطاء", "اصطد الخطأ وصحّحه", ["#4B1E91", "#4B1E91"], gSpell, "zad/i_target.webp", "arabic", ["الإملاء", "الكتابة"]],
+  ["k1_zsci", "🔬", "مغامرة العلوم", "لاحظ وافهم واكتشف", ["#4B1E91", "#0F766E"], gSci, "zad/i_microscope.webp", "science", ["الملاحظة", "مفاهيم علمية"]],
+  ["k1_zquest", "🧭", "مهمة المستكشف", "محطات في رحلة واحدة", ["#D97706", "#4B1E91"], gQuest, "zad/1f9ed.webp", "think", ["حل المشكلات", "التفكير المنطقي"]]
 ];
 var g1 = st.find(function (x) { return x.id === "g1"; }), Z = A.ZCAT.g1, ids = [];
 G.forEach(function (g) {

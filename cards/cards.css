@@ -33,14 +33,14 @@
 .ct .w{padding:8px 6px 10px;font:800 16px/1.3 var(--z-font);text-align:center;overflow-wrap:anywhere}
 .ct .w small{display:block;font:600 12px var(--z-font);color:var(--z-ink2);direction:ltr}
 .ct .mk{position:absolute;top:6px;inset-inline-start:6px;min-width:24px;height:24px;border-radius:99px;display:grid;place-items:center;font:800 13px var(--z-font);background:#fff;box-shadow:0 1px 4px #0003}
-.ct .mk.l{background:#2e7d32;color:#fff}.ct .mk.s{background:#ffb300;color:#3a2a00}.ct .mk.r{background:#e65100;color:#fff}
+.ct .mk.l{background:#2e7d32;color:#fff}.ct .mk.s{background:#FFC700;color:#4B1E91}.ct .mk.r{background:#e65100;color:#fff}
 .ct:focus-visible,.sclr:focus-visible,.cmodes button:focus-visible,.cvw button:focus-visible{outline:3px solid var(--z-sun);outline-offset:2px}
 .csub{margin:18px 0 8px;font-size:var(--z-fs-lg)}
 .sempty{text-align:center;padding:32px 12px;color:var(--z-ink2)}
 .sfoot{text-align:center;color:var(--z-ink2);font-size:13px;margin-top:30px}
 @media(max-width:560px){.cgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ct .w{font-size:14px}}
 /* العارض */
-.cvw{position:fixed;inset:0;z-index:60;background:#f3eeff;display:flex;flex-direction:column;overscroll-behavior:contain}
+.cvw{position:fixed;inset:0;z-index:60;background:#F1EAFB;display:flex;flex-direction:column;overscroll-behavior:contain}
 .cvh{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--z-pri);color:#fff}
 .cvh h2{margin:0;font-size:16px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cvh button{border:0;border-radius:12px;min-height:40px;min-width:40px;background:#ffffff26;color:#fff;font:800 15px var(--z-font);cursor:pointer;padding:0 12px}
@@ -49,9 +49,9 @@
 .cvf button{flex:1;min-height:52px;border-radius:14px;border:0;font:800 17px var(--z-font);cursor:pointer;background:var(--z-pri);color:#fff;box-shadow:0 3px 0 var(--z-pri-d)}
 .cvf button.sec{background:#fff;color:var(--z-pri);border:2px solid var(--z-pri);box-shadow:none}
 .cvf button[disabled]{opacity:.4;cursor:not-allowed}
-.cbar{height:8px;background:#e5dcff;border-radius:9px;width:100%;max-width:520px;overflow:hidden}.cbar i{display:block;height:100%;background:var(--z-pri);transition:width .25s}
-.cbig{width:100%;max-width:440px;background:#fff;border-radius:26px;border:3px solid var(--z-pri);box-shadow:0 6px 0 var(--z-pri-d),0 12px 24px #35107822;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
-.cbig .pic{aspect-ratio:1/1;max-height:48vh;width:100%;background:linear-gradient(#f8f4ff,#ece3ff);display:grid;place-items:center;padding:12px}
+.cbar{height:8px;background:#F1EAFB;border-radius:9px;width:100%;max-width:520px;overflow:hidden}.cbar i{display:block;height:100%;background:var(--z-pri);transition:width .25s}
+.cbig{width:100%;max-width:440px;background:#fff;border-radius:26px;border:3px solid var(--z-pri);box-shadow:0 6px 0 var(--z-pri-d),0 12px 24px #2A115722;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
+.cbig .pic{aspect-ratio:1/1;max-height:48vh;width:100%;background:linear-gradient(#f8f4ff,#F1EAFB);display:grid;place-items:center;padding:12px}
 .cbig .pic img{width:100%;height:100%;object-fit:contain}
 .cbig .wd{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 12px 4px}
 .cbig .wd b{font:900 clamp(28px,8vw,40px)/1.2 var(--z-font);color:var(--z-pri-d);text-align:center;overflow-wrap:anywhere}
@@ -98,4 +98,4 @@
 .pan .row:last-child{border:0}
 .bdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px}
 .bdg div{text-align:center;background:var(--z-tint);border-radius:14px;padding:8px 4px;font:700 12px var(--z-font)}.bdg div.off{opacity:.4;filter:grayscale(1)}.bdg b{display:block;font-size:26px}
-.cnote{background:#fff8e1;border:1px solid #ffe082;border-radius:12px;padding:8px 12px;font:700 13px var(--z-font);color:#6d4c00;text-align:center}
+.cnote{background:#FFF6D6;border:1px solid #FFE482;border-radius:12px;padding:8px 12px;font:700 13px var(--z-font);color:#4B1E91;text-align:center}

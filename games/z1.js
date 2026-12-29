@@ -60,7 +60,7 @@ function show(){if(!t.isConnected)return;if(i>=F0.length)return zbCheer(t),tgboo
 slot.innerHTML=`<button class="tgb zby-fr" aria-label="فاكهة">${tgim(k)}</button>`;const f=slot.firstElementChild;
 zbDrag(f,bk,()=>{setTimeout(()=>{f.remove();pile.insertAdjacentHTML("beforeend",`<span>${tgim(k)}</span>`);tgok(t,bk);zbStar(bk)},420);zfx("pop",.6);A.snd.ok();i++;X(F0.length,i);tgs(tgnm(k)).then(()=>{setTimeout(show,500)})})}show()}
 
-const Z5=[["z1_bubbles","فقاعات زاد","المس الفقاعة ليخرج صديقك",["#06B6D4","#0E7490"],zbBubbles,"zad/1fae7.webp"],["z1_peek","من اختبأ هنا؟","المس الغطاء وشاهد المفاجأة",["#22C55E","#15803D"],zbPeek,"zad/x_box.webp"],["z1_shapes","صندوق الأشكال","ضع كل شكل في مكانه",["#8B5CF6","#6D28D9"],zbShapes,"zad/i_heart.webp"],["z1_sounds","أصوات من حولي","المس الصورة واسمع صوتها",["#F59E0B","#B45309"],zbSounds,"zad/1f682.webp"],["z1_fruit","سلة فواكه زاد","اقطف الفاكهة إلى السلة",["#EC4899","#BE185D"],zbFruit,"zad/1f353.webp"]];
+const Z5=[["z1_bubbles","فقاعات زاد","المس الفقاعة ليخرج صديقك",["#06B6D4","#0E7490"],zbBubbles,"zad/1fae7.webp"],["z1_peek","من اختبأ هنا؟","المس الغطاء وشاهد المفاجأة",["#22C55E","#15803D"],zbPeek,"zad/x_box.webp"],["z1_shapes","صندوق الأشكال","ضع كل شكل في مكانه",["#4B1E91","#4B1E91"],zbShapes,"zad/i_heart.webp"],["z1_sounds","أصوات من حولي","المس الصورة واسمع صوتها",["#FFC700","#B45309"],zbSounds,"zad/1f682.webp"],["z1_fruit","سلة فواكه زاد","اقطف الفاكهة إلى السلة",["#EC4899","#BE185D"],zbFruit,"zad/1f353.webp"]];
 const ids=[];
 Z5.forEach(([id,n,d,c,f,img])=>{if(!A.reg(D(id,"⭐",n,d,c,f),"a2"))return;ids.push(id);A.ZGI[id]=img;A.ZA1.add(id);A.ZST.add(id)});
 ids.length&&(A.ZCAT.a2.cats.unshift(["zadnew","جديد زاد","خمس ألعاب لمس للصغار",["zad/2b50.webp"],ids]),A.ZHA.a2&&(A.ZHA.a2.zadnew="a2_bubbles"));

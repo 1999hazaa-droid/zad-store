@@ -279,8 +279,8 @@ return`<section class="zm-hero" aria-labelledby="zm-h1"><div class="wrap zm-hg">
 <section class="zm-sec zm-shorts" aria-labelledby="zm-s"><div class="wrap">
 <div class="zm-head"><h2 id="zm-s">${X("اختصارات")} <em>${X("التعلّم")}</em></h2></div>
 <div class="zm-grid zm-short">
-${S2("books","المكتبة التعليمية","قصص وبطاقات وأنشطة","library/","#FFF4D6","#8A5A00")}
-${S2("notebook","الملفات التعليمية","أوراق عمل PDF، تطلبها على واتساب","learning-files/","#EFE8FC","#4B2A9A")}
+${S2("books","المكتبة التعليمية","قصص وبطاقات وأنشطة","library/","#FFF6D6","#8A5A00")}
+${S2("notebook","الملفات التعليمية","أوراق عمل PDF، تطلبها على واتساب","learning-files/","#F1EAFB","#4B1E91")}
 ${S2("target","الاختبارات والتقييمات","أسئلة قصيرة بالصور والصوت","tests/","#FFE9EF","#A3264B")}
 ${S3("owl","تعلّم والعب مع بومة زاد","حروف وكلمات وأنشطة متدرّجة","learn/","#E4F6ED","#0B6B4A")}
 </div>

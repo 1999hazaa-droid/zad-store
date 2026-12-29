@@ -243,7 +243,7 @@ function sequencer(c, kind) {
   c.body.innerHTML = qHead(c, isB && q.img ? `<div class="qzqi">${imgT(q.img, 112)}</div>` : "") + `<div class="qzrow${rtl ? "" : " ltr"}" id="srow" aria-label="إجابتك" aria-live="polite"></div><div class="qzpool${rtl ? "" : " ltr"}" id="spool" aria-label="العناصر"></div><div class="qznav"><button type="button" class="abtn" id="sclr">مسح</button><button type="button" class="abtn go" id="schk" disabled>تحقق من الإجابة</button></div>`;
   const rowE = $("#srow", c.body), poolE = $("#spool", c.body), chk = $("#schk", c.body);
   function draw() {
-    rowE.innerHTML = row.map(ch).join("") || `<span class="ph" style="color:#9a8fc0">اضغط العناصر بالترتيب</span>`; poolE.innerHTML = pool.map(ch).join(""); chk.disabled = row.length !== parts.length || c.st.done;
+    rowE.innerHTML = row.map(ch).join("") || `<span class="ph" style="color:#6A5F7E">اضغط العناصر بالترتيب</span>`; poolE.innerHTML = pool.map(ch).join(""); chk.disabled = row.length !== parts.length || c.st.done;
     $$(".qzchip", poolE).forEach((b) => (b.onclick = () => { if (c.st.done) return; const p = pool.find((x) => x.id === +b.dataset.id); pool = pool.filter((x) => x !== p); row.push(p); draw(); }));
     $$(".qzchip", rowE).forEach((b) => (b.onclick = () => { if (c.st.done) return; const p = row.find((x) => x.id === +b.dataset.id); row = row.filter((x) => x !== p); pool.push(p); draw(); }));
   }

@@ -464,10 +464,10 @@ var DAYS = ["الأحد", "الاثنين", "الثلاثاء", "الأربعا�
 var SKY = [["2600", "مشمس", "مشمسًا"], ["1f327", "ممطر", "ممطرًا"], ["2601", "غائم", "غائمًا"], ["x_wind", "عاصف", "عاصفًا"]];
 var SEASONS = [["الشتاء", "1f327", "الجو بارد وقد تمطر."], ["الربيع", "1f338", "تتفتح الأزهار ويعتدل الجو."], ["الصيف", "2600", "الجو حار، وينضج الرطب."], ["الخريف", "1f33e", "يخف الحر، وتتساقط أوراق بعض الأشجار."]];
 function clockSvg(h, m) {
-  var out = '<svg class="g2clock" viewBox="0 0 120 120" role="img" aria-label="ساعة بعقارب"><circle cx="60" cy="60" r="56" fill="#fff" stroke="#5B2FC9" stroke-width="5"/>';
-  for (var k = 1; k <= 12; k++) { var a = k * Math.PI / 6; out += '<text x="' + (60 + 43 * Math.sin(a)).toFixed(1) + '" y="' + (64 - 43 * Math.cos(a)).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="800" fill="#2b1b5e">' + k + "</text>"; }
+  var out = '<svg class="g2clock" viewBox="0 0 120 120" role="img" aria-label="ساعة بعقارب"><circle cx="60" cy="60" r="56" fill="#fff" stroke="#4B1E91" stroke-width="5"/>';
+  for (var k = 1; k <= 12; k++) { var a = k * Math.PI / 6; out += '<text x="' + (60 + 43 * Math.sin(a)).toFixed(1) + '" y="' + (64 - 43 * Math.cos(a)).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="800" fill="#2A1157">' + k + "</text>"; }
   var ha = (h % 12 + m / 60) * 30, ma = m * 6;
-  return out + '<line x1="60" y1="60" x2="60" y2="22" stroke="#F5B301" stroke-width="4" stroke-linecap="round" transform="rotate(' + ma + ' 60 60)"/><line x1="60" y1="60" x2="60" y2="34" stroke="#2b1b5e" stroke-width="5" stroke-linecap="round" transform="rotate(' + ha + ' 60 60)"/><circle cx="60" cy="60" r="4" fill="#5B2FC9"/></svg>';
+  return out + '<line x1="60" y1="60" x2="60" y2="22" stroke="#FFC700" stroke-width="4" stroke-linecap="round" transform="rotate(' + ma + ' 60 60)"/><line x1="60" y1="60" x2="60" y2="34" stroke="#2A1157" stroke-width="5" stroke-linecap="round" transform="rotate(' + ha + ' 60 60)"/><circle cx="60" cy="60" r="4" fill="#4B1E91"/></svg>';
 }
 var timeName = function (h, m) { return m === 0 ? h + " تمامًا" : m === 30 ? h + " والنصف" : m === 15 ? h + " والربع" : (h % 12 + 1) + " إلا ربعًا"; };
 function gTime(t) {
@@ -558,8 +558,8 @@ function gTime(t) {
 
 /* ---------- التسجيل في المنصة: الصف الثاني فقط ---------- */
 var G = [
-  ["g2n_spell", "🏁", "سباق الإملاء", "اسمع واختر الكتابة الصحيحة", ["#8B5CF6", "#6D28D9"], gSpell, "zad/x_flag.webp", "arabic"],
-  ["g2n_bank", "🏦", "بنك الأرقام", "عدّ وادّخر واشترِ بعملة اللعب", ["#F59E0B", "#B45309"], gBank, "zad/x_coin.webp", "math"],
+  ["g2n_spell", "🏁", "سباق الإملاء", "اسمع واختر الكتابة الصحيحة", ["#4B1E91", "#4B1E91"], gSpell, "zad/x_flag.webp", "arabic"],
+  ["g2n_bank", "🏦", "بنك الأرقام", "عدّ وادّخر واشترِ بعملة اللعب", ["#FFC700", "#B45309"], gBank, "zad/x_coin.webp", "math"],
   ["g2n_mul", "✖️", "عالم الضرب", "الضرب جمع متكرر", ["#10B981", "#047857"], gMul, "zad/i_rocket.webp", "math"],
   ["g2n_read", "📖", "رحلة القارئ الذكي", "اقرأ وابحث عن الدليل", ["#EC4899", "#BE185D"], gRead, "zad/i_books.webp", "arabic"],
   ["g2n_time", "🕒", "تحدي الزمن والطبيعة", "الساعة والتقويم والطقس والفصول", ["#0EA5E9", "#0369A1"], gTime, "zad/i_clock.webp", "time"]

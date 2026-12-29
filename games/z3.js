@@ -84,16 +84,16 @@ if (!on) return;
   var COL = {
     red: ["#FF6B6B", "#D62839", "اربط العربة الحمراء"],
     blue: ["#5EA8FF", "#1D63D6", "اربط العربة الزرقاء"],
-    yellow: ["#FFE066", "#F2B200", "اربط العربة الصفراء"],
+    yellow: ["#FFDD66", "#FFC700", "اربط العربة الصفراء"],
     green: ["#6FE08A", "#15944A", "اربط العربة الخضراء"]
   };
   function wagon(c) {
     var a = COL[c][0], b = COL[c][1], g = "z3w" + c;
     return '<svg class="z3-wg" viewBox="0 0 120 92" aria-hidden="true"><defs><linearGradient id="' + g + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></linearGradient></defs>' +
-      '<rect x="0" y="58" width="120" height="7" rx="3" fill="#4B3B7A"/><rect x="6" y="18" width="108" height="48" rx="12" fill="url(#' + g + ')"/>' +
+      '<rect x="0" y="58" width="120" height="7" rx="3" fill="#6A5F7E"/><rect x="6" y="18" width="108" height="48" rx="12" fill="url(#' + g + ')"/>' +
       '<rect x="2" y="9" width="116" height="14" rx="7" fill="' + b + '"/><rect x="14" y="12" width="92" height="4" rx="2" fill="#fff" opacity=".45"/>' +
       '<rect x="20" y="30" width="28" height="22" rx="7" fill="#EAF6FF"/><rect x="72" y="30" width="28" height="22" rx="7" fill="#EAF6FF"/>' +
-      '<g fill="#33265C"><circle cx="30" cy="74" r="14"/><circle cx="90" cy="74" r="14"/></g><g fill="#FFC93C"><circle cx="30" cy="74" r="5.5"/><circle cx="90" cy="74" r="5.5"/></g></svg>';
+      '<g fill="#2A1157"><circle cx="30" cy="74" r="14"/><circle cx="90" cy="74" r="14"/></g><g fill="#FFC700"><circle cx="30" cy="74" r="5.5"/><circle cx="90" cy="74" r="5.5"/></g></svg>';
   }
   function train(t) {
     var c = cfg("z3_train"), names = Object.keys(COL), rounds = [], cars = [];
@@ -318,8 +318,8 @@ if (!on) return;
 
   var D = A.D;
   var games = [
-    D("z3_train", "🚂", "قطار الألوان", "اربط العربات وانطلق", ["#8B5CF6", "#5B21B6"], train),
-    D("z3_tracks", "🐾", "آثار الحيوانات", "لمن هذه الآثار؟", ["#F59E0B", "#B45309"], tracks),
+    D("z3_train", "🚂", "قطار الألوان", "اربط العربات وانطلق", ["#4B1E91", "#4B1E91"], train),
+    D("z3_tracks", "🐾", "آثار الحيوانات", "لمن هذه الآثار؟", ["#FFC700", "#B45309"], tracks),
     D("z3_pattern", "🌸", "أكمل النمط", "اعبر النهر مع البومة", ["#0EA5E9", "#0369A1"], pattern),
     D("z3_garden", "🌻", "حديقة زاد", "جهّز حديقة جميلة", ["#22C55E", "#15803D"], garden),
     D("z3_numbers", "🔢", "رحلة الأرقام", "عُدّ في كل محطة", ["#EC4899", "#9D174D"], numbers)

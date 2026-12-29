@@ -9,16 +9,16 @@
    الألوان والأحجام تُضبط من المتغيرات أدناه.
    ===================================================================== */
 :root[data-zf]{
-  --zf-bar:#351078;            /* لون الشريط العلوي (مطابق للصفحة الرئيسية) */
-  --zf-bar2:#2A0E6B;
-  --zf-p:#5B2FCC;              /* البنفسجي الملكي */
-  --zf-p2:#7C4DEB;
-  --zf-ink:#2A1766;            /* لون النص الداكن */
-  --zf-mut:#6A5A9A;            /* النص الثانوي */
-  --zf-line:#E6DCFF;
-  --zf-soft:#F4EEFF;
-  --zf-gold:linear-gradient(180deg,#FFD84D,#F5A623);
-  --zf-gold-sh:#B87A10;
+  --zf-bar:#2A1157;            /* لون الشريط العلوي (مطابق للصفحة الرئيسية) */
+  --zf-bar2:#2A1157;
+  --zf-p:#4B1E91;              /* البنفسجي الملكي */
+  --zf-p2:#4B1E91;
+  --zf-ink:#2A1157;            /* لون النص الداكن */
+  --zf-mut:#6A5F7E;            /* النص الثانوي */
+  --zf-line:#F1EAFB;
+  --zf-soft:#F1EAFB;
+  --zf-gold:linear-gradient(180deg,#FFC700,#FFC700);
+  --zf-gold-sh:#E5A800;
   --zf-h:56px;                 /* ارتفاع الشريط العلوي */
   --zf-btn:40px;               /* أزرار الشريط (رجوع/صوت/موسيقى) */
   --zf-r:18px;                 /* زوايا البطاقات */
@@ -36,8 +36,8 @@
    ===================================================================== */
 /* --- الشريط العلوي الموحّد: كل شاشات التطبيق (الرئيسية، الأقسام، الصفحات الداخلية، شاشة اللعب) --- */
 :root[data-zf=games] body .top,
-:root[data-zf=games] body .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:5;margin:-14px -14px 12px;padding:8px 12px;min-height:var(--zf-h);background:var(--zf-bar);border-radius:0 0 20px 20px;box-shadow:0 4px 12px #2a0e6b33}
-:root[data-zf=games] body .zv2 .zhd .top{margin:0;padding:8px 12px;min-height:var(--zf-h);background:var(--zf-bar);border-radius:0;box-shadow:0 4px 12px #2a0e6b33}
+:root[data-zf=games] body .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:5;margin:-14px -14px 12px;padding:8px 12px;min-height:var(--zf-h);background:var(--zf-bar);border-radius:0 0 20px 20px;box-shadow:0 4px 12px #2A115733}
+:root[data-zf=games] body .zv2 .zhd .top{margin:0;padding:8px 12px;min-height:var(--zf-h);background:var(--zf-bar);border-radius:0;box-shadow:0 4px 12px #2A115733}
 :root[data-zf=games] body .zv2 .zhd::before{display:none}
 /* أزرار الشريط: نفس أسلوب أزرار الصفحة الرئيسية (شفافة بيضاء + أيقونة بيضاء) */
 :root[data-zf=games] body .top .pill,
@@ -54,7 +54,7 @@
 :root[data-zf=games] body .top .zdock .pill,
 :root[data-zf=games] body .zv2 .zhd .top .zdock .pill{width:var(--zf-btn);padding:0}
 :root[data-zf=games] body .top .pill:focus-visible,
-:root[data-zf=games] body .bar .pill:focus-visible{outline:3px solid #FFD34D;outline-offset:2px}
+:root[data-zf=games] body .bar .pill:focus-visible{outline:3px solid #FFC700;outline-offset:2px}
 /* أزرار الرجوع والصوت والموسيقى لها قواعد بالمعرّف في zui.css، فنوحّدها هنا بنفس الأسلوب */
 :root[data-zf=games] body #vmute,:root[data-zf=games] body #mute{width:var(--zf-btn)!important;height:var(--zf-btn)!important;min-width:var(--zf-btn)!important;min-height:var(--zf-btn)!important;background:#ffffff24!important;border:0!important;color:#fff!important;box-shadow:none!important}
 :root[data-zf=games] body #vmute svg.zsi,:root[data-zf=games] body #mute svg.zsi{width:20px!important;height:20px!important}
@@ -94,7 +94,7 @@
 @media(max-width:759px){:root[data-zf=games] body .zv2 .zhd{margin-top:-14px}}
 :root[data-zf=games] body .zv2 .zhero{min-height:0;height:clamp(112px,30vw,168px);padding:6px 12px 0}
 :root[data-zf=games] body .zv2 .zhch{top:6px;bottom:-22px;left:0;width:28%;max-width:150px}
-:root[data-zf=games] body .zv2 .zhcl{width:min(62%,320px);margin:10px 4% 0 auto;padding:8px 10px 7px;border-radius:28px;box-shadow:0 4px 10px #3a1a9a33,inset 0 -3px 0 #EFE8FF}
+:root[data-zf=games] body .zv2 .zhcl{width:min(62%,320px);margin:10px 4% 0 auto;padding:8px 10px 7px;border-radius:28px;box-shadow:0 4px 10px #4B1E9133,inset 0 -3px 0 #F1EAFB}
 :root[data-zf=games] body .zv2 .zhcl::before{top:-9px;width:38%}
 :root[data-zf=games] body .zv2 .zhcl::after{top:-7px;width:30%}
 :root[data-zf=games] body .zv2 .zhh1{font-size:clamp(16px,4.6vw,22px);line-height:1.3}
@@ -117,7 +117,7 @@
 :root[data-zf=games] body .zhh{margin:16px 2px 8px;font-size:16px}
 
 /* --- «ماذا ألعب الآن؟»: بطاقة مختصرة --- */
-:root[data-zf=games] body .zrec{flex-wrap:wrap;gap:8px 10px;padding:10px 12px;margin:0 0 10px;border-radius:var(--zf-r);box-shadow:0 4px 12px #6d28d933}
+:root[data-zf=games] body .zrec{flex-wrap:wrap;gap:8px 10px;padding:10px 12px;margin:0 0 10px;border-radius:var(--zf-r);box-shadow:0 4px 12px #4B1E9133}
 :root[data-zf=games] body .zrec-z{width:52px;height:52px}
 :root[data-zf=games] body .zrec-b small{font-size:11.5px}
 :root[data-zf=games] body .zrec-b h2{font-size:15.5px;margin:1px 0 2px}
@@ -127,7 +127,7 @@
 :root[data-zf=games] body .zrec-g b{font-size:13.5px}
 :root[data-zf=games] body .zrec-tg{margin-top:4px;gap:4px}
 :root[data-zf=games] body .zrec-tg i{font-size:11px;padding:1px 8px}
-:root[data-zf=games] body .zrec-go{min-height:44px;padding:8px 16px;border-radius:999px;background:var(--zf-gold);color:#3A2400;font:900 16px/1 var(--zf-font);box-shadow:0 3px 0 var(--zf-gold-sh)}
+:root[data-zf=games] body .zrec-go{min-height:44px;padding:8px 16px;border-radius:999px;background:var(--zf-gold);color:#4B1E91;font:900 16px/1 var(--zf-font);box-shadow:0 3px 0 var(--zf-gold-sh)}
 :root[data-zf=games] body .zrec-go .zem{width:20px;height:20px}
 
 /* --- إنجازاتي --- */
@@ -155,18 +155,18 @@
 
 /* --- بطاقات الأقسام (الفئات): أبعاد موحّدة وصورة متناسبة --- */
 :root[data-zf=games] body .zv2 .zcats{grid-auto-rows:1fr;gap:10px}
-:root[data-zf=games] body .zv2 .zcat{padding:0 0 8px;border-width:2px;border-radius:var(--zf-r);box-shadow:0 3px 10px #5b3fd11f,0 0 0 1px var(--zf-line);gap:1px}
+:root[data-zf=games] body .zv2 .zcat{padding:0 0 8px;border-width:2px;border-radius:var(--zf-r);box-shadow:0 3px 10px #4B1E911f,0 0 0 1px var(--zf-line);gap:1px}
 :root[data-zf=games] body .zv2 .zcat .zca img,
 :root[data-zf=games] body .zv2 .zcat .zca.zcf{aspect-ratio:5/2;object-fit:cover;object-position:center 45%}
 :root[data-zf=games] body .zv2 .zcat b{margin-top:0;padding:0 6px;font-size:clamp(13.5px,3.8vw,15.5px);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 :root[data-zf=games] body .zv2 .zcat small{min-height:0;padding:0 6px;font-size:11.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 :root[data-zf=games] body .zv2 .zcat .zcbadge{top:6px;left:6px;padding:2px 8px;font-size:11px}
-:root[data-zf=games] body .zv2 .zcmore{min-height:46px;margin:12px auto 6px;font-size:16px;box-shadow:0 3px 0 #43229F,0 6px 14px #5b2fd033}
+:root[data-zf=games] body .zv2 .zcmore{min-height:46px;margin:12px auto 6px;font-size:16px;box-shadow:0 3px 0 #4B1E91,0 6px 14px #4B1E9133}
 :root[data-zf=games] body .zv2 .zcmi .zhpc{width:30px;height:19px}
 @media(min-width:600px){:root[data-zf=games] body .zv2 .zcats{}}
 @media(min-width:760px){:root[data-zf=games] body .zv2 .zcats{gap:12px}}
 /* رأس القسم المفتوح */
-:root[data-zf=games] body .zv2 .zcht{margin-top:8px;gap:10px;border-width:2px;border-radius:var(--zf-r);box-shadow:0 3px 10px #5b3fd11f,0 0 0 1px var(--zf-line)}
+:root[data-zf=games] body .zv2 .zcht{margin-top:8px;gap:10px;border-width:2px;border-radius:var(--zf-r);box-shadow:0 3px 10px #4B1E911f,0 0 0 1px var(--zf-line)}
 :root[data-zf=games] body .zv2 .zcht .zca{flex:0 0 34%;max-width:170px}
 :root[data-zf=games] body .zv2 .zcht .zca img{aspect-ratio:5/2}
 :root[data-zf=games] body .zv2 .zcht .zca.zcf{height:68px}
@@ -179,14 +179,14 @@
 
 /* --- بطاقات الألعاب: أصغر وموحّدة --- */
 :root[data-zf=games] body .zhub .grid.zkg,:root[data-zf=games] body .zv2 .zkg{gap:10px;grid-auto-rows:1fr}
-:root[data-zf=games] body .zv2 .zkg .gcard,:root[data-zf=games] body .zhub .gcard{gap:2px;padding:10px 8px 46px;border-radius:var(--zf-r);border-width:2px;box-shadow:0 3px 10px #5b3fd11f,0 0 0 1px var(--zf-line)}
+:root[data-zf=games] body .zv2 .zkg .gcard,:root[data-zf=games] body .zhub .gcard{gap:2px;padding:10px 8px 46px;border-radius:var(--zf-r);border-width:2px;box-shadow:0 3px 10px #4B1E911f,0 0 0 1px var(--zf-line)}
 :root[data-zf=games] body .zhub .gcard .ic.zgi,:root[data-zf=games] body .gcard .ic.zgi{width:62px!important;height:62px!important;border-radius:18px!important;margin-bottom:2px!important}
 :root[data-zf=games] body .zv2 .zkg .gcard b,:root[data-zf=games] body .zhub .gcard b{font-size:clamp(13.5px,3.8vw,15.5px);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 :root[data-zf=games] body .zhub .gcard small{font-size:11.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 :root[data-zf=games] body .zv2 .zkg .gcard .zgtg{margin-top:2px;gap:3px}
 :root[data-zf=games] body .zv2 .zkg .gcard .zgtg i{font-size:10px;padding:2px 7px}
 :root[data-zf=games] body .zhub .gcard .zpo{font-size:10.5px;padding:1px 8px}
-:root[data-zf=games] body .zv2 .zkg .gcard::after{inset:auto 10px 8px 10px;min-height:30px;font-size:13px;box-shadow:0 2px 0 #4A26AE}
+:root[data-zf=games] body .zv2 .zkg .gcard::after{inset:auto 10px 8px 10px;min-height:30px;font-size:13px;box-shadow:0 2px 0 #4B1E91}
 :root[data-zf=games] body .zfv{width:30px;height:30px;padding:6px;top:5px;inset-inline-start:5px}
 :root[data-zf=games] body .zplc{width:20px;height:20px;top:6px;inset-inline-end:6px}
 
@@ -210,7 +210,7 @@
 :root[data-zf=games] body .zv2 .zkbt{gap:8px}
 :root[data-zf=games] body .zv2 .zkbt .zkb{padding:0 0 6px;border-radius:16px;font-size:15px;border-width:2px}
 :root[data-zf=games] body .zv2 .zkbi img{aspect-ratio:5/2}
-:root[data-zf=games] body .zv2 .zkgo{min-height:50px;font-size:18px;box-shadow:0 4px 0 var(--zf-gold-sh),0 8px 16px #f5a62333}
+:root[data-zf=games] body .zv2 .zkgo{min-height:50px;font-size:18px;box-shadow:0 4px 0 var(--zf-gold-sh),0 8px 16px #FFC70033}
 @media(min-width:420px){:root[data-zf=games] body .zv2 .zkbt{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* --- رؤوس الصفحات الداخلية (إنجازاتي، المزيد، ملفي...) --- */
@@ -266,12 +266,12 @@
 /* =====================================================================
    3) تعلّم والعب learn/ (data-zf="learn")
    ===================================================================== */
-:root[data-zf=learn] #app .top{position:relative;display:flex;align-items:center;gap:6px;min-height:var(--zf-h);padding:8px 10px;margin:0 0 12px;background:var(--zf-bar);border-radius:18px;box-shadow:0 4px 12px #2a0e6b40;flex-wrap:nowrap}
+:root[data-zf=learn] #app .top{position:relative;display:flex;align-items:center;gap:6px;min-height:var(--zf-h);padding:8px 10px;margin:0 0 12px;background:var(--zf-bar);border-radius:18px;box-shadow:0 4px 12px #2A115740;flex-wrap:nowrap}
 :root[data-zf=learn] #app .top::after{content:"";order:1;flex:none;width:34px;height:34px;margin-inline:auto;background:var(--zf-logo);background-size:28px 28px,34px 34px}
 :root[data-zf=learn] #app .top .row{order:2;margin-inline-start:0;gap:6px}
 :root[data-zf=learn] #app .top .storelink{min-height:var(--zf-btn);padding:0 12px;background:#ffffff24;color:#fff;box-shadow:none;font-size:14px;border-radius:999px}
 :root[data-zf=learn] #app .top .icon-btn{width:var(--zf-btn);height:var(--zf-btn);border-radius:50%;background:#ffffff24;box-shadow:none;font-size:18px;color:#fff}
-:root[data-zf=learn] #app .top .badge{background:#FFD34D;color:#321078;font-size:13px;padding:3px 10px;white-space:nowrap}
+:root[data-zf=learn] #app .top .badge{background:#FFC700;color:#4B1E91;font-size:13px;padding:3px 10px;white-space:nowrap}
 :root[data-zf=learn] #app .top .stars{color:#fff;font-weight:800;font-size:14px;white-space:nowrap}
 @media(max-width:400px){
   :root[data-zf=learn] #app .top{gap:4px;padding:8px 6px}
@@ -303,7 +303,7 @@
 :root[data-zf=z][data-zx] .ztop .zw{min-height:var(--zf-h);gap:8px}
 :root[data-zf=z][data-zx] .ztop .zlogo{gap:8px;font-size:16px;line-height:1.2;color:#fff;white-space:nowrap}
 :root[data-zf=z][data-zx] .ztop .zlogo:before{width:34px;height:34px;border-radius:10px;background:var(--zf-logo)!important}
-:root[data-zf=z][data-zx] .ztop nav a{color:#E9E2FF;font-size:13.5px;padding:6px 10px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+:root[data-zf=z][data-zx] .ztop nav a{color:#F1EAFB;font-size:13.5px;padding:6px 10px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 :root[data-zf=z][data-zx] .ztop nav a:hover,:root[data-zf=z][data-zx] .ztop nav a[aria-current],:root[data-zf=z][data-zx] .ztop nav a.zn-main{background:#ffffff1f;color:#fff}
 :root[data-zf=z][data-zx] .ztop nav a img{width:20px;height:20px}
 :root[data-zf=z][data-zx] .ztop .zn-search{width:var(--zf-btn);height:var(--zf-btn);background:#ffffff1f}
@@ -328,7 +328,7 @@
 
 /* ---------- 4.3 زر الرجوع: سطر صغير بنفس الشكل في كل الصفحات ---------- */
 :root[data-zx] .zbk-bar{padding:6px 12px 0;max-width:1180px}
-:root[data-zx] .zbk{min-height:34px;padding:0 12px 0 10px;font-size:13px;border-radius:999px;border:0;background:#ffffffe6;box-shadow:0 1px 4px #2a175c26}
+:root[data-zx] .zbk{min-height:34px;padding:0 12px 0 10px;font-size:13px;border-radius:999px;border:0;background:#ffffffe6;box-shadow:0 1px 4px #2A115726}
 :root[data-zx] .zbk svg{width:16px;height:16px}
 :root[data-zx]:not(.zbk-on) header.ztop{margin-bottom:40px!important}
 
@@ -353,7 +353,7 @@
 :root[data-zf=z][data-zx] .zsec .zsub,:root[data-zf=z][data-zx] .zhead p{font-size:13.5px;margin-bottom:10px}
 :root[data-zf=z][data-zx] .zhead{margin-bottom:10px}
 :root[data-zf=z][data-zx] :is(.zgrid,.zgrid.w2){gap:var(--zx-gap)}
-:root[data-zf=z][data-zx] .zcard{border-radius:var(--zf-r);box-shadow:0 2px 8px #5b3fd114}
+:root[data-zf=z][data-zx] .zcard{border-radius:var(--zf-r);box-shadow:0 2px 8px #4B1E9114}
 :root[data-zf=z][data-zx] .zbtn{min-height:44px;padding:0 18px;font-size:15px;border-radius:999px}
 :root[data-zf=z][data-zx] .zsubj{padding:10px 12px;gap:10px}
 :root[data-zf=z][data-zx] .zsubj i{width:44px;height:44px;font-size:24px;border-radius:12px}
@@ -378,38 +378,38 @@
 :root[data-zf=z][data-zx] .zfbox{min-height:46px}
 
 /* ---------- 4.7 التذييل الموحّد ---------- */
-:root[data-zx] .zsf{background:#27105F;color:#EDE6FF;margin-top:24px;padding:16px 0 12px;font-size:13px}
+:root[data-zx] .zsf{background:#2A1157;color:#F1EAFB;margin-top:24px;padding:16px 0 12px;font-size:13px}
 :root[data-zx] .zsf .zsf-in{display:grid;gap:10px;max-width:1180px;margin:0 auto;padding:0 16px}
 :root[data-zx] .zsf .zsf-b{display:flex;gap:10px;align-items:center}
 :root[data-zx] .zsf .zsf-b img{width:34px;height:34px;border-radius:10px;background:#fff;flex:none}
 :root[data-zx] .zsf .zsf-b b{display:block;color:#fff;font-size:15px}
-:root[data-zx] .zsf .zsf-b small{display:block;color:#DCD1FF;font-size:12px;line-height:1.5}
+:root[data-zx] .zsf .zsf-b small{display:block;color:#E4D9F7;font-size:12px;line-height:1.5}
 :root[data-zx] .zsf .zsf-c{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
-:root[data-zx] .zsf h3{margin:0 0 2px;font-size:11.5px;font-weight:800;color:#FFD34D}
+:root[data-zx] .zsf h3{margin:0 0 2px;font-size:11.5px;font-weight:800;color:#FFC700}
 :root[data-zx] .zsf ul{list-style:none;margin:0;padding:0}
-:root[data-zx] .zsf a{display:inline-flex;align-items:center;min-height:30px;color:#EDE6FF;text-decoration:none}
+:root[data-zx] .zsf a{display:inline-flex;align-items:center;min-height:30px;color:#F1EAFB;text-decoration:none}
 :root[data-zx] .zsf a:hover{color:#fff;text-decoration:underline}
-:root[data-zx] .zsf .zsf-x{margin:2px 0 0;padding-top:10px;border-top:1px solid #ffffff26;color:#CFC2FA;font-size:11.5px;text-align:center}
+:root[data-zx] .zsf .zsf-x{margin:2px 0 0;padding-top:10px;border-top:1px solid #ffffff26;color:#D9C8F4;font-size:11.5px;text-align:center}
 @media(min-width:768px){:root[data-zx] .zsf .zsf-in{grid-template-columns:1.2fr 2fr;align-items:start}:root[data-zx] .zsf .zsf-x{grid-column:1/-1}}
 
 /* ---------- 4.8 الشريط السفلي للجوال (نفسه في كل الصفحات؛ يبنيه/يوحّده js/zshell.js) ----------
    شريط أبيض مدمج بزوايا علوية ناعمة، خمسة أقسام متاحة، والقسم المفتوح أيقونته داخل كبسولة بنفسجية. --zt-sab للمعاينة فقط. */
-:root[data-zx] .ztab{position:fixed;inset-inline:0;bottom:0;z-index:40;display:none;align-items:stretch;gap:2px;max-width:640px;margin-inline:auto;padding:6px 8px calc(4px + var(--zt-sab,env(safe-area-inset-bottom,0px)));background:#fffffff7;-webkit-backdrop-filter:saturate(1.5) blur(14px);backdrop-filter:saturate(1.5) blur(14px);border:1px solid #E6DCFF;border-bottom:0;border-radius:22px 22px 0 0;box-shadow:0 -6px 22px #2a0e661f}
-:root[data-zx] .ztab a{position:relative;flex:1 1 0;min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 1px;border-radius:14px;font:700 11.5px/1.3 var(--zf-font,inherit);color:#6B5E93;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:color .2s}
+:root[data-zx] .ztab{position:fixed;inset-inline:0;bottom:0;z-index:40;display:none;align-items:stretch;gap:2px;max-width:640px;margin-inline:auto;padding:6px 8px calc(4px + var(--zt-sab,env(safe-area-inset-bottom,0px)));background:#fffffff7;-webkit-backdrop-filter:saturate(1.5) blur(14px);backdrop-filter:saturate(1.5) blur(14px);border:1px solid #F1EAFB;border-bottom:0;border-radius:22px 22px 0 0;box-shadow:0 -6px 22px #2A11571f}
+:root[data-zx] .ztab a{position:relative;flex:1 1 0;min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 1px;border-radius:14px;font:700 11.5px/1.3 var(--zf-font,inherit);color:#6A5F7E;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:color .2s}
 :root[data-zx] .ztab a b{display:grid;place-items:center;width:48px;height:30px;border-radius:999px;transition:background-color .2s}
 :root[data-zx] .ztab a img{width:24px;height:24px;display:block;object-fit:contain;filter:none;opacity:1}
-:root[data-zx] .ztab a:hover{color:#4A2CA8}
-:root[data-zx] .ztab a:active b{background:#F6F1FF}
-:root[data-zx] .ztab a:focus-visible{outline:2px solid #7A4DF0;outline-offset:-2px}
-:root[data-zx] .ztab a.on,:root[data-zx] .ztab a[aria-current=page],:root[data-zx] .ztab a[aria-expanded=true]{color:#3B1C8C;font-weight:800}
-:root[data-zx] .ztab a.on b,:root[data-zx] .ztab a[aria-current=page] b,:root[data-zx] .ztab a[aria-expanded=true] b{background:linear-gradient(160deg,#7A55F2,#4A22C4);box-shadow:inset 0 -2px 0 #FFC83D}
+:root[data-zx] .ztab a:hover{color:#4B1E91}
+:root[data-zx] .ztab a:active b{background:#F1EAFB}
+:root[data-zx] .ztab a:focus-visible{outline:2px solid #4B1E91;outline-offset:-2px}
+:root[data-zx] .ztab a.on,:root[data-zx] .ztab a[aria-current=page],:root[data-zx] .ztab a[aria-expanded=true]{color:#4B1E91;font-weight:800}
+:root[data-zx] .ztab a.on b,:root[data-zx] .ztab a[aria-current=page] b,:root[data-zx] .ztab a[aria-expanded=true] b{background:linear-gradient(160deg,#4B1E91,#4B1E91);box-shadow:inset 0 -2px 0 #FFC700}
 /* لوحة «المزيد» */
-.zmore{position:fixed;inset:0;z-index:39;display:flex;align-items:flex-end;justify-content:center;background:#1c0a4a66}
+.zmore{position:fixed;inset:0;z-index:39;display:flex;align-items:flex-end;justify-content:center;background:#2A115766}
 .zmore-p{box-sizing:border-box;width:100%;max-width:640px;max-height:72vh;overflow:auto;background:#fff;border-radius:24px 24px 0 0;padding:14px 16px calc(80px + env(safe-area-inset-bottom,0px));font-family:var(--zf-font,Cairo,system-ui,sans-serif)}
-.zmore-p h2{margin:0 4px 10px;font-size:17px;font-weight:800;color:#27105F}
+.zmore-p h2{margin:0 4px 10px;font-size:17px;font-weight:800;color:#2A1157}
 .zmore-p nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.zmore-p a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:6px 10px;border-radius:14px;background:#F4F0FF;border:1px solid #E6DCFF;color:#3B1C8C;font-size:14.5px;font-weight:700;text-decoration:none;text-align:center}
-.zmore-p a:focus-visible{outline:2.5px solid #7A4DF0;outline-offset:2px}
+.zmore-p a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:6px 10px;border-radius:14px;background:#F1EAFB;border:1px solid #F1EAFB;color:#4B1E91;font-size:14.5px;font-weight:700;text-decoration:none;text-align:center}
+.zmore-p a:focus-visible{outline:2.5px solid #4B1E91;outline-offset:2px}
 @media(min-width:721px){.zmore{display:none}}
 @media(max-width:360px){:root[data-zx] .ztab{padding-inline:3px;gap:0}:root[data-zx] .ztab a{font-size:10.5px}}
 @media(prefers-reduced-motion:reduce){:root[data-zx] .ztab a,:root[data-zx] .ztab a img{transition:none}}
@@ -430,7 +430,7 @@
 /* قائمة الأدوات الطويلة: تُطوى تحت «المزيد» (js/zshell.js يطوي details.zx-more) */
 :root:not([data-zx]) details.zx-more>summary{display:none}
 :root[data-zx] details.zx-more>summary[hidden]{display:flex}
-:root[data-zx] details.zx-more{margin:14px 0 0;border:1px solid #E6DCFF;border-radius:16px;background:#fff;padding:0 12px}
+:root[data-zx] details.zx-more{margin:14px 0 0;border:1px solid #F1EAFB;border-radius:16px;background:#fff;padding:0 12px}
 :root[data-zx] details.zx-more>summary{cursor:pointer;min-height:46px;display:flex;align-items:center;gap:8px;font:800 14.5px var(--zf-font);color:var(--zf-p);list-style:none}
 :root[data-zx] details.zx-more>summary::-webkit-details-marker{display:none}
 :root[data-zx] details.zx-more>summary::after{content:"";margin-inline-start:auto;width:9px;height:9px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .15s}
@@ -441,9 +441,9 @@
 :root[data-zx] [data-zxh]{display:none!important}
 :root[data-zx] .zx-morewrap{display:flex;justify-content:center;margin:12px 0 4px}
 :root[data-zx] .zx-morewrap[hidden]{display:none}
-:root[data-zx] .zx-morebtn{min-height:44px;padding:0 22px;border:0;border-radius:999px;background:var(--zf-p);color:#fff;font:800 15px var(--zf-font);cursor:pointer;box-shadow:0 3px 0 #43229F}
+:root[data-zx] .zx-morebtn{min-height:44px;padding:0 22px;border:0;border-radius:999px;background:var(--zf-p);color:#fff;font:800 15px var(--zf-font);cursor:pointer;box-shadow:0 3px 0 #4B1E91}
 :root[data-zx] .zx-morebtn b{font-weight:700;opacity:.85}
-:root[data-zx] .zx-morebtn:focus-visible{outline:3px solid #FFD34D;outline-offset:2px}
+:root[data-zx] .zx-morebtn:focus-visible{outline:3px solid #FFC700;outline-offset:2px}
 
 /* ---------- 4.12 تعديلات خاصة ببعض الصفحات ---------- */
 /* عن زاد: زر «العودة إلى الصفحة الرئيسية» في الرأس يكرر زر الرجوع والشريط السفلي */
@@ -460,24 +460,24 @@
 
 /* ---------- 4.7ب التذييل (zfo): الشعار والعبارة + روابط الأقسام المتاحة + روابط المنصة + الحقوق ----------
    يبنيه js/zshell.js (صفحات zad-ui) و js/views.js (المتجر والرئيسية). */
-#footer.footer:has(>.zfo),.zsf:has(>.zfo){background:linear-gradient(180deg,#341080 0,#27105F 70%)!important;color:#EDE6FF;margin-top:20px;padding:0!important;border:0;border-top:3px solid #FFC83D;box-shadow:none}
+#footer.footer:has(>.zfo),.zsf:has(>.zfo){background:linear-gradient(180deg,#2A1157 0,#2A1157 70%)!important;color:#F1EAFB;margin-top:20px;padding:0!important;border:0;border-top:3px solid #FFC700;box-shadow:none}
 @media(max-width:899px){body.has-buybar #footer.footer:has(>.zfo){padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}}
-.zfo{box-sizing:border-box;width:100%;max-width:1120px;margin:0 auto;padding:22px 16px 14px;display:grid;justify-items:center;gap:14px;text-align:center;font-family:var(--zf-font,Cairo,Tajawal,system-ui,sans-serif);color:#EDE6FF;line-height:1.5}
+.zfo{box-sizing:border-box;width:100%;max-width:1120px;margin:0 auto;padding:22px 16px 14px;display:grid;justify-items:center;gap:14px;text-align:center;font-family:var(--zf-font,Cairo,Tajawal,system-ui,sans-serif);color:#F1EAFB;line-height:1.5}
 .zfo-b{display:inline-flex;flex-direction:column;align-items:center;gap:8px;color:#fff;text-decoration:none;border-radius:14px}
 .zfo-b img{width:52px;height:52px;border-radius:14px;background:#fff;flex:none;object-fit:contain}
 .zfo-b span{display:grid;text-align:center}
 .zfo-b b{font-size:17px;font-weight:800;color:#fff;line-height:1.4}
-.zfo-b small{font-size:13px;font-weight:700;color:#FFD34D;line-height:1.5}
+.zfo-b small{font-size:13px;font-weight:700;color:#FFC700;line-height:1.5}
 .zfo-n{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:640px}
 /* :root يرفع الأولوية فوق قواعد .zsf a القديمة */
 :root .zfo .zfo-n a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 18px;border-radius:999px;background:#ffffff14;border:1px solid #ffffff26;color:#fff;text-decoration:none;font-size:14px;font-weight:700;white-space:nowrap}
-:root .zfo .zfo-n a:hover{background:#ffffff26;color:#FFD34D}
-:root .zfo .zfo-n a[aria-current]{background:#FFC83D;border-color:#FFC83D;color:#27105F}
+:root .zfo .zfo-n a:hover{background:#ffffff26;color:#FFC700}
+:root .zfo .zfo-n a[aria-current]{background:#FFC700;border-color:#FFC700;color:#4B1E91}
 .zfo-s{display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px}
-:root .zfo .zfo-s a{display:inline-flex;align-items:center;min-height:36px;padding:0 8px;color:#D9CFFF;text-decoration:none;font-size:13px;font-weight:600;white-space:nowrap}
-:root .zfo .zfo-s a:hover{color:#FFD34D;text-decoration:underline}
-.zfo a:focus-visible{outline:2.5px solid #FFD34D;outline-offset:2px}
-.zfo-x{box-sizing:border-box;margin:0;width:100%;padding:12px 0 0;border-top:1px solid #ffffff21;font-size:12px;color:#CFC2FA;opacity:1;text-wrap:balance}
+:root .zfo .zfo-s a{display:inline-flex;align-items:center;min-height:36px;padding:0 8px;color:#E3D7F7;text-decoration:none;font-size:13px;font-weight:600;white-space:nowrap}
+:root .zfo .zfo-s a:hover{color:#FFC700;text-decoration:underline}
+.zfo a:focus-visible{outline:2.5px solid #FFC700;outline-offset:2px}
+.zfo-x{box-sizing:border-box;margin:0;width:100%;padding:12px 0 0;border-top:1px solid #ffffff21;font-size:12px;color:#D9C8F4;opacity:1;text-wrap:balance}
 @media(min-width:768px){
   .zfo{grid-template-columns:auto 1fr;justify-items:stretch;align-items:center;gap:8px 28px;padding:22px 80px 14px}
   .zfo-b{grid-row:1/3;justify-self:start;flex-direction:row;gap:12px}
@@ -493,3 +493,11 @@
   :root[data-zf=z] body:has(.ztab) .zsf:has(>.zfo){padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
   :root[data-zf=s][data-zx] body:not(.has-buybar):has(.ztab) #footer.footer:has(>.zfo){padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))!important}
 }
+
+/* ---------- هوية زاد (المرحلة ٢): الشريط العلوي أبيض ---------- */
+:root[data-zf]{--zf-bar:#FFFFFF;--zf-bar2:#FFFFFF;--zf-gold:#FFC700;--zf-gold-sh:#E5A800}
+:root[data-zf=games] body .zv2 .zhd .top,:root[data-zf=games] body .bar{background:#fff;box-shadow:0 1px 0 #E4D8F7}
+:root[data-zf=games] body .zv2 .zhd .top::after,:root[data-zf=games] body .bar .title{color:#4B1E91}
+:root[data-zf=games] body .zv2 .zhd .top .pill,:root[data-zf=games] body .top .pill.btn#back,:root[data-zf=games] body .top #zhome,:root[data-zf=games] body .bar #back,:root[data-zf=games] body .bar .pill,:root[data-zf=games] body .top #zo-pill{background:#F1EAFB;color:#4B1E91}
+:root[data-zf=games] body .zv2 .zhd .top .pill svg{color:#4B1E91}
+:root[data-zf=games] body #vmute,:root[data-zf=games] body #mute{background:#F1EAFB!important;color:#4B1E91!important}

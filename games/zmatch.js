@@ -273,9 +273,9 @@ function stage() {
   var s = API && API.stage && API.stage();
   return s && LV[s.id] ? s.id : "a5";
 }
-var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "zmatch.css?v=3"; document.head.appendChild(css);
+var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "zmatch.css?v=4"; document.head.appendChild(css);
 (window.ZEXT = window.ZEXT || []).push(function (A) {
-  var game = A.D(ID, "🔗", "من يعمل بماذا؟", "طابق المهنة بمركبتها وأداتها", ["#7C3AED", "#5B21B6"], null);
+  var game = A.D(ID, "🔗", "من يعمل بماذا؟", "طابق المهنة بمركبتها وأداتها", ["#4B1E91", "#4B1E91"], null);
   game.run = function start(t) {
     if (!A.zl.done) return A.zpick(t, function () { start(t); });
     mount(t, {

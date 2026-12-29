@@ -1,5 +1,5 @@
 /* هوية زاد الموحّدة للمتجر — تعمل فقط مع html.zv2 */
-html.zv2:not([data-mode=dark]){--primary:#5427D5!important;--hero:#39209C!important;--bg:#F7F4FF!important;--text:#241A45!important;--surface:#FFFFFF!important;--r:20px!important;--r-sm:14px!important;--star:#E3A30B!important;--shadow:0 1px 2px #2b1b4f0d,0 8px 22px #5427D51a!important;--shadow-up:0 -6px 22px #5427D51f!important}
+html.zv2:not([data-mode=dark]){--primary:#4B1E91!important;--hero:#4B1E91!important;--bg:#F7F4FF!important;--text:#2A1157!important;--surface:#FFFFFF!important;--r:20px!important;--r-sm:14px!important;--star:#FFC700!important;--shadow:0 1px 2px #2A11570d,0 8px 22px #4B1E911a!important;--shadow-up:0 -6px 22px #4B1E911f!important}
 html.zv2 body{background:var(--bg)}
 html.zv2 button,html.zv2 .btn,html.zv2 a.btn{border-radius:99px}
-html.zv2:not([data-mode=dark]){--p:#5427D5;--bg:#F7F4FF}
+html.zv2:not([data-mode=dark]){--p:#4B1E91;--bg:#F7F4FF}

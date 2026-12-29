@@ -77,7 +77,7 @@ window.ZC = (function () {
   /* قصاصات احتفال: CSS فقط، وتُلغى مع «تقليل الحركة» */
   function confetti() {
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var box = document.createElement("div"), col = ["#ffc93c", "#c93655", "#1f6bbf", "#35c46f", "#8f6bff", "#ff9f43"];
+    var box = document.createElement("div"), col = ["#FFC700", "#c93655", "#1f6bbf", "#35c46f", "#AA84E6", "#ff9f43"];
     box.className = "confetti"; box.setAttribute("aria-hidden", "true");
     for (var i = 0; i < 70; i++) {
       var p = document.createElement("i");

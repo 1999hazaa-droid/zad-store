@@ -136,7 +136,7 @@
     await fetchManifest(); render();
     if (updAvail()) download(true); else toast("ألعابك محدّثة ✅");
   }
-  const COLS = ["#F472B6", "#FB923C", "#14B8A6", "#8B5CF6", "#3B82F6", "#8B5CF6", "#10B981", "#F59E0B", "#3B82F6"];
+  const COLS = ["#F472B6", "#FB923C", "#14B8A6", "#4B1E91", "#3B82F6", "#4B1E91", "#10B981", "#FFC700", "#3B82F6"];
   function panelFill() {
     const d = $("#zo-panel"); if (!d) return; if (V2) return panelFill2(d); const s = summary(), size = S.man ? S.man.total : (conf().size || 0), ready = S.state === "ready", busy = S.state === "busy", part = S.state === "partial";
     const pct = Math.round(S.done / Math.max(1, S.total) * 100), off = S.online ? "" : "disabled";

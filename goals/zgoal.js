@@ -23,7 +23,7 @@ function pathBar(key) {
   const i = c.list.findIndex((x) => x.k === key); if (i < 0) return;
   const m = D.querySelector("main"); if (!m || D.getElementById("zpathbar")) return;
   const pv = c.list[i - 1], nx = c.list[i + 1], set = (j) => "sessionStorage.setItem('zad-path-cur',JSON.stringify(Object.assign(JSON.parse(sessionStorage.getItem('zad-path-cur')),{i:" + j + "})))";
-  const css = D.createElement("link"); css.rel = "stylesheet"; css.href = ROOT + "paths/paths.css?v=1"; D.head.appendChild(css);
+  const css = D.createElement("link"); css.rel = "stylesheet"; css.href = ROOT + "paths/paths.css?v=2"; D.head.appendChild(css);
   m.insertAdjacentHTML("beforebegin", `<div class="zpathbar" id="zpathbar" role="navigation" aria-label="التنقل في المسار"><b>مسارك: ${esc(c.name)} — المورد ${i + 1} من ${c.list.length}</b>${pv ? `<a class="alt" href="${esc(pv.u)}" onclick="${set(i - 1)}">السابق</a>` : ""}<a class="alt" href="${esc(c.back)}">قائمة المسار</a>${nx ? `<a href="${esc(nx.u)}" onclick="${set(i + 1)}">التالي: ${esc(nx.t)}</a>` : `<a href="${esc(c.back)}">أنهيت موارد المسار</a>`}</div>`);
 }
 async function go() {
@@ -31,7 +31,7 @@ async function go() {
   pathBar(key);
   let a; try { const r = await fetch(SB + "/rest/v1/rpc/goals_item", { method: "POST", headers: { apikey: ANON, Authorization: "Bearer " + ANON, "Content-Type": "application/json" }, body: JSON.stringify({ p_key: key }) }); if (!r.ok) return; a = await r.json(); } catch (e) { return; }
   if (!Array.isArray(a) || !a.length) return;
-  const css = D.createElement("link"); css.rel = "stylesheet"; css.href = ROOT + "goals/goals.css?v=1"; D.head.appendChild(css);
+  const css = D.createElement("link"); css.rel = "stylesheet"; css.href = ROOT + "goals/goals.css?v=2"; D.head.appendChild(css);
   const m = D.querySelector("main"); if (!m || D.getElementById("zgoalbox")) return;
   m.insertAdjacentHTML("afterend", box(a));
 }

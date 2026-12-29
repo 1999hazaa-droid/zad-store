@@ -18,7 +18,7 @@
 .gd .mc p{font:500 13.5px/1.6 var(--z-font);color:var(--z-ink2);margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .gd .mt{display:flex;flex-wrap:wrap;gap:6px}
 .gd .mt span{font:700 12px var(--z-font);background:var(--z-tint);color:var(--z-pri);border-radius:99px;padding:3px 10px}
-.gd .mt span.k{background:#fff3e0;color:#8a4b00}
+.gd .mt span.k{background:#FFF6D6;color:#8a4b00}
 .gd .mc .bt{display:flex;gap:6px;margin-top:auto;padding-top:6px}
 .gd .mc .abtn{min-height:42px;font-size:13px;flex:1 1 0;padding:0 6px}
 /* العارض */
@@ -41,10 +41,10 @@
 .gd .box h3{font:800 16px var(--z-font);margin:0 0 6px}
 .gd .box ul{margin:0;padding-inline-start:20px}
 .gd .box li{margin:3px 0}
-.gd .goals{background:var(--z-tint);border:1px solid #d8cdf5}
+.gd .goals{background:var(--z-tint);border:1px solid #DCCDF5}
 .gd .tips{background:#eaf7ee;border:1px solid #bfe3c9}
 .gd .ex{background:#e8f3fd;border:1px solid #bcd8f3}
-.gd .sum{background:#fff6dc;border:1px solid #f0dc9a}
+.gd .sum{background:#FFF6D6;border:1px solid #FFE58B}
 .gd .stp{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px;counter-reset:s}
 .gd .stp li{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--z-line);border-radius:14px;padding:8px 10px;background:#fcfbff}
 .gd .stp .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--z-pri);color:#fff;font:800 15px/30px var(--z-font);text-align:center}
@@ -56,7 +56,7 @@
 .gd th{background:var(--z-pri);color:#fff;padding:7px 9px;text-align:start}
 .gd td{border:1px solid var(--z-line);padding:6px 9px;vertical-align:top}
 .gd .frm .ln{display:flex;gap:8px;align-items:flex-end;margin:12px 0;font-weight:700}
-.gd .frm .ln i{flex:1;border-bottom:2px solid #9a8bc9;min-width:40px;height:22px}
+.gd .frm .ln i{flex:1;border-bottom:2px solid #6A5F7E;min-width:40px;height:22px}
 .gd .frm .ck{margin:8px 0;font-weight:700}
 .gd .frm .ck:before{content:"☐ ";font-size:20px}
 .gd .frm td{height:30px}

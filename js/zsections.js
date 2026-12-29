@@ -19,7 +19,7 @@
   }
   window.ZOFF = { on: HIDE, url: off };
 
-  var MSG_CSS = ".zlock-msg{position:fixed;inset-inline:16px;bottom:96px;margin-inline:auto;max-width:320px;padding:12px 16px;border-radius:14px;background:#2b1b5e;color:#fff;font:800 15px/1.7 Cairo,system-ui,sans-serif;text-align:center;z-index:100001;box-shadow:0 8px 24px #0004}";
+  var MSG_CSS = ".zlock-msg{position:fixed;inset-inline:16px;bottom:96px;margin-inline:auto;max-width:320px;padding:12px 16px;border-radius:14px;background:#2A1157;color:#fff;font:800 15px/1.7 Cairo,system-ui,sans-serif;text-align:center;z-index:100001;box-shadow:0 8px 24px #0004}";
   var msgT = 0;
   function say() {
     if (!D.getElementById("zlock-css")) { var c = D.createElement("style"); c.id = "zlock-css"; c.textContent = MSG_CSS; D.documentElement.appendChild(c); }
@@ -53,7 +53,7 @@
   st.textContent =
     "[data-zlock]{cursor:not-allowed!important}" +
     "[data-zlock] img,[data-zlock] svg{filter:grayscale(.55)}" +
-    "[data-zlock]::after,.zm-chip.c2::after{content:\"مغلق\";display:inline-block;margin-inline-start:6px;padding:1px 8px 1px 8px;padding-inline-start:22px;border-radius:99px;background:#2b1b5e " + LOCK + " no-repeat right 7px center/12px 12px;color:#fff;font:800 11px/1.7 Cairo,system-ui,sans-serif;white-space:nowrap;opacity:1;width:auto;height:auto;vertical-align:middle;box-shadow:0 0 0 1px #ffffff55}" +
+    "[data-zlock]::after,.zm-chip.c2::after{content:\"مغلق\";display:inline-block;margin-inline-start:6px;padding:1px 8px 1px 8px;padding-inline-start:22px;border-radius:99px;background:#2A1157 " + LOCK + " no-repeat right 7px center/12px 12px;color:#fff;font:800 11px/1.7 Cairo,system-ui,sans-serif;white-space:nowrap;opacity:1;width:auto;height:auto;vertical-align:middle;box-shadow:0 0 0 1px #ffffff55}" +
     "html[dir=ltr] [data-zlock]::after{background-position:left 7px center}" +
     /* البطاقات: الشارة في زاويتها بدل «ادخل» */
     ".zm-card[data-zlock],.glinks a[data-zlock]{position:relative}" +

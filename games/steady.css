@@ -15,7 +15,7 @@ html.zst:root body .z6det .z6sus .z6card{height:98px;box-sizing:border-box;justi
 html.zst:root body .z6det .z6sus .z6card .z6i{width:52px;height:52px}
 html.zst:root body .z6det .z6sus .z6card b{line-height:1.4}
 /* عند الإجابة يتغير اللون فقط */
-html.zst:root body .z6det .z6sus .z6card:not(.win):not(.hint){border-color:#cdbdf5}
+html.zst:root body .z6det .z6sus .z6card:not(.win):not(.hint){border-color:#D3C0F2}
 html.zst:root body .z6det .z6sus .z6card.win{border-color:#19a35b;background:#e8fbef}
 html.zst:root body .z6det .z6fb{height:48px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1.5}
 /* الشاشات القصيرة (سفاري مع شريطه، والهواتف الصغيرة) */

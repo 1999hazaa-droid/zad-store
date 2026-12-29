@@ -328,7 +328,7 @@
   function init(a) {
     api = a;
     var css = document.createElement("link");
-    css.rel = "stylesheet"; css.href = BASE + "games/badges.css?v=1";
+    css.rel = "stylesheet"; css.href = BASE + "games/badges.css?v=2";
     if (!document.querySelector('link[href*="badges.css"]')) document.head.appendChild(css);
     document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-zb]"); if (b) detail(b.getAttribute("data-zb")); });
     load();

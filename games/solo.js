@@ -69,7 +69,7 @@
     "body[data-solo], body[data-solo] *{touch-action:manipulation}" +
     "body[data-solo]{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}" +
     "html body[data-solo] #stage{--z-snd:76px;--z-snd-ic:42px}" +
-    "html body[data-solo] #stage .rep{background:#FFC93C!important;color:#35107A!important;border:3px solid #fff!important;box-shadow:0 5px 0 #D89E00!important}" +
+    "html body[data-solo] #stage .rep{background:#FFC700!important;color:#2A1157!important;border:3px solid #fff!important;box-shadow:0 5px 0 #E5A800!important}" +
     "body[data-solo] .gshare{display:none!important}" +
     "body[data-solo] .zstart ~ *, body[data-solo] .lvsk, body[data-solo] .lvhero small{display:none!important}" +
     "body[data-solo] .zwin .zwr, body[data-solo] .zwin .realcard, body[data-solo] .realcard, body[data-solo] .cta2{display:none!important}" +

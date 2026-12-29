@@ -57,11 +57,11 @@ function list() {
   const withR = a.map((s) => ({ s, n: res(s).length })).filter((x) => x.n > 0);
   const doms = (DATA.domains || []).slice().sort((x, y) => x.sort - y.sort);
   const cnt = (d) => SK.filter((s) => s.domain === d.slug && res(s).length).length;
-  const chips = doms.map((d) => `<button type="button" class="skdom" data-d="${esc(d.slug)}" aria-pressed="${ST.dom === d.slug}" style="--c:${esc(d.color || "#e6dcff")}"><img src="${ROOT}images/ill/${esc(d.icon)}" alt=""><span>${esc(d.name)}</span><small>${AD(cnt(d))} مهارة</small></button>`).join("");
-  const cards = withR.map(({ s, n }) => `<article class="skcard" style="--c:${esc(s.d.color || "#c1aef0")}"><h3>${esc(s.name)}</h3><div class="mt"><span>${esc(s.d.name)}</span><span>${esc(lvTxt(s.levels))}</span><span>${AD(n)} مورد</span></div>${s.descr ? `<p>${esc(s.descr)}</p>` : ""}<a class="go" href="#s=${esc(s.slug)}" aria-label="عرض الموارد: ${esc(s.name)}">عرض الموارد</a></article>`).join("");
+  const chips = doms.map((d) => `<button type="button" class="skdom" data-d="${esc(d.slug)}" aria-pressed="${ST.dom === d.slug}" style="--c:${esc(d.color || "#F1EAFB")}"><img src="${ROOT}images/ill/${esc(d.icon)}" alt=""><span>${esc(d.name)}</span><small>${AD(cnt(d))} مهارة</small></button>`).join("");
+  const cards = withR.map(({ s, n }) => `<article class="skcard" style="--c:${esc(s.d.color || "#C8AFEF")}"><h3>${esc(s.name)}</h3><div class="mt"><span>${esc(s.d.name)}</span><span>${esc(lvTxt(s.levels))}</span><span>${AD(n)} مورد</span></div>${s.descr ? `<p>${esc(s.descr)}</p>` : ""}<a class="go" href="#s=${esc(s.slug)}" aria-label="عرض الموارد: ${esc(s.name)}">عرض الموارد</a></article>`).join("");
   const kid = kidLv();
   const empty = `<div class="fzempty"><img src="${ROOT}images/zad/i_puzzle.webp" alt=""><h3>لا توجد مهارات بهذه الاختيارات</h3><p>لا نعرض مهارة ليس لها موارد مرتبطة فعلًا. جرّب تغيير العمر أو المستوى أو النوع.</p></div>`;
-  root.innerHTML = `<h2 class="skhint" style="font-size:17px;margin:16px 0 0;color:var(--z-pri,#5b2bb8)">اختر المجال</h2><div class="skdoms">${chips}</div>${filters()}${kid && !ST.lv ? `<p class="skhint">طفلك الحالي: ${esc(Z.LVN[kid])}. اختر عمره من القائمة لإظهار الموارد المناسبة له فقط.</p>` : ""}<p class="skhint" role="status" id="skn">${AD(withR.length)} مهارة فيها موارد</p>${withR.length ? `<div class="skgrid">${cards}</div>` : empty}`;
+  root.innerHTML = `<h2 class="skhint" style="font-size:17px;margin:16px 0 0;color:var(--z-pri,#4B1E91)">اختر المجال</h2><div class="skdoms">${chips}</div>${filters()}${kid && !ST.lv ? `<p class="skhint">طفلك الحالي: ${esc(Z.LVN[kid])}. اختر عمره من القائمة لإظهار الموارد المناسبة له فقط.</p>` : ""}<p class="skhint" role="status" id="skn">${AD(withR.length)} مهارة فيها موارد</p>${withR.length ? `<div class="skgrid">${cards}</div>` : empty}`;
 }
 
 /* ---------- صفحة المهارة ---------- */

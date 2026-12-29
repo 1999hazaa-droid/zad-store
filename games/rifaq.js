@@ -187,6 +187,6 @@ function state() {
 }
 window.ZRIF = { state, choose: (id) => { if (!on || !C || !evaluate().k[id] || !choose(id)) return false; return true; }, get on() { return on; }, DEF, COND, IMG_OK, src, merge, init(ctx, db) { C = ctx; if (on && db) fetchRows(db); }, hubHTML, page, buddy, winHTML, announce };
 if (on && typeof document !== "undefined" && !document.getElementById("rf-css")) {
-  const l = document.createElement("link"); l.id = "rf-css"; l.rel = "stylesheet"; l.href = "rifaq.css?v=2"; if (!/\/manage\//.test(location.pathname)) document.head.appendChild(l);
+  const l = document.createElement("link"); l.id = "rf-css"; l.rel = "stylesheet"; l.href = "rifaq.css?v=3"; if (!/\/manage\//.test(location.pathname)) document.head.appendChild(l);
 }
 })();

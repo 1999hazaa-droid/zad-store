@@ -10,7 +10,7 @@ const ROOT = new URL("../../", location.href).href;
 const U = (u) => /^https?:/.test(u || "") ? u : ROOT + String(u || "");
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const TOPICS = { educational: "تربوية", teaching: "تعليمية", animals: "عن الحيوانات", adventure: "مغامرات", science: "علمية مبسطة", values: "قيم وأخلاق", thinking: "تنمية تفكير", arabic: "تعلّم العربية", english: "تعلّم الإنجليزية" };
-const GRAD = { science: ["#d9f5e3", "#a8e6c3"], values: ["#d6f0f7", "#a9dcec"], adventure: ["#fde0ee", "#f8b4d3"], thinking: ["#fff0c9", "#fdd98a"], english: ["#e4e1ff", "#c4bdfb"], animals: ["#ffe9d6", "#ffd0a8"], educational: ["#e9e4ff", "#d3c9fb"], teaching: ["#e9e4ff", "#d3c9fb"], arabic: ["#ffe3e0", "#ffc3bd"] };
+const GRAD = { science: ["#d9f5e3", "#a8e6c3"], values: ["#d6f0f7", "#a9dcec"], adventure: ["#fde0ee", "#f8b4d3"], thinking: ["#FFF6D6", "#FFE588"], english: ["#F1EAFB", "#D7C5F3"], animals: ["#ffe9d6", "#ffd0a8"], educational: ["#F1EAFB", "#DECFF5"], teaching: ["#F1EAFB", "#DECFF5"], arabic: ["#ffe3e0", "#ffc3bd"] };
 const slug = new URLSearchParams(location.search).get("s") || "";
 const store = { get(k, d) { try { const v = localStorage.getItem("zad.st." + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem("zad.st." + k, JSON.stringify(v)); } catch (e) {} } };
 const ic = (p) => `<svg class="rsvg" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;

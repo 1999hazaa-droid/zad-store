@@ -272,9 +272,9 @@ function writePage() {
     if (scroll) tr.scrollIntoView({ behavior: "smooth", block: "center" });
     const gc = $("#gc"), dc = $("#dc"), gx = gc.getContext("2d"), dx = dc.getContext("2d");
     const font = lang === "ar" ? "700 340px Cairo, sans-serif" : "700 360px Cairo, sans-serif";
-    const draw = () => { gx.clearRect(0, 0, 480, 480); gx.font = font; gx.textAlign = "center"; gx.textBaseline = "middle"; gx.fillStyle = "#d9cdf7"; gx.fillText(ch, 240, lang === "ar" ? 250 : 270); };
+    const draw = () => { gx.clearRect(0, 0, 480, 480); gx.font = font; gx.textAlign = "center"; gx.textBaseline = "middle"; gx.fillStyle = "#DECFF5"; gx.fillText(ch, 240, lang === "ar" ? 250 : 270); };
     (D.fonts && D.fonts.load ? D.fonts.load("700 40px Cairo", ch) : Promise.resolve()).then(draw, draw); draw();
-    dx.lineWidth = 26; dx.lineCap = "round"; dx.lineJoin = "round"; dx.strokeStyle = "#6d28d9"; let dr = false, any = false;
+    dx.lineWidth = 26; dx.lineCap = "round"; dx.lineJoin = "round"; dx.strokeStyle = "#4B1E91"; let dr = false, any = false;
     const pos = (e) => { const r = dc.getBoundingClientRect(); return [(e.clientX - r.left) * 480 / r.width, (e.clientY - r.top) * 480 / r.height]; };
     dc.onpointerdown = (e) => { dr = true; any = true; dc.setPointerCapture && dc.setPointerCapture(e.pointerId); const [x, y] = pos(e); dx.beginPath(); dx.moveTo(x, y); dx.lineTo(x + .1, y + .1); dx.stroke(); e.preventDefault(); };
     dc.onpointermove = (e) => { if (!dr) return; const [x, y] = pos(e); dx.lineTo(x, y); dx.stroke(); e.preventDefault(); };

@@ -12,7 +12,7 @@ const AD = (n) => String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
 const norm = (s) => String(s || "").replace(/[ً-ٰٟـ]/g, "").replace(/[إأآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").toLowerCase();
 const SU = (u) => (/^https?:/.test(u || "") ? u : ROOT + String(u || ""));
 const icon = (c) => `${ROOT}images/zad/${c}.webp`;
-const TOPICS = { water: ["تجارب الماء", "1f4a7", "#dff3fb"], colors: ["تجارب الألوان", "1f3a8", "#fde3ee"], plants: ["تجارب النباتات", "1f331", "#e3f6e3"], light: ["الضوء والظل", "1f4a1", "#fff3c9"], air: ["الهواء والطقس", "1f4a8", "#e4e6ff"], daily: ["العلوم اليومية", "1f52c", "#f3e8ff"], space: ["مشاريع الفضاء", "x_saturn", "#e4e6ff"], animals: ["مشاريع الحيوانات", "1f981", "#fff0d9"], body: ["مشاريع جسم الإنسان", "x_eye", "#fde3ee"], env: ["مشاريع البيئة", "x_recbin", "#e1f2ea"], math: ["مشاريع المجسمات", "i_blocks", "#fff3c9"], sense: ["استكشاف حسي", "1f308", "#f3e8ff"] };
+const TOPICS = { water: ["تجارب الماء", "1f4a7", "#dff3fb"], colors: ["تجارب الألوان", "1f3a8", "#fde3ee"], plants: ["تجارب النباتات", "1f331", "#e3f6e3"], light: ["الضوء والظل", "1f4a1", "#FFF6D6"], air: ["الهواء والطقس", "1f4a8", "#F1EAFB"], daily: ["العلوم اليومية", "1f52c", "#F1EAFB"], space: ["مشاريع الفضاء", "x_saturn", "#F1EAFB"], animals: ["مشاريع الحيوانات", "1f981", "#FFF6D6"], body: ["مشاريع جسم الإنسان", "x_eye", "#fde3ee"], env: ["مشاريع البيئة", "x_recbin", "#e1f2ea"], math: ["مشاريع المجسمات", "i_blocks", "#FFF6D6"], sense: ["استكشاف حسي", "1f308", "#F1EAFB"] };
 const KINDS = { experiment: "تجربة", project: "مشروع", sensory: "استكشاف حسي (١–٢ سنة)" };
 const ADULT = { none: ["متابعة بسيطة من كبير", "ok"], near: ["بحضور شخص كبير بجانب الطفل", "mid"], required: ["بإشراف مباشر من شخص كبير", "req"] };
 const DIFF = ["", "سهلة", "متوسطة", "تحتاج تركيزًا"];
@@ -45,7 +45,7 @@ function base(skip) {
 }
 const href = (a) => `view/?s=${encodeURIComponent(a.slug)}` + (F.lv ? "&lv=" + F.lv : "");
 function card(a) {
-  const c = TOPICS[a.topic] || ["", "1f52c", "#f3eeff"];
+  const c = TOPICS[a.topic] || ["", "1f52c", "#F1EAFB"];
   return `<a class="tc" href="${href(a)}"><span class="im" style="--bg:${c[2]}"><img src="${esc(icon(a.icon))}" alt="" loading="lazy" width="96" height="96"></span><span class="bd"><h3>${esc(a.title)}</h3><span class="mt"><span>${esc(KINDS[a.kind])}</span><span>${esc(lvText(a.levels))}</span></span><span class="mt"><span>${esc(c[0])}</span><span>${DIFF[a.difficulty]}</span><span>⏱ ${AD(a.minutes)} دقيقة</span></span><p>${esc(a.goal)}</p>${abadge(a.adult)}<span class="abtn go">افتح</span></span></a>`;
 }
 function drawList() {
@@ -134,7 +134,7 @@ function wireActs(acts) {
   });
 }
 function pad() {
-  const cv = $("#pad"); if (!cv) return; const cx = cv.getContext("2d"); let col = "#6d28d9", dr = false;
+  const cv = $("#pad"); if (!cv) return; const cx = cv.getContext("2d"); let col = "#4B1E91", dr = false;
   cx.lineWidth = 5; cx.lineCap = "round"; cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height);
   const pos = (e) => { const r = cv.getBoundingClientRect(); const t = e.touches ? e.touches[0] : e; return [(t.clientX - r.left) * cv.width / r.width, (t.clientY - r.top) * cv.height / r.height]; };
   const st = (e) => { dr = true; const [x, y] = pos(e); cx.strokeStyle = col; cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + .1, y + .1); cx.stroke(); e.preventDefault(); };
@@ -169,7 +169,7 @@ function drawView(t) {
   const ts = [...new Set((t.levels || []).map(tierOf))]; if (!ts.includes(r)) r = ts[0] || 2; TR = r; render(t);
 }
 function render(t) {
-  const c = TOPICS[t.topic] || ["", "1f52c", "#f3eeff"], sens = t.kind === "sensory";
+  const c = TOPICS[t.topic] || ["", "1f52c", "#F1EAFB"], sens = t.kind === "sensory";
   const ts = [...new Set((t.levels || []).map(tierOf))].sort();
   let acts = sens ? [] : (t.acts || []).filter((a) => a.ts.includes(TR)); if (!sens && (t.steps || []).length >= 3) acts = acts.concat([{ k: "order", s: t.steps.map((s) => [s[0], s[1] || "i_notebook"]), ts: [1, 2, 3] }]);
   total = acts.length; done = 0; right = 0;
@@ -187,7 +187,7 @@ ${ts.length > 1 ? `<div class="tiers" role="group" aria-label="مستوى الأ
 <section class="art"><h2>ماذا تعلمنا؟</h2><ul class="lst">${(t.learned || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></section>
 <section class="art"><h2>سجل الملاحظات</h2><p class="tx">حمّل الورقة واطبعها لتسجّل: ماذا توقعت؟ ماذا لاحظت؟ ماذا تغيّر؟ ماذا تعلمت؟ ثم ارسم ما شاهدته.</p><p><a class="abtn go" id="sheet" href="${esc(SU(t.sheet_url))}" download>تحميل ورقة الملاحظات (PDF)</a> <a class="abtn" href="${esc(SU(t.sheet_url))}" target="_blank" rel="noopener">فتح للطباعة</a></p></section>
 ${sens ? "" : `<section class="art" id="acts"><h2>اختبر نفسك</h2><div class="score" id="score"></div>${acts.map((a, i) => act(a, i)).join("")}</section>
-<section class="art"><h2>ارسم ولوّن ما شاهدته</h2><div class="cls">${["#6d28d9", "#e11d48", "#f59e0b", "#16a34a", "#0ea5e9", "#1b1430"].map((x, i) => `<button type="button" class="cl${i ? "" : " on"}" data-c="${x}" style="background:${x}" aria-label="لون ${i + 1}"></button>`).join("")}<button type="button" class="abtn" id="padx">مسح الرسم</button></div><canvas id="pad" width="640" height="360" aria-label="مساحة للرسم"></canvas></section>
+<section class="art"><h2>ارسم ولوّن ما شاهدته</h2><div class="cls">${["#4B1E91", "#e11d48", "#FFC700", "#16a34a", "#0ea5e9", "#2A1157"].map((x, i) => `<button type="button" class="cl${i ? "" : " on"}" data-c="${x}" style="background:${x}" aria-label="لون ${i + 1}"></button>`).join("")}<button type="button" class="abtn" id="padx">مسح الرسم</button></div><canvas id="pad" width="640" height="360" aria-label="مساحة للرسم"></canvas></section>
 <section class="art"><h2>ماذا تعلمت من التجربة؟</h2><textarea id="reflt" rows="3" placeholder="اكتب أو اطلب من الكبير أن يكتب ما تعلمته"></textarea><p class="hint">يُحفظ ما تكتبه على هذا الجهاز فقط.</p></section>`}
 <section class="art lib" id="lib"></section>
 <p class="note">${esc(t.review_note || "")}</p>

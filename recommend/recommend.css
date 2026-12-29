@@ -1,5 +1,5 @@
 /* مقترحات تعليمية لك — فوق grade.css وsubject.css */
-.rprv{margin:8px 0 0;font-size:13px;color:#4a3b78}
+.rprv{margin:8px 0 0;font-size:13px;color:#6A5F7E}
 .rgrp{margin:18px 0}
 .rgrp h2{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .rgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
@@ -8,7 +8,7 @@
 .rcard img{width:56px;height:56px;border-radius:12px;object-fit:cover;background:var(--z-tint);flex:none}
 .rcard h3{margin:0;font-size:16px;line-height:1.4;color:var(--z-pri-d);overflow-wrap:anywhere}
 .rcard .tp{align-self:flex-start;padding:1px 10px;border-radius:999px;background:var(--z-tint);color:var(--z-pri-d);font-size:12px;font-weight:700}
-.rcard .rm{font-size:13px;color:#4a3b78;line-height:1.5}
+.rcard .rm{font-size:13px;color:#6A5F7E;line-height:1.5}
 .rcard .rd{font-size:13px;color:#555;line-height:1.5;overflow-wrap:anywhere}
 .rcard a.rb{margin-top:auto;align-self:flex-start;min-height:44px;display:inline-flex;align-items:center;padding:8px 16px;border-radius:999px;background:var(--z-pri);color:#fff;font-weight:700;text-decoration:none}
 .rcard a.rb:focus-visible{outline:3px solid var(--z-pri-l);outline-offset:2px}

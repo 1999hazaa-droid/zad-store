@@ -14,7 +14,7 @@
   var pre = false; try { pre = sessionStorage.getItem("zad-ds") === "1"; } catch (e) { /* */ }
   if (pre || me.getAttribute("data-live3") === "1") document.documentElement.setAttribute("data-zds3", "");
   var base = me.src.replace(/js\/[^\/]+$/, "");
-  [base + "css/zad-ds.css?v=1", me.getAttribute("data-css")].forEach(function (href) {
+  [base + "css/zad-ds.css?v=2", me.getAttribute("data-css")].forEach(function (href) {
     if (!href) return;
     var l = document.createElement("link"); l.rel = "stylesheet"; l.href = href; l.setAttribute("blocking", "render"); document.head.appendChild(l);
   });

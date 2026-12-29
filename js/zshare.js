@@ -24,7 +24,7 @@
     var d = document.createElement("div");
     d.className = "zshare";
     d.style.cssText = "margin:10px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap";
-    d.innerHTML = '<button type="button" class="zshare-b" style="min-height:48px;padding:0 18px;border:2px solid #5B2BB8;border-radius:999px;background:#fff;color:#5B2BB8;font:800 16px Cairo,Tajawal,system-ui,sans-serif;cursor:pointer">🔗 نسخ رابط النشاط</button><span id="zshare-msg" role="status" aria-live="polite" style="font-weight:700;color:#2F7A3E"></span>';
+    d.innerHTML = '<button type="button" class="zshare-b" style="min-height:48px;padding:0 18px;border:2px solid #4B1E91;border-radius:999px;background:#fff;color:#4B1E91;font:800 16px Cairo,Tajawal,system-ui,sans-serif;cursor:pointer">🔗 نسخ رابط النشاط</button><span id="zshare-msg" role="status" aria-live="polite" style="font-weight:700;color:#2F7A3E"></span>';
     h.parentNode.insertBefore(d, h.nextSibling);
     d.querySelector("button").addEventListener("click", function () {
       var url = location.origin + location.pathname + location.search;

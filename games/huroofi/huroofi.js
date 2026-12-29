@@ -114,7 +114,7 @@ function texts(list) { return list.map(function (t) { return {n:t, text:t, body:
 AGES.g2 = {label:"الصف 2", text:true, pick:"اختر كلمة:", all:"كل الكلمات", word:"الكلمة", did:"كتب كلمة", items:texts(["باب","قلم","بيت","قمر","شمس","كتاب","زهرة","سمكة","عصفور","مدرسة"])};
 AGES.g3 = {label:"الصف 3", text:true, list:true, pick:"اختر جملة:", all:"كل الجمل", word:"الجملة", did:"كتب جملة", items:texts(["العلمُ نورٌ.","أحبُّ مدرستي.","قرأتُ قصةً جميلةً.","تشرقُ الشمسُ صباحًا.","أساعدُ أمي في البيت.","أغسلُ يديَّ قبل الأكل."])};
 AGES.g4 = {label:"الصف 4", text:true, list:true, pick:"اختر جملة:", all:"كل الجمل", word:"الجملة", did:"كتب جملة", items:texts(["هل قرأتَ قصةَ اليوم؟","ما أجملَ البحرَ في الصباح!","كم أحبُّ وطني عُمان!","في الحديقة أشجارٌ، وأزهارٌ، وعصافير.","أستيقظُ مبكرًا، ثم أذهبُ إلى مدرستي.","قال أبي: «النظافةُ من الإيمان»."])};
-var COLORS = [["red","#EF4444","pop"],["orange","#F97316","boing"],["yellow","#FACC15","sparkle"],["green","#22C55E","chime"],["blue","#3B82F6","pop"],["purple","#7C3AED","sparkle"]];
+var COLORS = [["red","#EF4444","pop"],["orange","#F97316","boing"],["yellow","#FFC700","sparkle"],["green","#22C55E","chime"],["blue","#3B82F6","pop"],["purple","#4B1E91","sparkle"]];
 var NS = "http://www.w3.org/2000/svg";
 
 window.ZadHuroofi = function (root, A) {
@@ -141,7 +141,7 @@ window.ZadHuroofi = function (root, A) {
   }
   function starRow() { return '<span class="on">' + "★".repeat(stars) + "</span>" + "★".repeat(3 - stars); }
   function confetti(box) {
-    var C = ["#7C3AED","#FFC93C","#22B45E","#38BDF8","#FF7A59","#EC4899"];
+    var C = ["#4B1E91","#FFC700","#22B45E","#38BDF8","#FF7A59","#EC4899"];
     for (var i = 0; i < 30; i++) {
       var b = document.createElement("i"); b.className = "cf";
       b.style.cssText = "left:" + Math.random()*100 + "%;background:" + C[i%6] + ";animation-delay:" + Math.random()*.5 + "s;animation-duration:" + (1.4+Math.random()) + "s";
@@ -204,14 +204,14 @@ window.ZadHuroofi = function (root, A) {
     function draw() {
       var W = lay.W, H = lay.H, fs = lay.fs; c.clearRect(0, 0, W, H);
       lay.lines.forEach(function (l) {
-        c.lineWidth = 1.5; c.setLineDash([]); c.strokeStyle = "#8B5CF6"; c.beginPath(); c.moveTo(0, l.y); c.lineTo(W, l.y); c.stroke();
-        c.strokeStyle = "#D9CEF8"; c.setLineDash([6, 6]); c.beginPath(); c.moveTo(0, l.y - fs * .6); c.lineTo(W, l.y - fs * .6); c.stroke(); c.setLineDash([]);
+        c.lineWidth = 1.5; c.setLineDash([]); c.strokeStyle = "#4B1E91"; c.beginPath(); c.moveTo(0, l.y); c.lineTo(W, l.y); c.stroke();
+        c.strokeStyle = "#DFD1F5"; c.setLineDash([6, 6]); c.beginPath(); c.moveTo(0, l.y - fs * .6); c.lineTo(W, l.y - fs * .6); c.stroke(); c.setLineDash([]);
         font(c, fs);
-        if (st === 0) { c.fillStyle = "#ECE6FF"; c.fillText(l.t, W / 2, l.y); c.strokeStyle = "#39209C"; c.lineWidth = 1; c.setLineDash([2, 4]); c.strokeText(l.t, W / 2, l.y); c.setLineDash([]); }
+        if (st === 0) { c.fillStyle = "#F1EAFB"; c.fillText(l.t, W / 2, l.y); c.strokeStyle = "#4B1E91"; c.lineWidth = 1; c.setLineDash([2, 4]); c.strokeText(l.t, W / 2, l.y); c.setLineDash([]); }
         if (st < 2) { var x = Math.min(W - 9, l.x1 + 6), y = l.y - fs * .35; c.fillStyle = "#22B45E"; c.beginPath(); c.arc(x, y, 7, 0, 7); c.fill(); c.fillStyle = "#FF7A59"; c.beginPath(); c.moveTo(x - 24, y); c.lineTo(x - 13, y - 6); c.lineTo(x - 13, y + 6); c.fill(); }
       });
-      if (st) { var mf = Math.min(lay.top * .42, 34); font(c, mf); while (c.measureText(item.text).width > W * .94 && mf > 12) font(c, --mf); c.fillStyle = "#5427D5"; c.fillText(item.text, W / 2, lay.top * .65); }
-      c.lineCap = "round"; c.lineJoin = "round"; c.lineWidth = Math.max(4, fs * .085); c.strokeStyle = done ? "#22B45E" : "#7C3AED";
+      if (st) { var mf = Math.min(lay.top * .42, 34); font(c, mf); while (c.measureText(item.text).width > W * .94 && mf > 12) font(c, --mf); c.fillStyle = "#4B1E91"; c.fillText(item.text, W / 2, lay.top * .65); }
+      c.lineCap = "round"; c.lineJoin = "round"; c.lineWidth = Math.max(4, fs * .085); c.strokeStyle = done ? "#22B45E" : "#4B1E91";
       strokes.forEach(line(c));
     }
     function line(ctx) { return function (k) { ctx.beginPath(); ctx.moveTo(k[0].x, k[0].y); k.forEach(function (p) { ctx.lineTo(p.x + .01, p.y); }); ctx.stroke(); }; }

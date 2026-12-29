@@ -126,7 +126,7 @@
   async function leave(player_) { if (!sess()) return; try { await rpc("hero_leave", { p_kid: await kidHash(player_) }); } catch (e) { /* */ } }
 
   if (on && !/\/manage\//.test(location.pathname)) {
-    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = BASE + "games/hero.css?v=1"; document.head.appendChild(l);
+    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = BASE + "games/hero.css?v=2"; document.head.appendChild(l);
   }
   window.ZHERO = { on: on, live: LIVE, mount: mount, sync: sync, leave: leave, rpc: rpc, kidHash: kidHash, name: name, av: av, W1: W1, W2: W2, AV: AV, PER: PER, base: BASE };
 })();

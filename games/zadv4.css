@@ -9,9 +9,9 @@ body.zbf4 .zav:has(a[href$="#a=tim"]),body.zbf4 .advcard[data-a="tim"]{--art:var
 body.zbf4 .zav:has(a[href$="#a=rel"]),body.zbf4 .advcard[data-a="rel"]{--art:var(--a-rel)}
 /* صفحة المغامرات: رسمة كبيرة فوق كل بطاقة وزر ذهبي */
 body.zbf4 .zlistv .zav{grid-template-columns:minmax(0,1fr)!important}
-body.zbf4 .zlistv .zav .zi{width:100%!important;height:132px!important;border-radius:18px!important;font-size:0!important;background-image:var(--art),linear-gradient(180deg,#efe7ff,#d9ccff)!important;background-repeat:no-repeat!important;background-position:center!important;background-size:auto 116px,cover!important}
+body.zbf4 .zlistv .zav .zi{width:100%!important;height:132px!important;border-radius:18px!important;font-size:0!important;background-image:var(--art),linear-gradient(180deg,#F1EAFB,#E2D5F6)!important;background-repeat:no-repeat!important;background-position:center!important;background-size:auto 116px,cover!important}
 body.zbf4 .zlistv .zav .zi>*{display:none!important}
-body.zbf4 .zlistv .zav .zbtn,body.zbf4 #app #stage #advgo,body.zbf4 #advgo{background:linear-gradient(180deg,#ffd45c,#ffc533)!important;color:#2a0e66!important;box-shadow:0 4px 0 #d99a00!important;border:0!important}
+body.zbf4 .zlistv .zav .zbtn,body.zbf4 #app #stage #advgo,body.zbf4 #advgo{background:linear-gradient(180deg,#FFDB5C,#FFC700)!important;color:#4B1E91 !important;box-shadow:0 4px 0 #E5A800!important;border:0!important}
 body.zbf4 #advgo>*{display:none!important}
 /* داخل الألعاب: قائمة المغامرات وبطاقة المغامرة في العالم */
 body.zbf4 #app .advcard[data-a] .ae{width:66px!important;height:66px!important;font-size:0!important;background:#fff var(--art) center/88% no-repeat!important}

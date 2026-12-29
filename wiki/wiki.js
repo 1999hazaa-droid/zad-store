@@ -11,7 +11,7 @@ const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&":
 const AD = (n) => String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
 const norm = (s) => String(s || "").replace(/[ً-ٰٟـ]/g, "").replace(/[إأآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").toLowerCase();
 const icon = (c) => `${ROOT}images/zad/${c}.webp`;
-const CATS = { animals: ["عالم الحيوانات", "1f981", "#fff0d9"], plants: ["عالم النباتات", "1f331", "#e3f6e3"], body: ["جسم الإنسان", "1f9e0", "#fde3ee"], space: ["الفضاء والكواكب", "x_saturn", "#e4e6ff"], science: ["العلوم والاكتشاف", "1f52c", "#dff3fb"], geo: ["الجغرافيا والعالم", "1f310", "#e1f2ea"], culture: ["الثقافة والمعرفة", "1f4da", "#f3e8ff"], values: ["القيم والمهارات الحياتية", "1f44f", "#fff3c9"] };
+const CATS = { animals: ["عالم الحيوانات", "1f981", "#FFF6D6"], plants: ["عالم النباتات", "1f331", "#e3f6e3"], body: ["جسم الإنسان", "1f9e0", "#fde3ee"], space: ["الفضاء والكواكب", "x_saturn", "#F1EAFB"], science: ["العلوم والاكتشاف", "1f52c", "#dff3fb"], geo: ["الجغرافيا والعالم", "1f310", "#e1f2ea"], culture: ["الثقافة والمعرفة", "1f4da", "#F1EAFB"], values: ["القيم والمهارات الحياتية", "1f44f", "#FFF6D6"] };
 const LV = { a2: "سنة إلى سنتين", a3: "٣ سنوات", a4: "٤ سنوات", a5: "٥ سنوات", a6: "٦ سنوات", g1: "الصف الأول", g2: "الصف الثاني", g3: "الصف الثالث", g4: "الصف الرابع" };
 const AGES = ["a2", "a3", "a4", "a5", "a6"], GRADES = ["g1", "g2", "g3", "g4"];
 const TIER = { 1: "الأصغر (١–٤ سنوات)", 2: "٥–٦ سنوات والصفان ١–٢", 3: "الصفان ٣–٤" };
@@ -40,7 +40,7 @@ function base(skip) {
 }
 const href = (a) => `view/?s=${encodeURIComponent(a.slug)}` + (F.lv ? "&lv=" + F.lv : "");
 function card(a) {
-  const c = CATS[a.category] || ["", "i_book", "#f3eeff"];
+  const c = CATS[a.category] || ["", "i_book", "#F1EAFB"];
   return `<a class="tc" href="${href(a)}"><span class="im" style="--bg:${c[2]}"><img src="${esc(icon(a.icon))}" alt="" loading="lazy" width="96" height="96"></span><span class="bd"><h3>${esc(a.title)}</h3><span class="mt"><span>${esc(c[0])}</span></span><p>${esc(a.intro)}</p><span class="abtn go">اقرأ الموضوع</span></span></a>`;
 }
 let facts = [], fi = 0;
@@ -153,7 +153,7 @@ async function drawView(t) {
   render(t, lv);
 }
 async function render(t) {
-  const c = CATS[t.category] || ["", "i_book", "#f3eeff"];
+  const c = CATS[t.category] || ["", "i_book", "#F1EAFB"];
   const sec = (t.sections || []).filter((s) => s.t <= TR && (TR > 1 || s.t === 1)), fc = (t.facts || []).filter((f) => f.t <= TR), vc = (t.vocab || []).filter((v) => v.t <= TR);
   const acts = (t.acts || []).filter((a) => a.ts.includes(TR)); total = acts.length; done = 0; right = 0;
   $("#aview").innerHTML = `<div class="hero" style="--bg:${c[2]}"><img src="${esc(icon(t.icon))}" alt=""><div><div class="mt"><span>${esc(c[0])}</span>${t.sub && t.sub !== t.title ? `<span>${esc(t.sub)}</span>` : ""}</div><h1>${esc(t.title)}</h1><p>${esc(t.intro)}</p></div></div>
@@ -174,7 +174,7 @@ async function more(t) {
     const a = await load(); const rel = (t.related || []).map((s) => a.find((x) => x.slug === s)).filter(Boolean);
     const same = a.filter((x) => x.category === t.category).sort((x, y) => x.sort_order - y.sort_order); const i = same.findIndex((x) => x.slug === t.slug);
     const nx = same[i + 1] || a.filter((x) => x.sort_order > t.sort_order)[0] || a[0];
-    const lk = (x) => `<a class="tc" href="?s=${encodeURIComponent(x.slug)}&lv=${TR === 1 ? "a4" : TR === 2 ? "a6" : "g3"}"><span class="im" style="--bg:${(CATS[x.category] || ["", "", "#f3eeff"])[2]}"><img src="${esc(icon(x.icon))}" alt="" width="96" height="96"></span><span class="bd"><h3>${esc(x.title)}</h3></span></a>`;
+    const lk = (x) => `<a class="tc" href="?s=${encodeURIComponent(x.slug)}&lv=${TR === 1 ? "a4" : TR === 2 ? "a6" : "g3"}"><span class="im" style="--bg:${(CATS[x.category] || ["", "", "#F1EAFB"])[2]}"><img src="${esc(icon(x.icon))}" alt="" width="96" height="96"></span><span class="bd"><h3>${esc(x.title)}</h3></span></a>`;
     const e = $("#more"); if (!e) return;
     e.hidden = false; e.innerHTML = `<h2>اكتشف المزيد</h2><div class="mgrid">${rel.map(lk).join("")}</div>${nx && nx.slug !== t.slug ? `<h2 style="margin-top:12px">استكشف الموضوع التالي</h2><div class="mgrid">${lk(nx)}</div>` : ""}<p style="margin-top:10px"><a class="abtn" href="../">العودة إلى الموسوعة</a></p>`;
   } catch {}

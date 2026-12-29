@@ -69,15 +69,15 @@ var grid = function (base, pic, n, c, extra) { return '<span class="zm-grid' + (
 /* عشرات (أعمدة) وآحاد (مكعبات) */
 function blocks(n) {
   var t = Math.floor(n / 10), u = n % 10, s = "", i, j, x = 0, U = 10;
-  for (i = 0; i < t; i++, x += 13) for (j = 0; j < 10; j++) s += '<rect x="' + x + '" y="' + j * U + '" width="10" height="10" fill="#8b5cf6" stroke="#fff" stroke-width="1.2"/>';
+  for (i = 0; i < t; i++, x += 13) for (j = 0; j < 10; j++) s += '<rect x="' + x + '" y="' + j * U + '" width="10" height="10" fill="#4B1E91" stroke="#fff" stroke-width="1.2"/>';
   if (t) x += 6;
-  for (i = 0; i < u; i++) s += '<rect x="' + (x + Math.floor(i / 5) * 13) + '" y="' + (90 - (i % 5) * 13) + '" width="10" height="10" fill="#f59e0b"/>';
+  for (i = 0; i < u; i++) s += '<rect x="' + (x + Math.floor(i / 5) * 13) + '" y="' + (90 - (i % 5) * 13) + '" width="10" height="10" fill="#FFC700"/>';
   var w = x + (u > 5 ? 23 : u ? 10 : -9);
   return '<svg class="zm-svg" viewBox="0 0 ' + Math.max(w, 40) + ' 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' + s + "</svg>";
 }
 function dots(r, c) {
   var s = "", i, j;
-  for (i = 0; i < r; i++) for (j = 0; j < c; j++) s += '<circle cx="' + (j * 12 + 6) + '" cy="' + (i * 12 + 6) + '" r="4.4" fill="#7c3aed"/>';
+  for (i = 0; i < r; i++) for (j = 0; j < c; j++) s += '<circle cx="' + (j * 12 + 6) + '" cy="' + (i * 12 + 6) + '" r="4.4" fill="#4B1E91"/>';
   return '<svg class="zm-svg" viewBox="0 0 ' + c * 12 + " " + r * 12 + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' + s + "</svg>";
 }
 

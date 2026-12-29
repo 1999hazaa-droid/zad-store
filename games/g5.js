@@ -7,8 +7,8 @@ const src = (n) => IMG + n + ".webp";
 
 const data = {
   meta: [
-    { id: "k5_zword", t: "مغامرة الكلمات", s: "ابنِ الجسر بالمقاطع ثم اختر الصورة", img: "i_map", c: ["#7C3AED", "#5B21B6"] },
-    { id: "k5_zshop", t: "متجر زاد الصغير", s: "اجمع الطلب وادفع بنجوم اللعب", img: "i_cart", c: ["#F59E0B", "#B45309"] },
+    { id: "k5_zword", t: "مغامرة الكلمات", s: "ابنِ الجسر بالمقاطع ثم اختر الصورة", img: "i_map", c: ["#4B1E91", "#4B1E91"] },
+    { id: "k5_zshop", t: "متجر زاد الصغير", s: "اجمع الطلب وادفع بنجوم اللعب", img: "i_cart", c: ["#FFC700", "#B45309"] },
     { id: "k5_zmaze", t: "عالم المتاهات", s: "خطّط الطريق بين الجزر", img: "1f5fa", c: ["#16A34A", "#166534"] },
     { id: "k5_zlab", t: "مختبر الاكتشاف", s: "توقّع ثم جرّب وشاهد", img: "i_microscope", c: ["#0EA5E9", "#0369A1"] },
     { id: "k5_ztale", t: "حكاية من اختياري", s: "اختر وشاهد قصتك ثم رتّبها", img: "i_books", c: ["#EC4899", "#BE185D"] }
@@ -59,46 +59,46 @@ data.tale.ends = [["يشاركه مع أصدقائه", "1f468-1f469-1f467"], ["�
 
 const CSS = `.z5{width:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:10px}
 .z5 img{max-width:100%;pointer-events:none}
-.z5-q{display:flex;align-items:center;gap:8px;width:100%;background:#f3eeff;border-radius:16px;padding:8px 10px}
+.z5-q{display:flex;align-items:center;gap:8px;width:100%;background:#F1EAFB;border-radius:16px;padding:8px 10px}
 .z5-q img{width:52px;height:52px;object-fit:contain}
-.z5-q b{flex:1;font-size:clamp(16px,4.4vw,20px);color:#33208F;line-height:1.5}
-.z5-q button{min-width:48px;min-height:48px;border-radius:50%;border:2px solid #E7B93C;background:#fff;font-size:22px;cursor:pointer}
+.z5-q b{flex:1;font-size:clamp(16px,4.4vw,20px);color:#4B1E91;line-height:1.5}
+.z5-q button{min-width:48px;min-height:48px;border-radius:50%;border:2px solid #FFC700;background:#fff;font-size:22px;cursor:pointer}
 .z5-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:100%}
-.z5-b{min-width:72px;min-height:72px;border:2px solid #e4d9ff;border-radius:18px;background:#fff;box-shadow:0 3px 0 #d9ccff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 12px;font:800 16px/1.3 Cairo,Tajawal,system-ui,sans-serif;color:#33208F;cursor:pointer}
+.z5-b{min-width:72px;min-height:72px;border:2px solid #E9DFF9;border-radius:18px;background:#fff;box-shadow:0 3px 0 #E2D5F6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 12px;font:800 16px/1.3 Cairo,Tajawal,system-ui,sans-serif;color:#4B1E91;cursor:pointer}
 .z5-b img{width:64px;height:64px;object-fit:contain}
 .z5-b:active{transform:translateY(2px);box-shadow:none}
 .z5-b.ok{border-color:#16A34A;background:#e9fbef}
-.z5-b.no{border-color:#e0a100;background:#fff7df;animation:z5s .35s}
-.z5-b.hint{border-color:#E7B93C;box-shadow:0 0 0 4px #FFD84D}
+.z5-b.no{border-color:#E5A800;background:#FFF6D6;animation:z5s .35s}
+.z5-b.hint{border-color:#FFC700;box-shadow:0 0 0 4px #FFC700}
 .z5-b[disabled]{opacity:.45}
 .z5-syl{font-size:30px;min-width:76px}
 .z5-bridge{display:flex;gap:6px;justify-content:center;align-items:flex-end;width:100%;padding:18px 6px;border-radius:18px;background:linear-gradient(#eaf6ff 55%,#9bd3f5 56%)}
-.z5-slot{width:64px;height:56px;border-radius:12px;border:3px dashed #7C4DEB;display:flex;align-items:center;justify-content:center;font:900 28px Cairo,system-ui;color:#33208F;background:#fff9}
-.z5-slot.f{border-style:solid;border-color:#E7B93C;background:#fff}
+.z5-slot{width:64px;height:56px;border-radius:12px;border:3px dashed #4B1E91;display:flex;align-items:center;justify-content:center;font:900 28px Cairo,system-ui;color:#4B1E91;background:#fff9}
+.z5-slot.f{border-style:solid;border-color:#FFC700;background:#fff}
 .z5-owl{width:64px;height:64px;object-fit:contain}
-.z5-word{font:900 44px/1.4 Cairo,system-ui;color:#33208F}
-.z5-note{font-weight:800;color:#5B2FCC;text-align:center;min-height:26px;margin:0}
-.z5-go{min-height:52px;padding:8px 28px;border:0;border-radius:999px;background:#5B2FCC;color:#fff;font:900 18px Cairo,system-ui;box-shadow:0 4px 0 #3b1d8f;cursor:pointer}
-.z5-basket{min-height:74px;width:100%;border:3px dashed #E7B93C;border-radius:18px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;padding:6px;background:#fffbef}
+.z5-word{font:900 44px/1.4 Cairo,system-ui;color:#4B1E91}
+.z5-note{font-weight:800;color:#4B1E91;text-align:center;min-height:26px;margin:0}
+.z5-go{min-height:52px;padding:8px 28px;border:0;border-radius:999px;background:#4B1E91;color:#fff;font:900 18px Cairo,system-ui;box-shadow:0 4px 0 #4B1E91;cursor:pointer}
+.z5-basket{min-height:74px;width:100%;border:3px dashed #FFC700;border-radius:18px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;padding:6px;background:#FFF6D6}
 .z5-basket button{border:0;background:none;padding:0;width:48px;height:48px;cursor:pointer}
 .z5-basket button img{width:46px;height:46px}
-.z5-coin{width:66px;height:66px;min-width:66px;min-height:66px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#E7B93C);border:3px solid #b98a14;font:900 24px Cairo,system-ui;color:#5a3d00;padding:0}
+.z5-coin{width:66px;height:66px;min-width:66px;min-height:66px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFEEB0,#FFC700);border:3px solid #E5A800;font:900 24px Cairo,system-ui;color:#5a3d00;padding:0}
 .z5-map{display:grid;gap:14px 14px;width:100%;position:relative;background:linear-gradient(160deg,#bfe7ff,#8fd0f4);border-radius:20px;padding:12px;direction:ltr}
 .z5-map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.z5-isle{position:relative;z-index:1;aspect-ratio:1;max-width:74px;width:100%;justify-self:center;border-radius:50%;border:4px solid #e9d29a;background:#8fd36b;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.z5-isle{position:relative;z-index:1;aspect-ratio:1;max-width:74px;width:100%;justify-self:center;border-radius:50%;border:4px solid #FFE484;background:#8fd36b;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .z5-isle img{width:74%;height:74%;object-fit:contain}
-.z5-isle.can{border-color:#fff;box-shadow:0 0 0 4px #E7B93C}
+.z5-isle.can{border-color:#fff;box-shadow:0 0 0 4px #FFC700}
 .z5-isle.seen{background:#c3e8a8}
 .z5-tank{position:relative;width:100%;height:170px;border-radius:18px;overflow:hidden;background:linear-gradient(#f4fbff 38%,#7cc8f2 39%,#2f8fd0)}
 .z5-tank img{position:absolute;width:72px;height:72px;object-fit:contain;left:calc(50% - 36px);top:4px;transition:top 1.1s ease-in,left .9s ease-in}
-.z5-mag{position:relative;width:100%;height:150px;border-radius:18px;background:#f3eeff}
+.z5-mag{position:relative;width:100%;height:150px;border-radius:18px;background:#F1EAFB}
 .z5-mag .o{position:absolute;width:72px;height:72px;object-fit:contain;left:12%;top:40px;transition:left .8s ease-in}
 .z5-mag .m{position:absolute;right:8%;top:30px;font-size:80px;line-height:1}
-.z5-wall{position:relative;width:100%;height:190px;border-radius:18px;background:#2b2458;overflow:hidden}
+.z5-wall{position:relative;width:100%;height:190px;border-radius:18px;background:#2A1157;overflow:hidden}
 .z5-wall .lamp{position:absolute;bottom:8px;font-size:46px;transition:left .9s}
 .z5-wall .toy{position:absolute;bottom:14px;left:44%;width:64px;height:64px;object-fit:contain}
 .z5-wall .sh{position:absolute;bottom:40px;left:70%;width:80px;height:80px;object-fit:contain;filter:brightness(0);opacity:.75;transition:transform .9s;transform-origin:bottom center;background:none}
-.z5-screen{position:absolute;right:4%;top:8px;bottom:8px;width:30%;background:#fff6cf;border-radius:12px}
+.z5-screen{position:absolute;right:4%;top:8px;bottom:8px;width:30%;background:#FFF6D6;border-radius:12px}
 .z5-scene{position:relative;width:100%;min-height:170px;border-radius:20px;background:linear-gradient(#dff1ff 60%,#bfe6a8 61%);display:flex;align-items:flex-end;justify-content:center;gap:12px;padding:10px}
 .z5-scene img{width:92px;height:92px;object-fit:contain;animation:z5in .7s both}
 .z5-scene img.bg{position:absolute;top:8px;right:10px;width:80px;height:80px}

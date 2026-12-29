@@ -99,7 +99,7 @@
   :root[data-zds] .zds-form .zds-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--zds-gap);align-items:start}
   :root[data-zds] .zds-form .zds-2 .panel{max-width:none}
 }
-:root[data-zds] .zds-form .card .btn.light{background:#efe7ff;color:#321078}
+:root[data-zds] .zds-form .card .btn.light{background:#F1EAFB;color:#2A1157}
 /* الهاتف: السؤال قبل وقت الإجابة (كالترتيب الأصلي) */
 @media(max-width:599px){
   :root[data-zds] .zds-form .zds-2{display:flex;flex-direction:column}

@@ -24,15 +24,15 @@
     zoom += "@media(max-width:359px){html.za-t4 body{zoom:1.2}html.za-t4 body>header,html.za-t4 body .ztop{zoom:.8333}}html[class*=za-t] .ztop .zw{flex-wrap:wrap;row-gap:4px}html[class*=za-t] .zm-fb{flex-wrap:wrap!important}html[class*=za-t] .zm-fb a{white-space:normal!important}";
     z.textContent = zoom +
       /* مؤشر تركيز واضح (حلقة بنفسجية + حلقة بيضاء تظهر على الخلفيات الداكنة والفاتحة) */
-      "html :is(a,button,input,select,textarea,summary,[tabindex],[role=button],[role=tab],[role=switch]):focus-visible{outline:3px solid #5B2FC9!important;outline-offset:2px!important;box-shadow:0 0 0 2px #fff!important}" +
+      "html :is(a,button,input,select,textarea,summary,[tabindex],[role=button],[role=tab],[role=switch]):focus-visible{outline:3px solid #4B1E91!important;outline-offset:2px!important;box-shadow:0 0 0 2px #fff!important}" +
       /* تقليل الحركة */
       "html.za-rm *,html.za-rm *::before,html.za-rm *::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important;scroll-behavior:auto!important}html.za-rm #confetti{display:none!important}" +
       /* تباين مرتفع (الهوية البنفسجية باقية: العناوين والروابط والحدود بنفسجي داكن) */
-      "html.za-hc a:not([class*=btn]):not([class^=z]){text-decoration:underline}html.za-hc :is(p,li,td,span,label) a{text-decoration:underline!important}html.za-hc :is(input,select,textarea){border:2px solid #1b0b4a!important}html.za-hc :is(h1,h2,h3,h4){text-shadow:none!important}html.za-hc ::placeholder{color:#3b3358!important;opacity:1}" +
+      "html.za-hc a:not([class*=btn]):not([class^=z]){text-decoration:underline}html.za-hc :is(p,li,td,span,label) a{text-decoration:underline!important}html.za-hc :is(input,select,textarea){border:2px solid #2A1157!important}html.za-hc :is(h1,h2,h3,h4){text-shadow:none!important}html.za-hc ::placeholder{color:#2A1157!important;opacity:1}" +
       /* الخطأ لا يعتمد على اللون: علامة ✕ بجانب لون الخطأ (النجاح له علامة ✓ أصلاً) */
       "body.v2 .opt.no:after{content:\"✕\";position:absolute;top:6px;inset-inline-start:10px;width:30px;height:30px;border-radius:50%;background:#C62828;color:#fff;font-size:18px;line-height:30px;font-weight:800;text-align:center}" +
       /* رابط التخطي */
-      ".za-skip{position:fixed;top:-100px;inset-inline-start:8px;z-index:100000;background:#351078;color:#fff;padding:10px 16px;border-radius:0 0 12px 12px;font:700 15px/1.4 Cairo,system-ui,sans-serif;text-decoration:none}.za-skip:focus{top:0}" +
+      ".za-skip{position:fixed;top:-100px;inset-inline-start:8px;z-index:100000;background:#2A1157;color:#fff;padding:10px 16px;border-radius:0 0 12px 12px;font:700 15px/1.4 Cairo,system-ui,sans-serif;text-decoration:none}.za-skip:focus{top:0}" +
       ".za-vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;padding:0}";
     (D.head || H).appendChild(z);
   }

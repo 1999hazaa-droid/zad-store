@@ -25,7 +25,7 @@ function render(items) {
       return;
     }
     const l = items.filter(G.test); G.l = l; stats.push(l.length);
-    out.push(`<section class="gsec" id="${G.id}" aria-labelledby="h-${G.id}"><h2 id="h-${G.id}"><i></i>${esc(G.t)} <small style="font-weight:400;color:#6b5b95">(${l.length})</small></h2><p class="gs">${esc(G.s)}</p>` +
+    out.push(`<section class="gsec" id="${G.id}" aria-labelledby="h-${G.id}"><h2 id="h-${G.id}"><i></i>${esc(G.t)} <small style="font-weight:400;color:#6A5F7E">(${l.length})</small></h2><p class="gs">${esc(G.s)}</p>` +
       (l.length ? `<div class="glist" data-grp="${G.id}">${l.slice(0, PER).map((i) => cardH(i, G.btn)).join("")}</div>` + (l.length > PER ? `<button type="button" class="gmore" data-more="${G.id}">عرض المزيد (${l.length - PER})</button>` : "") : `<p class="gnone">لا يوجد محتوى مصنَّف لهذا الصف في هذا القسم حاليًا.</p>`) +
       `<p class="gs" style="margin-top:8px"><a href="${G.more}">${esc(G.moreT)}</a></p></section>`);
   });

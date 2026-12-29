@@ -28,7 +28,7 @@ function render(fresh) {
   const groups = R.pick({ lv: ST.lv, subj: ST.subj, skill: ST.skill, type: ST.type }, SHOWN);
   const total = groups.reduce((n, g) => n + g.total, 0);
   $("#rn").textContent = total ? `${total} عنصرًا مؤهلًا لهذا الاختيار` : "";
-  body.innerHTML = groups.length ? groups.map((g) => `<section class="rgrp" id="r-${g.id}" aria-labelledby="rh-${g.id}"><h2 id="rh-${g.id}"><i></i>${esc(g.t)} <small style="font-weight:400;color:#6b5b95">(${g.total})</small></h2><div class="rgrid">${g.items.map((x) => cardH(R.card(x, g))).join("")}</div>${g.total > g.items.length ? `<button type="button" class="rmore" data-more="${g.id}">اقتراحات أخرى</button>` : ""}</section>`).join("") : '<p class="gnone">لا توجد مقترحات مصنَّفة لهذا الاختيار بعد. جرّب تغيير المادة أو المهارة.</p>';
+  body.innerHTML = groups.length ? groups.map((g) => `<section class="rgrp" id="r-${g.id}" aria-labelledby="rh-${g.id}"><h2 id="rh-${g.id}"><i></i>${esc(g.t)} <small style="font-weight:400;color:#6A5F7E">(${g.total})</small></h2><div class="rgrid">${g.items.map((x) => cardH(R.card(x, g))).join("")}</div>${g.total > g.items.length ? `<button type="button" class="rmore" data-more="${g.id}">اقتراحات أخرى</button>` : ""}</section>`).join("") : '<p class="gnone">لا توجد مقترحات مصنَّفة لهذا الاختيار بعد. جرّب تغيير المادة أو المهارة.</p>';
   url();
 }
 function more(id) {

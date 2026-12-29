@@ -60,18 +60,18 @@ function panel() {
   results(box);
 }
 const CSS = `.zcx{margin:0 0 8px;grid-column:1/-1}.zhb.zc-on>*:not(.zcx){display:none!important}
-.zcx *{box-sizing:border-box}.zcq,.zcf2 select{font:inherit;font-size:16px;border:1.5px solid #d9ccff;border-radius:12px;background:#fff;color:#2b1a5e;min-height:42px;padding:0 12px}.zcq{width:100%}
-.zcf2{display:flex;gap:6px;margin-top:6px;align-items:center}.zcf2 select{flex:1;min-width:0;font-size:13px;padding:0 6px}.zcp{background:#FFF4CC;border:1.5px solid #F2C94C;border-radius:12px;padding:6px 8px;font-size:12px;white-space:nowrap;color:#5a4300}
-.zcn{margin:8px 2px;font-weight:800;color:#3b2390;font-size:13px}.zcg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
-.zcc1{font:inherit;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;background:#fff;border:1.5px solid #e4d9ff;border-radius:16px;padding:8px;color:#2b1a5e;cursor:pointer}
-.zci1{width:56px;height:56px;display:grid;place-items:center;font-size:36px}.zci1 img{width:100%;height:100%;object-fit:contain}.zcc1 b{font-size:13px;line-height:1.4}.zcc1 small{font-size:11px;line-height:1.5;color:#655a85}
-.zcc1 em{margin-top:auto;align-self:stretch;font-style:normal;font-weight:800;color:#fff;background:#6B3FE0;border-radius:10px;padding:6px;font-size:13px}
-.zcm{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;font-size:10px;line-height:1.5}.zcm i{font-style:normal;background:#F1ECFF;color:#4a2bb0;border-radius:6px;padding:0 5px;white-space:nowrap}.zcm i.done{background:#E3F7E8;color:#1d6b35}.zcm i.go{background:#FFF4CC;color:#6b4e00}.zcs{color:#C99700;letter-spacing:1px}
+.zcx *{box-sizing:border-box}.zcq,.zcf2 select{font:inherit;font-size:16px;border:1.5px solid #E2D5F6;border-radius:12px;background:#fff;color:#2A1157;min-height:42px;padding:0 12px}.zcq{width:100%}
+.zcf2{display:flex;gap:6px;margin-top:6px;align-items:center}.zcf2 select{flex:1;min-width:0;font-size:13px;padding:0 6px}.zcp{background:#FFF6D6;border:1.5px solid #FFC700;border-radius:12px;padding:6px 8px;font-size:12px;white-space:nowrap;color:#5a4300}
+.zcn{margin:8px 2px;font-weight:800;color:#4B1E91;font-size:13px}.zcg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.zcc1{font:inherit;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;background:#fff;border:1.5px solid #E9DFF9;border-radius:16px;padding:8px;color:#2A1157;cursor:pointer}
+.zci1{width:56px;height:56px;display:grid;place-items:center;font-size:36px}.zci1 img{width:100%;height:100%;object-fit:contain}.zcc1 b{font-size:13px;line-height:1.4}.zcc1 small{font-size:11px;line-height:1.5;color:#6A5F7E}
+.zcc1 em{margin-top:auto;align-self:stretch;font-style:normal;font-weight:800;color:#fff;background:#4B1E91;border-radius:10px;padding:6px;font-size:13px}
+.zcm{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;font-size:10px;line-height:1.5}.zcm i{font-style:normal;background:#F1EAFB;color:#4B1E91;border-radius:6px;padding:0 5px;white-space:nowrap}.zcm i.done{background:#E3F7E8;color:#1d6b35}.zcm i.go{background:#FFF6D6;color:#6b4e00}.zcs{color:#E5A800;letter-spacing:1px}
 :root[data-zf] body .zgw .gcard[data-zc] small{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11px;line-height:1.5;margin:0}`;
 window.ZCENTER = async function (api) {
   A = api;
   const get = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  const [c, r, ...x] = await Promise.all([get("catalog.json?v=3"), get("registry.json?v=1"), ...["z1", "z3", "age4", "g5", "age6", "g1", "g2", "grade3", "g4"].map((f) => get(f + ".json?v=1"))]);
+  const [c, r, ...x] = await Promise.all([get("catalog.json?v=4"), get("registry.json?v=1"), ...["z1", "z3", "age4", "g5", "age6", "g1", "g2", "grade3", "g4"].map((f) => get(f + ".json?v=1"))]);
   x.forEach((l) => (l || []).forEach((g) => (EXT[g.id] = g)));
   (c || []).forEach((x) => (CAT[x.id] = x));
   CAT.huroofi = { subj: "اللغة العربية", skill: "كتابة الحروف" }; // خارج catalog.json: صفحات الصفوف والبحث تشترط العمر لكل لعبة فيه REG = (r && r.games) || {};
