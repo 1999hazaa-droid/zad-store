@@ -78,3 +78,5 @@ html body.zh3 .zhub .h3paths .zsugh{margin-bottom:8px}
 /* إصلاح (?zhf=1): رأس بعرض الشاشة وزر رجوع من نتائج البحث */
 html body.zh3.h3fx #app{padding:0!important}
 .h3clear{display:block;margin:14px 0 0;min-height:38px;padding:0 16px;border:1px solid #E7E0F2;border-radius:99px;background:#fff;color:#4B1E91;font:700 13px Cairo,sans-serif;cursor:pointer}
+/* هوية زاد: نجمة البطاقة على خلفية بنفسجية لا على أبيض */
+.h3stats>span:first-child>img{box-sizing:content-box;width:20px;height:20px;padding:4px;border-radius:50%;background:#4B1E91}

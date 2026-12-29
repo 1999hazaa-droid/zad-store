@@ -501,3 +501,9 @@
 :root[data-zf=games] body .zv2 .zhd .top .pill,:root[data-zf=games] body .top .pill.btn#back,:root[data-zf=games] body .top #zhome,:root[data-zf=games] body .bar #back,:root[data-zf=games] body .bar .pill,:root[data-zf=games] body .top #zo-pill{background:#F1EAFB;color:#4B1E91}
 :root[data-zf=games] body .zv2 .zhd .top .pill svg{color:#4B1E91}
 :root[data-zf=games] body #vmute,:root[data-zf=games] body #mute{background:#F1EAFB!important;color:#4B1E91!important}
+/* روابط الشريط على الخلفية البيضاء */
+:root[data-zf][data-zf] body .ztop .zlogo,:root[data-zf][data-zf] body .ztop nav a{color:#4B1E91}
+:root[data-zf][data-zf] body .ztop nav a:hover,:root[data-zf][data-zf] body .ztop nav a[aria-current],:root[data-zf][data-zf] body .ztop nav a.zn-main{background:#F1EAFB;color:#4B1E91}
+/* لا نجمة صفراء على أبيض */
+.stars .on,.qz .qzstars,.gcard .gst,.gcard .stars,.pts-ico{color:#4B1E91!important}
+.stars .ics.on,.pts-ico svg,.mi.star svg{fill:#4B1E91!important;stroke:#4B1E91!important}
