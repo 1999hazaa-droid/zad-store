@@ -1,0 +1,83 @@
+/* معاينة الرئيسية الصفراء: تعمل فقط مع data-zy-home (انظر js/zad-yellow.js). نقاط التوقف حسب معيار زاد: 600 و1200. */
+@import url("zad-tokens.css");
+html[data-zy-home] body{background:#FFFDF6!important}
+html[data-zy-home] .zm-hero,html[data-zy-home] .zm-top,html[data-zy-home] .zm-live{display:none!important}
+html[data-zy-home] #ztb{margin-bottom:0!important;background:#FFC700!important;box-shadow:none!important;border-radius:0!important;color:#4B1E91!important}
+html[data-zy-home] #ztb .ztb-name,html[data-zy-home] #ztb .ztb-name span{color:#4B1E91!important}
+html[data-zy-home] #ztb .ztb-b{background:#fff!important;color:#4B1E91!important;width:44px;height:44px}
+html[data-zy-home] #top{display:none!important}
+.zy-nav{display:none}
+.zy-home{font-family:var(--z-font);color:#4B1E91;background:#FFFDF6}
+.zy-wrap{max-width:1120px;margin:0 auto;padding:0 12px;box-sizing:border-box}
+.zy-hero{position:relative;overflow:hidden;background:radial-gradient(70% 90% at 50% 20%,#FFDF4D 0,#FFC700 70%)}
+.zy-hg{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:8px;padding-top:2px}
+.zy-owl{width:156px;height:156px;object-fit:contain;filter:drop-shadow(0 8px 10px #7a4d0040);position:relative;z-index:2}
+.zy-tt,.zy-kids{display:none}
+.zy-s{position:absolute;width:18px;height:18px;background:#fff;clip-path:polygon(50% 0,62% 36%,100% 50%,62% 64%,50% 100%,38% 64%,0 50%,38% 36%)}
+.s1{inset-inline-start:14%;top:26%}.s2{inset-inline-end:12%;top:12%;width:26px;height:26px}.s3{inset-inline-end:20%;top:66%;width:12px;height:12px}
+.zy-wave{display:block;width:100%;height:30px;margin-top:-14px;position:relative}.zy-wave .v{fill:#B993F0}.zy-wave .w{fill:#FFFDF6}
+.zy-body{padding:0 0 18px;position:relative;background:#FFFDF6}
+.zy-hi{display:block;margin:-6px 0 10px;text-align:center;text-decoration:none;color:#4B1E91}
+.zy-hi h2{margin:0 0 6px;font-size:20px;font-weight:800;color:#4B1E91}
+.zy-row{display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:6px 12px;box-shadow:0 4px 12px #4B1E9114;font-size:16px}
+.zy-none{display:block;background:#fff;border-radius:999px;padding:8px 12px;font-size:14px;font-weight:700;box-shadow:0 4px 12px #4B1E9114}
+.zy-st{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#4B1E91}
+.zy-st svg{width:18px;height:18px;fill:#FFC700}
+.zy-bar{flex:1;height:12px;border-radius:99px;background:#E4D8F7;overflow:hidden;display:block;min-width:60px}
+.zy-bar i{display:block;height:100%;background:#FFC700;border-radius:99px}
+.zy-h2{display:none}
+.zy-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.zy-c,.zy-lvl{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:18px;text-decoration:none;color:#4B1E91;padding:10px 6px 8px;box-shadow:0 4px 0 #4B1E9114,0 8px 18px #4B1E9114;min-width:0}
+.zy-c{background:#FFF1C9}.zy-c.b{background:#EFE4FD}
+.zy-c img{width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 5px 6px #4B1E9130)}
+.zy-c b{font-size:16px;font-weight:800;line-height:1.4}
+.zy-c:active,.zy-lvl:active{transform:scale(.98)}
+.zy-lvl{display:none;background:#FFF6D6}
+.zy-lvl .zy-st{width:44px;height:44px}.zy-lvl .zy-st svg{width:28px;height:28px}
+.zy-lvl b{font-size:16px}.zy-lvl small{font-size:13px;font-weight:700}
+.zy-lvl .zy-bar{flex:none;width:86%}
+/* بقية أقسام الرئيسية: صف صغير تحت البطاقات */
+html[data-zy-home] .zm-sec{background:#FFFDF6!important;padding:10px 0!important}
+html[data-zy-home] .zm-sec .zm-head h2{font-size:16px}
+html[data-zy-home] .zm-shorts .zm-card small{display:none}
+html[data-zy-home] #view{position:relative}
+html[data-zy-home] #view:after{content:"";display:block;height:44px;background:radial-gradient(60% 100% at 12% 100%,#8CCB3F 0 70%,transparent 71%),radial-gradient(45% 80% at 55% 100%,#B5DE5E 0 70%,transparent 71%),radial-gradient(55% 100% at 92% 100%,#8CCB3F 0 70%,transparent 71%),#FFFDF6}
+html[data-zy-home] .ztab a.on{background:#FFC700!important;border-radius:14px}
+html[data-zy-home] .ztab a.on b{background:transparent!important;box-shadow:none!important}
+@media(min-width:600px){
+  .zy-wrap{padding:0 18px}
+  .zy-hg{justify-content:space-between;align-items:center;min-height:230px}
+  .zy-owl{width:210px;height:210px}
+  .zy-tt{display:block;text-align:center;flex:1;min-width:0}
+  .zy-tt h1{margin:0;font-size:clamp(30px,5vw,54px);font-weight:900;color:#4B1E91;line-height:1.3;white-space:nowrap}
+  .zy-tt p{display:inline-block;margin:8px 0 0;background:#FFF6D6;border-radius:999px;padding:4px 26px;font-size:clamp(16px,2vw,22px);font-weight:700}
+  .zy-kids{display:flex;align-items:flex-end;align-self:flex-end;gap:2px}
+  .zy-kids img{width:auto;height:190px;filter:drop-shadow(0 8px 10px #7a4d0033)}
+  .zy-wave{height:48px;margin-top:-26px}
+  .zy-hi{display:none}
+  .zy-h2{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:22px;font-weight:800;color:#4B1E91}
+  .zy-cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .zy-lvl{display:flex;grid-column:1/-1;flex-direction:row;gap:12px;padding:10px 16px}
+  .zy-lvl .zy-st{width:36px;height:36px}.zy-lvl .zy-st svg{width:22px;height:22px}
+  .zy-lvl .zy-bar{flex:1;width:auto}
+  .zy-c img{width:84px;height:84px}.zy-c b{font-size:18px}
+  .zy-c{padding:14px 8px 12px}
+}
+@media(min-width:1200px){
+  .zy-wrap{padding:0 24px}
+  .zy-hg{min-height:300px}
+  .zy-owl{width:280px;height:280px}
+  .zy-kids img{height:260px}
+  .zy-cards{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.5fr);gap:16px}
+  .zy-lvl{grid-column:auto;flex-direction:column;gap:6px}
+  .zy-lvl .zy-bar{flex:none;width:86%}
+  .zy-lvl .zy-st{width:44px;height:44px}.zy-lvl .zy-st svg{width:28px;height:28px}
+  .zy-c img{width:100px;height:100px}
+  html[data-zy-home] .zm-sec .wrap{max-width:1120px}
+  html[data-zy-home] #ztb .zy-nav{display:flex;gap:4px;background:#fff;border-radius:999px;padding:4px;margin-inline:auto;}
+  .zy-nav a{display:flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;text-decoration:none;color:#4B1E91;font-weight:800;font-size:15px}
+  .zy-nav a.on{background:#4B1E91;color:#fff}
+}
+@media(orientation:landscape) and (max-height:500px){
+  .zy-hg{min-height:150px}.zy-owl{width:130px;height:130px}.zy-kids img{height:130px}
+}
