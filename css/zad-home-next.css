@@ -1,0 +1,124 @@
+/* معاينة الرئيسية على المرجع الرسمي الجديد: تعمل فقط مع html[data-zn]. العناوين والأزرار Rubik والنصوص Cairo (دليل الهوية). */
+@font-face{font-family:ZRubik;src:url(../fonts/rubik/rubik-arabic-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:ZRubik;src:url(../fonts/rubik/rubik-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:ZRubik;src:url(../fonts/rubik/rubik-arabic-800-normal.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:ZRubik;src:url(../fonts/rubik/rubik-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+
+html[data-zn]{--zn-y:#FFC700;--zn-p:#4B1E91;--zn-ink:#2A1157;--zn-lav:#F1EAFB;--zn-soft:#FFF6D6;--zn-amber:#E5A800;--zn-head:ZRubik,Cairo,system-ui,sans-serif}
+html[data-zn] body{background:#fff!important}
+html[data-zn] :is(#view h1,#view h2,#view .zgc-play,#view .zgc-more,#view .zch-go,#view .zm-card b,.zn-cats b,.zn-nav a,.ztab a span,.ztb-name,.zm-kick,.zch-tag){font-family:var(--zn-head)!important}
+
+/* الرأس: أصفر متصل بالبنر */
+html[data-zn] #ztb,html[data-zn] #ztb .ztb-in{background:var(--zn-y)!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+html[data-zn] #ztb .ztb-b{background:#fff!important;color:var(--zn-p)!important}
+html[data-zn] #ztb .ztb-name,html[data-zn] #ztb .ztb-name span{color:var(--zn-p)!important}
+html[data-zn] #ztb-cap{background:var(--zn-y)!important}
+html[data-zn] #top{display:none}
+html[data-zn] .zn-nav{display:none}
+@media (min-width:1200px){
+html[data-zn] .zn-nav{display:flex;gap:4px;margin-inline:auto;padding:5px;background:#fff;border-radius:999px}
+html[data-zn] .zn-nav a{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;color:var(--zn-p);font-weight:700;font-size:15px;text-decoration:none}
+html[data-zn] .zn-nav a[aria-current]{background:var(--zn-p);color:#fff}
+html[data-zn] .zn-nav a[aria-current] img{filter:brightness(0) invert(1)}
+}
+
+/* البنر */
+html[data-zn] #view .zm-hero{position:relative;overflow:hidden;margin:0!important;padding:8px 0 0!important;border-radius:0!important;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27160%27%20height%3D%27160%27%20viewBox%3D%270%200%20160%20160%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFFFFF%27%20stroke-width%3D%2711%27%20stroke-linecap%3D%27round%27%20opacity%3D%270.28%27%3E%3Cpath%20d%3D%27M12%2042A30%2030%200%200%201%2042%2012%27/%3E%3Cpath%20d%3D%27M96%2014v30%27/%3E%3Cpath%20d%3D%27M150%2078a30%2030%200%200%201-30%2030%27/%3E%3Cpath%20d%3D%27M14%20104h30%27/%3E%3Cpath%20d%3D%27M62%20148a30%2030%200%200%201%2030-30%27/%3E%3C/g%3E%3Cpath%20fill%3D%27%23FFFFFF%27%20opacity%3D%270.28%27%20d%3D%27M76%2058q3%2015%2018%2018-15%203-18%2018-3-15-18-18%2015-3%2018-18Z%27/%3E%3C/svg%3E") repeat,var(--zn-y)!important;box-shadow:none!important;text-align:center}
+html[data-zn] #view .zm-hero:before,html[data-zn] #view .zm-hero:after{display:none!important}
+html[data-zn] #view .zm-hg{display:block!important;position:relative;max-width:1180px;margin:0 auto;min-height:232px;padding:0 12px}
+html[data-zn] #view .zm-ht{position:relative;z-index:2;text-align:center!important;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:4px}
+html[data-zn] #view .zm-kick{background:#fff!important;border:0!important;color:var(--zn-p)!important;font-size:12px;font-weight:700;padding:4px 14px;border-radius:999px}
+html[data-zn] #view .zm-kick img{display:none}
+html[data-zn] #view .zm-hero h1,html[data-zn] #view .zm-hero h1 em{color:var(--zn-p)!important;-webkit-text-fill-color:var(--zn-p)!important;background:none!important;text-shadow:0 2px 0 #fff!important;font-style:normal;font-weight:800}
+html[data-zn] #view .zm-hero h1{font-size:clamp(23px,6.4vw,30px)!important;line-height:1.35;margin:4px 0 0!important}
+html[data-zn] #view .zm-lead{color:var(--zn-ink)!important;-webkit-text-fill-color:var(--zn-ink);text-shadow:none!important;font-weight:700;font-size:13px;margin:0!important}
+html[data-zn] #view .zm-hv{position:absolute!important;inset:auto 0 0 0!important;height:128px!important;width:auto!important;max-width:none!important;margin:0!important;display:block!important;pointer-events:none}
+html[data-zn] #view .zm-hv>*:not(.zm-kid):not(.zn-owl){display:none!important}
+html[data-zn] #view .zm-hv .zm-kid{position:absolute!important;bottom:6px!important;top:auto!important;height:118px!important;width:auto!important;inset-inline-start:auto!important;right:auto!important;transform:none!important;animation:none!important}
+html[data-zn] #view .zm-hv .k1{left:8px!important}
+html[data-zn] #view .zm-hv .k2{left:58px!important}
+html[data-zn] #view .zn-owl{position:absolute;bottom:4px;right:10px;height:120px;width:auto}
+html[data-zn] #view .zn-wave{display:block;position:relative;z-index:1;width:100%;height:30px;margin-top:-22px}
+@media (min-width:600px){
+html[data-zn] #view .zm-hg{min-height:270px}
+html[data-zn] #view .zm-hero h1{font-size:40px!important}
+html[data-zn] #view .zm-lead{font-size:18px}
+html[data-zn] #view .zm-kick{font-size:14px}
+html[data-zn] #view .zm-hv{height:200px!important}
+html[data-zn] #view .zm-hv .zm-kid{height:190px!important}
+html[data-zn] #view .zm-hv .k1{left:3%!important}
+html[data-zn] #view .zm-hv .k2{left:calc(3% + 82px)!important}
+html[data-zn] #view .zn-owl{height:190px;right:4%}
+html[data-zn] #view .zm-ht{padding:8px 0 0}
+html[data-zn] #view .zn-wave{height:44px;margin-top:-30px}
+}
+@media (min-width:600px) and (max-width:1199px){html[data-zn] #view .zm-hg{min-height:340px}}
+@media (max-height:500px){
+html[data-zn] #view .zm-hg{min-height:150px}
+html[data-zn] #view .zm-hero h1{font-size:28px!important}
+html[data-zn] #view .zm-hv{height:130px!important}
+html[data-zn] #view .zm-hv .zm-kid,html[data-zn] #view .zn-owl{height:122px!important}
+}
+
+/* بطاقات الأقسام الأربع */
+html[data-zn] .zn-cats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:1000px;margin:4px auto 10px;padding:0 12px}
+html[data-zn] .zn-cats a{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;padding:10px 2px 8px;border-radius:16px;background:var(--zn-soft);box-shadow:0 3px 10px #2A115714;text-decoration:none}
+html[data-zn] .zn-cats a:nth-child(even){background:var(--zn-lav)}
+html[data-zn] .zn-cats img{width:44px;height:44px;object-fit:contain}
+html[data-zn] .zn-cats b{color:var(--zn-p);font-size:13px;font-weight:800}
+@media (min-width:600px){html[data-zn] .zn-cats{gap:14px;margin-bottom:16px;padding:0 20px}html[data-zn] .zn-cats img{width:64px;height:64px}html[data-zn] .zn-cats b{font-size:18px}}
+@media (max-height:500px){html[data-zn] .zn-cats a{flex-direction:row;justify-content:center;gap:8px;padding:8px}html[data-zn] .zn-cats img{width:36px;height:36px}}
+
+/* بطاقتا الألعاب والتحدي */
+html[data-zn] #view #sections,html[data-zn] #view .zm-live{padding:0!important;margin:0 0 10px!important}
+html[data-zn] #view .zgc{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27160%27%20height%3D%27160%27%20viewBox%3D%270%200%20160%20160%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFFFFF%27%20stroke-width%3D%2711%27%20stroke-linecap%3D%27round%27%20opacity%3D%270.22%27%3E%3Cpath%20d%3D%27M12%2042A30%2030%200%200%201%2042%2012%27/%3E%3Cpath%20d%3D%27M96%2014v30%27/%3E%3Cpath%20d%3D%27M150%2078a30%2030%200%200%201-30%2030%27/%3E%3Cpath%20d%3D%27M14%20104h30%27/%3E%3Cpath%20d%3D%27M62%20148a30%2030%200%200%201%2030-30%27/%3E%3C/g%3E%3Cpath%20fill%3D%27%23FFFFFF%27%20opacity%3D%270.22%27%20d%3D%27M76%2058q3%2015%2018%2018-15%203-18%2018-3-15-18-18%2015-3%2018-18Z%27/%3E%3C/svg%3E") repeat,var(--zn-y)!important;box-shadow:0 6px 16px #E5A80040!important;border:0!important}
+html[data-zn] #view .zgc:before,html[data-zn] #view .zgc:after{display:none!important}
+html[data-zn] #view .zgc .zgc-tag{display:none}
+html[data-zn] #view .zgc .zgc-t,html[data-zn] #view .zgc .zgc-d{color:var(--zn-p)!important}
+html[data-zn] #view .zgc .zgc-d{color:var(--zn-ink)!important}
+html[data-zn] #view .zgc .zgc-play,html[data-zn] #view .zch-go{background:var(--zn-p)!important;color:#fff!important;box-shadow:0 4px 0 var(--zn-ink)!important;border-radius:999px!important;font-weight:800}
+html[data-zn] #view .zgc .zgc-play:before{content:"▶";font-size:.75em;margin-inline-end:8px}
+html[data-zn] #view .zgc .zgc-more{color:var(--zn-p)!important;border-bottom:2px solid var(--zn-p)!important}
+html[data-zn] #view .zch{border:2px solid var(--zn-y)!important;box-shadow:0 6px 16px #2A115712!important}
+@media (min-width:1200px),(min-width:600px) and (orientation:landscape){
+html[data-zn] #view{display:grid;grid-template-columns:1fr minmax(0,490px) minmax(0,490px) 1fr;column-gap:14px}
+html[data-zn] #view>*{grid-column:1/-1;min-width:0}
+html[data-zn] #view>#sections{grid-column:2;display:flex}
+html[data-zn] #view>.zm-live{grid-column:3;display:flex}
+html[data-zn] #view>#sections>.wrap,html[data-zn] #view>.zm-live>.wrap{display:flex;width:100%;max-width:none;padding:0!important}
+html[data-zn] #view .zgc,html[data-zn] #view .zch{width:100%;max-width:none;margin:0!important}
+}
+
+/* الشريط السفلي بستة أقسام */
+html[data-zn] .ztab[data-zn] a{min-width:0}
+html[data-zn] .ztab[data-zn] a.on{background:var(--zn-p)!important;border-radius:14px}
+html[data-zn] .ztab[data-zn] a.on span{color:#fff!important}
+html[data-zn] .ztab[data-zn] a.on b{background:none!important;box-shadow:none!important}
+html[data-zn] .ztab[data-zn] a.on img{filter:brightness(0) invert(1)}
+@media (min-width:1200px){html[data-zn] .ztab{display:none!important}}
+
+/* الأقسام الباقية كما هي، بلون الدليل */
+html[data-zn] #view .zm-shorts h2 em{color:var(--zn-p)}
+
+html[data-zn] #ztb{margin-bottom:0!important}
+html[data-zn] #view{margin-top:0!important;padding-top:0!important}
+html[data-zn] #view .zm-hero{margin-top:-1px!important}
+html[data-zn] #ztb .ztb-b{min-width:40px!important;min-height:40px!important}
+html[data-zn] #ztb .ztb-logo{min-height:40px}
+html[data-zn] #view .zgc .zgc-more{min-width:44px;min-height:40px;display:inline-flex;align-items:center;justify-content:center}
+@media (min-width:600px) and (max-width:1199px) and (orientation:portrait){html[data-zn] #view .zm-hg{min-height:288px}}
+@media (min-width:1200px),(min-width:600px) and (orientation:landscape){
+html[data-zn] #view .zgc{grid-template-columns:minmax(0,1fr) 140px!important}
+html[data-zn] #view .zch{grid-template-columns:minmax(0,1fr) 170px!important;align-content:center}
+html[data-zn] #view .zgc{align-content:center}
+html[data-zn] #view .zch-t{font-size:22px!important}
+}
+html[data-zn] .zn-cats{width:100%;box-sizing:border-box;max-width:1024px}
+@media (min-width:600px) and (max-width:1199px) and (orientation:landscape){
+html[data-zn] #view .zgc{grid-template-columns:minmax(0,1fr) 96px!important}
+html[data-zn] #view .zch{grid-template-columns:minmax(0,1fr) 120px!important}
+html[data-zn] #view .zch-t{font-size:18px!important}
+}
+/* رسمة التحدي تبقى داخل بطاقتها في وضع العمودين */
+@media (min-width:1200px),(min-width:600px) and (orientation:landscape){html[data-zn] #view .zch{overflow:hidden}html[data-zn] #view .zch .zch-v{transform:scale(.68);transform-origin:right center}}
+@media (min-width:600px) and (max-width:1199px) and (orientation:landscape){html[data-zn] #view .zch .zch-v{transform:scale(.5)}}
