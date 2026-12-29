@@ -13,3 +13,6 @@
 /* الدفعة الثانية: منشورة. للتراجع عنها وحدها: احذف السطر التالي. */{d.setAttribute("data-zds5","");var n=document.createElement("link");n.rel="stylesheet";n.href=b+"css/zad-ds-next.css?v=1";n.setAttribute("blocking","render");document.head.appendChild(n)}})();
 /* الشريط العلوي الموحّد (js/zbar.js). ?ztb=0 يعيد الرؤوس السابقة. */
 (function(){if(window.__zbar||document.querySelector('script[src*="zbar.js"]'))return;var b="/zad-store/";try{var c=document.currentScript;if(c&&c.src)b=new URL(c.src).pathname.replace(/js\/[^\/]+$/,"")}catch(e){}var s=document.createElement("script");s.src=b+"js/zbar.js?v=8";document.head.appendChild(s)})();
+
+/* معاينة الهوية الصفراء (لا تعمل إلا بعد ?zy=1): انظر js/zad-yellow.js */
+(function(){try{if(!/[?&]zy=1\b/.test(location.search)&&localStorage.getItem("zad-zy")!=="1")return;var c=document.currentScript,s=document.createElement("script");s.src=(c&&c.src?c.src.replace(/[^\/]+$/,""):"/zad-store/js/")+"zad-yellow.js?v=7";document.head.appendChild(s)}catch(e){}})();
