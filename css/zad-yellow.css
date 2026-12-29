@@ -27,3 +27,11 @@ html[data-zy] body.zh3 .h3hero{border:2px solid #FFC700!important}
 html[data-zy] body.zh3 .h3hero em{background:#FFF1C9!important}
 html[data-zy] body.zh3 .h3hero button{background:#4B1E91!important;color:#fff!important}
 html[data-zy] body.zh3 .h3chips button.on{background:#4B1E91!important;border-color:#4B1E91!important;color:#fff!important}
+/* شاشة اختيار المستوى وتحدي زاد */
+html[data-zy] body .lvpick .lvhero{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20400%20180%27%20preserveAspectRatio%3D%27xMidYMid%20slice%27%20fill%3D%27none%27%20stroke%3D%27%23FFE07A%27%20stroke-linecap%3D%27round%27%20stroke-width%3D%2718%27%20opacity%3D%27.6%27%3E%3Cpath%20d%3D%27M10%20120q14%2030%2040%2026%27/%3E%3Cpath%20d%3D%27M150%2014q18-2%2026%2018%27/%3E%3Cpath%20d%3D%27M300%2024q30-22%2054-4%27/%3E%3Cpath%20d%3D%27M330%20172q4-22%2030-20%27/%3E%3Cpath%20d%3D%27M140%20165q24%208%2040-10%27/%3E%3C/svg%3E") center/cover no-repeat,#FFC700!important;border-radius:20px;padding:10px 12px;width:100%;box-sizing:border-box;color:#4B1E91!important}
+html[data-zy] body .lvpick .lvhero b,html[data-zy] body .lvpick .lvhero small{color:#4B1E91!important}
+html[data-zy] body .lvpick .lvhero .lvsk{background:#FFF8E1!important;color:#4B1E91!important}
+html[data-zy] body .lvpick .lvcard:not(.lock) .lvgo,html[data-zy] body .lvpick .zst-go{background:#4B1E91!important;color:#fff!important;box-shadow:0 3px 0 #2A1157!important}
+html[data-zy]:has(main.zds-home) body{background:#fff!important}
+html[data-zy] main.zds-home .zds-head{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20400%20180%27%20preserveAspectRatio%3D%27xMidYMid%20slice%27%20fill%3D%27none%27%20stroke%3D%27%23FFE07A%27%20stroke-linecap%3D%27round%27%20stroke-width%3D%2718%27%20opacity%3D%27.6%27%3E%3Cpath%20d%3D%27M10%20120q14%2030%2040%2026%27/%3E%3Cpath%20d%3D%27M150%2014q18-2%2026%2018%27/%3E%3Cpath%20d%3D%27M300%2024q30-22%2054-4%27/%3E%3Cpath%20d%3D%27M330%20172q4-22%2030-20%27/%3E%3Cpath%20d%3D%27M140%20165q24%208%2040-10%27/%3E%3C/svg%3E") center/cover no-repeat,#FFC700!important;border-radius:20px;padding:10px 12px}
+html[data-zy] main.zds-home .zds-head h1{color:#4B1E91!important}

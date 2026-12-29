@@ -6,6 +6,6 @@
   if (!on) return;
   var src = D.currentScript.src, BASE = new URL(src).pathname.replace(/js\/zad-yellow\.js$/, "");
   D.documentElement.setAttribute("data-zy", "");
-  var css = D.createElement("link"); css.rel = "stylesheet"; css.href = BASE + "css/zad-yellow.css?v=5"; D.head.appendChild(css);
+  var css = D.createElement("link"); css.rel = "stylesheet"; css.href = BASE + "css/zad-yellow.css?v=6"; D.head.appendChild(css);
 
 })();
