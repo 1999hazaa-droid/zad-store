@@ -28,7 +28,7 @@ html[data-zy-home] #top{display:none!important}
 .zy-h2{display:none}
 .zy-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .zy-c,.zy-lvl{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:18px;text-decoration:none;color:#4B1E91;padding:10px 6px 8px;box-shadow:0 4px 0 #4B1E9114,0 8px 18px #4B1E9114;min-width:0}
-.zy-c{background:#FFF1C9}.zy-c.b{background:#EFE4FD}
+.zy-c{background:#FFF1C9}
 .zy-c img{width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 5px 6px #4B1E9130)}
 .zy-c b{font-size:16px;font-weight:800;line-height:1.4}
 .zy-c:active,.zy-lvl:active{transform:scale(.98)}
@@ -81,3 +81,4 @@ html[data-zy-home] .ztab a.on b{background:transparent!important;box-shadow:none
 @media(orientation:landscape) and (max-height:500px){
   .zy-hg{min-height:150px}.zy-owl{width:130px;height:130px}.zy-kids img{height:130px}
 }
+html[data-zy-home] .zm-shorts .zm-card[href$="learning-files/"]{--bg:#FFF1C9!important}

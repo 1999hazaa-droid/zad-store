@@ -6,7 +6,7 @@
   if (!on) return;
   var src = D.currentScript.src, BASE = new URL(src).pathname.replace(/js\/zad-yellow\.js$/, "");
   D.documentElement.setAttribute("data-zy", "");
-  var css = D.createElement("link"); css.rel = "stylesheet"; css.href = BASE + "css/zad-yellow.css?v=1"; D.head.appendChild(css);
+  var css = D.createElement("link"); css.rel = "stylesheet"; css.href = BASE + "css/zad-yellow.css?v=2"; D.head.appendChild(css);
 
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function read(k) { try { var o = JSON.parse(L.getItem(k) || "null"); return o && typeof o === "object" ? o : {}; } catch (e) { return {}; } }
