@@ -1,0 +1,25 @@
+/* وضع العائلة فقط: المحتوى في وسط الشاشة، وأكبر على الآيباد والكمبيوتر. الألوان والشعار من live.css كما هي. */
+body.family{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+body.family main.zfam,:root[data-zds3] body.family main.zds-play.zfam{width:100%;margin:auto}
+/* مكان زر «التالي» محجوز حتى لا تتحرك الخيارات بعد الإجابة */
+body.family main.zfam:has(.opts):not(:has(#fb + .btn)){padding-bottom:58px}
+@media(min-width:600px) and (min-height:501px){
+  :root[data-zds3] body main.zds-play.zfam{font-size:19px}
+  :root[data-zds3] body main.zds-play.zfam .brand{font-size:17px;margin-bottom:12px;padding:4px 20px 4px 6px}
+  :root[data-zds3] body main.zds-play.zfam .brand img{width:44px;height:44px}
+  :root[data-zds3] body main.zds-play.zfam .owl{height:clamp(150px,24vh,260px)}
+  :root[data-zds3] body main.zds-play.zfam h1{font-size:34px;margin:10px 0 4px}
+  :root[data-zds3] body main.zds-play.zfam p{margin:6px 0}
+  :root[data-zds3] body main.zds-play.zfam .btn{font-size:20px;min-height:54px;padding:8px 28px;margin:6px}
+  :root[data-zds3] body main.zds-play.zfam .btn.gold{font-size:23px;min-height:62px}
+  :root[data-zds3] body main.zds-play.zfam .btn.mini{font-size:17px;min-height:46px}
+  :root[data-zds3] body main.zds-play.zfam .dots i{width:11px;height:11px}
+  :root[data-zds3] body main.zds-play.zfam .dots i.now{width:24px}
+  :root[data-zds3] body main.zds-play.zfam .qcard{padding:14px}
+  :root[data-zds3] body main.zds-play.zfam .q{font-size:32px}
+  :root[data-zds3] body main.zds-play.zfam .qcard .vis img.one{width:clamp(96px,15vh,170px);height:clamp(96px,15vh,170px)}
+  :root[data-zds3] body main.zds-play.zfam .opts{gap:14px}
+  :root[data-zds3] body main.zds-play.zfam .opt{min-height:clamp(130px,19vh,220px);font-size:24px;border-radius:22px}
+  :root[data-zds3] body main.zds-play.zfam .opt img{width:clamp(80px,12vh,140px);height:clamp(80px,12vh,140px)}
+  :root[data-zds3] body main.zds-play.zfam .rank{font-size:23px;min-height:1.6em}
+}

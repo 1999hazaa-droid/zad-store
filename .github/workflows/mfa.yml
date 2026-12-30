@@ -1,0 +1,26 @@
+name: اختبار التحقق بخطوتين
+on:
+  push:
+    branches: ['layout/mfa-**']
+permissions:
+  contents: write
+jobs:
+  mfa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji fonts-noto-core
+      - run: pip install playwright && playwright install --with-deps chromium
+      - shell: bash
+        run: |
+          set -o pipefail; mkdir -p mfa-shots
+          python3 -u maint/mfa_test.py --out mfa-shots 2>&1 | tee mfa-shots/mfa.log
+      - if: always()
+        name: حفظ الصور في فرع mfa-shots
+        run: |
+          cd mfa-shots
+          git init -q -b mfa-shots
+          git config user.name "mfa-test" && git config user.email "mfa-test@users.noreply.github.com"
+          git add . && git commit -qm "صور ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" mfa-shots

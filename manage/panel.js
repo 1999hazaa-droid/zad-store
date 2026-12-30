@@ -49,6 +49,7 @@ async function boot() {
   if (h.get("type") === "recovery" && h.get("access_token")) return recoveryView(h);
   const { data } = await sb.auth.getSession();
   if (!data.session) return loginView();
+  if (await zMfa.pending(sb)) return zMfa.ask(sb, app, boot, async () => { await sb.auth.signOut(); loginView(); });
   const { data: acc } = await sb.rpc("my_access");
   if (!acc) { try { await sb.rpc("log_denied", { sec: "login", act: "panel", detail: "حساب بلا دور إداري" }); } catch (e) { /* */ } await sb.auth.signOut(); return loginView("هذا الحساب ليس حساب مدير المنصة"); }
   ACCESS = acc;
@@ -84,9 +85,13 @@ function recoveryView(h) {
   $("#go").onclick = async () => {
     const v = $("#np").value; if (v.length < 8) { $("#er").textContent = "كلمة المرور قصيرة"; return; }
     await sb.auth.setSession({ access_token: h.get("access_token"), refresh_token: h.get("refresh_token") });
-    const { error } = await sb.auth.updateUser({ password: v });
-    if (error) { $("#er").textContent = "تعذّر: " + error.message; return; }
-    history.replaceState(null, "", location.pathname); boot();
+    const save = async () => {
+      const { error } = await sb.auth.updateUser({ password: v });
+      if (error) { recoveryView(h); $("#er").textContent = "تعذّر: " + error.message; return; }
+      history.replaceState(null, "", location.pathname); boot();
+    };
+    if (await zMfa.pending(sb)) return zMfa.ask(sb, app, save, async () => { await sb.auth.signOut(); history.replaceState(null, "", location.pathname); loginView(); });
+    save();
   };
 }
 
@@ -559,7 +564,9 @@ SUB.account = { title: "حسابي", fn: async (m) => {
   const { data } = await sb.auth.getUser();
   m.innerHTML = `${back()}<div class="card"><b>الحساب</b><p class="mut" dir="ltr" style="text-align:right">${esc(data.user?.email || "")}</p></div>
   <div class="card"><h3>تغيير كلمة المرور</h3><label class="f"><span>كلمة المرور الجديدة (8 أحرف فأكثر)</span><input type="password" id="np" dir="ltr"></label><button class="btn" id="cp">حفظ</button></div>
+  <div class="card" id="mfa"></div>
   <button class="btn red" id="lo">تسجيل الخروج</button>`;
+  zMfa.card($("#mfa", m), sb, { toast, confirm: ask });
   $("#cp", m).onclick = async () => { const v = $("#np", m).value; if (v.length < 8) return toast("كلمة المرور قصيرة"); const { error } = await sb.auth.updateUser({ password: v }); if (error) return fail(error); $("#np", m).value = ""; toast("تم التغيير ✓"); };
   $("#lo", m).onclick = async () => { await sb.auth.signOut(); location.reload(); };
 } };
