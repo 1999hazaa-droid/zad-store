@@ -1,0 +1,446 @@
+{
+ "before_stories_390x844": {
+  "in_dom": 25,
+  "visible_unique": 16,
+  "more_buttons": [
+   "عرض المزيد (15)"
+  ],
+  "cards": 17,
+  "repeated": [
+   "story-thank-you"
+  ],
+  "errors": [],
+  "overflow": 0
+ },
+ "before_videos_390x844": {
+  "in_dom": 7,
+  "visible_unique": 7,
+  "more_buttons": [],
+  "cards": 8,
+  "repeated": [
+   "vd_sc1"
+  ],
+  "errors": [],
+  "overflow": 0
+ },
+ "before_stories_844x390": {
+  "in_dom": 25,
+  "visible_unique": 24,
+  "more_buttons": [
+   "عرض المزيد (5)"
+  ],
+  "cards": 27,
+  "repeated": [
+   "story-number-forms",
+   "story-opposites-trip",
+   "story-thank-you"
+  ],
+  "errors": [],
+  "overflow": 0
+ },
+ "before_videos_844x390": {
+  "in_dom": 7,
+  "visible_unique": 7,
+  "more_buttons": [],
+  "cards": 8,
+  "repeated": [
+   "vd_sc1"
+  ],
+  "errors": [],
+  "overflow": 0
+ },
+ "before_stories_820x1180": {
+  "in_dom": 25,
+  "visible_unique": 24,
+  "more_buttons": [
+   "عرض المزيد (5)"
+  ],
+  "cards": 27,
+  "repeated": [
+   "story-number-forms",
+   "story-opposites-trip",
+   "story-thank-you"
+  ],
+  "errors": [],
+  "overflow": 0
+ },
+ "before_videos_820x1180": {
+  "in_dom": 7,
+  "visible_unique": 7,
+  "more_buttons": [],
+  "cards": 8,
+  "repeated": [
+   "vd_sc1"
+  ],
+  "errors": [],
+  "overflow": 0
+ },
+ "before_stories_1180x820": {
+  "in_dom": 25,
+  "visible_unique": 24,
+  "more_buttons": [
+   "عرض المزيد (5)"
+  ],
+  "cards": 27,
+  "repeated": [
+   "story-number-forms",
+   "story-opposites-trip",
+   "story-thank-you"
+  ],
+  "errors": [],
+  "overflow": 0
+ },
+ "before_videos_1180x820": {
+  "in_dom": 7,
+  "visible_unique": 7,
+  "more_buttons": [],
+  "cards": 8,
+  "repeated": [
+   "vd_sc1"
+  ],
+  "errors": [],
+  "overflow": 0
+ },
+ "before_stories_1366x768": {
+  "in_dom": 25,
+  "visible_unique": 24,
+  "more_buttons": [
+   "عرض المزيد (5)"
+  ],
+  "cards": 27,
+  "repeated": [
+   "story-number-forms",
+   "story-opposites-trip",
+   "story-thank-you"
+  ],
+  "errors": [],
+  "overflow": 0
+ },
+ "before_videos_1366x768": {
+  "in_dom": 7,
+  "visible_unique": 7,
+  "more_buttons": [],
+  "cards": 8,
+  "repeated": [
+   "vd_sc1"
+  ],
+  "errors": [],
+  "overflow": 0
+ },
+ "before_stories_768x1366": {
+  "in_dom": 25,
+  "visible_unique": 24,
+  "more_buttons": [
+   "عرض المزيد (5)"
+  ],
+  "cards": 27,
+  "repeated": [
+   "story-number-forms",
+   "story-opposites-trip",
+   "story-thank-you"
+  ],
+  "errors": [],
+  "overflow": 0
+ },
+ "before_videos_768x1366": {
+  "in_dom": 7,
+  "visible_unique": 7,
+  "more_buttons": [],
+  "cards": 8,
+  "repeated": [
+   "vd_sc1"
+  ],
+  "errors": [],
+  "overflow": 0
+ },
+ "before_game_390x844": {
+  "buddy_visible": true,
+  "srcs": [
+   "owl-welcome.webp:160",
+   "owl-welcome.webp:160",
+   "owl-welcome.webp:160",
+   "owl-welcome.webp:160",
+   "owl-welcome.webp:160"
+  ],
+  "missing": [
+   "zad/zozo-cheer.webp",
+   "zad/zozo-help.webp",
+   "zad/zozo-think.webp",
+   "zad/zozo-welcome.webp",
+   "zad/zozo-win.webp"
+  ],
+  "errors": []
+ },
+ "before_game_844x390": {
+  "buddy_visible": true,
+  "srcs": [
+   "owl-welcome.webp:160",
+   "owl-welcome.webp:160",
+   "owl-welcome.webp:160",
+   "owl-welcome.webp:160",
+   "owl-welcome.webp:160"
+  ],
+  "missing": [
+   "zad/zozo-cheer.webp",
+   "zad/zozo-help.webp",
+   "zad/zozo-think.webp",
+   "zad/zozo-welcome.webp",
+   "zad/zozo-win.webp"
+  ],
+  "errors": []
+ },
+ "before_game_820x1180": {
+  "buddy_visible": true,
+  "srcs": [
+   "owl-welcome.webp:160",
+   "owl-welcome.webp:160",
+   "owl-welcome.webp:160",
+   "owl-welcome.webp:160",
+   "owl-welcome.webp:160"
+  ],
+  "missing": [
+   "zad/zozo-cheer.webp",
+   "zad/zozo-help.webp",
+   "zad/zozo-think.webp",
+   "zad/zozo-welcome.webp",
+   "zad/zozo-win.webp"
+  ],
+  "errors": []
+ },
+ "before_game_1180x820": {
+  "buddy_visible": true,
+  "srcs": [
+   "owl-welcome.webp:160",
+   "owl-welcome.webp:160",
+   "owl-welcome.webp:160",
+   "owl-welcome.webp:160",
+   "owl-welcome.webp:160"
+  ],
+  "missing": [
+   "zad/zozo-cheer.webp",
+   "zad/zozo-help.webp",
+   "zad/zozo-think.webp",
+   "zad/zozo-welcome.webp",
+   "zad/zozo-win.webp"
+  ],
+  "errors": []
+ },
+ "before_game_1366x768": {
+  "buddy_visible": true,
+  "srcs": [
+   "owl-welcome.webp:160",
+   "owl-welcome.webp:160",
+   "owl-welcome.webp:160",
+   "owl-welcome.webp:160",
+   "owl-welcome.webp:160"
+  ],
+  "missing": [
+   "zad/zozo-cheer.webp",
+   "zad/zozo-help.webp",
+   "zad/zozo-think.webp",
+   "zad/zozo-welcome.webp",
+   "zad/zozo-win.webp"
+  ],
+  "errors": []
+ },
+ "before_game_768x1366": {
+  "buddy_visible": true,
+  "srcs": [
+   "owl-welcome.webp:160",
+   "owl-welcome.webp:160",
+   "owl-welcome.webp:160",
+   "owl-welcome.webp:160",
+   "owl-welcome.webp:160"
+  ],
+  "missing": [
+   "zad/zozo-cheer.webp",
+   "zad/zozo-help.webp",
+   "zad/zozo-think.webp",
+   "zad/zozo-welcome.webp",
+   "zad/zozo-win.webp"
+  ],
+  "errors": []
+ },
+ "after_stories_390x844": {
+  "in_dom": 25,
+  "visible_unique": 16,
+  "more_buttons": [
+   "عرض المزيد (9)"
+  ],
+  "cards": 16,
+  "repeated": [],
+  "errors": [],
+  "overflow": 0
+ },
+ "after_videos_390x844": {
+  "in_dom": 8,
+  "visible_unique": 8,
+  "more_buttons": [],
+  "cards": 8,
+  "repeated": [],
+  "errors": [],
+  "overflow": 0
+ },
+ "after_stories_844x390": {
+  "in_dom": 25,
+  "visible_unique": 25,
+  "more_buttons": [],
+  "cards": 25,
+  "repeated": [],
+  "errors": [],
+  "overflow": 0
+ },
+ "after_videos_844x390": {
+  "in_dom": 8,
+  "visible_unique": 8,
+  "more_buttons": [],
+  "cards": 8,
+  "repeated": [],
+  "errors": [],
+  "overflow": 0
+ },
+ "after_stories_820x1180": {
+  "in_dom": 25,
+  "visible_unique": 25,
+  "more_buttons": [],
+  "cards": 25,
+  "repeated": [],
+  "errors": [],
+  "overflow": 0
+ },
+ "after_videos_820x1180": {
+  "in_dom": 8,
+  "visible_unique": 8,
+  "more_buttons": [],
+  "cards": 8,
+  "repeated": [],
+  "errors": [],
+  "overflow": 0
+ },
+ "after_stories_1180x820": {
+  "in_dom": 25,
+  "visible_unique": 25,
+  "more_buttons": [],
+  "cards": 25,
+  "repeated": [],
+  "errors": [],
+  "overflow": 0
+ },
+ "after_videos_1180x820": {
+  "in_dom": 8,
+  "visible_unique": 8,
+  "more_buttons": [],
+  "cards": 8,
+  "repeated": [],
+  "errors": [],
+  "overflow": 0
+ },
+ "after_stories_1366x768": {
+  "in_dom": 25,
+  "visible_unique": 25,
+  "more_buttons": [],
+  "cards": 25,
+  "repeated": [],
+  "errors": [],
+  "overflow": 0
+ },
+ "after_videos_1366x768": {
+  "in_dom": 8,
+  "visible_unique": 8,
+  "more_buttons": [],
+  "cards": 8,
+  "repeated": [],
+  "errors": [],
+  "overflow": 0
+ },
+ "after_stories_768x1366": {
+  "in_dom": 25,
+  "visible_unique": 25,
+  "more_buttons": [],
+  "cards": 25,
+  "repeated": [],
+  "errors": [],
+  "overflow": 0
+ },
+ "after_videos_768x1366": {
+  "in_dom": 8,
+  "visible_unique": 8,
+  "more_buttons": [],
+  "cards": 8,
+  "repeated": [],
+  "errors": [],
+  "overflow": 0
+ },
+ "after_game_390x844": {
+  "buddy_visible": true,
+  "srcs": [
+   "owl-encouraging.webp:160",
+   "owl-explaining.webp:160",
+   "owl-success.webp:160",
+   "owl-thinking.webp:160",
+   "owl-welcome.webp:160"
+  ],
+  "missing": [],
+  "errors": []
+ },
+ "after_game_844x390": {
+  "buddy_visible": true,
+  "srcs": [
+   "owl-encouraging.webp:160",
+   "owl-explaining.webp:160",
+   "owl-success.webp:160",
+   "owl-thinking.webp:160",
+   "owl-welcome.webp:160"
+  ],
+  "missing": [],
+  "errors": []
+ },
+ "after_game_820x1180": {
+  "buddy_visible": true,
+  "srcs": [
+   "owl-encouraging.webp:160",
+   "owl-explaining.webp:160",
+   "owl-success.webp:160",
+   "owl-thinking.webp:160",
+   "owl-welcome.webp:160"
+  ],
+  "missing": [],
+  "errors": []
+ },
+ "after_game_1180x820": {
+  "buddy_visible": true,
+  "srcs": [
+   "owl-encouraging.webp:160",
+   "owl-explaining.webp:160",
+   "owl-success.webp:160",
+   "owl-thinking.webp:160",
+   "owl-welcome.webp:160"
+  ],
+  "missing": [],
+  "errors": []
+ },
+ "after_game_1366x768": {
+  "buddy_visible": true,
+  "srcs": [
+   "owl-encouraging.webp:160",
+   "owl-explaining.webp:160",
+   "owl-success.webp:160",
+   "owl-thinking.webp:160",
+   "owl-welcome.webp:160"
+  ],
+  "missing": [],
+  "errors": []
+ },
+ "after_game_768x1366": {
+  "buddy_visible": true,
+  "srcs": [
+   "owl-encouraging.webp:160",
+   "owl-explaining.webp:160",
+   "owl-success.webp:160",
+   "owl-thinking.webp:160",
+   "owl-welcome.webp:160"
+  ],
+  "missing": [],
+  "errors": []
+ }
+}
