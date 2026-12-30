@@ -1,0 +1,63 @@
+/* ===== «هوية ألعاب زاد» — تُلبس الطبقة الموحّدة (zid.css) لكل لعبة في القائمة.
+   الدليل: maint/GAMES_IDENTITY.md. شكل فقط: لا يغيّر سؤالًا ولا مستوى ولا نتيجة، ولا صوت ولا بيانات.
+   LIVE=false: معاينة فقط. ?zg=1 تشغّلها في التبويب و?zg=0 توقفها. ===== */
+(function () {
+"use strict";
+var LIVE = false, on = LIVE;
+/* ما اعتمده المالك أو ينتظر اعتماده كنموذج. عند التعميم تصبح كل الألعاب (ALL=true) */
+var ALL = false, MODEL = ["add"];
+try {
+  var m = location.search.match(/[?&]zg=([01])/);
+  if (m) sessionStorage.setItem("zg", m[1]);
+  var v = sessionStorage.getItem("zg");
+  if (v !== null) on = v === "1";
+} catch (e) { on = LIVE || /[?&]zg=1/.test(location.search); }
+if (!on) return;
+
+var link = document.createElement("link");
+link.rel = "stylesheet"; link.href = "zid.css?v=1";
+document.head.appendChild(link);
+
+var KID = "chars/poses/boy-", back = 0;
+function watch(stage, id) {
+  var body = document.body, kid = document.createElement("img");
+  body.classList.add("zid");
+  kid.className = "zid-kid"; kid.alt = ""; kid.setAttribute("aria-hidden", "true");
+  kid.src = KID + "welcome-320.png";
+  body.appendChild(kid);
+  function pose(name, hop) {
+    kid.src = KID + name + "-320.png";
+    kid.classList.remove("hop"); if (hop) { void kid.offsetWidth; kid.classList.add("hop"); }
+    clearTimeout(back); back = setTimeout(function () { kid.src = KID + "welcome-320.png"; kid.classList.remove("hop"); }, 1400);
+  }
+  var answers = new MutationObserver(function (list) {
+    list.forEach(function (r) {
+      var el = r.target, had = " " + (r.oldValue || "") + " ";
+      if (el.tagName !== "BUTTON") return;
+      if (el.classList.contains("ok") && had.indexOf(" ok ") < 0) pose("joy", true);
+      else if (el.classList.contains("no") && had.indexOf(" no ") < 0) pose("soft", false);
+    });
+  });
+  answers.observe(stage, { subtree: true, attributes: true, attributeFilter: ["class"], attributeOldValue: true });
+  /* الخروج من اللعبة (رجوع أو تغيير الرابط) يعيد الشكل العادي */
+  function stop() {
+    if (!kid.isConnected) return;
+    answers.disconnect(); leave.disconnect(); removeEventListener("hashchange", gone); kid.remove(); body.classList.remove("zid");
+  }
+  function gone() { if (!new RegExp("g=" + id + "(&|$)").test(location.hash)) stop(); }
+  addEventListener("hashchange", gone);
+  var leave = new MutationObserver(function () { if (!stage.isConnected) stop(); });
+  leave.observe(document.getElementById("app") || body, { childList: true, subtree: true });
+}
+
+(window.ZEXT = window.ZEXT || []).push(function (A) {
+  A.K.forEach(function (game) {
+    var run = game.run;
+    if (typeof run !== "function" || !(ALL || MODEL.indexOf(game.id) >= 0)) return;
+    game.run = function (stage) {
+      if (stage && stage.nodeType === 1 && !document.querySelector(".zid-kid")) watch(stage, game.id);
+      return run.apply(this, arguments);
+    };
+  });
+});
+})();

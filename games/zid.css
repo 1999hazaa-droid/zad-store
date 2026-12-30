@@ -1,0 +1,63 @@
+/* ===== «هوية ألعاب زاد» — الطبقة الموحّدة (المرحلة الرابعة). الدليل: maint/GAMES_IDENTITY.md
+   كل القواعد تحت body.zid فقط. شكل فقط: لا تغيّر سؤالًا ولا مستوى ولا نجمة ولا طريقة لعب.
+   الفعّالة حاليًا معاينة (?zg=1) على لعبة النموذج وحدها إلى أن يعتمدها المالك. ===== */
+@font-face{font-family:ZRubik;src:url(../fonts/rubik/rubik-arabic-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:ZRubik;src:url(../fonts/rubik/rubik-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:ZRubik;src:url(../fonts/rubik/rubik-arabic-800-normal.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:ZRubik;src:url(../fonts/rubik/rubik-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+
+body.zid{--zg-y:#FFC700;--zg-p:#4B1E91;--zg-ink:#2A1157;--zg-lav:#F1EAFB;--zg-soft:#FFF6D6;--zg-amber:#E5A800;--zg-head:ZRubik,Cairo,system-ui,sans-serif}
+
+/* الخلفية: أصفر زاد بنمط قطع الشعار، وموجة بنفسجية في الأسفل */
+body.zid.zid::before{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27160%27%20height%3D%27160%27%20viewBox%3D%270%200%20160%20160%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFFFFF%27%20stroke-width%3D%2711%27%20stroke-linecap%3D%27round%27%20opacity%3D%270.28%27%3E%3Cpath%20d%3D%27M12%2042A30%2030%200%200%201%2042%2012%27/%3E%3Cpath%20d%3D%27M96%2014v30%27/%3E%3Cpath%20d%3D%27M150%2078a30%2030%200%200%201-30%2030%27/%3E%3Cpath%20d%3D%27M14%20104h30%27/%3E%3Cpath%20d%3D%27M62%20148a30%2030%200%200%201%2030-30%27/%3E%3C/g%3E%3Cpath%20fill%3D%27%23FFFFFF%27%20opacity%3D%270.28%27%20d%3D%27M76%2058q3%2015%2018%2018-15%203-18%2018-3-15-18-18%2015-3%2018-18Z%27/%3E%3C/svg%3E") repeat,radial-gradient(120% 80% at 50% 30%,#FFE47A 0,#FFC700 70%)}
+body.zid.zid::after{content:"";position:fixed;inset:auto 0 0 0;height:clamp(46px,11vh,120px);z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cpath d='M0 28C60 4 120 4 200 24s140 22 200-6V60H0z' fill='%234B1E91'/%3E%3C/svg%3E") center/100% 100%}
+
+/* الخط */
+body.zid #app :is(.zlk-eq,.zlk-how,.opt,.seqbtn,h1,h2,h3,.lvpick button,.lvpick b,.win b,.hq,.zlk-plus),body.zid #app #buddy .bb{font-family:var(--zg-head)!important}
+
+/* رأس اللعبة: التقدّم والبومة */
+body.zid #app .dots .hud{border-radius:18px;box-shadow:0 0 0 6px #fff,0 5px 0 6px var(--zg-amber)}
+body.zid #app .dots .hq{color:var(--zg-p);font-weight:800}
+body.zid #app #buddy .bb{border:2px solid var(--zg-p)!important;color:var(--zg-ink)}
+
+/* لوحة السؤال */
+body.zid .zlk-board{background:#fff;border:3px solid #fff;box-shadow:0 0 0 3px var(--zg-p),0 10px 0 3px #2A115733}
+body.zid .zlk-group{background:var(--zg-soft);border-radius:20px;padding:4px}
+body.zid .zlk-item{animation:zidin .45s cubic-bezier(.3,1.6,.5,1) both}
+body.zid .zlk-item:nth-child(2){animation-delay:.05s}body.zid .zlk-item:nth-child(3){animation-delay:.1s}body.zid .zlk-item:nth-child(4){animation-delay:.15s}body.zid .zlk-item:nth-child(n+5){animation-delay:.2s}
+body.zid .zlk-item.zlk-fly{animation:none}
+body.zid .zlk-item .zxe,body.zid .zlk-item img{filter:drop-shadow(0 4px 3px #2A115740)}
+body.zid .zlk-plus{color:#fff;background:var(--zg-p);width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;line-height:1;flex:none}
+body.zid .zlk-slot{background:var(--zg-soft);border-color:var(--zg-amber)}
+body.zid .zlk-how{background:var(--zg-p);color:#fff}
+
+/* أزرار الإجابة: كبيرة صفراء تُلمس بسهولة */
+html body.zid #app #stage #opts{gap:18px}
+html body.zid #app #stage #opts .opt:not(.ok):not(.no){background:#fff!important;border:4px solid var(--zg-p)!important;color:var(--zg-p)!important;box-shadow:0 8px 0 var(--zg-ink)!important;border-radius:28px!important}
+html body.zid #app #stage #opts .opt:not(.ok):not(.no):active{translate:0 4px;box-shadow:0 4px 0 var(--zg-ink)!important}
+html body.zid #app #stage #opts .opt.ok{border:4px solid #16a34a!important}
+html body.zid #app #stage #opts .opt.no{border:4px solid #e11d48!important}
+/* الأزرار الثانوية داخل اللعبة (علّمني) */
+body.zid #app #stage>button:not(.opt),body.zid #app #stage .zlk-how~button{background:var(--zg-p)!important;color:#fff!important;border:0!important;box-shadow:0 5px 0 var(--zg-ink)!important;font-family:var(--zg-head)}
+
+/* اختيار المستوى وشاشة النهاية */
+body.zid #app #stage .lvpick,body.zid #app #stage .win{box-shadow:0 0 0 3px var(--zg-p),0 10px 24px #2A115733}
+body.zid #app #stage .win{outline:0}
+
+/* شخصية زاد المعتمدة: ترحّب، ثم تفرح بالصواب وتشجّع عند الخطأ */
+.zid-kid{position:fixed;z-index:5;left:max(8px,env(safe-area-inset-left));bottom:max(6px,env(safe-area-inset-bottom));height:clamp(92px,17vh,210px);width:auto;pointer-events:none;filter:drop-shadow(0 8px 8px #2A115755);animation:zidfloat 3.6s ease-in-out infinite}
+.zid-kid.hop{animation:zidhop .6s ease-out}
+/* جوال قصير أو أفقي: لا شخصية حتى لا تزاحم اللعب */
+@media (max-height:500px){.zid-kid{display:none}}
+
+@keyframes zidin{from{scale:.3;opacity:0}to{scale:1;opacity:1}}
+@keyframes zidfloat{50%{transform:translateY(-6px)}}
+@keyframes zidhop{30%{transform:translateY(-22px) scale(1.06)}60%{transform:translateY(0)}80%{transform:translateY(-8px)}}
+
+/* مساحة أكبر على الآيباد والكمبيوتر */
+@media (min-width:600px) and (orientation:portrait){html body.zid #app #stage{max-width:720px}html body.zid #app #stage #opts{max-width:480px}html body.zid #app #stage #opts .opt{max-width:150px;min-height:120px}}
+@media (prefers-reduced-motion:reduce){body.zid .zlk-item,.zid-kid,.zid-kid.hop{animation:none}}
+/* آيباد عموديًا: مقاس متوسط أوضح */
+@media (min-width:600px) and (max-width:1199px) and (orientation:portrait){body.zid .zlk-board{padding:20px 14px}body.zid .zlk-item{width:66px;height:66px;font-size:52px}body.zid .zlk-item .zxe{width:64px!important;height:64px!important}body.zid .zlk-eq{font-size:70px}body.zid .zlk-slot{width:108px;height:94px}html body.zid #app #stage #opts{max-width:520px}html body.zid #app #stage #opts .opt{max-width:170px;min-height:132px;font-size:60px!important}body.zid .zlk-how{font-size:18px}.zid-kid{height:230px}}
+/* شاشتا اختيار المستوى والنهاية ممتلئتان: لا شخصية فوق الأزرار على الشاشات الضيقة */
+@media (max-width:1199px){body.zid:has(#stage :is(.lvpick,.win)) .zid-kid{display:none}}
