@@ -30,7 +30,7 @@
     k6_g1coop: { one: 1, q: text }
   };
   Object.keys(WRITTEN).forEach(function (id) { GAMES[id] = 10; });
-  /* معاينة الدفعة الثانية (الصف الثاني): تظهر فقط مع games/?p7=1، والزوار بلا تغيير */
+  /* الدفعة الثانية (الصف الثاني): منشورة للزوار (بقرار المالك «انشرها»). للتراجع: احذف السطر الذي يضيف NEXT */
   function said(t) { return text(t); }
   var NEXT = {
     k6_g2syn: { one: 1, q: said },
@@ -47,7 +47,7 @@
       return "أكمل النمط (" + text(t.querySelector("small")) + "):\n" + n.join(" ، ");
     } }
   };
-  if (/[?&]p7=1/.test(location.search)) Object.keys(NEXT).forEach(function (id) { WRITTEN[id] = NEXT[id]; GAMES[id] = 10; });
+  Object.keys(NEXT).forEach(function (id) { WRITTEN[id] = NEXT[id]; GAMES[id] = 10; });
   if (!LIVE) return;
 
   function node(h) { var t = document.createElement("template"); t.innerHTML = h || ""; return t.content; }
