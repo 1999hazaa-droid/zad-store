@@ -16,6 +16,15 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p live-shots
+          if [ -f maint/zc_z5.txt ]; then
+            code=0
+            python3 -u maint/z5_test.py --out live-shots 2>&1 | tee live-shots/z5.log || code=1
+            python3 -u maint/live_test.py --out live-shots/mock 2>&1 | tee live-shots/mock.log || code=1
+            python3 -u maint/mine_test.py --out live-shots/mine 2>&1 | tee live-shots/mine.log || code=1
+            python3 -u maint/layout_test.py --out live-shots/layout 2>&1 | tee live-shots/layout.log || code=1
+            python3 -u maint/check.py 2>&1 | tee live-shots/check.log || code=1
+            exit $code
+          fi
           if [ -f maint/zc_lib.txt ]; then python3 -u maint/live_test.py --lib --out live-shots 2>&1 | tee live-shots/run.log
           elif [ -f maint/zc_open.txt ]; then python3 -u maint/live_test.py --open --out live-shots 2>&1 | tee live-shots/run.log
           elif [ -f maint/zc_code.txt ]; then ZC_CODE=$(cat maint/zc_code.txt) python3 -u maint/live_test.py --real --out live-shots 2>&1 | tee live-shots/run.log

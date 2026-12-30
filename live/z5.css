@@ -1,0 +1,81 @@
+/* هوية زاد لواجهات «تحدي زاد»: الأصفر أساس، والبنفسجي والأبيض مساندان. تعمل فقط مع html[data-z5]. */
+html[data-z5][data-z5][data-z5] body{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27160%27%20height%3D%27160%27%20viewBox%3D%270%200%20160%20160%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFFFFF%27%20stroke-width%3D%2711%27%20stroke-linecap%3D%27round%27%20opacity%3D%270.28%27%3E%3Cpath%20d%3D%27M12%2042A30%2030%200%200%201%2042%2012%27/%3E%3Cpath%20d%3D%27M96%2014v30%27/%3E%3Cpath%20d%3D%27M150%2078a30%2030%200%200%201-30%2030%27/%3E%3Cpath%20d%3D%27M14%20104h30%27/%3E%3Cpath%20d%3D%27M62%20148a30%2030%200%200%201%2030-30%27/%3E%3C/g%3E%3Cpath%20fill%3D%27%23FFFFFF%27%20opacity%3D%270.28%27%20d%3D%27M76%2058q3%2015%2018%2018-15%203-18%2018-3-15-18-18%2015-3%2018-18Z%27/%3E%3C/svg%3E") repeat,#FFC700!important;background-attachment:fixed!important;color:#2A1157}
+html[data-z5][data-z5][data-z5] body::after{content:"";position:fixed;inset:auto 0 0;height:52px;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20400%2052%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20fill%3D%27%234B1E91%27%20d%3D%27M0%2024C80%200%20150%2050%20240%2034S350%208%20400%2020V52H0Z%27/%3E%3C/svg%3E") center/100% 100% no-repeat}
+html[data-z5][data-z5][data-z5] body main#app{max-width:480px;padding:10px 10px 64px}
+html[data-z5][data-z5][data-z5] body .brand{width:100%;background:#fff!important;color:#4B1E91!important;border-radius:999px;padding:4px 8px;margin:0 0 8px;box-shadow:0 4px 0 #E5A800}
+html[data-z5][data-z5][data-z5] body .brand img{width:34px;height:34px;background:#FFF6D6}
+html[data-z5][data-z5][data-z5] body main :is(h1,h2){color:#4B1E91!important;-webkit-text-fill-color:#4B1E91;text-shadow:none}
+html[data-z5][data-z5][data-z5] body main h1{font-size:22px}
+html[data-z5][data-z5][data-z5] body main h2{font-size:19px}
+html[data-z5][data-z5][data-z5] body main .card{background:#fff;color:#2A1157;border:0;border-radius:18px;box-shadow:0 5px 0 #E5A800,0 10px 24px #2A11571f;margin:10px 0}
+html[data-z5][data-z5][data-z5] body main .card .card{box-shadow:none;border:2px solid #F1EAFB}
+html[data-z5][data-z5][data-z5] body main .btn{background:#fff!important;color:#4B1E91!important;border:2px solid #4B1E91!important;box-shadow:0 3px 0 #2A1157!important;border-radius:999px;min-height:44px;font-size:16px;padding:6px 22px}
+html[data-z5][data-z5][data-z5] body main .btn.gold{background:#4B1E91!important;color:#fff!important;border-color:#2A1157!important}
+html[data-z5][data-z5][data-z5] body main .btn.light{background:#F1EAFB!important;border-color:#F1EAFB!important;box-shadow:0 3px 0 #2a11572e!important}
+html[data-z5][data-z5][data-z5] body main .btn.big{width:100%;min-height:52px;font-size:18px}
+html[data-z5][data-z5][data-z5] body main .btn.mini{font-size:14px;min-height:44px;padding:4px 14px}
+html[data-z5][data-z5][data-z5] body main .btn:active:not(:disabled){transform:translateY(2px)}
+html[data-z5][data-z5][data-z5] body main .chip{background:#fff!important;color:#4B1E91;border:2px solid #fff;box-shadow:0 3px 0 #E5A800;font-size:15px}
+html[data-z5][data-z5][data-z5] body main .err{color:#8c1d18;min-height:1.2em}
+html[data-z5][data-z5][data-z5] body main .err:not(:empty){background:#fff;border-radius:12px;padding:4px 10px}
+html[data-z5][data-z5][data-z5] body main .owl{width:clamp(88px,18vh,132px);filter:drop-shadow(0 8px 10px #2A115740)}
+html[data-z5][data-z5][data-z5] body main :is(input.code,input.note,select,textarea){border:2px solid #4B1E91;border-radius:14px;background:#fff;color:#2A1157;min-height:44px}
+html[data-z5][data-z5][data-z5] body main :is(input.code,input.note,textarea):focus,html[data-z5][data-z5][data-z5] body main :focus-visible{outline:3px solid #2A1157;outline-offset:2px}
+html[data-z5][data-z5][data-z5] body main input.code{width:100%;background:#FFF6D6;font-size:30px;letter-spacing:8px}
+html[data-z5][data-z5][data-z5] body main .bigcode{display:block;background:#fff;color:#4B1E91;border:4px dashed #4B1E91;border-radius:22px;padding:2px 8px;font-size:clamp(40px,14vw,64px);box-shadow:0 6px 0 #E5A800}
+html[data-z5][data-z5][data-z5] body main .url{color:#2A1157;opacity:1;font-size:12px}
+html[data-z5][data-z5][data-z5] body main .dots i{background:#fff}html[data-z5][data-z5][data-z5] body main .dots i.done{background:#8B5CD6}html[data-z5][data-z5][data-z5] body main .dots i.now{background:#4B1E91}
+html[data-z5][data-z5][data-z5] body main .count{color:#4B1E91}
+html[data-z5][data-z5][data-z5] body main .timer b{background:#fff;color:#4B1E91;border:3px solid #4B1E91}
+html[data-z5][data-z5][data-z5] body main .bar{background:#fff;border:2px solid #fff;height:10px}html[data-z5][data-z5][data-z5] body main .bar i{background:#4B1E91}
+html[data-z5][data-z5][data-z5] body main .q{color:#2A1157;font-size:clamp(19px,5.4vw,26px)}
+html[data-z5][data-z5][data-z5] body main .opts{gap:10px}
+html[data-z5][data-z5][data-z5] body main .opt{border:4px solid #fff;min-height:84px;font-size:18px;box-shadow:0 5px 0 #2A11574d}
+html[data-z5][data-z5][data-z5] body main .opt:nth-child(1){background:#4B1E91}html[data-z5][data-z5][data-z5] body main .opt:nth-child(2){background:#C62F57}html[data-z5][data-z5][data-z5] body main .opt:nth-child(3){background:#1F6BBF}html[data-z5][data-z5][data-z5] body main .opt:nth-child(4){background:#1C7F4E}
+html[data-z5][data-z5][data-z5] body main .opt.mine{border-color:#2A1157;box-shadow:0 0 0 4px #fff}
+html[data-z5][data-z5][data-z5] body main .opt.right{border-color:#fff;box-shadow:0 0 0 5px #19A862}
+html[data-z5][data-z5][data-z5] body main .opt.dim{opacity:.45}
+html[data-z5][data-z5][data-z5] body main .pts{display:inline-block;background:#fff;color:#146c41;border-radius:999px;padding:0 26px;box-shadow:0 5px 0 #E5A800;font-size:34px}
+html[data-z5][data-z5][data-z5] body main .rank{color:#4B1E91;font-size:18px}
+html[data-z5][data-z5][data-z5] body main :is(.sent,.pulse){background:#fff;border-radius:999px;padding:4px 14px;display:inline-block}
+html[data-z5][data-z5][data-z5] body main .list li{border-bottom:2px solid #F1EAFB;padding:7px 4px}
+html[data-z5][data-z5][data-z5] body main .list li>b:last-child{background:#FFF6D6;border-radius:999px;padding:0 10px;color:#4B1E91}
+html[data-z5][data-z5][data-z5] body main .card>ol.list>li:first-child{background:#FFF6D6;border-radius:12px}
+html[data-z5][data-z5][data-z5] body main .people li{border-radius:16px;box-shadow:0 4px 0 #E5A800}html[data-z5][data-z5][data-z5] body main .people li.in{border-color:#fff}
+html[data-z5][data-z5][data-z5] body main .podium{background:#fff;border-radius:18px;padding:12px 8px 0;box-shadow:0 5px 0 #E5A800;overflow:hidden}
+html[data-z5][data-z5][data-z5] body main .p1 .block{background:#FFC700}html[data-z5][data-z5][data-z5] body main .p2 .block{background:#D0BCF1}html[data-z5][data-z5][data-z5] body main .p3 .block{background:#FFD9B0}
+/* شخصيات زاد: ترحيب في الانتظار، وفرح في النتائج */
+html[data-z5][data-z5][data-z5] body main:has(.podium)::before,html[data-z5][data-z5][data-z5] body main:has(.name):not(:has(.opts)):not(:has(.podium))::after{content:"";display:block;height:104px;background:url(../games/chars/poses/girl1-joy-320.png) left 18% bottom/auto 100% no-repeat,url(../games/chars/poses/boy-joy-320.png) right 18% bottom/auto 100% no-repeat}
+html[data-z5][data-z5][data-z5] body main:has(.name):not(:has(.opts)):not(:has(.podium))::after{background-image:url(../games/chars/poses/girl1-welcome-320.png),url(../games/chars/poses/boy-welcome-320.png)}
+/* صفحة البداية ونموذج الإنشاء و«مسابقاتي» */
+html[data-z5][data-z5][data-z5] body main.zds-home,html[data-z5][data-z5][data-z5] body main.zds-form,html[data-z5][data-z5][data-z5] body.host main#app.zds-form{max-width:640px}
+html[data-z5][data-z5][data-z5] body main .zds-head{background:#fff!important;border-radius:999px;box-shadow:0 4px 0 #E5A800;padding:6px 10px}
+html[data-z5][data-z5][data-z5] body main :is(a.make,.zds-btn--gold){background:#4B1E91!important;color:#fff!important;border-color:#2A1157!important}
+html[data-z5][data-z5][data-z5] body main .zds-btn:not(.zds-btn--gold){background:#fff!important;color:#4B1E91!important;border:2px solid #4B1E91!important}
+html[data-z5][data-z5][data-z5] body main .lib .game{background:#fff;border:0;box-shadow:0 4px 0 #E5A800}
+html[data-z5][data-z5][data-z5] body main details.card{padding:4px 12px}
+html[data-z5][data-z5][data-z5] body main summary{min-height:36px;display:flex;align-items:center;justify-content:center;color:#4B1E91}
+/* الآيباد ثم الكمبيوتر */
+@media(min-width:600px) and (min-height:501px){
+html[data-z5][data-z5][data-z5] body main#app{max-width:640px;padding:16px 18px 72px}
+html[data-z5][data-z5][data-z5] body main.zds-home,html[data-z5][data-z5][data-z5] body main.zds-form{max-width:960px}
+html[data-z5][data-z5][data-z5] body main .opt{min-height:112px;font-size:21px}
+html[data-z5][data-z5][data-z5] body main .btn{font-size:17px}
+html[data-z5][data-z5][data-z5] body main .owl{width:150px}
+html[data-z5][data-z5][data-z5] body main:has(.podium)::before,html[data-z5][data-z5][data-z5] body main:has(.name):not(:has(.opts)):not(:has(.podium))::after{height:150px}
+}
+@media(min-width:1200px){
+html[data-z5][data-z5][data-z5] body main#app{max-width:760px}
+html[data-z5][data-z5][data-z5] body main.zds-home,html[data-z5][data-z5][data-z5] body main.zds-form{max-width:1120px}
+html[data-z5][data-z5][data-z5] body main .opt{min-height:124px;font-size:23px}
+html[data-z5][data-z5][data-z5] body main h1{font-size:28px}
+}
+/* الجوال الأفقي: كل شيء في شاشة قصيرة */
+@media(orientation:landscape) and (max-height:500px){
+html[data-z5][data-z5][data-z5] body main#app{max-width:760px;padding-bottom:24px}
+html[data-z5][data-z5][data-z5] body::after{height:24px}
+html[data-z5][data-z5][data-z5] body main .brand{display:none}
+html[data-z5][data-z5][data-z5] body main .owl{width:70px}
+html[data-z5][data-z5][data-z5] body main .opt{min-height:60px;font-size:16px}
+html[data-z5][data-z5][data-z5] body main:has(.podium)::before,html[data-z5][data-z5][data-z5] body main:has(.name):not(:has(.opts)):not(:has(.podium))::after{display:none}
+}
