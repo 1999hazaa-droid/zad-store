@@ -16,11 +16,9 @@ jobs:
         run: |
           set +e
           mkdir -p out
-          python3 maint/check.py > out/check.log 2>&1; echo "exit=$?" >> out/check.log
-          python3 maint/layout_test.py --out out/layout > out/layout.log 2>&1; echo "exit=$?" >> out/layout.log
-          python3 maint/draw/draw_test.py . out/draw 2>&1 | tee out/draw.log
+          python3 maint/draw/hamza_test.py 2>&1 | tee out/hamza.log
           cd out
           git init -q -b draw-out
           git config user.name draw-test && git config user.email draw-test@users.noreply.github.com
           git add . && git commit -qm "نتائج ${GITHUB_SHA}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" draw-out
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" draw-out:draw-hamza
