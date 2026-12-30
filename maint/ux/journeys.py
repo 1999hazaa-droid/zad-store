@@ -4,7 +4,9 @@ ROOTD = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__
 sys.path.insert(0, os.path.join(ROOTD, "maint"))
 from playwright.sync_api import sync_playwright
 from layout_test import KID, serve, route as lroute
-from live_test import CHILD, HOST, FAKE
+_src = open(os.path.join(ROOTD, "maint", "live_test.py"), encoding="utf-8").read()
+_ns = {}; exec(_src[_src.index("Q = {"):_src.index("CHECK = ")], {"json": json}, _ns)  # البيانات الوهمية فقط دون تشغيل الاختبار
+CHILD, HOST, FAKE = _ns["CHILD"], _ns["HOST"], _ns["FAKE"]
 import functools, http.server, tempfile, threading
 
 def serve2():
