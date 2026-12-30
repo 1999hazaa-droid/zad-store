@@ -1,0 +1,28 @@
+name: اختبار صور المسابقات (المهمة الثامنة)
+on:
+  push:
+    branches: ['z8test/**']
+permissions:
+  contents: write   # لحفظ صور الاختبار في فرع z8-shots فقط
+jobs:
+  z8:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji fonts-noto-core
+      - run: pip install playwright pillow && playwright install --with-deps chromium
+      - run: |
+          mkdir -p z8-shots
+          python3 -u maint/z8_img_test.py --mock || echo "mock failed" >> z8-shots/summary.txt
+          if [ ! -f maint/z8_skip_real ]; then python3 -u maint/z8_img_test.py --real || echo "real failed" >> z8-shots/summary.txt; fi
+          python3 maint/check.py > z8-shots/check.txt 2>&1; echo "check.py exit $?" >> z8-shots/summary.txt
+          python3 -u maint/layout_test.py --out z8-shots/layout > z8-shots/layout.txt 2>&1; echo "layout_test.py exit $?" >> z8-shots/summary.txt
+          rm -f z8-shots/layout/*.png z8-shots/layout/*.jpg
+      - if: always()
+        run: |
+          cd z8-shots
+          git init -q -b z8-shots
+          git config user.name "z8-test" && git config user.email "z8-test@users.noreply.github.com"
+          git add . && git commit -qm "صور ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" z8-shots
