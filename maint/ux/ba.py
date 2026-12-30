@@ -11,7 +11,7 @@ def serve(root):
 def guard(r):
     q = r.request; u = q.url
     if u.startswith(("http://127.0.0.1", "data:", "blob:")) or "fonts.g" in u: return r.continue_()
-    if "supabase.co" in u and q.method in ("GET", "HEAD", "OPTIONS") and "/rest/v1/" in u: return r.continue_()
+    if "supabase.co" in u and ((q.method in ("GET", "HEAD", "OPTIONS") and "/rest/v1/" in u) or "_public" in u or "announcements_active" in u or "hero_config" in u): return r.continue_()
     return r.abort()
 KID = """(()=>{if(localStorage.getItem('zlt'))return;localStorage.setItem('zlt','1');localStorage.setItem('hg_profiles',JSON.stringify(['سالم']));localStorage.setItem('hg_cur','سالم');
 localStorage.setItem('hg_kid:سالم',JSON.stringify({ch:'boy',grade:2,age:0,n:'سالم',u:Date.now()}));localStorage.setItem('hg_mute','1');localStorage.setItem('hg_vmute','1')})()"""
@@ -29,10 +29,13 @@ with sync_playwright() as p:
                 pg = c.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)[:200])); d = {"tag": tag, "size": sz, "page": name}
                 try:
                     pg.goto(base + url); pg.wait_for_timeout(4000)
+                    if name in ("portfolio", "reports"):
+                        try: pg.wait_for_selector(".pfwho h1, .rphead h1, section.art h1", timeout=25000); pg.wait_for_timeout(1000)
+                        except Exception: pass
                     pg.screenshot(path=f"ux-out/{tag}_{name}_{sz}.jpg", type="jpeg", quality=60)
                     d.update(pg.evaluate("""()=>{const r=s=>{const e=document.querySelector(s);if(!e)return null;const b=e.getBoundingClientRect();return[Math.round(b.top),Math.round(b.bottom),Math.round(b.height)]};
                       const nav=document.querySelector('.h3nav,.ztab,nav.zn-bot');return{go:r('#zkgo'),vh:innerHeight,nav:nav?Math.round(nav.getBoundingClientRect().top):null,acc:r('#zkacc'),hs:document.documentElement.scrollWidth>innerWidth+1,
-                      h1:(document.querySelector('.pfwho h1')||{}).innerText||null,sub:(document.querySelector('.pfwho p')||{}).innerText||null,
+                      h1:(document.querySelector('.pfwho h1, section.art h1')||{}).innerText||null,sub:(document.querySelector('.pfwho p')||{}).innerText||null,
                       learn:localStorage.getItem('zad-learn-v3'),lvtext:(document.querySelector('.lvpick')||{innerText:''}).innerText.slice(0,300)}}"""))
                     if name == "portfolio" and tag == "after":
                         # بعد ضبط ولي الأمر الاسم بنفسه يبقى اختياره
