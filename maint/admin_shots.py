@@ -159,7 +159,7 @@ def main():
         if pg.locator("#al .sc").count() != 1: fails.append("تصفية قسم الألعاب لا تعمل")
         pg.click('#bb [data-t="products"]'); pg.wait_for_timeout(600)
         if "الملفات" not in pg.inner_text("#ttl"): fails.append("شريط الوصول السريع لا يفتح الملفات")
-        open_admin(pg, after, "home"); pg.click('.secc[data-sec="store"]'); pg.wait_for_timeout(500)
+        pg.evaluate("window.__go('home')"); pg.wait_for_timeout(900); pg.click('.secc[data-sec="store"]'); pg.wait_for_timeout(500)
         if pg.locator("#al .grp").count() != 1: fails.append("بطاقة القسم في الرئيسية لا تصفّي")
         ctx.close()
 
