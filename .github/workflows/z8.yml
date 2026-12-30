@@ -1,0 +1,34 @@
+name: اختبار صور المسابقات (المهمة الثامنة)
+on:
+  push:
+    branches: ['z8test/**']
+permissions:
+  contents: write   # لحفظ صور الاختبار في فرع z8-shots فقط
+jobs:
+  z8:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji fonts-noto-core
+      - run: pip install playwright pillow && playwright install --with-deps chromium
+      - run: |
+          mkdir -p z8-shots; S=$PWD/z8-shots
+          git worktree add -q /tmp/before origin/backup/2026-12-30-before-z8-publish
+          cp maint/z8_fix_test.py /tmp/before/maint/
+          (cd /tmp/before && python3 -u maint/z8_fix_test.py --tag before; cp z8-shots/* $S/) || true
+          run() { n=$1; shift; "$@" > z8-shots/$n.log 2>&1; echo "$n exit $?" >> z8-shots/summary.txt; }
+          run fix python3 -u maint/z8_fix_test.py --tag after
+          run mine python3 -u maint/mine_test.py --out z8-shots/mine
+          run live python3 -u maint/live_test.py --out z8-shots/live
+          run layout python3 -u maint/layout_test.py --out z8-shots/layout
+          rm -rf z8-shots/mine z8-shots/live z8-shots/layout
+          run check python3 maint/check.py
+      - if: always()
+        run: |
+          cd z8-shots
+          git init -q -b z8-shots
+          git config user.name "z8-test" && git config user.email "z8-test@users.noreply.github.com"
+          git add . && git commit -qm "صور ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" z8-shots
