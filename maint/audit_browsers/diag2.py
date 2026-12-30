@@ -54,7 +54,7 @@ def run(label, guard):
             while time.time()-t0<45:
                 if d.execute_script("return !!document.querySelector('#qq,[data-l],#pfli')"): ok=time.time()-t0; break
                 time.sleep(0.5)
-            info=d.execute_script("return {vis:(function(){var e=document.querySelector('#qq,[data-l],#pfli');return e?e.getBoundingClientRect().height:null})(),txt:(document.querySelector('#app,#aview')||document.body).innerText.slice(0,120),err:(window.__errs||[]).slice(0,4),res:performance.getEntriesByType('resource').filter(function(r){return r.name.indexOf('supabase')>0}).map(function(r){return r.name.split('.co/')[1].slice(0,40)+' '+Math.round(r.duration)}).slice(0,12)}")
+            info=d.execute_script("return {vis:(function(){var e=document.querySelector('#qq,[data-l],#pfli');return e?e.getBoundingClientRect().height:null})(),txt:(document.querySelector('#app,#aview')||document.body).innerText.slice(0,120),err:(window.__errs||[]).slice(0,4),res:performance.getEntriesByType('resource').filter(function(r){return r.name.indexOf('supabase')>0}).map(function(r){return r.name.slice(-60)+' '+Math.round(r.duration)}).slice(0,12)}")
             print("RESULT", label, br, path, ok, json.dumps(info,ensure_ascii=False), flush=True)
         d.quit()
 run("guard", True); run("noguard", False)
