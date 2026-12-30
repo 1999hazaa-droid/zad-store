@@ -1,0 +1,674 @@
+[
+ {
+  "page": "welcome",
+  "size": "375x667",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 601
+ },
+ {
+  "page": "home",
+  "size": "375x667",
+  "issues": [],
+  "cols": [
+   {
+    "n": 2,
+    "total": 6,
+    "tracks": 2
+   }
+  ],
+  "errors": [],
+  "scroll": 928
+ },
+ {
+  "page": "section",
+  "size": "375x667",
+  "issues": [],
+  "cols": [
+   {
+    "n": 1,
+    "total": 1,
+    "tracks": 2
+   }
+  ],
+  "errors": [],
+  "scroll": 0
+ },
+ {
+  "page": "achievements",
+  "size": "375x667",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 771
+ },
+ {
+  "page": "profile",
+  "size": "375x667",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 0
+ },
+ {
+  "page": "play-1",
+  "size": "375x667",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 70
+ },
+ {
+  "page": "play-2",
+  "size": "375x667",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 70
+ },
+ {
+  "page": "play-3",
+  "size": "375x667",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 0
+ },
+ {
+  "page": "play-detective",
+  "size": "375x667",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 0
+ },
+ {
+  "page": "welcome",
+  "size": "390x844",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 439
+ },
+ {
+  "page": "home",
+  "size": "390x844",
+  "issues": [],
+  "cols": [
+   {
+    "n": 2,
+    "total": 6,
+    "tracks": 2
+   }
+  ],
+  "errors": [],
+  "scroll": 753
+ },
+ {
+  "page": "section",
+  "size": "390x844",
+  "issues": [],
+  "cols": [
+   {
+    "n": 1,
+    "total": 1,
+    "tracks": 2
+   }
+  ],
+  "errors": [],
+  "scroll": 0
+ },
+ {
+  "page": "achievements",
+  "size": "390x844",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 598
+ },
+ {
+  "page": "profile",
+  "size": "390x844",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 0
+ },
+ {
+  "page": "play-1",
+  "size": "390x844",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 0
+ },
+ {
+  "page": "play-2",
+  "size": "390x844",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 0
+ },
+ {
+  "page": "play-3",
+  "size": "390x844",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 0
+ },
+ {
+  "page": "play-detective",
+  "size": "390x844",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 0
+ },
+ {
+  "page": "welcome",
+  "size": "844x390",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 721
+ },
+ {
+  "page": "home",
+  "size": "844x390",
+  "issues": [],
+  "cols": [
+   {
+    "n": 4,
+    "total": 8,
+    "tracks": 4
+   }
+  ],
+  "errors": [],
+  "scroll": 844
+ },
+ {
+  "page": "section",
+  "size": "844x390",
+  "issues": [],
+  "cols": [
+   {
+    "n": 1,
+    "total": 1,
+    "tracks": 4
+   }
+  ],
+  "errors": [],
+  "scroll": 130
+ },
+ {
+  "page": "achievements",
+  "size": "844x390",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 693
+ },
+ {
+  "page": "profile",
+  "size": "844x390",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 170
+ },
+ {
+  "page": "play-1",
+  "size": "844x390",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 124
+ },
+ {
+  "page": "play-2",
+  "size": "844x390",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 124
+ },
+ {
+  "page": "play-3",
+  "size": "844x390",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 0
+ },
+ {
+  "page": "play-detective",
+  "size": "844x390",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 0
+ },
+ {
+  "page": "welcome",
+  "size": "744x1133",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 36
+ },
+ {
+  "page": "home",
+  "size": "744x1133",
+  "issues": [],
+  "cols": [
+   {
+    "n": 3,
+    "total": 9,
+    "tracks": 3
+   }
+  ],
+  "errors": [],
+  "scroll": 552
+ },
+ {
+  "page": "section",
+  "size": "744x1133",
+  "issues": [],
+  "cols": [
+   {
+    "n": 1,
+    "total": 1,
+    "tracks": 3
+   }
+  ],
+  "errors": [],
+  "scroll": 0
+ },
+ {
+  "page": "achievements",
+  "size": "744x1133",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 290
+ },
+ {
+  "page": "profile",
+  "size": "744x1133",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 0
+ },
+ {
+  "page": "play-1",
+  "size": "744x1133",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 0
+ },
+ {
+  "page": "play-2",
+  "size": "744x1133",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 0
+ },
+ {
+  "page": "play-3",
+  "size": "744x1133",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 0
+ },
+ {
+  "page": "play-detective",
+  "size": "744x1133",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 0
+ },
+ {
+  "page": "welcome",
+  "size": "820x1180",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 0
+ },
+ {
+  "page": "home",
+  "size": "820x1180",
+  "issues": [],
+  "cols": [
+   {
+    "n": 3,
+    "total": 9,
+    "tracks": 3
+   }
+  ],
+  "errors": [],
+  "scroll": 505
+ },
+ {
+  "page": "section",
+  "size": "820x1180",
+  "issues": [],
+  "cols": [
+   {
+    "n": 1,
+    "total": 1,
+    "tracks": 3
+   }
+  ],
+  "errors": [],
+  "scroll": 0
+ },
+ {
+  "page": "achievements",
+  "size": "820x1180",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 0
+ },
+ {
+  "page": "profile",
+  "size": "820x1180",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 0
+ },
+ {
+  "page": "play-1",
+  "size": "820x1180",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 0
+ },
+ {
+  "page": "play-2",
+  "size": "820x1180",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 0
+ },
+ {
+  "page": "play-3",
+  "size": "820x1180",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 0
+ },
+ {
+  "page": "play-detective",
+  "size": "820x1180",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 0
+ },
+ {
+  "page": "welcome",
+  "size": "1180x820",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 349
+ },
+ {
+  "page": "home",
+  "size": "1180x820",
+  "issues": [],
+  "cols": [
+   {
+    "n": 4,
+    "total": 8,
+    "tracks": 4
+   }
+  ],
+  "errors": [],
+  "scroll": 624
+ },
+ {
+  "page": "section",
+  "size": "1180x820",
+  "issues": [],
+  "cols": [
+   {
+    "n": 1,
+    "total": 1,
+    "tracks": 4
+   }
+  ],
+  "errors": [],
+  "scroll": 0
+ },
+ {
+  "page": "achievements",
+  "size": "1180x820",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 293
+ },
+ {
+  "page": "profile",
+  "size": "1180x820",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 0
+ },
+ {
+  "page": "play-1",
+  "size": "1180x820",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 0
+ },
+ {
+  "page": "play-2",
+  "size": "1180x820",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 0
+ },
+ {
+  "page": "play-3",
+  "size": "1180x820",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 0
+ },
+ {
+  "page": "play-detective",
+  "size": "1180x820",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 0
+ },
+ {
+  "page": "welcome",
+  "size": "1366x768",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 407
+ },
+ {
+  "page": "home",
+  "size": "1366x768",
+  "issues": [],
+  "cols": [
+   {
+    "n": 5,
+    "total": 10,
+    "tracks": 5
+   }
+  ],
+  "errors": [],
+  "scroll": 664
+ },
+ {
+  "page": "section",
+  "size": "1366x768",
+  "issues": [],
+  "cols": [
+   {
+    "n": 1,
+    "total": 1,
+    "tracks": 5
+   }
+  ],
+  "errors": [],
+  "scroll": 0
+ },
+ {
+  "page": "achievements",
+  "size": "1366x768",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 353
+ },
+ {
+  "page": "profile",
+  "size": "1366x768",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 0
+ },
+ {
+  "page": "play-1",
+  "size": "1366x768",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 0
+ },
+ {
+  "page": "play-2",
+  "size": "1366x768",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 0
+ },
+ {
+  "page": "play-3",
+  "size": "1366x768",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 0
+ },
+ {
+  "page": "play-detective",
+  "size": "1366x768",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 0
+ },
+ {
+  "page": "welcome",
+  "size": "1920x1080",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 95
+ },
+ {
+  "page": "home",
+  "size": "1920x1080",
+  "issues": [],
+  "cols": [
+   {
+    "n": 6,
+    "total": 12,
+    "tracks": 6
+   }
+  ],
+  "errors": [],
+  "scroll": 352
+ },
+ {
+  "page": "section",
+  "size": "1920x1080",
+  "issues": [],
+  "cols": [
+   {
+    "n": 1,
+    "total": 1,
+    "tracks": 6
+   }
+  ],
+  "errors": [],
+  "scroll": 0
+ },
+ {
+  "page": "achievements",
+  "size": "1920x1080",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 59
+ },
+ {
+  "page": "profile",
+  "size": "1920x1080",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 0
+ },
+ {
+  "page": "play-1",
+  "size": "1920x1080",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 0
+ },
+ {
+  "page": "play-2",
+  "size": "1920x1080",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 0
+ },
+ {
+  "page": "play-3",
+  "size": "1920x1080",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 0
+ },
+ {
+  "page": "play-detective",
+  "size": "1920x1080",
+  "issues": [],
+  "cols": [],
+  "errors": [],
+  "scroll": 0
+ }
+]
