@@ -7,12 +7,13 @@
   var BASE = "/zad-store/";
   try { BASE = new URL(D.currentScript.src).pathname.replace(/js\/zad-next\.js$/, ""); } catch (e) { /* */ }
   H.setAttribute("data-zn", "");
-  var css = D.createElement("link"); css.rel = "stylesheet"; css.href = BASE + "css/zad-next.css?v=3"; css.setAttribute("blocking", "render"); D.head.appendChild(css);
+  var css = D.createElement("link"); css.rel = "stylesheet"; css.href = BASE + "css/zad-next.css?v=4"; css.setAttribute("blocking", "render"); D.head.appendChild(css);
 
   var CATS = [["subject/", "1f4da", "المواد"], ["games/", "1f3ae", "الألعاب"], ["activities/", "1f9e9", "الأنشطة"], ["live/", "1f3c6", "المسابقات"]];
   var NAV = [["", "الرئيسية", "home"], ["games/", "الألعاب", "blocks"], ["subject/", "المواد", "books"], ["live/", "المسابقات", "trophy"], ["achievements/", "إنجازاتي", "star"]];
   var PATH = location.pathname.replace(/index\.html$/, "").replace(BASE, "");
-  function here(t) { return (t[0] ? PATH.indexOf(t[0]) === 0 : PATH === "") ? ' class="on" aria-current="page"' : ""; }
+  var UNDER = { "games/": /^(games|free|adventures|my)\//, "subject/": /^(subject|grades?)\//, "live/": /^live\//, "achievements/": /^(achievements|portfolio)\// };
+  function here(t) { return (t[0] ? UNDER[t[0]].test(PATH) : PATH === "") ? ' class="on" aria-current="page"' : ""; }
   function img(src, w, cls) { return '<img src="' + BASE + src + '" alt="" width="' + w + '" height="' + w + '"' + (cls ? ' class="' + cls + '"' : "") + ' decoding="async">'; }
 
   function hero() {
