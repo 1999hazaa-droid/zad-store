@@ -13,7 +13,7 @@ body.zid.zid::before{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http
 body.zid.zid::after{content:"";position:fixed;inset:auto 0 0 0;height:clamp(46px,11vh,120px);z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cpath d='M0 28C60 4 120 4 200 24s140 22 200-6V60H0z' fill='%234B1E91'/%3E%3C/svg%3E") center/100% 100%}
 
 /* الخط */
-body.zid #app :is(.zlk-eq,.zlk-how,.opt,.seqbtn,h1,h2,h3,.lvpick button,.lvpick b,.win b,.hq,.zlk-plus),body.zid #app #buddy .bb{font-family:var(--zg-head)!important}
+body.zid #app :is(.zlk-eq,.zlk-how,.opt,.seqbtn,.tgb.tg-opt,.z5-b,h1,h2,h3,.lvpick button,.lvpick b,.win b,.hq,.zlk-plus),body.zid #app #buddy .bb{font-family:var(--zg-head)!important}
 
 /* رأس اللعبة: التقدّم والبومة */
 body.zid #app .dots .hud{border-radius:18px;box-shadow:0 0 0 6px #fff,0 5px 0 6px var(--zg-amber)}
@@ -41,8 +41,19 @@ html body.zid #app #stage #opts .opt.no{border:4px solid #e11d48!important}
 body.zid #app #stage>button:not(.opt),body.zid #app #stage .zlk-how~button{background:var(--zg-p)!important;color:#fff!important;border:0!important;box-shadow:0 5px 0 var(--zg-ink)!important;font-family:var(--zg-head)}
 
 /* اختيار المستوى وشاشة النهاية */
-body.zid #app #stage .lvpick,body.zid #app #stage .win{box-shadow:0 0 0 3px var(--zg-p),0 10px 24px #2A115733}
-body.zid #app #stage .win{outline:0}
+body.zid.zlk #app #stage :is(.lvpick,.win){box-shadow:0 0 0 3px var(--zg-p),0 10px 24px #2A115733}
+
+/* ===== كل أنواع اللعب (فوق الإطار المشترك zframe): ألوان وحواف وظلال فقط، بلا تغيير مقاس ولا لون له معنى ===== */
+body.zid.zid #app #stage{box-shadow:0 0 0 3px var(--zg-p),0 10px 0 3px #2A115733!important}
+body.zid.zlk #app #stage{box-shadow:none!important}
+body.zid #app #stage .win{outline-color:var(--zg-y)}
+body.zid #app #stage .opt:not(.dim):not(.ok):not(.no):not(.zlk-lift),body.zid #app #stage .tgb.tg-opt:not(.bare):not(.ok):not(.no):not(.tg-no),body.zid #app #stage :is(.seqbtn,.g2w,.z5-b,.tgb.st-op):not(.ok):not(.no){box-shadow:0 6px 0 var(--zg-ink),0 9px 14px #2A115726!important}
+body.zid #app #stage .opt.txt:not(.ok):not(.no),body.zid #app #stage .tg-g1t .tgb.tg-opt:not(.bare):not(.ok):not(.no):not(.tg-no){border-color:var(--zg-p)!important;color:var(--zg-ink)}
+body.zid #app #stage :is(.g1sentbox,.tg-st .st-tx){border-color:var(--zg-p)!important;background:var(--zg-soft)!important}
+body.zid #app #stage .tg-top{box-shadow:inset 0 0 0 3px var(--zg-y),0 6px 14px #2A11571f}
+body.zid #app #stage .zm .zm-tray{box-shadow:0 0 0 3px var(--zg-p)}
+body.zid #app .dots .hud .hp{background:var(--zg-lav)}
+.zid .zf-kid{display:none}
 
 /* شخصية زاد المعتمدة: ترحّب، ثم تفرح بالصواب وتشجّع عند الخطأ */
 .zid-kid{position:fixed;z-index:5;left:max(8px,env(safe-area-inset-left));bottom:max(6px,env(safe-area-inset-bottom));height:clamp(92px,17vh,210px);width:auto;pointer-events:none;filter:drop-shadow(0 8px 8px #2A115755);animation:zidfloat 3.6s ease-in-out infinite}
@@ -61,3 +72,8 @@ body.zid #app #stage .win{outline:0}
 @media (min-width:600px) and (max-width:1199px) and (orientation:portrait){body.zid .zlk-board{padding:20px 14px}body.zid .zlk-item{width:66px;height:66px;font-size:52px}body.zid .zlk-item .zxe{width:64px!important;height:64px!important}body.zid .zlk-eq{font-size:70px}body.zid .zlk-slot{width:108px;height:94px}html body.zid #app #stage #opts{max-width:520px}html body.zid #app #stage #opts .opt{max-width:170px;min-height:132px;font-size:60px!important}body.zid .zlk-how{font-size:18px}.zid-kid{height:230px}}
 /* شاشتا اختيار المستوى والنهاية ممتلئتان: لا شخصية فوق الأزرار على الشاشات الضيقة */
 @media (max-width:1199px){body.zid:has(#stage :is(.lvpick,.win)) .zid-kid{display:none}}
+/* رأس اللعبة أصفر دائمًا، والسبورة المستقلة بلا موجة (أزرار الحروف تملأ الأسفل) */
+body.zid #ztb,body.zid #ztb .ztb-in{background:var(--zg-y)!important}
+body.zid #ztb .ztb-b{background:#fff!important;color:var(--zg-p)!important}
+body.zid #ztb .ztb-name,body.zid #ztb .ztb-name span{color:var(--zg-p)!important}
+body.zid.hur.zid::after{display:none}

@@ -5,7 +5,9 @@
 "use strict";
 var LIVE = false, on = LIVE;
 /* ما اعتمده المالك أو ينتظر اعتماده كنموذج. عند التعميم تصبح كل الألعاب (ALL=true) */
-var ALL = false, MODEL = ["add"];
+var ALL = true, MODEL = ["add"];
+/* الآيات والأدعية: بلا قفز ولا حركة احتفال */
+var CALM = /^(ayahend|duaend|duawhen|whichsurah|surahorder)$/;
 try {
   var m = location.search.match(/[?&]zg=([01])/);
   if (m) sessionStorage.setItem("zg", m[1]);
@@ -15,7 +17,7 @@ try {
 if (!on) return;
 
 var link = document.createElement("link");
-link.rel = "stylesheet"; link.href = "zid.css?v=1";
+link.rel = "stylesheet"; link.href = "zid.css?v=4";
 document.head.appendChild(link);
 
 var KID = "chars/poses/boy-", back = 0;
@@ -26,10 +28,31 @@ function watch(stage, id) {
   kid.src = KID + "welcome-320.png";
   body.appendChild(kid);
   function pose(name, hop) {
+    if (CALM.test(id)) return;
     kid.src = KID + name + "-320.png";
     kid.classList.remove("hop"); if (hop) { void kid.offsetWidth; kid.classList.add("hop"); }
-    clearTimeout(back); back = setTimeout(function () { kid.src = KID + "welcome-320.png"; kid.classList.remove("hop"); }, 1400);
+    later(); clearTimeout(back); back = setTimeout(function () { kid.src = KID + "welcome-320.png"; kid.classList.remove("hop"); }, 1400);
   }
+  /* لا تغطي الشخصية شيئًا من اللعبة: تظهر فقط إذا كان مكانها فارغًا */
+  var tick = 0;
+  function fit() {
+    tick = 0;
+    if (!kid.isConnected) return;
+    kid.style.visibility = "";
+    var k = kid.getBoundingClientRect();
+    if (!k.width) return;
+    var hit = Array.prototype.some.call(document.querySelectorAll("#stage *, #dots *, #buddy *"), function (e) {
+      if (e.childElementCount && !/^(BUTTON|svg|CANVAS)$/.test(e.tagName)) return false;
+      var r = e.getBoundingClientRect();
+      return r.width > 1 && r.height > 1 && r.right > k.left && r.left < k.right && r.bottom > k.top && r.top < k.bottom;
+    });
+    if (hit) kid.style.visibility = "hidden";
+  }
+  function later() { if (!tick) tick = setTimeout(fit, 120); }
+  var moved = new MutationObserver(later);
+  moved.observe(stage, { childList: true, subtree: true });
+  addEventListener("resize", later); addEventListener("scroll", later, true);
+  kid.addEventListener("load", later); later(); setTimeout(fit, 900);
   var answers = new MutationObserver(function (list) {
     list.forEach(function (r) {
       var el = r.target, had = " " + (r.oldValue || "") + " ";
@@ -42,7 +65,7 @@ function watch(stage, id) {
   /* الخروج من اللعبة (رجوع أو تغيير الرابط) يعيد الشكل العادي */
   function stop() {
     if (!kid.isConnected) return;
-    answers.disconnect(); leave.disconnect(); removeEventListener("hashchange", gone); kid.remove(); body.classList.remove("zid");
+    answers.disconnect(); leave.disconnect(); moved.disconnect(); clearTimeout(tick); removeEventListener("resize", later); removeEventListener("scroll", later, true); removeEventListener("hashchange", gone); kid.remove(); body.classList.remove("zid");
   }
   function gone() { if (!new RegExp("g=" + id + "(&|$)").test(location.hash)) stop(); }
   addEventListener("hashchange", gone);
