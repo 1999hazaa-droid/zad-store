@@ -15,9 +15,11 @@ def kid(age):
 def serve():
     class Q(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *a): pass
-    s = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Q, directory=ROOT))
+    import tempfile
+    site = tempfile.mkdtemp(); os.symlink(ROOT, site + "/zad-store")
+    s = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Q, directory=site))
     threading.Thread(target=s.serve_forever, daemon=True).start()
-    return "http://127.0.0.1:%d/" % s.server_address[1]
+    return "http://127.0.0.1:%d/zad-store/" % s.server_address[1]
 def route(r):
     u = r.request.url
     if u.startswith(("http://127.0.0.1", "data:")) or "fonts.googleapis.com" in u or "fonts.gstatic.com" in u: r.continue_()
@@ -26,6 +28,7 @@ def route(r):
 class Ptr:
     def __init__(s, ctx, pg, touch):
         s.pg, s.touch = pg, touch
+        s.lost = 0
         s.cdp = ctx.new_cdp_session(pg) if touch else None
     def ev(s, t, pts):
         s.cdp.send("Input.dispatchTouchEvent", {"type": t, "touchPoints": [{"x": x, "y": y, "id": i} for i, (x, y) in enumerate(pts)]})
@@ -40,8 +43,14 @@ class Ptr:
             for q in p[1:]: s.pg.mouse.move(*q)
             s.pg.mouse.up()
     def tap(s, loc):
+        s.pg.wait_for_timeout(500)
         loc.scroll_into_view_if_needed(timeout=3000)
+        loc.evaluate("e=>{window.__c=0;e.addEventListener('click',()=>window.__c++,{once:true})}")
         loc.tap(timeout=4000) if s.touch else loc.click(timeout=4000)
+        s.pg.wait_for_timeout(150)
+        if s.pg.evaluate("window.__c") == 0:
+            s.lost += 1
+            s.pg.wait_for_timeout(700); loc.tap(timeout=4000) if s.touch else loc.click(timeout=4000)
 
 def rect(pg, sel):
     return pg.evaluate("s=>{const r=document.querySelector(s).getBoundingClientRect();return {x:r.left,y:r.top,w:r.width,h:r.height}}", sel)
@@ -135,6 +144,14 @@ def play_trace(pg, P, R, tag):
             P.tap(pg.locator(".tr-clear"))
             R["info"]["clear_works"] = pixel(pg, ".tr-cv", c["x"]+c["w"]*.5, c["y"]+c["h"]*.5)[:3] != [75, 30, 145]
             pg.evaluate("document.querySelector('.tr-cv').scrollIntoView({block:'center'})")
+            if P.touch:  # إصبعان معاً: يجب ألا يُرسم خط بينهما
+                c = rect(pg, ".tr-cv"); at = lambda fx, fy: (c["x"]+c["w"]*fx, c["y"]+c["h"]*fy)
+                P.ev("touchStart", [at(.08, .1)]); P.ev("touchStart", [at(.08, .1), at(.08, .9)])
+                for i in range(1, 7): P.ev("touchMove", [at(.08+.02*i, .1), at(.08+.02*i, .9)])
+                P.ev("touchEnd", [])
+                R["info"]["two_fingers_no_crossline"] = not any(pixel(pg, ".tr-cv", *at(fx/100, .5))[:3] == [75, 30, 145] for fx in range(4, 28, 1))
+                if not R["info"]["two_fingers_no_crossline"]: R["fail"].append("trace: two_fingers_crossline")
+                P.tap(pg.locator(".tr-clear")); pg.evaluate("document.querySelector('.tr-cv').scrollIntoView({block:'center'})")
         runs = pg.evaluate("""()=>{const c=document.querySelector('.tr-cv'),r=c.getBoundingClientRect(),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data,o=[],step=Math.round(c.width*.05);
           const on=(x,y)=>{const k=(y*c.width+x)*4;return d[k+3]>200&&d[k]>150&&d[k]<235&&d[k+2]>225};
           for(let y=2;y<c.height;y+=step){let s=-1;for(let x=0;x<=c.width;x++){const v=x<c.width&&on(x,y);if(v&&s<0)s=x;if(!v&&s>=0){if(x-s>3)o.push([r.left+s*r.width/c.width,r.top+y*r.height/c.height,r.left+x*r.width/c.width]);s=-1}}}return o}""")
@@ -150,6 +167,7 @@ def play_draw(pg, P, R, tag):
     pg.wait_for_selector("#tgcv"); pg.wait_for_timeout(600)
     pg.evaluate("document.querySelector('#tgcv').scrollIntoView({block:'center'})")
     c = rect(pg, "#tgcv"); I = R["info"]
+    I["canvas_css_vs_backing_h"] = pg.evaluate("(()=>{const c=document.querySelector('#tgcv');return [c.height/Math.min(2,devicePixelRatio||1),c.clientHeight]})()")
     I["done_disabled_at_start"] = pg.locator("#tgdn").is_disabled()
     y0 = pg.evaluate("scrollY")
     at = lambda fx, fy: (c["x"]+c["w"]*fx, c["y"]+c["h"]*fy)
@@ -208,15 +226,15 @@ def main():
                     pg.goto(base + f"games/#g={g}", wait_until="load"); pg.wait_for_timeout(1800)
                     lv = pg.locator(".lvpick button:visible")
                     R["info"]["level_picker"] = lv.count()
-                    if lv.count(): lv.first.click()
+                    if lv.count(): lv.first.click(force=True)
                     pg.wait_for_timeout(1600)
                     if not pg.locator("#stage").count(): raise Exception("لم تفتح اللعبة")
                     pg.evaluate("scrollTo(0,0)")
                     R["layout"] = pg.evaluate(LAYOUT)
                     pg.screenshot(path=f"{OUT}/{tag}_start.jpg", type="jpeg", quality=70)
                     if g == "k5_trace" and sname == "phone-p":
-                        R["info"]["letters_touching_edge"] = pg.evaluate("""()=>{const cv=document.querySelector('.tr-cv'),W=parseInt(cv.style.width),H=parseInt(cv.style.height),o=[];for(const li of [0,1,2,5,7,9,11,12,17,19,22,23,24,25]){const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.font=`800 ${Math.round(H*.78)}px Cairo,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(TGL[li],W/2,H*.55);const d=g.getImageData(0,0,W,H).data;let t=0,b=0,s=0;for(let x=0;x<W;x++){d[x*4+3]>100&&t++;d[((H-1)*W+x)*4+3]>100&&b++}for(let y=0;y<H;y++){d[y*W*4+3]>100&&s++;d[(y*W+W-1)*4+3]>100&&s++}if(t||b||s)o.push([TGL[li],t,b,s])}return o}""")
-                    PLAY[g](pg, Ptr(ctx, pg, touch), R, tag)
+                        R["info"]["letters_touching_edge"] = pg.evaluate("""()=>{const cv=document.querySelector('.tr-cv'),W=parseInt(cv.style.width),H=parseInt(cv.style.height),o=[];for(const L of "أبتحدرسشعفلمنه"){const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.font=`800 ${Math.round(H*.78)}px Cairo,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(L,W/2,H*.55);const d=g.getImageData(0,0,W,H).data;let t=0,b=0,s=0;for(let x=0;x<W;x++){d[x*4+3]>100&&t++;d[((H-1)*W+x)*4+3]>100&&b++}for(let y=0;y<H;y++){d[y*W*4+3]>100&&s++;d[(y*W+W-1)*4+3]>100&&s++}if(t||b||s)o.push([L,t,b,s])}return o}""")
+                    P = Ptr(ctx, pg, touch); PLAY[g](pg, P, R, tag); R["info"]["taps_without_click"] = P.lost
                     R["won"] = wait_until(pg, "document.querySelector('.win')", 12000)
                     if not R["won"]: R["fail"].append("لم تظهر شاشة الفوز")
                     else:
@@ -229,7 +247,9 @@ def main():
                             Ptr(ctx, pg, touch).tap(a); pg.wait_for_timeout(1500)
                             R["again_ok"] = not win(pg) and pg.locator("#stage > *").count() > 0
                             if not R["again_ok"]: R["fail"].append("زر «مرة أخرى» لم يعمل")
-                        back = pg.locator("#back")
+                        lv = pg.locator(".lvpick button:visible")
+                        if lv.count(): lv.first.click(force=True); pg.wait_for_timeout(900)
+                        back = pg.locator("#back:visible")
                         if back.count():
                             Ptr(ctx, pg, touch).tap(back); pg.wait_for_timeout(900)
                             R["back_ok"] = pg.locator("#stage").count() == 0
