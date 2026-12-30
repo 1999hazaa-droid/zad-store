@@ -1,0 +1,46 @@
+name: توافق المتصفحات - إعادة الحقيقية
+on:
+  push:
+    branches: ['audit/realfix-**']
+permissions:
+  contents: write   # لفرع audit-real-out فقط
+jobs:
+  real:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { b: edge, os: ubuntu-latest }
+          - { b: safari, os: macos-latest }
+          - { b: ios-iphone, os: macos-latest }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q selenium
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji fonts-noto-core
+      - if: runner.os == 'macOS'
+        run: sudo safaridriver --enable && xcrun simctl list devices available | head -60
+      - shell: bash
+        run: |
+          set +e; O=$PWD/out/real/${{ matrix.b }}; mkdir -p $O
+          python3 maint/audit_browsers/real.py ${{ matrix.b }} $O 2>&1 | tee $O/run.log
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: 'out-real-${{ matrix.b }}', path: out }
+  collect:
+    needs: [real]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: all, merge-multiple: true }
+      - run: |
+          cd all
+          git init -q -b audit-real-out
+          git config user.name audit && git config user.email audit@users.noreply.github.com
+          git add . && git commit -qm "نتائج توافق المتصفحات"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" audit-real-out
