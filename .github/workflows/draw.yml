@@ -20,6 +20,9 @@ jobs:
           python3 maint/layout_test.py --out out/layout > out/layout.log 2>&1; echo "exit=$?" >> out/layout.log
           python3 maint/draw/draw_test.py . out/draw 2>&1 | tee out/draw.log
           python3 maint/draw/hamza_test.py 2>&1 | tee out/back.log
+          u=https://1999hazaa-droid.github.io/zad-store/games
+          { curl -s "$u/index.html?c=$GITHUB_RUN_ID" | grep -oE "(games\.js|zui\.css)\?v=[0-9]+"
+            for f in games.js zui.css; do curl -s "$u/$f?c=$GITHUB_RUN_ID" | cmp - games/$f && echo "live-same $f" || echo "live-DIFF $f"; done; } > out/live.log 2>&1
           cd out
           git init -q -b draw-out
           git config user.name draw-test && git config user.email draw-test@users.noreply.github.com
