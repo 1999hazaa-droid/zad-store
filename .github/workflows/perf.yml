@@ -1,0 +1,30 @@
+name: اختبار الأداء
+on:
+  push:
+    branches: ['perf/**']
+permissions:
+  contents: write   # لفرع perf-out فقط
+jobs:
+  perf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji fonts-noto-core && pip install -q playwright aiohttp && playwright install --with-deps chromium
+      - shell: bash
+        run: |
+          set +e
+          mkdir -p out
+          what=$(cat maint/perf/run.txt)
+          [[ $what == *static* ]] && { python3 maint/check.py; echo check=$?; python3 maint/layout_test.py --out out/layout; echo layout=$?; } 2>&1 | tee out/static.log
+          [[ $what == *web* ]] && python3 -u maint/perf/web.py out/web 2>&1 | tee out/web.log
+          [[ $what == *load* ]] && python3 -u maint/perf/load.py out/load 2>&1 | tee out/load.log
+          true
+      - if: always()
+        run: |
+          cd out
+          rm -rf layout/*.png
+          git init -q -b perf-out
+          git config user.name perf && git config user.email perf@users.noreply.github.com
+          git add . && git commit -qm "نتائج الأداء ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" perf-out
