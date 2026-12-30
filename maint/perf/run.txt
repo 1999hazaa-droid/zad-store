@@ -1,1 +1,1 @@
-offline
+static offline

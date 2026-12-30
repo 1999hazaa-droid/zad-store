@@ -45,6 +45,10 @@ with sync_playwright() as p:
         cx, pg, errs = open_(url, size); pg.wait_for_timeout(4000)
         hs = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
         pg.screenshot(path=f"{OUT}/{name}.png")
+        bx = pg.evaluate("""() => { const e = document.querySelector('#zo-banner'); if (!e) return null; e.scrollIntoView({block:'center'}); const r = e.getBoundingClientRect(), t = document.elementFromPoint(r.x + r.width/2, r.y + r.height/2); return [Math.round(r.x), Math.round(r.width), Math.round(r.height), !!(t && e.contains(t))]; }""")
+        check(f"{name}: سطر التنزيل ظاهر في الصفحة", bool(bx) and bx[2] >= 44 and bx[3], str(bx))
+        pg.screenshot(path=f"{OUT}/{name}-سطر.png")
+        if bx: pg.click("#zo-banner"); check(f"{name}: الضغط عليه يفتح اللوحة", pg.locator("#zo-panel").count() == 1); pg.evaluate("document.querySelector('#zo-panel [data-a=back]').click()")
         pg.evaluate("window.__zo.openPanel()"); pg.wait_for_timeout(800)
         btn = pg.locator("#zo-panel [data-a=dl]").first
         check(f"{name}: زر «نزّل» ظاهر ولا تمرير أفقي ولا أخطاء", btn.is_visible() and hs <= 1 and not errs, "; ".join(errs[:2]))
