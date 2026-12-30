@@ -64,6 +64,9 @@
   PRE.k6_g4rel2 = "أكمل العلاقة:"; PRE.k6_g4pun = "أيّ علامة نضع في نهاية الجملة؟";
   var G4 = "k6_g4kinds k6_g4end k6_g4numw k6_g4big k6_g4est k6_g4dec k6_g4decc k6_g4shape k6_g4time k6_g4fac k6_g4voc k6_g4ant k6_g4sgp k6_g4ten k6_g4ge k6_g4pun k6_g4spell k6_g4dig k6_g4resp k6_g4skm k6_g4cls k6_g4web k6_g4adp k6_g4mat k6_g4eng k6_g4lgt k6_g4snd k6_g4wth k6_g4spc k6_g4res k6_g4logic k6_g4ded k6_g4rel2 k6_g4err k6_g4prd k6_g4rid k6_g4dec2 k6_g4sit k6_g4coo k6_g4bud k6_g4feel k6_g4cnf k6_g4pop";
   full(G4);
+  /* الإحدى عشرة التي صُحّحت نصوصها: منشورة للزوار بقرار المالك «أصلحها وأضفها». للتراجع: احذف السطر full(G5) */
+  var G5 = "k6_g2food k6_g3eng k6_g3logic k6_g3flw k6_g4conv k6_g4fof k6_g4multi k6_g3word k6_g4word k6_g4who k6_g4place";
+  full(G5);
   if (!LIVE) return;
 
   function node(h) { var t = document.createElement("template"); t.innerHTML = h || ""; return t.content; }
