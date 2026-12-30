@@ -25,8 +25,8 @@ with sync_playwright() as pw:
     for gid in IDS:
         try:
             v = device("v-" + gid, 390, 844); v.goto(BASE + f"games/#g={gid}"); v.wait_for_selector(".lvpick"); v.wait_for_timeout(700)
-            ok(v.locator(".zgrp").count() == 0, f"{gid}: الزائر لا يرى الزر"); v.context.close()
-            h = device("h-" + gid, 390, 844); h.goto(BASE + f"games/?p7=1#g={gid}"); h.wait_for_selector(".zgrp")
+            ok(v.locator(".zgrp").count() == 1, f"{gid}: الزائر يرى الزر"); v.context.close()
+            h = device("h-" + gid, 390, 844); h.goto(BASE + f"games/#g={gid}"); h.wait_for_selector(".zgrp")
             h.screenshot(path=f"{out}/{gid}-1-button.png"); h.click(".zgrp"); h.wait_for_selector("#go")
             lst = json.loads(h.evaluate("sessionStorage.getItem('zc-game')"))["list"]; bank[gid] = lst
             ok(len(lst) >= (6 if gid in ("k6_g2okay", "k6_g2syn") else 8), f"{gid}: {len(lst)} أسئلة")
