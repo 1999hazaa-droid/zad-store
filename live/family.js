@@ -5,7 +5,7 @@
   /* ?g=اسم لعبة من المكتبة: تُلعب أسئلتها هنا بدل أسئلة البنك العام */
   var GAME = (/[?&]g=([a-z0-9_]{1,40})(?:&|$)/.exec(location.search) || [])[1];
   function $(s) { return app.querySelector(s); }
-  if (document.documentElement.hasAttribute("data-zds3")) app.className = "zds zds-play";
+  if (document.documentElement.hasAttribute("data-zds3")) app.className = "zds zds-play zfam";
   function owl(n) { return '<img class="owl" src="../images/owl/owl-' + n + '.webp" alt="بومة زاد">'; }
   function shuf(a) { for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)), t = a[k]; a[k] = a[j]; a[j] = t; } return a; }
   /* الخيار الأول في المصدر هو الصحيح */
@@ -65,6 +65,9 @@
         (z.levels || []).forEach(function (l) { if ((l === "a2" || l === "a3") && qs.length) by[l] = (by[l] || []).concat(qs); });
       });
       home();
-    } catch (e) { app.innerHTML = "<p>تعذّر تحميل الأسئلة، تأكد من الاتصال</p>"; }
+    } catch (e) {
+      app.innerHTML = C.brand + owl("welcome") + "<h1>وضع العائلة</h1><p>تعذّر تحميل الأسئلة، تأكد من الاتصال</p><button class='btn gold' id='retry'>أعد المحاولة</button>";
+      $("#retry").onclick = function () { location.reload(); };
+    }
   })();
 })();
