@@ -81,7 +81,7 @@ def play_paint(pg, P, R, tag):
         for i, r in enumerate(regs):
             P.tap(clr.nth(i % clr.count()))
             # نقطة ظاهرة فعلاً من الجزء (لا يغطيها جزء آخر)
-            pt = pg.evaluate("""r=>{document.querySelector('#tgpic').scrollIntoView({block:'center'});for(const e of document.querySelectorAll('#tgpic [data-r="'+r+'"]')){const b=e.getBoundingClientRect();for(let j=1;j<20;j++)for(let i=1;i<20;i++){const x=b.left+b.width*i/20,y=b.top+b.height*j/20,t=document.elementFromPoint(x,y);if(t&&t.dataset&&t.dataset.r===r&&document.elementFromPoint(x+2,y+2)===t)return[x,y]}}return null}""", r)
+            pt = pg.evaluate("""r=>{document.querySelector('#tgpic').scrollIntoView({block:'center'});const P=[];for(const e of document.querySelectorAll('#tgpic [data-r="'+r+'"]')){const b=e.getBoundingClientRect();for(let j=1;j<20;j++)for(let i=1;i<20;i++){const x=b.left+b.width*i/20,y=b.top+b.height*j/20,t=document.elementFromPoint(x,y);if(t&&t.dataset&&t.dataset.r===r&&[[6,0],[-6,0],[0,6],[0,-6]].every(([a,c])=>document.elementFromPoint(x+a,y+c)===t))P.push([x,y])}}return P[P.length>>1]||null}""", r)
             if not pt: R["fail"].append(f"paint: الجزء {r} لا يمكن لمسه في الصورة {pic+1}"); return
             pg.touchscreen.tap(*pt) if P.touch else pg.mouse.click(*pt)
             pg.wait_for_timeout(120)
