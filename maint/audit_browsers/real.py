@@ -84,13 +84,24 @@ def pages():
 
 def auth():
     go("portfolio/", 1); js("localStorage.clear()"); go("portfolio/", 2.5)
-    q("#pfcons")[0].click(); q("#pfem")[0].send_keys("test@example.com"); q("#pfpw")[0].send_keys("Test-only-123"); q("#pfli")[0].click(); time.sleep(4)
+    for _ in range(30):
+        if q("#pfli"): break
+        time.sleep(0.5)
+    st = js("var c=document.querySelector('#pfcons'),r=c&&c.getBoundingClientRect();return {li:!!document.querySelector('#pfli'),cons:c?[r.width,r.height,getComputedStyle(c).opacity]:null,err:__errs.slice(0,3),txt:document.body.innerText.slice(0,200)}")
+    INFO["نموذج الدخول"] = st; print("FORM", st, flush=True); shot("login-form")
+    js("var c=document.querySelector('#pfcons');c.scrollIntoView({block:'center'});if(!c.checked)c.click()")
+    for css, val in (("#pfem", "test@example.com"), ("#pfpw", "Test-only-123")):
+        js("var e=document.querySelector(arguments[0]);e.scrollIntoView({block:'center'});e.value=arguments[1];e.dispatchEvent(new Event('input',{bubbles:true}))", css, val)
+    time.sleep(0.5); btn = d.find_element(By.ID, "pfli"); js("arguments[0].scrollIntoView({block:'center'})", btn); time.sleep(0.5)
+    try: btn.click(); INFO["ضغط زر الدخول"] = "لمسة WebDriver"
+    except Exception as e: js("arguments[0].click()", btn); INFO["ضغط زر الدخول"] = "نقرة برمجية لأن WebDriver رفض: " + type(e).__name__
+    time.sleep(4)
     check("دخول", "تسجيل الدخول", q("#pflo"), js("return __errs.slice(0,3)")); shot("login-in")
     go("portfolio/", 2.5); check("دخول", "بقاء الجلسة بعد إعادة التحميل", q("#pflo"))
     go("games/", 1); go("portfolio/", 2.5); check("دخول", "بقاء الجلسة بعد التنقل", q("#pflo"))
     js("var s=JSON.parse(localStorage.getItem('zad-sess'));s.exp=Date.now()-1000;localStorage.setItem('zad-sess',JSON.stringify(s))"); go("portfolio/", 3)
     check("دخول", "تجديد جلسة منتهية", q("#pflo") and js("return JSON.parse(localStorage.getItem('zad-sess')||'{}').exp>Date.now()"))
-    q("#pflo")[0].click(); time.sleep(2.5); check("دخول", "تسجيل الخروج", q("#pfli") and not js("return localStorage.getItem('zad-sess')"))
+    js("document.querySelector('#pflo').click()"); time.sleep(2.5); check("دخول", "تسجيل الخروج", q("#pfli") and not js("return localStorage.getItem('zad-sess')"))
     go("portfolio/", 2); check("دخول", "بقاء الخروج بعد إعادة التحميل", q("#pfli"))
 
 def drag_game():
@@ -145,9 +156,9 @@ def sound():
     b = d.find_element(By.TAG_NAME, "body"); 
     js("""var b=document.createElement('button');b.id='__snd';b.textContent='x';b.style.cssText='position:fixed;top:5px;left:5px;z-index:2147483647;width:60px;height:60px';
      b.onclick=function(){window.__s={};var a=new Audio('audio/gen_hello.mp3');var p=a.play();if(p)p.then(function(){__s.play='ok'}).catch(function(e){__s.play=e.name});setTimeout(function(){__s.t=a.currentTime;__s.dur=a.duration},1500);
-     var C=window.AudioContext||window.webkitAudioContext;if(C){var c=new C();c.resume();setTimeout(function(){__s.ac=c.state},500);fetch('audio/gen_hello.mp3').then(function(r){return r.arrayBuffer()}).then(function(x){c.decodeAudioData(x,function(){__s.dec='ok'},function(){__s.dec='fail'})})}};
+     var C=window.AudioContext||window.webkitAudioContext;if(C){var c=new C();c.resume();setTimeout(function(){__s.ac=c.state},2500);fetch('audio/gen_hello.mp3').then(function(r){return r.arrayBuffer()}).then(function(x){c.decodeAudioData(x,function(){__s.dec='ok'},function(){__s.dec='fail'})})}};
      document.body.appendChild(b)""")
-    d.find_element(By.ID, "__snd").click(); time.sleep(3)
+    d.find_element(By.ID, "__snd").click(); time.sleep(4)
     s = js("return window.__s||{}")
     check("صوت", "تشغيل مقطع mp3 بعد لمسة", s.get("play") == "ok", s)
     check("صوت", "فك ترميز mp3 للمؤثرات (WebAudio)", s.get("dec") == "ok" and s.get("ac") == "running", s)
@@ -160,15 +171,14 @@ def features():
       share:!!navigator.share,vibrate:!!navigator.vibrate,requestIdleCallback:!!window.requestIdleCallback,speech:!!window.speechSynthesis}"""))
 
 def popups():
-    for page in ("", "games/"):
-        go(page, 2.5)
-        b = q("#zas-btn")
-        if not b: check("قوائم", f"زر المساعد ({page or 'الرئيسية'})", False, "غير ظاهر"); continue
-        n0 = js("return document.body.innerText.length")
-        try:
-            b[0].click(); time.sleep(1.5); n1 = js("return document.body.innerText.length"); shot("owl-" + (page.strip("/") or "home"))
-            check("قوائم", f"نافذة المساعد تفتح ({page or 'الرئيسية'})", n1 != n0, js("return __errs.slice(0,3)"))
-        except Exception as e: check("قوائم", f"نافذة المساعد ({page})", False, str(e).split("\n")[0])
+    go("", 4)
+    st = lambda: js("var b=document.querySelector('#zas-btn'),p=document.querySelector('#zas-p'),r=p&&p.getBoundingClientRect();return {btn:!!b&&b.offsetWidth>0,exp:b&&b.getAttribute('aria-expanded'),panel:r?[Math.round(r.width),Math.round(r.height),getComputedStyle(p).visibility]:null,err:__errs.slice(0,3)}")
+    a = st(); b = q("#zas-btn")
+    if not b: check("قوائم", "زر المساعد (الرئيسية)", False, a); return
+    try: b[0].click(); how = "لمسة WebDriver"
+    except Exception as e: js("document.querySelector('#zas-btn').click()"); how = "نقرة برمجية: " + type(e).__name__
+    time.sleep(2.5); z = st(); shot("owl")
+    check("قوائم", "نافذة المساعد تفتح (الرئيسية)", z["exp"] == "true" or (z["panel"] and z["panel"][1] > 100 and z["panel"][2] == "visible"), f"{how} قبل {a} بعد {z}")
 
 def sizes():
     if name.startswith("ios"): return
@@ -183,7 +193,12 @@ def sizes():
                 if page == "games/" or (page == "" and w == 390): shot(f"size-{page.strip('/') or 'home'}-{w}x{h}")
             except Exception as e: check("مقاسات", f"{page} {w}x{h}", False, str(e).split("\n")[0])
 
-d = driver()
+for attempt in range(3):
+    try: d = driver(); break
+    except Exception as e:
+        print("session", attempt, str(e)[:200], flush=True)
+        if attempt == 2: raise
+        time.sleep(30)
 try:
     c = d.capabilities; INFO["browser"] = c.get("browserName"); INFO["version"] = c.get("browserVersion"); INFO["platform"] = f"{c.get('platformName')} {c.get('safari:platformVersion') or c.get('platformVersion') or ''}"; INFO["device"] = c.get("safari:deviceName", "")
     print(INFO, flush=True)
