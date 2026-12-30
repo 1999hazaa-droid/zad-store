@@ -46,9 +46,11 @@ function render() {
   else {
     const newest = list.slice().sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)) || a.sort_order - b.sort_order).slice(0, 6);
     h += `<section class="ssec"><h2>أحدث القصص</h2><div class="sgrid">${newest.map(card).join("")}</div></section>`;
-    const pop = list.filter((s) => (s.reads || 0) > 0).sort((a, b) => b.reads - a.reads).slice(0, 6);
+    const pop = list.filter((s) => (s.reads || 0) > 0).sort((a, b) => b.reads - a.reads).slice(0, 6).filter((s) => !newest.includes(s));
     if (pop.length) h += `<section class="ssec"><h2>الأكثر قراءة</h2><div class="sgrid">${pop.map(card).join("")}</div></section>`;
-    if (list.length > 6) h += `<section class="ssec"><h2>كل القصص</h2><div class="sgrid">${list.slice().sort((a, b) => a.sort_order - b.sort_order).map(card).join("")}</div></section>`;
+    const shown = newest.concat(list.filter((s) => (s.reads || 0) > 0).sort((a, b) => b.reads - a.reads).slice(0, 6));
+    const rest = list.filter((s) => !shown.includes(s)).sort((a, b) => a.sort_order - b.sort_order);
+    if (rest.length) h += `<section class="ssec"><h2>بقية القصص</h2><div class="sgrid">${rest.map(card).join("")}</div></section>`;
   }
   grid.innerHTML = h;
 }
