@@ -47,7 +47,9 @@ with sync_playwright() as p:
             pg=c.new_page(); errs=[]
             pg.on("pageerror",lambda e:errs.append(str(e)[:150]))
             try:
-                pg.goto(f"{base}#g={gid}"); pg.wait_for_timeout(3500)
+                pg.goto(f"{base}#g={gid}"); pg.wait_for_timeout(2500)
+                st=pg.get_by_text("ابدأ",exact=True)
+                if st.count(): st.first.click(); pg.wait_for_timeout(3000)
                 if gid=="k5_zlab":
                     b=pg.locator("button:visible",has_text="يطفو")
                     if b.count(): b.first.click(); pg.wait_for_timeout(2500)
