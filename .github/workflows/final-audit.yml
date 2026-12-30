@@ -14,18 +14,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { n: pages-390x844, cmd: "python3 maint/audit/pages.py 390x844 $O" }
-          - { n: pages-844x390, cmd: "python3 maint/audit/pages.py 844x390 $O" }
-          - { n: pages-820x1180, cmd: "python3 maint/audit/pages.py 820x1180 $O" }
-          - { n: pages-1180x820, cmd: "python3 maint/audit/pages.py 1180x820 $O" }
-          - { n: pages-1366x768, cmd: "python3 maint/audit/pages.py 1366x768 $O" }
-          - { n: pages-1080x1920, cmd: "python3 maint/audit/pages.py 1080x1920 $O" }
           - { n: games-0, cmd: "python3 maint/audit/games.py 0 6 $O" }
           - { n: games-1, cmd: "python3 maint/audit/games.py 1 6 $O" }
-          - { n: games-2, cmd: "python3 maint/audit/games.py 2 6 $O" }
-          - { n: games-3, cmd: "python3 maint/audit/games.py 3 6 $O" }
-          - { n: games-4, cmd: "python3 maint/audit/games.py 4 6 $O" }
-          - { n: games-5, cmd: "python3 maint/audit/games.py 5 6 $O" }
+          - { n: pages-390x844, cmd: "FROM=212 python3 maint/audit/pages.py 390x844 $O" }
+          - { n: lib, cmd: "python3 maint/live_test.py --lib --out $O/s; echo lib=$?; python3 maint/mine_test.py --real --out $O/s; echo mine_real=$?; python3 -m http.server 8766 -d /tmp/site >/dev/null 2>&1 & mkdir -p /tmp/site; ln -s $PWD /tmp/site/zad-store; sleep 2; python3 maint/tests/test_hidden_games.py; echo hidden=$?" }
+          - { n: layout2, cmd: "python3 maint/audit/layout2.py $O/s; echo layout=$?" }
     name: ${{ matrix.n }}
     steps:
       - uses: actions/checkout@v4

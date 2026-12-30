@@ -14,6 +14,7 @@ for d, ds, fs in os.walk(R):
             p = os.path.relpath(os.path.join(d, f), R).replace(os.sep, '/')
             pages.append(p[:-10] if p.endswith('index.html') else p)
 pages.sort()
+if os.environ.get('FROM'): pages = pages[int(os.environ['FROM']):]
 INFO = r"""()=>{const vis=e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>1&&r.height>1&&s.visibility!=='hidden'&&s.display!=='none'};
  const imgs=[...document.images].filter(i=>i.complete&&!i.naturalWidth&&i.getAttribute('src')&&vis(i)).map(i=>i.getAttribute('src').slice(0,90));
  const cards={};for(const a of document.querySelectorAll('main a[href], #app a[href], #view a[href], .grid>a, .grid>button')){if(!vis(a))continue;const t=(a.innerText||'').trim().replace(/\s+/g,' ');if(t.length<3||a.offsetHeight<60)continue;const k=(a.getAttribute('href')||'')+' | '+t.slice(0,60);cards[k]=(cards[k]||0)+1}

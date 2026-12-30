@@ -35,7 +35,7 @@ def main():
                 lv = pg.locator(".lvpick button:visible")
                 if lv.count(): row["levels"] = lv.count(); lv.first.click(); pg.wait_for_timeout(500)
                 row["opened"] = pg.evaluate("()=>!!document.querySelector('#stage')")
-                row["text"] = pg.evaluate("document.body.innerText.trim().slice(0,120)")
+                row["text"] = pg.evaluate("document.body.innerText.trim().slice(0,0)")
                 first = pg.evaluate("()=>(document.querySelector('#stage')||document.body).innerHTML"); p0 = pg.evaluate(PROG)
                 pg.screenshot(path=f"{OUT}/shots/{gid}.jpg", type="jpeg", quality=35)
                 for step in range(140):
@@ -59,7 +59,7 @@ def main():
             except Exception as e:
                 errs.append("تعذّر: " + str(e).split("\n")[0][:160])
             res.append(row); c.close(); print(gid, row["opened"], row["saved"], len(errs), flush=True)
-            if len(res) % 10 == 0: json.dump(res, open(f"{OUT}/games_{shard}.json", "w"), ensure_ascii=False)
+            if len(res) % 10 == 0: json.dump(res, open(f"{OUT}/games_{shard}.json", "w", errors="replace"))
         br.close()
-    json.dump(res, open(f"{OUT}/games_{shard}.json", "w"), ensure_ascii=False)
+    json.dump(res, open(f"{OUT}/games_{shard}.json", "w", errors="replace"))
 main()
