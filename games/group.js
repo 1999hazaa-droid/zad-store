@@ -15,7 +15,7 @@
     k5_rel: "ما الذي يناسبها؟", k6_g1read: "اقرأ الكلمة واختر صورتها", k6_g1riddle: "من أنا؟", k6_g2pic: "اقرأ واختر الصورة"
   };
   if (PICTURES) Object.keys(PICS).forEach(function (id) { GAMES[id] = 10; });
-  /* الدفعة الأولى من ألعاب الأسئلة المكتوبة: معاينة فقط (games/?p6=1)، لا يراها الزائر.
+  /* الدفعة الأولى من ألعاب الأسئلة المكتوبة: منشورة للزوار (بقرار المالك «انشرها»). للتراجع: احذف السطر الذي يضيفها إلى GAMES.
      لكل لعبة: نص السؤال من شاشتها، وهل يُعدّ السؤال مكرراً بنصه وحده */
   var WRITTEN = {
     k5_num50: { q: function (t) { return text(t).replace(/^أي /, "أيّ "); } },
@@ -29,12 +29,7 @@
     k6_g1prev: { one: 1, q: function (t) { return "ما " + text(t.querySelector(".g1q")).replace("العدد الذي ", "العدد الذي يأتي ") + " " + text(t.querySelector(".g1big")) + "؟"; } },
     k6_g1coop: { one: 1, q: text }
   };
-  var P6 = false;
-  try {
-    if (/[?&]p6=1(&|$)/.test(location.search)) sessionStorage.setItem("zg-p6", "1");
-    P6 = sessionStorage.getItem("zg-p6") === "1";
-  } catch (e) { P6 = /[?&]p6=1(&|$)/.test(location.search); }
-  if (P6) Object.keys(WRITTEN).forEach(function (id) { GAMES[id] = 10; });
+  Object.keys(WRITTEN).forEach(function (id) { GAMES[id] = 10; });
   if (!LIVE) return;
 
   function node(h) { var t = document.createElement("template"); t.innerHTML = h || ""; return t.content; }
