@@ -1,7 +1,17 @@
 """أدوات التدقيق النهائي: خادم محلي + حجب كل كتابة على قاعدة البيانات وكل توليد صوت مدفوع."""
 import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from layout_test import serve, CHECK, KID  # noqa
+from layout_test import CHECK, KID, ROOT  # noqa
+import functools, http.server, tempfile, threading
+def serve():
+    """الموقع يستعمل روابط /zad-store/ فنخدمه تحت المسار نفسه كما في GitHub Pages."""
+    top = tempfile.mkdtemp(); os.symlink(ROOT, os.path.join(top, "zad-store"))
+    class Q(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a): pass
+    s = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Q, directory=top))
+    s.handle_error = lambda *a: None
+    threading.Thread(target=s.serve_forever, daemon=True).start()
+    return f"http://127.0.0.1:{s.server_port}/zad-store/" 
 READ_RPC = re.compile(r"/rest/v1/rpc/(\w+_public|announcements_active|hero_config|icon_overrides|tax_game_links|paths_more|zc_games_list|zc_check|zc_family_game)\b")
 BLOCKED = []
 def guard(route):

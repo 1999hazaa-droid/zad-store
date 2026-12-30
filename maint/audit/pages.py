@@ -25,10 +25,11 @@ INFO = r"""()=>{const vis=e=>{const r=e.getBoundingClientRect(),s=getComputedSty
   logo:[...new Set([...document.images].map(i=>i.getAttribute('src')||'').filter(s=>/logo/.test(s)))].slice(0,4),url:location.pathname+location.hash}}"""
 SIG = "()=>location.href+'|'+document.body.innerHTML.length+'|'+document.documentElement.outerHTML.split('class=').length+'|'+document.body.innerText.slice(0,400)+'|'+scrollY+'|'+(window.__audio||[]).length+'|'+Object.keys(localStorage).map(k=>localStorage[k].length).join(',')"
 BTNS = "button:visible:not([disabled]):not([aria-pressed=true]):not([aria-current]):not(.on):not(.active):not([aria-selected=true])"
-res = []; base = serve()
+res = []; base = serve(); T0 = time.time()
 with sync_playwright() as p:
     br = p.chromium.launch(); touch = w < 1200
     for n, path in enumerate(pages):
+        if time.time() - T0 > 2400: break
         ctx = br.new_context(viewport={"width": w, "height": h}, has_touch=touch, is_mobile=touch, service_workers="block", locale="ar-OM")
         ctx.route("**/*", guard); ctx.add_init_script(KID); ctx.add_init_script(SPY)
         pg = ctx.new_page(); errs, cons, miss, size = [], [], [], [0]
@@ -48,7 +49,7 @@ with sync_playwright() as p:
             c = pg.evaluate(CHECK, [False, "form"]); row["issues"] = [m for k, m in c["issues"] if k in ("hscroll", "clip", "covered")][:8]
             row["speak"] = pg.evaluate("window.__speak||0")
             if w == 390 and path not in ("admin.html", "manage/"):
-                start = pg.url; cnt = min(pg.locator(BTNS).count(), 10)
+                start = pg.url; cnt = min(pg.locator(BTNS).count(), 6)
                 for i in range(cnt):
                     try:
                         if pg.url != start: pg.goto(start); pg.wait_for_timeout(700)

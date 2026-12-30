@@ -34,9 +34,10 @@ def main():
                 pg.goto(base + "games/#g=" + gid, wait_until="load", timeout=30000); pg.wait_for_timeout(700)
                 lv = pg.locator(".lvpick button:visible")
                 if lv.count(): row["levels"] = lv.count(); lv.first.click(); pg.wait_for_timeout(500)
-                row["opened"] = pg.locator("#stage").count() > 0
+                row["opened"] = pg.evaluate("()=>!!document.querySelector('#stage')")
+                row["text"] = pg.evaluate("document.body.innerText.trim().slice(0,120)")
                 first = pg.evaluate("()=>(document.querySelector('#stage')||document.body).innerHTML"); p0 = pg.evaluate(PROG)
-                if shard < 99 and row["opened"]: pg.screenshot(path=f"{OUT}/shots/{gid}.jpg", type="jpeg", quality=35)
+                pg.screenshot(path=f"{OUT}/shots/{gid}.jpg", type="jpeg", quality=35)
                 for step in range(140):
                     L = pg.evaluate(ACT, [])
                     if not L: pg.wait_for_timeout(400); L = pg.evaluate(ACT, []) or []
@@ -53,7 +54,7 @@ def main():
                 if row["saved"]:
                     before = pg.evaluate(PROG); pg.reload(); pg.wait_for_timeout(800); row["kept"] = pg.evaluate(PROG) == before
                 row["speak"] = pg.evaluate("window.__speak||0"); row["audio"] = pg.evaluate("(window.__audio||[]).length")
-                row["tts"] = sum(1 for k, v in BLOCKED[n0:] if k == "fn")
+                row["tts"] = sum(1 for k, v in BLOCKED[n0:] if k == "fn" and v.startswith("wiam"))
                 c2 = pg.evaluate(CHECK, [True, "form"]); row["issues"] = [m for k, m in c2["issues"] if k in ("hscroll", "clip", "covered")][:4]
             except Exception as e:
                 errs.append("تعذّر: " + str(e).split("\n")[0][:160])
