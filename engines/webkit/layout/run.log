@@ -1,0 +1,167 @@
+BROWSER webkit 27.2
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 35512)
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/http/server.py", line 732, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 496, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 484, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 739, in do_GET
+    self.copyfile(f, self.wfile)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/http/server.py", line 942, in copyfile
+    shutil.copyfileobj(source, outputfile)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/shutil.py", line 257, in copyfileobj
+    fdst_write(buf)
+    ~~~~~~~~~~^^^^^
+  File "/usr/lib/python3.14/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 34814)
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/http/server.py", line 732, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 496, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 484, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 739, in do_GET
+    self.copyfile(f, self.wfile)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/http/server.py", line 942, in copyfile
+    shutil.copyfileobj(source, outputfile)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/shutil.py", line 257, in copyfileobj
+    fdst_write(buf)
+    ~~~~~~~~~~^^^^^
+  File "/usr/lib/python3.14/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 34830)
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/http/server.py", line 732, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 496, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 484, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 739, in do_GET
+    self.copyfile(f, self.wfile)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/http/server.py", line 942, in copyfile
+    shutil.copyfileobj(source, outputfile)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/shutil.py", line 257, in copyfileobj
+    fdst_write(buf)
+    ~~~~~~~~~~^^^^^
+  File "/usr/lib/python3.14/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+# اختبار المقاسات: فشل (70/72 ناجحة)
+
+- **play-3 744x1133**: هامشان غير متساويين: يسار 106 يمين 26
+- **play-detective 744x1133**: هامشان غير متساويين: يسار 106 يمين 26
+layout=1
+BROWSER webkit 27.2
+# ألعاب اللمس: فشل (4/56)
+
+- **build_L1_375x667**: تمرير رأسي 3px
+- **build_L2_375x667**: تمرير رأسي 3px
+- **build_L3_375x667**: تمرير رأسي 3px
+- **clock2_L1_375x667**: تمرير رأسي 3px | خارج اللوحة: zt-clock
+- **clock2_L2_375x667**: تمرير رأسي 3px | خارج اللوحة: zt-clock
+- **clock2_L3_375x667**: تمرير رأسي 3px | خارج اللوحة: zt-clock
+- **k6_g3money_L1_375x667**: تمرير رأسي 3px | السؤال 2: لم تُقبل الإجابة الصحيحة | لم تظهر شاشة النجوم
+- **k6_g3money_L2_375x667**: تمرير رأسي 3px | السؤال 2: لم تُقبل الإجابة الصحيحة | لم تظهر شاشة النجوم
+- **k6_g3money_L3_375x667**: تمرير رأسي 3px
+- **frac4_L1_375x667**: تمرير رأسي 3px
+- **frac4_L2_375x667**: تمرير رأسي 3px
+- **frac4_L3_375x667**: تمرير رأسي 3px
+- **build_L2_390x844**: تمرير رأسي 3px
+- **clock2_L2_390x844**: تمرير رأسي 3px
+- **k6_g3money_L2_390x844**: تمرير رأسي 3px
+- **frac4_L2_390x844**: تمرير رأسي 3px
+- **build_L2_844x390**: تمرير رأسي 3px
+- **build_L3_844x390**: تمرير رأسي 3px
+- **k6_g3money_L1_844x390**: تمرير رأسي 3px
+- **k6_g3money_L2_844x390**: تمرير رأسي 3px
+- **k6_g3money_L3_844x390**: تمرير رأسي 3px
+- **frac4_L1_844x390**: تمرير رأسي 3px
+- **frac4_L2_844x390**: تمرير رأسي 3px
+- **frac4_L3_844x390**: تمرير رأسي 3px
+- **build_L2_744x1133**: تمرير رأسي 3px
+- **clock2_L2_744x1133**: تمرير رأسي 3px
+- **k6_g3money_L2_744x1133**: تمرير رأسي 3px
+- **frac4_L2_744x1133**: تمرير رأسي 3px
+- **build_L2_820x1180**: تمرير رأسي 3px
+- **clock2_L2_820x1180**: تمرير رأسي 3px
+- **k6_g3money_L2_820x1180**: تمرير رأسي 3px
+- **frac4_L2_820x1180**: تمرير رأسي 3px
+- **build_L2_1180x820**: تمرير رأسي 3px
+- **clock2_L2_1180x820**: تمرير رأسي 3px
+- **k6_g3money_L2_1180x820**: تمرير رأسي 3px
+- **frac4_L2_1180x820**: تمرير رأسي 3px
+- **build_L1_1366x768**: تمرير رأسي 3px
+- **build_L2_1366x768**: تمرير رأسي 3px
+- **build_L3_1366x768**: تمرير رأسي 3px
+- **clock2_L1_1366x768**: تمرير رأسي 3px
+- **clock2_L2_1366x768**: تمرير رأسي 3px
+- **clock2_L3_1366x768**: تمرير رأسي 3px
+- **k6_g3money_L1_1366x768**: تمرير رأسي 3px
+- **k6_g3money_L2_1366x768**: تمرير رأسي 3px
+- **k6_g3money_L3_1366x768**: تمرير رأسي 3px
+- **frac4_L1_1366x768**: تمرير رأسي 3px
+- **frac4_L2_1366x768**: تمرير رأسي 3px
+- **frac4_L3_1366x768**: تمرير رأسي 3px
+- **build_L2_1920x1080**: تمرير رأسي 3px
+- **clock2_L2_1920x1080**: تمرير رأسي 3px
+- **k6_g3money_L2_1920x1080**: تمرير رأسي 3px
+- **frac4_L2_1920x1080**: تمرير رأسي 3px
+touch=1

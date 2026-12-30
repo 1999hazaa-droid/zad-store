@@ -1,0 +1,370 @@
+{
+ "browser": "edge",
+ "info": {
+  "browser": "MicrosoftEdge",
+  "version": "159.0.4402.55",
+  "platform": "linux ",
+  "device": "",
+  ":has": true,
+  "backdrop-filter": true,
+  "color-mix": true,
+  "container": true,
+  "dvh": true,
+  "requestIdleCallback": true,
+  "share": false,
+  "speech": true,
+  "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+  "vibrate": true,
+  "أصوات الجهاز العربية (لا تستخدمها الألعاب)": []
+ },
+ "results": [
+  {
+   "s": "صفحات",
+   "n": "الرئيسية",
+   "ok": true,
+   "note": "1358x637 Cairo, system-ui, -apple-system, \"Segoe UI\", sans- / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "games/",
+   "ok": true,
+   "note": "1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "live/",
+   "ok": true,
+   "note": "1358x637 Cairo, system-ui, sans-serif / Cairo 400,Cairo 700 900"
+  },
+  {
+   "s": "صفحات",
+   "n": "live/host.html",
+   "ok": true,
+   "note": "1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "live/family.html",
+   "ok": true,
+   "note": "1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "portfolio/",
+   "ok": true,
+   "note": "1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "about/",
+   "ok": true,
+   "note": "1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "help/",
+   "ok": true,
+   "note": "1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "stories/",
+   "ok": true,
+   "note": "1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "adventures/",
+   "ok": true,
+   "note": "1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "achievements/",
+   "ok": true,
+   "note": "1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "language/",
+   "ok": true,
+   "note": "1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 800"
+  },
+  {
+   "s": "صفحات",
+   "n": "explore/",
+   "ok": true,
+   "note": "1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "plans/",
+   "ok": true,
+   "note": "1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "life/",
+   "ok": true,
+   "note": "1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "find/",
+   "ok": true,
+   "note": "1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "games/huroofi/",
+   "ok": true,
+   "note": "1358x637 Cairo, system-ui, sans-serif / Cairo 400,Cairo 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "videos/",
+   "ok": true,
+   "note": "1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "songs/",
+   "ok": true,
+   "note": "1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "values/",
+   "ok": true,
+   "note": "1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "digital/",
+   "ok": true,
+   "note": "1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "ready/",
+   "ok": true,
+   "note": "1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "projects/",
+   "ok": true,
+   "note": "1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "gallery/",
+   "ok": true,
+   "note": "1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "daily/",
+   "ok": true,
+   "note": "1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "calendar/",
+   "ok": true,
+   "note": "1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "library/",
+   "ok": true,
+   "note": "1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "learn/",
+   "ok": true,
+   "note": "1358x637 Cairo, system-ui, sans-serif / Cairo 400,Cairo 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "games/#ach",
+   "ok": true,
+   "note": "1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "games/#profile",
+   "ok": true,
+   "note": "1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "أداة",
+   "n": "auth",
+   "ok": false,
+   "note": "list index out of range"
+  },
+  {
+   "s": "لعب",
+   "n": "فتح لعبة السحب «ركّب الكلمة»",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "s": "لعب",
+   "n": "السحب والإفلات (مؤشر WebDriver)",
+   "ok": true,
+   "note": "zt-fb ok"
+  },
+  {
+   "s": "لعب",
+   "n": "فتح build",
+   "ok": true,
+   "note": "['مورد: http://127.0.0.1:8799/zad-store/images/zad/zozo-help.webp', 'مورد: http://127.0.0.1:8799/zad-store/images/zad/zozo-cheer.webp', 'مورد: http://127.0.0.1:8799/zad-store/images/zad/zozo-think.webp']"
+  },
+  {
+   "s": "لعب",
+   "n": "فتح clock2",
+   "ok": true,
+   "note": "['مورد: http://127.0.0.1:8799/zad-store/images/zad/zozo-help.webp', 'مورد: http://127.0.0.1:8799/zad-store/images/zad/zozo-think.webp', 'مورد: http://127.0.0.1:8799/zad-store/images/zad/zozo-cheer.webp']"
+  },
+  {
+   "s": "لعب",
+   "n": "فتح frac4",
+   "ok": true,
+   "note": "['مورد: http://127.0.0.1:8799/zad-store/images/zad/zozo-cheer.webp', 'مورد: http://127.0.0.1:8799/zad-store/images/zad/zozo-think.webp', 'مورد: http://127.0.0.1:8799/zad-store/images/zad/zozo-win.webp']"
+  },
+  {
+   "s": "لعب",
+   "n": "أقسام الألعاب تظهر",
+   "ok": true,
+   "note": "10"
+  },
+  {
+   "s": "حفظ",
+   "n": "التقدم يبقى بعد إعادة التحميل",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "s": "حفظ",
+   "n": "لعب فعلي يحفظ نتيجة",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "s": "صوت",
+   "n": "تشغيل مقطع mp3 بعد لمسة",
+   "ok": true,
+   "note": "{'ac': 'running', 'dec': 'ok', 'dur': 1.170292, 'play': 'ok', 't': 1.170292}"
+  },
+  {
+   "s": "صوت",
+   "n": "فك ترميز mp3 للمؤثرات (WebAudio)",
+   "ok": true,
+   "note": "{'ac': 'running', 'dec': 'ok', 'dur': 1.170292, 'play': 'ok', 't': 1.170292}"
+  },
+  {
+   "s": "قوائم",
+   "n": "نافذة المساعد تفتح (الرئيسية)",
+   "ok": false,
+   "note": "[]"
+  },
+  {
+   "s": "قوائم",
+   "n": "زر المساعد (games/)",
+   "ok": false,
+   "note": "غير ظاهر"
+  },
+  {
+   "s": "مقاسات",
+   "n": "الرئيسية 390x844",
+   "ok": true,
+   "note": "الفعلي 390x844 تمرير 0"
+  },
+  {
+   "s": "مقاسات",
+   "n": "games/ 390x844",
+   "ok": true,
+   "note": "الفعلي 390x844 تمرير 0"
+  },
+  {
+   "s": "مقاسات",
+   "n": "live/ 390x844",
+   "ok": true,
+   "note": "الفعلي 390x844 تمرير 0"
+  },
+  {
+   "s": "مقاسات",
+   "n": "الرئيسية 844x390",
+   "ok": true,
+   "note": "الفعلي 844x390 تمرير 0"
+  },
+  {
+   "s": "مقاسات",
+   "n": "games/ 844x390",
+   "ok": true,
+   "note": "الفعلي 844x390 تمرير 0"
+  },
+  {
+   "s": "مقاسات",
+   "n": "live/ 844x390",
+   "ok": true,
+   "note": "الفعلي 844x390 تمرير 0"
+  },
+  {
+   "s": "مقاسات",
+   "n": "الرئيسية 820x1180",
+   "ok": true,
+   "note": "الفعلي 820x1180 تمرير 0"
+  },
+  {
+   "s": "مقاسات",
+   "n": "games/ 820x1180",
+   "ok": true,
+   "note": "الفعلي 820x1180 تمرير 0"
+  },
+  {
+   "s": "مقاسات",
+   "n": "live/ 820x1180",
+   "ok": true,
+   "note": "الفعلي 820x1180 تمرير 0"
+  },
+  {
+   "s": "مقاسات",
+   "n": "الرئيسية 1180x820",
+   "ok": true,
+   "note": "الفعلي 1180x820 تمرير 0"
+  },
+  {
+   "s": "مقاسات",
+   "n": "games/ 1180x820",
+   "ok": true,
+   "note": "الفعلي 1180x820 تمرير 0"
+  },
+  {
+   "s": "مقاسات",
+   "n": "live/ 1180x820",
+   "ok": true,
+   "note": "الفعلي 1180x820 تمرير 0"
+  },
+  {
+   "s": "مقاسات",
+   "n": "الرئيسية 1366x768",
+   "ok": true,
+   "note": "الفعلي 1366x768 تمرير 0"
+  },
+  {
+   "s": "مقاسات",
+   "n": "games/ 1366x768",
+   "ok": true,
+   "note": "الفعلي 1366x768 تمرير 0"
+  },
+  {
+   "s": "مقاسات",
+   "n": "live/ 1366x768",
+   "ok": true,
+   "note": "الفعلي 1366x768 تمرير 0"
+  }
+ ]
+}

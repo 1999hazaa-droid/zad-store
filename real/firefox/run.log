@@ -1,0 +1,79 @@
+{'browser': 'firefox', 'version': '162.0', 'platform': 'linux ', 'device': ''}
+PASS صفحات الرئيسية 1366x682 Cairo, system-ui, -apple-system, Segoe UI, sans-se / ZRubik 700,ZRubik 700
+PASS صفحات games/ 1366x682 Cairo, system-ui, sans-serif / Cairo 400,Cairo 700
+PASS صفحات live/ 1366x682 Cairo, system-ui, sans-serif / Cairo 400,Cairo 700 900
+PASS صفحات live/host.html 1366x682 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات live/family.html 1366x682 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات portfolio/ 1366x682 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات about/ 1366x682 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات help/ 1366x682 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات stories/ 1366x682 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات adventures/ 1366x682 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات achievements/ 1366x682 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات language/ 1366x434 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات explore/ 1366x682 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات plans/ 1366x682 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات life/ 1366x682 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات find/ 1366x682 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات games/huroofi/ 1366x682 Cairo, system-ui, sans-serif / Cairo 400,Cairo 700
+PASS صفحات videos/ 1366x682 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات songs/ 1366x682 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات values/ 1366x682 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات digital/ 1366x682 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات ready/ 1366x682 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات projects/ 1366x682 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات gallery/ 1366x682 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات daily/ 1366x682 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات calendar/ 1366x682 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات library/ 1366x682 Cairo, system-ui, sans-serif / Cairo 400,Cairo 700
+PASS صفحات learn/ 1366x682 Cairo, system-ui, sans-serif / Cairo 400,Cairo 700
+PASS صفحات games/#ach 1366x682 Cairo, system-ui, sans-serif / Cairo 400,Cairo 700
+PASS صفحات games/#profile 1366x682 Cairo, system-ui, sans-serif / Cairo 400,Cairo 700
+PASS دخول تسجيل الدخول []
+PASS دخول بقاء الجلسة بعد إعادة التحميل 
+PASS دخول بقاء الجلسة بعد التنقل 
+PASS دخول تجديد جلسة منتهية 
+PASS دخول تسجيل الخروج 
+PASS دخول بقاء الخروج بعد إعادة التحميل 
+PASS لعب فتح لعبة السحب «ركّب الكلمة» 
+PASS لعب السحب والإفلات (مؤشر WebDriver) zt-fb ok
+PASS لعب فتح build ['مورد: http://127.0.0.1:8799/zad-store/images/zad/zozo-cheer.webp', 'مورد: http://127.0.0.1:8799/zad-store/images/zad/zozo-help.webp', 'مورد: http://127.0.0.1:8799/zad-store/images/zad/zozo-win.webp']
+PASS لعب فتح clock2 ['مورد: http://127.0.0.1:8799/zad-store/images/zad/zozo-cheer.webp', 'مورد: http://127.0.0.1:8799/zad-store/images/zad/zozo-help.webp', 'مورد: http://127.0.0.1:8799/zad-store/images/zad/zozo-win.webp']
+PASS لعب فتح frac4 ['مورد: http://127.0.0.1:8799/zad-store/images/zad/zozo-cheer.webp', 'مورد: http://127.0.0.1:8799/zad-store/images/zad/zozo-help.webp', 'مورد: http://127.0.0.1:8799/zad-store/images/zad/zozo-win.webp']
+PASS لعب أقسام الألعاب تظهر 10
+progress Message: The element with the reference c9910865-f951-4a54-aef7-0e45e212c78e is stale; either its node document is not the active document, or it is no longer connected to the DOM; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#staleelementreferenceexception
+Stacktrace:
+RemoteError@chrome://remote/content/shared/RemoteError.sys.mjs:14:8
+WebDriverError@chrome://remote/content/shared/webdriver/Errors.sys.mjs:169:5
+StaleElementReferenceError@chrome://remote/content/shared/webdriver/Errors.sys.mjs:830:5
+getKnownElement@chrome://remote/content/marionette/json.sys.mjs:412:11
+deserializeJSON@chrome://remote/content/marionette/json.sys.mjs:270:20
+cloneObject/result<@chrome://remote/content/marionette/json.sys.mjs:53:52
+cloneObject@chrome://remote/content/marionette/json.sys.mjs:53:25
+deserializeJSON@chrome://remote/content/marionette/json.sys.mjs:298:16
+cloneObject@chrome://remote/content/marionette/json.sys.mjs:59:24
+deserializeJSON@chrome://remote/content/marionette/json.sys.mjs:298:16
+json.deserialize@chrome://remote/content/marionette/json.sys.mjs:302:10
+receiveMessage@chrome://remote/content/marionette/actors/MarionetteCommandsChild.sys.mjs:179:30
+
+PASS حفظ التقدم يبقى بعد إعادة التحميل 
+PASS حفظ لعب فعلي يحفظ نتيجة 
+PASS صوت تشغيل مقطع mp3 بعد لمسة {'ac': 'suspended', 'dec': 'ok', 'dur': 1.170291, 'play': 'ok', 't': 1.170291}
+FAIL صوت فك ترميز mp3 للمؤثرات (WebAudio) {'ac': 'suspended', 'dec': 'ok', 'dur': 1.170291, 'play': 'ok', 't': 1.170291}
+FAIL قوائم نافذة المساعد تفتح (الرئيسية) []
+FAIL قوائم زر المساعد (games/) غير ظاهر
+PASS مقاسات الرئيسية 390x844 الفعلي 500x758 تمرير 0
+PASS مقاسات games/ 390x844 الفعلي 500x758 تمرير 0
+PASS مقاسات live/ 390x844 الفعلي 500x758 تمرير 0
+PASS مقاسات الرئيسية 844x390 الفعلي 844x316 تمرير 0
+PASS مقاسات games/ 844x390 الفعلي 844x316 تمرير 0
+PASS مقاسات live/ 844x390 الفعلي 844x316 تمرير 0
+PASS مقاسات الرئيسية 820x1180 الفعلي 820x1094 تمرير 0
+PASS مقاسات games/ 820x1180 الفعلي 820x1094 تمرير 0
+PASS مقاسات live/ 820x1180 الفعلي 820x1094 تمرير 0
+PASS مقاسات الرئيسية 1180x820 الفعلي 1180x734 تمرير 0
+PASS مقاسات games/ 1180x820 الفعلي 1180x734 تمرير 0
+PASS مقاسات live/ 1180x820 الفعلي 1180x734 تمرير 0
+PASS مقاسات الرئيسية 1366x768 الفعلي 1366x682 تمرير 0
+PASS مقاسات games/ 1366x768 الفعلي 1366x682 تمرير 0
+PASS مقاسات live/ 1366x768 الفعلي 1366x682 تمرير 0

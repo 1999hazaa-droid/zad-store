@@ -1,0 +1,67 @@
+{'browser': 'MicrosoftEdge', 'version': '159.0.4402.55', 'platform': 'linux ', 'device': ''}
+PASS صفحات الرئيسية 1358x637 Cairo, system-ui, -apple-system, "Segoe UI", sans- / ZRubik 700,ZRubik 700
+PASS صفحات games/ 1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات live/ 1358x637 Cairo, system-ui, sans-serif / Cairo 400,Cairo 700 900
+PASS صفحات live/host.html 1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات live/family.html 1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات portfolio/ 1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات about/ 1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات help/ 1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات stories/ 1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات adventures/ 1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات achievements/ 1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات language/ 1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 800
+PASS صفحات explore/ 1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات plans/ 1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات life/ 1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات find/ 1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات games/huroofi/ 1358x637 Cairo, system-ui, sans-serif / Cairo 400,Cairo 700
+PASS صفحات videos/ 1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات songs/ 1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات values/ 1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات digital/ 1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات ready/ 1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات projects/ 1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات gallery/ 1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات daily/ 1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات calendar/ 1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات library/ 1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات learn/ 1358x637 Cairo, system-ui, sans-serif / Cairo 400,Cairo 700
+PASS صفحات games/#ach 1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات games/#profile 1358x637 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+Traceback (most recent call last):
+  File "/home/runner/work/zad-store/zad-store/maint/audit_browsers/real.py", line 194, in <module>
+    try: f()
+         ^^^
+  File "/home/runner/work/zad-store/zad-store/maint/audit_browsers/real.py", line 87, in auth
+    q("#pfcons")[0].click(); q("#pfem")[0].send_keys("test@example.com"); q("#pfpw")[0].send_keys("Test-only-123"); q("#pfli")[0].click(); time.sleep(4)
+    ~~~~~~~~~~~~^^^
+IndexError: list index out of range
+FAIL أداة auth list index out of range
+PASS لعب فتح لعبة السحب «ركّب الكلمة» 
+PASS لعب السحب والإفلات (مؤشر WebDriver) zt-fb ok
+PASS لعب فتح build ['مورد: http://127.0.0.1:8799/zad-store/images/zad/zozo-help.webp', 'مورد: http://127.0.0.1:8799/zad-store/images/zad/zozo-cheer.webp', 'مورد: http://127.0.0.1:8799/zad-store/images/zad/zozo-think.webp']
+PASS لعب فتح clock2 ['مورد: http://127.0.0.1:8799/zad-store/images/zad/zozo-help.webp', 'مورد: http://127.0.0.1:8799/zad-store/images/zad/zozo-think.webp', 'مورد: http://127.0.0.1:8799/zad-store/images/zad/zozo-cheer.webp']
+PASS لعب فتح frac4 ['مورد: http://127.0.0.1:8799/zad-store/images/zad/zozo-cheer.webp', 'مورد: http://127.0.0.1:8799/zad-store/images/zad/zozo-think.webp', 'مورد: http://127.0.0.1:8799/zad-store/images/zad/zozo-win.webp']
+PASS لعب أقسام الألعاب تظهر 10
+PASS حفظ التقدم يبقى بعد إعادة التحميل 
+PASS حفظ لعب فعلي يحفظ نتيجة 
+PASS صوت تشغيل مقطع mp3 بعد لمسة {'ac': 'running', 'dec': 'ok', 'dur': 1.170292, 'play': 'ok', 't': 1.170292}
+PASS صوت فك ترميز mp3 للمؤثرات (WebAudio) {'ac': 'running', 'dec': 'ok', 'dur': 1.170292, 'play': 'ok', 't': 1.170292}
+FAIL قوائم نافذة المساعد تفتح (الرئيسية) []
+FAIL قوائم زر المساعد (games/) غير ظاهر
+PASS مقاسات الرئيسية 390x844 الفعلي 390x844 تمرير 0
+PASS مقاسات games/ 390x844 الفعلي 390x844 تمرير 0
+PASS مقاسات live/ 390x844 الفعلي 390x844 تمرير 0
+PASS مقاسات الرئيسية 844x390 الفعلي 844x390 تمرير 0
+PASS مقاسات games/ 844x390 الفعلي 844x390 تمرير 0
+PASS مقاسات live/ 844x390 الفعلي 844x390 تمرير 0
+PASS مقاسات الرئيسية 820x1180 الفعلي 820x1180 تمرير 0
+PASS مقاسات games/ 820x1180 الفعلي 820x1180 تمرير 0
+PASS مقاسات live/ 820x1180 الفعلي 820x1180 تمرير 0
+PASS مقاسات الرئيسية 1180x820 الفعلي 1180x820 تمرير 0
+PASS مقاسات games/ 1180x820 الفعلي 1180x820 تمرير 0
+PASS مقاسات live/ 1180x820 الفعلي 1180x820 تمرير 0
+PASS مقاسات الرئيسية 1366x768 الفعلي 1366x768 تمرير 0
+PASS مقاسات games/ 1366x768 الفعلي 1366x768 تمرير 0
+PASS مقاسات live/ 1366x768 الفعلي 1366x768 تمرير 0

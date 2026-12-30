@@ -1,0 +1,91 @@
+{'browser': 'chrome', 'version': '159.0.8154.58', 'platform': 'linux ', 'device': ''}
+PASS صفحات الرئيسية 1366x625 Cairo, system-ui, -apple-system, "Segoe UI", sans- / ZRubik 700,ZRubik 700
+PASS صفحات games/ 1366x625 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات live/ 1366x625 Cairo, system-ui, sans-serif / Cairo 400,Cairo 700 900
+FAIL صفحات live/host.html صفحة فارغة
+FAIL صفحات live/family.html صفحة فارغة
+PASS صفحات portfolio/ 1366x625 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات about/ 1366x625 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات help/ 1366x625 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات stories/ 1366x625 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات adventures/ 1366x625 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات achievements/ 1366x625 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات language/ 1366x625 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات explore/ 1366x625 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات plans/ 1366x625 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات life/ 1366x625 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات find/ 1366x625 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات games/huroofi/ 1366x625 Cairo, system-ui, sans-serif / Cairo 400,Cairo 700
+PASS صفحات videos/ 1366x625 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات songs/ 1366x625 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات values/ 1366x625 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات digital/ 1366x625 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات ready/ 1366x625 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات projects/ 1366x625 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات gallery/ 1366x625 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات daily/ 1366x625 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات calendar/ 1366x625 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات library/ 1366x625 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات learn/ 1366x625 Cairo, system-ui, sans-serif / Cairo 400,Cairo 700
+PASS صفحات games/#ach 1366x625 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 800
+PASS صفحات games/#profile 1366x625 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 800
+Traceback (most recent call last):
+  File "/home/runner/work/zad-store/zad-store/maint/audit_browsers/real.py", line 194, in <module>
+    try: f()
+         ^^^
+  File "/home/runner/work/zad-store/zad-store/maint/audit_browsers/real.py", line 87, in auth
+    q("#pfcons")[0].click(); q("#pfem")[0].send_keys("test@example.com"); q("#pfpw")[0].send_keys("Test-only-123"); q("#pfli")[0].click(); time.sleep(4)
+    ~~~~~~~~~~~~^^^
+IndexError: list index out of range
+FAIL أداة auth list index out of range
+PASS لعب فتح لعبة السحب «ركّب الكلمة» 
+PASS لعب السحب والإفلات (مؤشر WebDriver) zt-fb ok
+PASS لعب فتح build ['مورد: http://127.0.0.1:8799/zad-store/images/zad/zozo-win.webp', 'مورد: http://127.0.0.1:8799/zad-store/images/zad/zozo-cheer.webp', 'مورد: http://127.0.0.1:8799/zad-store/images/zad/zozo-think.webp']
+PASS لعب فتح clock2 ['مورد: http://127.0.0.1:8799/zad-store/images/zad/zozo-cheer.webp', 'مورد: http://127.0.0.1:8799/zad-store/images/zad/zozo-help.webp', 'مورد: http://127.0.0.1:8799/zad-store/images/zad/zozo-welcome.webp']
+PASS لعب فتح frac4 ['مورد: http://127.0.0.1:8799/zad-store/images/zad/zozo-cheer.webp', 'مورد: http://127.0.0.1:8799/zad-store/images/zad/zozo-think.webp', 'مورد: http://127.0.0.1:8799/zad-store/images/zad/zozo-help.webp']
+PASS لعب أقسام الألعاب تظهر 10
+progress Message: stale element reference: stale element not found in the current frame
+  (Session info: chrome=159.0.8154.58); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#staleelementreferenceexception
+Stacktrace:
+#0 0x558ddfe1eeca <unknown>
+#1 0x558ddf624275 <unknown>
+#2 0x558ddf62980f <unknown>
+#3 0x558ddf62ba89 <unknown>
+#4 0x558ddf6a265e <unknown>
+#5 0x558ddf6a2233 <unknown>
+#6 0x558ddf6a1a49 <unknown>
+#7 0x558ddf65d617 <unknown>
+#8 0x558ddf65c92f <unknown>
+#9 0x558ddf65d401 <unknown>
+#10 0x558ddfdd928c <unknown>
+#11 0x558ddfde140b <unknown>
+#12 0x558ddfdca5e5 <unknown>
+#13 0x558ddfde203e <unknown>
+#14 0x558ddfdb2389 <unknown>
+#15 0x558ddfe095a8 <unknown>
+#16 0x558ddfe09749 <unknown>
+#17 0x558ddfe1d562 <unknown>
+#18 0x7fd06aaabf2b <unknown>
+#19 0x7fd06ab3f65c <unknown>
+
+PASS حفظ التقدم يبقى بعد إعادة التحميل 
+PASS حفظ لعب فعلي يحفظ نتيجة 
+PASS صوت تشغيل مقطع mp3 بعد لمسة {'ac': 'running', 'dec': 'ok', 'dur': 1.170292, 'play': 'ok', 't': 1.170292}
+PASS صوت فك ترميز mp3 للمؤثرات (WebAudio) {'ac': 'running', 'dec': 'ok', 'dur': 1.170292, 'play': 'ok', 't': 1.170292}
+FAIL قوائم زر المساعد (الرئيسية) غير ظاهر
+FAIL قوائم زر المساعد (games/) غير ظاهر
+PASS مقاسات الرئيسية 390x844 الفعلي 390x844 تمرير 0
+PASS مقاسات games/ 390x844 الفعلي 390x844 تمرير 0
+PASS مقاسات live/ 390x844 الفعلي 390x844 تمرير 0
+PASS مقاسات الرئيسية 844x390 الفعلي 844x390 تمرير 0
+PASS مقاسات games/ 844x390 الفعلي 844x390 تمرير 0
+PASS مقاسات live/ 844x390 الفعلي 844x390 تمرير 0
+PASS مقاسات الرئيسية 820x1180 الفعلي 820x1180 تمرير 0
+PASS مقاسات games/ 820x1180 الفعلي 820x1180 تمرير 0
+PASS مقاسات live/ 820x1180 الفعلي 820x1180 تمرير 0
+PASS مقاسات الرئيسية 1180x820 الفعلي 1180x820 تمرير 0
+PASS مقاسات games/ 1180x820 الفعلي 1180x820 تمرير 0
+PASS مقاسات live/ 1180x820 الفعلي 1180x820 تمرير 0
+PASS مقاسات الرئيسية 1366x768 الفعلي 1366x768 تمرير 0
+PASS مقاسات games/ 1366x768 الفعلي 1366x768 تمرير 0
+PASS مقاسات live/ 1366x768 الفعلي 1366x768 تمرير 0
