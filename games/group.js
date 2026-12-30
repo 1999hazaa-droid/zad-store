@@ -48,12 +48,51 @@
     } }
   };
   Object.keys(NEXT).forEach(function (id) { WRITTEN[id] = NEXT[id]; GAMES[id] = 10; });
+  /* الدفعة الثالثة (الصفان الثاني والثالث): منشورة للزوار (بقرار المالك «اكمل الباقي واعتمدهم وانشرهم تلقائيا»).
+     للتراجع: احذف السطر full(G23) */
+  var PRE = { k6_g2wtr: "هذا الماء عذب أم مالح؟", k6_g3fill: "أكمل الجملة:", k6_g3msw: "أكمل الجملة:", k6_g3rel2: "أكمل العلاقة:" };
+  var G23 = "k6_g2story k6_g2wtr k6_g2logic k6_g2pred k6_g2solv k6_g2rsp k6_g2res k6_g3exp k6_g3est k6_g3fill k6_g3msw k6_g3wt k6_g3gerr k6_g3read k6_g3spell k6_g3dual k6_g3hund k6_g3big k6_g3mea k6_g3time k6_g3sys k6_g3eat k6_g3hab k6_g3sun k6_g3mat k6_g3rec k6_g3rel2 k6_g3out k6_g3inf k6_g3dec k6_g3sit k6_g3sch k6_g3main";
+  /* qa: لا يتكرر السؤال نفسه بالإجابة نفسها */
+  function full(ids) {
+    ids.split(" ").forEach(function (id) {
+      WRITTEN[id] = { qa: 1, q: function (t) { return (PRE[id] ? PRE[id] + "\n" : "") + screen(t); } };
+      GAMES[id] = 10;
+    });
+  }
+  full(G23);
+  /* الدفعة الرابعة (الصف الرابع): منشورة للزوار بالقرار نفسه. للتراجع: احذف السطر full(G4) */
+  PRE.k6_g4rel2 = "أكمل العلاقة:"; PRE.k6_g4pun = "أيّ علامة نضع في نهاية الجملة؟";
+  var G4 = "k6_g4kinds k6_g4end k6_g4numw k6_g4big k6_g4est k6_g4dec k6_g4decc k6_g4shape k6_g4time k6_g4fac k6_g4voc k6_g4ant k6_g4sgp k6_g4ten k6_g4ge k6_g4pun k6_g4spell k6_g4dig k6_g4resp k6_g4skm k6_g4cls k6_g4web k6_g4adp k6_g4mat k6_g4eng k6_g4lgt k6_g4snd k6_g4wth k6_g4spc k6_g4res k6_g4logic k6_g4ded k6_g4rel2 k6_g4err k6_g4prd k6_g4rid k6_g4dec2 k6_g4sit k6_g4coo k6_g4bud k6_g4feel k6_g4cnf k6_g4pop";
+  full(G4);
   if (!LIVE) return;
 
   function node(h) { var t = document.createElement("template"); t.innerHTML = h || ""; return t.content; }
   function text(n) { return n ? n.textContent.replace(/\s+/g, " ").trim() : ""; }
   /* المعادلة والمتسلسلة تبقيان من اليسار لليمين داخل الصفحة العربية */
   function ltr(s) { return s ? "\u2066" + s + "\u2069" : ""; }
+  /* نص شاشة السؤال كما يراه اللاعب: كل جزء في سطر، والفراغ «……»، والأرقام والمعادلات من اليسار لليمين */
+  function screen(t) {
+    var out = [""];
+    function add(s) { out[out.length - 1] += s; }
+    (function walk(e) {
+      if (e.nodeType === 3) { add(e.textContent); return; }
+      var c = e.classList, br = e.tagName === "BR", block = false, iso = false;
+      if (br) { out.push(""); return; }
+      if (c) {
+        if (c.contains("g1blank")) { add(" …… "); return; }
+        block = /^(P|DIV)$/.test(e.tagName) || c.contains("g1q") || c.contains("g1story") || c.contains("g1sent") || c.contains("lk-h");
+        iso = c.contains("g3ltr") || c.contains("mu-eq") || /direction:\s*ltr/.test(e.getAttribute("style") || "");
+      }
+      if (block) out.push("");
+      if (iso) add("\u2066");
+      Array.prototype.forEach.call(e.childNodes, walk);
+      if (iso) add("\u2069");
+      if (block) out.push("");
+    })(t);
+    return out.map(function (s) { return s.replace(/\s+/g, " ").trim(); }).filter(function (s) { return s.replace(/[\u2066\u2069 ]/g, ""); }).join("\n")
+      /* المعادلة المكتوبة داخل الجملة تبقى من اليسار لليمين */
+      .replace(/\d[\d.,]*(?:\s*[×÷+−=]\s*\d[\d.,]*)+/g, function (m) { return "\u2066" + m + "\u2069"; });
+  }
   /* نص السؤال من شاشة اللعبة: المطلوب أولاً، ثم المعادلة أو الكلمة أو الآية، ثم رسوم العدّ */
   function words(h, id) {
     var head = [], body = [], tail = [];
@@ -124,7 +163,7 @@
         var w = WRITTEN[game.id];
         try { q = w ? writtenItem(mk(i, 2), game.id) : touchItem(mk(i, 2), game.id); } catch (e) { /* */ }
         if (!q) continue;
-        var key = w && w.one ? q.q : w && w.by ? q.choices[q.answer].t : q.q + "|" + q.img + "|" + q.choices.map(function (c) { return c.i || c.t; }).sort().join("|");
+        var key = w && w.one ? q.q : w && w.by ? q.choices[q.answer].t : w && w.qa ? q.q + "|" + q.choices[q.answer].t : q.q + "|" + q.img + "|" + q.choices.map(function (c) { return c.i || c.t; }).sort().join("|");
         if (!seen[key]) { seen[key] = 1; list.push(q); }
       }
     }
