@@ -200,3 +200,9 @@ body.zx .asf .chk legend{font-weight:700;font-size:13px;padding:0 4px;color:#3b1
 body.zx .asf .chk label{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;min-height:32px;cursor:pointer}
 body.zx .asf .chk input{width:18px;height:18px;accent-color:#5B34D6}
 body.zx .asf .asb{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+
+/* صفوف الأوسمة والشارات: الوصف يأخذ العرض، والأزرار تنتقل لسطر تالٍ عند الضيق. */
+body.zx .item.bdg{flex-wrap:wrap}
+body.zx .item.bdg .tx{flex:1 1 220px}
+body.zx .item.bdg .tx b{white-space:normal}
+body.zx .item.bdg>.btn{width:auto;flex:none;margin-inline-start:0}

@@ -191,7 +191,7 @@ function recoveryPage(h) {
       await sb("/auth/v1/user", { method: "PUT", tok: at, body: { password: v } });
       setSess(null);
       skel('<section class="art"><h2>تم تغيير كلمة المرور</h2><p>سجّل الدخول بكلمتك الجديدة.</p>' + back + '</section>');
-    } catch (e) { m.textContent = e.message || "تعذر الحفظ. اطلب رابطًا جديدًا."; }
+    } catch (e) { m.textContent = e.message ? authAr(e.message) : "تعذر الحفظ. اطلب رابطًا جديدًا."; }
   };
 }
 /* ---------- مشاركة «أبطال زاد» (للمسجّلين) ---------- */
@@ -202,6 +202,21 @@ async function heroes() {
   try { const g = await sb("/rest/v1/games_saves?select=data&user_id=eq." + SESS.uid, { tok: t }); cloud = JSON.parse((g[0] && g[0].data && g[0].data.hg_profiles) || "[]"); } catch {}
   try { local = JSON.parse(localStorage.getItem("hg_profiles")) || []; } catch {}
   W.ZHEROP.mount($("#avw"), { sb: SB, key: SBK2, email: SESS.email, players: [...new Set([...cloud, ...local])].filter((x) => typeof x === "string" && x) });
+}
+const authAr = (x=>{x=String(x||"");return/[\u0600-\u06FF]/.test(x)&&!/^خطأ \d/.test(x)?x:/invalid login/i.test(x)?"البريد أو كلمة المرور غير صحيحة":/not confirmed/i.test(x)?"لم تؤكد بريدك بعد. افتح رسالة التأكيد ثم سجّل الدخول":/already (been )?registered/i.test(x)?"هذا البريد مسجّل من قبل. اضغط «دخول»":/should be different/i.test(x)?"اختر كلمة مرور غير السابقة":/password/i.test(x)?"كلمة المرور ضعيفة. اختر كلمة أطول وأصعب":/rate limit|too many|security purposes/i.test(x)?"محاولات كثيرة. انتظر قليلاً ثم حاول":/email/i.test(x)&&/valid/i.test(x)?"اكتب البريد الإلكتروني بشكل صحيح":/fetch|network|load failed/i.test(x)?"لا يوجد اتصال بالإنترنت. حاول بعد قليل":"تعذّر ذلك الآن. حاول مرة أخرى"});
+/* اختيار النسخة: ثلاثة أزرار واضحة، و«ليس الآن» لا يغيّر شيئًا */
+function chooseCopy() {
+  return new Promise((ok) => {
+    const o = D.createElement("div");
+    o.className = "pfchoose";
+    o.style.cssText = "position:fixed;inset:0;z-index:10000;background:rgba(42,17,87,.6);display:flex;align-items:center;justify-content:center;padding:12px;overflow:auto";
+    const b = (id, t, s, cls) => `<button type="button" class="abtn ${cls}" data-c="${id}" style="display:block;width:100%;min-height:48px;margin-top:8px;line-height:1.4"><b>${t}</b><br><small>${s}</small></button>`;
+    o.innerHTML = `<div role="dialog" aria-modal="true" aria-labelledby="pfch" dir="rtl" style="background:#fff;color:#2A1157;border-radius:16px;padding:14px;width:100%;max-width:380px;max-height:100%;overflow:auto;text-align:center;box-sizing:border-box">
+<h3 id="pfch" style="margin:0">في حسابك ملف محفوظ من قبل</h3><p style="margin:6px 0 0">أي نسخة تريد أن تبقى؟</p>
+${b("cloud", "استعادة من الحساب", "تحل محل ما على هذا الجهاز", "go")}${b("device", "رفع من هذا الجهاز", "يحل محل ما في الحساب", "")}${b("", "ليس الآن", "لا يتغير شيء", "")}</div>`;
+    o.onclick = (e) => { const x = e.target.closest("[data-c]"); if (x) { o.remove(); ok(x.dataset.c); } };
+    D.body.appendChild(o);
+  });
 }
 function accHTML() {
   const note = '<p class="hint">ما يُحفظ على الخادم: الاسم الأول للطفل وسجلات نشاطه وملف إنجازه وشهاداته، داخل حسابك فقط ولا يراها غيرك، ولا تُستخدم للدعاية ولا للترتيب. الصور لا تُرفع أبدًا وتبقى على جهازك. يمكنك حذف النسخة من الخادم في أي وقت.</p>';
@@ -215,19 +230,26 @@ function accHTML() {
 }
 function bindAcc() {
   const m = $("#pfam"); if (!m) return; const say = (t) => { m.textContent = t; };
-  const cons = $("#pfcons"); if (cons) cons.onchange = () => { try { localStorage.setItem("zad-pf-consent", cons.checked ? "1" : "0"); } catch {} if (SESS && cons.checked) pushNow().then(() => location.reload()); else if (SESS) location.reload(); };
-  const busy = async (f) => { try { say("..."); await f(); } catch (e) { say(String(e.message).includes("Invalid login") ? "البريد أو كلمة المرور غير صحيحة" : e.message || "تعذر الإكمال"); } };
+  const setCons = (v) => { try { localStorage.setItem("zad-pf-consent", v); } catch {} };
+  const cons = $("#pfcons"); if (cons) cons.onchange = () => { if (!SESS) return setCons(cons.checked ? "1" : "0"); if (!cons.checked) { setCons("0"); location.reload(); return; } busy(async () => { if (await after()) return; cons.checked = false; say("لم يتغير شيء."); }); };
+  const busy = async (f) => { try { say("..."); await f(); } catch (e) { say(authAr(e.message)); } };
   const em = () => $("#pfem").value.trim(), pw = () => $("#pfpw").value;
-  const needC = () => { if (!cons.checked) throw new Error("ضع علامة الموافقة أولًا."); try { localStorage.setItem("zad-pf-consent", "1"); } catch {} };
+  const needC = () => { if (!cons.checked) throw new Error("ضع علامة الموافقة أولًا."); };
+  /* لا تُكتب الجلسة ولا الموافقة على الجهاز، ولا تعمل المزامنة، قبل أن يختار ولي الأمر */
   const after = async () => {
+    HOLDSYNC = true;
     const c = await pullCloud(), mine = Object.values(DB.kids).some((k) => k.name);
-    if (c && c.data && c.data.kids) {
-      if (!mine || confirm("وجدنا ملفًا محفوظًا في حسابك. موافق = استعادته (واستبدال بيانات هذا الجهاز). إلغاء = رفع بيانات هذا الجهاز إلى الحساب بدلًا منه.")) { adoptCloud(c); location.reload(); return; }
-    }
-    await pushNow(); location.reload();
+    let pick = "device";
+    if (c && c.data && c.data.kids) pick = mine ? (say(""), await chooseCopy()) : "cloud";
+    if (!pick) { setCons("0"); HOLDSYNC = false; return false; }
+    setSess(SESS); setCons("1");
+    if (pick === "cloud") adoptCloud(c); else if (!(await pushNow())) { say("تعذر الحفظ في الحساب الآن."); return true; }
+    location.reload(); return true;
   };
-  if ($("#pfli")) $("#pfli").onclick = () => busy(async () => { needC(); setSess(mkSess(await sb("/auth/v1/token?grant_type=password", { method: "POST", body: { email: em(), password: pw() } }))); await after(); });
-  if ($("#pfsu")) $("#pfsu").onclick = () => busy(async () => { needC(); if (pw().length < 8) throw new Error("كلمة المرور قصيرة (٨ أحرف على الأقل)"); const j = await sb("/auth/v1/signup", { method: "POST", body: { email: em(), password: pw() } }); if (j.access_token) { setSess(mkSess(j)); await after(); } else say("أرسلنا رسالة تأكيد إلى بريدك. افتح الرابط ثم ارجع وسجّل الدخول."); });
+  /* جلسة مؤقتة في الذاكرة فقط حتى يتم الاختيار */
+  const login = async (j) => { SESS = mkSess(j); try { if (!(await after())) { SESS = null; say("لم يتغير شيء، ولم يتم تسجيل الدخول."); } } catch (e) { SESS = null; throw e; } };
+  if ($("#pfli")) $("#pfli").onclick = () => busy(async () => { needC(); await login(await sb("/auth/v1/token?grant_type=password", { method: "POST", body: { email: em(), password: pw() } })); });
+  if ($("#pfsu")) $("#pfsu").onclick = () => busy(async () => { needC(); if (pw().length < 8) throw new Error("كلمة المرور قصيرة (٨ أحرف على الأقل)"); const j = await sb("/auth/v1/signup", { method: "POST", body: { email: em(), password: pw() } }); if (j.access_token) await login(j); else say("أرسلنا رسالة تأكيد إلى بريدك. افتح الرابط ثم ارجع وسجّل الدخول."); });
   if ($("#pffg")) $("#pffg").onclick = () => busy(async () => { if (!em()) throw new Error("اكتب بريدك أولًا"); await sb("/auth/v1/recover?redirect_to=" + encodeURIComponent(ROOT + "portfolio/"), { method: "POST", body: { email: em() } }); say("أرسلنا رابط استعادة كلمة المرور إلى بريدك."); });
   if ($("#pflo")) $("#pflo").onclick = () => { setSess(null); location.reload(); };
   if ($("#pfsy")) $("#pfsy").onclick = () => busy(async () => { if (!consent()) throw new Error("ضع علامة الموافقة أولًا."); if (W.__pfConflict && !confirm("سيستبدل هذا نسخة الحساب الأحدث بنسخة هذا الجهاز. متابعة؟")) return say(""); HOLDSYNC = false; W.__pfConflict = null; say((await pushNow()) ? "تم الحفظ في الحساب." : "تعذر الحفظ الآن."); });

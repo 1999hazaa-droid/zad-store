@@ -1,0 +1,25 @@
+name: اختبار إصلاح لوحة الإدارة
+on:
+  workflow_dispatch:
+  push:
+    branches: ['layout/admin-fix']
+permissions:
+  contents: write   # لحفظ صور الاختبار في فرع adminfix-shots فقط
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - run: git worktree add ../before origin/main
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji fonts-noto-core
+      - run: pip install playwright && playwright install --with-deps chromium
+      - run: python3 maint/adminfix_shots.py --before ../before --out adminfix-shots
+      - if: always()
+        run: |
+          cd adminfix-shots
+          git init -q -b adminfix-shots
+          git config user.name "layout-test" && git config user.email "layout-test@users.noreply.github.com"
+          git add . && git commit -qm "صور ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" adminfix-shots
