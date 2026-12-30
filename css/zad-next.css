@@ -155,3 +155,18 @@ html[data-zn] body .zhub .h3nav button.on{background:var(--zn-p)!important;color
 @media (min-width:600px){html[data-zn] body .zhub .h3nav{justify-content:center}html[data-zn] body .zhub .h3nav>*{flex:0 1 150px}}
 @media (min-width:1200px){html[data-zn] body .zhub .h3nav{display:none}}
 html[data-zn][data-zn] body #zsb{background:var(--zn-y)!important}
+
+/* المجموعة الثالثة: المواد والصفوف والأنشطة والمسارات والإنجازات (رؤوس صفحات zad-ui) */
+html[data-zn][data-zf] body{background:#fff!important}
+html[data-zn][data-zn] body .zwh .zwh-card,html[data-zn][data-zn] body .pfhead{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27160%27%20height%3D%27160%27%20viewBox%3D%270%200%20160%20160%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFFFFF%27%20stroke-width%3D%2711%27%20stroke-linecap%3D%27round%27%20opacity%3D%270.22%27%3E%3Cpath%20d%3D%27M12%2042A30%2030%200%200%201%2042%2012%27/%3E%3Cpath%20d%3D%27M96%2014v30%27/%3E%3Cpath%20d%3D%27M150%2078a30%2030%200%200%201-30%2030%27/%3E%3Cpath%20d%3D%27M14%20104h30%27/%3E%3Cpath%20d%3D%27M62%20148a30%2030%200%200%201%2030-30%27/%3E%3C/g%3E%3Cpath%20fill%3D%27%23FFFFFF%27%20opacity%3D%270.22%27%20d%3D%27M76%2058q3%2015%2018%2018-15%203-18%2018-3-15-18-18%2015-3%2018-18Z%27/%3E%3C/svg%3E") repeat,var(--zn-y)!important;border:0!important;border-radius:18px;--zwh-ink:#4B1E91;--zwh-sub:#2A1157;--zwh-a:#4B1E91;--zwh-chip:#fff}
+html[data-zn] body .zwh-card::before{display:none}
+html[data-zn][data-zn] body .zwh :is(h1.zwh-t,.zwh-t b,.zwh-bc,.zwh-bc a),html[data-zn] body .pfhead :is(h1,p,a){color:var(--zn-p)!important;-webkit-text-fill-color:var(--zn-p)}
+html[data-zn][data-zn] body .zwh .zwh-d{color:var(--zn-ink)!important}
+html[data-zn][data-zn] body .zwh .zwh-cta{background:var(--zn-p)!important;color:#fff!important;box-shadow:0 3px 0 var(--zn-ink)!important;border-radius:999px!important}
+html[data-zn] body .pfhead{padding:12px}
+html[data-zn] body :is(.zwh h1,.zwh-cta,.pfhead h1,main h2,.art h2){font-family:var(--zn-head)!important}
+html[data-zn] body #ztb .ztb-r2,html[data-zn] body #ztb .ztb-r2 :is(b,span){color:var(--zn-p)!important}
+@media (min-width:1200px){html[data-zn][data-zf] body header.ztop{display:none!important}}
+html[data-zn][data-zf] body header.ztop{background:#fff!important;box-shadow:none!important;border:0!important}
+html[data-zn][data-zn] body .zfmore a{color:var(--zn-p)!important}
+html[data-zn][data-zn] body .zwh .zwh-bc a::after{color:#fff!important;-webkit-text-fill-color:#fff!important}
