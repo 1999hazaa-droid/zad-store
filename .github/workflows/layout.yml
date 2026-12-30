@@ -20,6 +20,9 @@ jobs:
       - if: always()
         name: قاعدة الهوية البصرية
         run: python3 maint/zadlook_test.py --out layout-shots/zadlook
+      - if: always()
+        name: تدقيق انقطاع الخدمات
+        run: python3 maint/outage_test.py --out layout-shots/outage
       - if: always() && github.event_name != 'pull_request'
         name: حفظ الصور في فرع layout-shots
         run: |
