@@ -1,0 +1,78 @@
+name: التدقيق النهائي
+on:
+  push:
+    branches: ['audit/**']
+permissions:
+  contents: write   # لفرع audit-out فقط
+env:
+  SETUP: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji fonts-noto-core && pip install -q playwright && playwright install --with-deps chromium
+jobs:
+  suite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { n: static, cmd: "python3 maint/check.py; echo check=$?; python3 maint/tests/test_game_catalog.py; echo catalog=$?; python3 maint/tests/test_hidden_games.py; echo hidden=$?; python3 maint/ds_check.py; echo ds=$?" }
+          - { n: layout, cmd: "python3 maint/layout_test.py --out $O/s; echo layout=$?; python3 maint/touch_test.py --out $O/s/touch; echo touch=$?; python3 maint/zadlook_test.py --out $O/s/look; echo zadlook=$?" }
+          - { n: live-mock, cmd: "python3 maint/live_test.py --out $O/s; echo mock=$?; python3 maint/ds_test.py --out $O/s/ds; echo ds=$?; python3 maint/mine_test.py --out $O/s/mine; echo mine=$?" }
+          - { n: live-real, cmd: "python3 maint/audit/live_real.py $O/s; echo real=$?; python3 maint/live_test.py --open --out $O/s/open; echo open=$?; python3 maint/live_test.py --lib --out $O/s/lib; echo lib=$?; python3 maint/mine_test.py --real --out $O/s/mine; echo mine_real=$?" }
+          - { n: site, cmd: "python3 maint/browser_check.py --base https://1999hazaa-droid.github.io/zad-store/ --json $O/live.json; echo browser=$?" }
+          - { n: pages-390x844, cmd: "python3 maint/audit/pages.py 390x844 $O" }
+          - { n: pages-844x390, cmd: "python3 maint/audit/pages.py 844x390 $O" }
+          - { n: pages-820x1180, cmd: "python3 maint/audit/pages.py 820x1180 $O" }
+          - { n: pages-1180x820, cmd: "python3 maint/audit/pages.py 1180x820 $O" }
+          - { n: pages-1366x768, cmd: "python3 maint/audit/pages.py 1366x768 $O" }
+          - { n: pages-1080x1920, cmd: "python3 maint/audit/pages.py 1080x1920 $O" }
+          - { n: games-0, cmd: "python3 maint/audit/games.py 0 6 $O" }
+          - { n: games-1, cmd: "python3 maint/audit/games.py 1 6 $O" }
+          - { n: games-2, cmd: "python3 maint/audit/games.py 2 6 $O" }
+          - { n: games-3, cmd: "python3 maint/audit/games.py 3 6 $O" }
+          - { n: games-4, cmd: "python3 maint/audit/games.py 4 6 $O" }
+          - { n: games-5, cmd: "python3 maint/audit/games.py 5 6 $O" }
+    name: ${{ matrix.n }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: eval "$SETUP"
+      - shell: bash
+        run: |
+          export O=$PWD/out/${{ matrix.n }}; mkdir -p $O/s
+          { ${{ matrix.cmd }}; } 2>&1 | tee $O/run.log
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: 'out-${{ matrix.n }}', path: out }
+  branches:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { n: z5, ref: live/z5, cmd: "python3 maint/check.py; echo check=$?; python3 maint/z5_test.py --out $O/s; echo z5=$?" }
+          - { n: admin, ref: layout/stage6-admin, cmd: "python3 maint/check.py; echo check=$?; git worktree add -q /tmp/before origin/main; python3 maint/admin_shots.py --before /tmp/before --out $O/s; echo admin=$?; python3 maint/layout_test.py --out $O/s/layout; echo layout=$?" }
+    name: branch-${{ matrix.n }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ matrix.ref }}', fetch-depth: 0 }
+      - run: eval "$SETUP"
+      - shell: bash
+        run: |
+          export O=$PWD/out/branch-${{ matrix.n }}; mkdir -p $O/s
+          { git fetch -q origin main; echo "behind_main=$(git rev-list --count HEAD..origin/main)"; git merge-tree --write-tree origin/main HEAD >/dev/null && echo merge=clean || echo merge=conflict; ${{ matrix.cmd }}; } 2>&1 | tee $O/run.log
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: 'out-branch-${{ matrix.n }}', path: out }
+  collect:
+    needs: [suite, branches]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: all, merge-multiple: true }
+      - run: |
+          cd all
+          git init -q -b audit-out
+          git config user.name audit && git config user.email audit@users.noreply.github.com
+          git add . && git commit -qm "نتائج التدقيق"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" audit-out
