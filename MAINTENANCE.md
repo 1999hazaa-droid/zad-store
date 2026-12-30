@@ -46,3 +46,6 @@
 - `maint/ISSUES.md` — المشكلات والتحسينات بترتيب الأولوية (مصدرها `issues.json`).
 - `maint/CHANGELOG.md` — التغييرات المنشورة.
 - `maint/ROADMAP.md` — خارطة الطريق (مصدرها `roadmap.json`، تُولَّد بـ `python3 maint/roadmap.py`).
+
+## قبل الإطلاق: الإخفاء عن محركات البحث
+كل الصفحات تحمل `noindex`. صفحة جديدة: `python3 maint/prelaunch.py on`. يوم الإطلاق (بموافقة المالك): `python3 maint/prelaunch.py off`.
