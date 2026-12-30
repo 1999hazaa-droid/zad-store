@@ -18,7 +18,8 @@ def sub(s,old,new,tag):
 def patched(name,before):
     s=open(os.path.join(ROOT,"maint/_before" if before else "games",name),encoding="utf-8").read(); tag=("before " if before else "after ")+name
     if name=="g5.js":
-        return sub(s,"take(L.float.items, lv >= 3 ? 3 : 2)","[L.float.items[L.float.items.length-1]]",tag)
+        s=sub(s,"take(L.float.items, lv >= 3 ? 3 : 2)","[L.float.items[L.float.items.length-1]]",tag)
+        return sub(s,"const plan = mix([].concat(","const plan = ((x)=>x)([].concat(",tag)
     s=sub(s,"S3(TEN,",'S3(TEN.filter(x=>x[0].includes("«سا")),',tag)
     s=sub(s,"S3(CLS4,",'S3(CLS4.filter(x=>x[0].includes("الطيور")),',tag)
     s=sub(s,"S3(ADP,",'S3(ADP.filter(x=>x[0].includes("الجمل")),',tag)
@@ -40,7 +41,7 @@ with sync_playwright() as p:
         for gid,taps in GAMES:
             c=br.new_context(viewport={"width":390,"height":844},service_workers="block",device_scale_factor=2)
             c.route("**/*supabase.co/**",lambda r:r.abort())
-            def serve(route,before=before):
+            def serve(route):
                 n=route.request.url.split("?")[0].rsplit("/",1)[1]
                 route.fulfill(body=patched(n,before),content_type="application/javascript; charset=utf-8")
             c.route(re.compile(r".*/games/(games|g5)\.js(\?.*)?$"),serve)
