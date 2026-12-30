@@ -62,6 +62,7 @@ for rel in pages:
     last = parts[-1] if k.endswith('/') else None
     noidx = k in NOINDEX_EXACT or (last in NOINDEX_LAST and len(parts) > 1)
     s = rd(os.path.join(ROOT, rel))
+    s = re.sub(r'<meta[^>]*data-prelaunch[^>]*>', '', s)  # إخفاء ما قبل الإطلاق (maint/prelaunch.py) لا يُخرج الصفحة من الخريطة
     rb = g(s, r'<meta[^>]+name=["\']robots["\'][^>]+content=["\'](.*?)["\']')
     if rb and 'noindex' in rb: noidx = True
     info[rel] = dict(k=k, parts=parts, noidx=noidx, title=g(s, r'<title>(.*?)</title>'), desc=g(s, r'<meta[^>]+name=["\']description["\'][^>]+content=["\'](.*?)["\']'))
