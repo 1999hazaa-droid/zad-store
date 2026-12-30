@@ -1,0 +1,21 @@
+name: مراجعة تجربة المستخدم
+on:
+  push:
+    branches: ['layout/ux-review-**']
+permissions:
+  contents: write   # لفرع ux-shots فقط
+jobs:
+  ux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji fonts-noto-core && pip install -q playwright && playwright install --with-deps chromium
+      - run: python3 maint/check.py > check.log; echo "check=$?" >> check.log
+      - run: python3 maint/ux/journeys.py; cp check.log ux-out/
+      - run: |
+          cd ux-out
+          git init -q -b ux-shots
+          git config user.name ux && git config user.email ux@users.noreply.github.com
+          git add . && git commit -qm "صور مراجعة التجربة"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" ux-shots
