@@ -80,3 +80,7 @@
 /* البومة العائمة لا تغطي البطاقات: تنتقل أيقونتها إلى رأس الصفحة */
 html:has(#zo-panel.v2) #zas-btn{display:none!important}
 body:has(#zo-panel.v2) .zpd-gate{z-index:100}
+
+/* طريق التنزيل على الشاشة العريضة فقط (حيث يختفي «المزيد») */
+.h3today .h3offd{display:none!important}
+@media (min-width:1200px){html[data-zn] .zhub .h3today .h3offd{display:flex!important}}

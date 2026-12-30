@@ -64,6 +64,8 @@ function build(hub) {
   var cats = el("div", "h3cats"), paths = el("div", "h3paths"), today = el("div", "h3today", '<div class="h3h"><h2>لك اليوم</h2></div>');
 [kidc, hero, head, chips, cats, paths, today].forEach(function (n) { zhb.appendChild(n); });
   today.appendChild(row(img("i_palette"), "المزيد من الألعاب", "مغامرات وتحديات وأقسام أخرى", function () { q1("#zkm").click(); }));
+  /* على الشاشة العريضة لا يظهر «المزيد»، فهذا طريق تنزيل الألعاب بلا إنترنت */
+  var dl = row(img("i_cloud"), "ألعابي المحمّلة", "تنزيلها للعب بلا إنترنت", function () { window.__zo && window.__zo.openPanel(); }); dl.classList.add("h3offd"); today.appendChild(dl);
 
   var sheet = el("div", "h3sheet", '<div class="h3bg"></div><section><b></b><div data-s="par"></div><div data-s="more"></div></section>'); sheet.hidden = true;
   $(".h3bg", sheet).onclick = close;
