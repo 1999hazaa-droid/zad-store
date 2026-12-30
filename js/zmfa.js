@@ -76,9 +76,13 @@
       if (!r.ok) throw new Error("mfa");
       return r.json();
     }
+    var st = document.createElement("style");
+    st.textContent = "#zm-box .btn{border:0;border-radius:12px;background:#4c1f91;color:#fff;font:700 15px Cairo,system-ui,sans-serif;cursor:pointer}#zm-box .btn.g{background:#fff;color:#4c1f91;border:1px solid #d9d2f0}";
+    box.id = "zm-box"; box.appendChild(st);
+    var inner = document.createElement("div"); box.appendChild(inner);
     return new Promise(function (resolve, reject) {
       var session;
-      form(box, async function (code) {
+      form(inner, async function (code) {
         for (var i = 0; i < list.length; i++) {
           try {
             var c = await post(list[i].id + "/challenge", {});
