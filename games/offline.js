@@ -217,17 +217,11 @@
   function setOnline(v) {
     if (S.online === v) return; S.online = v; render();
     if (v) {
-      toast(S.state === "ready" ? "عاد الإنترنت 🌐" : "عاد الإنترنت، لنجهّز الألعاب 🌐");
-      fetchManifest().then(() => { render(); autoPrepare(); }); navigator.serviceWorker && navigator.serviceWorker.controller && navigator.serviceWorker.controller.postMessage("flush");
+      toast(S.state === "ready" ? "عاد الإنترنت 🌐" : "عاد الإنترنت 🌐");
+      fetchManifest().then(() => { render(); }); navigator.serviceWorker && navigator.serviceWorker.controller && navigator.serviceWorker.controller.postMessage("flush");
     } else toast(S.state === "ready" ? "لا يوجد إنترنت، لا بأس! ألعابك جاهزة 🎈" : "لا يوجد إنترنت الآن 📡");
   }
   addEventListener("online", () => setOnline(true)); addEventListener("offline", () => setOnline(false));
-
-  function autoPrepare() {
-    if (!supported || !navigator.onLine || S.state === "busy" || S.state === "ready" || conf().deleted) return;
-    const c = navigator.connection; if (c && (c.saveData || /2g/.test(c.effectiveType || ""))) return;
-    download(false);
-  }
 
   async function init() {
     if (supported) {
@@ -235,7 +229,7 @@
     }
     await readStatus(); render(); if (OPEN) openPanel();
     new MutationObserver(() => { injectBanner(); render(); }).observe($("#app"), { childList: true }); injectBanner();
-    if (navigator.onLine) { await fetchManifest(); await readStatus(); render(); setTimeout(autoPrepare, 1500); }
+    if (navigator.onLine) { await fetchManifest(); await readStatus(); render(); }
     window.__zo = { S, download, remove, readStatus, render, openPanel };
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
