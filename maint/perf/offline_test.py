@@ -45,6 +45,7 @@ with sync_playwright() as p:
         cx, pg, errs = open_(url, size); pg.wait_for_timeout(4000)
         hs = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
         pg.screenshot(path=f"{OUT}/{name}.png")
+        if size[0] < 1200: check(f"{name}: السطر الإضافي مخفي هنا", not pg.locator(".h3today .h3offd").is_visible())
         # الطريق الحقيقي كما يضغطه المستخدم: «المزيد» أسفل الشاشة ← ألعابي المحمّلة
         more = pg.locator(".zhub .h3nav button").nth(3)
         if more.is_visible():
@@ -52,9 +53,8 @@ with sync_playwright() as p:
             off = pg.locator(".h3off"); check(f"{name}: «ألعابي المحمّلة» في قائمة المزيد", off.is_visible())
             off.click(); pg.wait_for_timeout(800)
         else:
-            check(f"{name}: لا يوجد «المزيد» — طريق التنزيل غير ظاهر", False)
-            print(name, "VISIBLE", pg.evaluate("() => [...document.querySelectorAll('a,button')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 2 && r.top < 90 && getComputedStyle(e).visibility !== 'hidden'; }).map(e => (e.innerText || e.getAttribute('aria-label') || e.id || e.className).trim().slice(0, 20))"), flush=True)
-            pg.evaluate("window.__zo.openPanel()"); pg.wait_for_timeout(800)
+            d = pg.locator(".h3today .h3offd"); d.scroll_into_view_if_needed(); check(f"{name}: سطر «ألعابي المحمّلة» ظاهر في «لك اليوم»", d.is_visible())
+            pg.screenshot(path=f"{OUT}/{name}-سطر.png"); d.click(); pg.wait_for_timeout(800)
         btn = pg.locator("#zo-panel [data-a=dl]").first
         check(f"{name}: زر «نزّل» ظاهر ولا تمرير أفقي ولا أخطاء", btn.is_visible() and hs <= 1 and not errs, "; ".join(errs[:2]))
         pg.screenshot(path=f"{OUT}/{name}-لوحة.png"); cx.close()
