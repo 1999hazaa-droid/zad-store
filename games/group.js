@@ -21,7 +21,7 @@
     k5_num50: { q: function (t) { return text(t).replace(/^أي /, "أيّ "); } },
     k6_readq: { one: 1, q: function (t) { return Array.prototype.map.call(t.querySelectorAll(".st-tx"), text).join("\n"); } },
     k6_g1madd: { q: text },
-    k6_g1form: { one: 1, q: function (t) { return "أيّ حرف هذا؟\n" + text(t.querySelector(".g1big")) + "\n" + text(t.querySelector("small")); } },
+    k6_g1form: { one: 1, q: function (t) { return "أيّ حرف هذا؟\n" + text(t.querySelector(".g1big")).replace(/\u200d/g, "\u0640") + "\n" + text(t.querySelector("small")); } },
     k6_g1sent: { one: 1, q: function (t) {
       var w = t.querySelectorAll(".g1w, .g1blank");
       return "أكمل الجملة:\n" + Array.prototype.map.call(w, function (e) { return e.classList.contains("g1blank") ? "……" : text(e); }).join(" ");
