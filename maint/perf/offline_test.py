@@ -34,6 +34,12 @@ with sync_playwright() as p:
         R[tag] = {"طلبات": n["r"], "ميجابايت": round(n["b"] / 1048576, 1), "الحالة": pg.evaluate("window.__zo && window.__zo.S.state"), "أخطاء": errs}
         print(tag, json.dumps(R[tag], ensure_ascii=False), flush=True); pg.screenshot(path=f"{OUT}/{tag}-جوال.png"); cx.close()
     check("لا تنزيل تلقائي بعد التعديل", R["بعد"]["الحالة"] == "none" and R["بعد"]["ميجابايت"] < R["قبل"]["ميجابايت"] / 2)
+    DIAG = """() => ({entries: ['#zo-pill','#zo-strip','#zo-banner'].map(q => { const e = document.querySelector(q); if (!e) return q + ': غير موجود'; const r = e.getBoundingClientRect(), t = document.elementFromPoint(r.x + r.width/2, r.y + r.height/2);
+      return q + ': ' + Math.round(r.x) + ',' + Math.round(r.y) + ' ' + Math.round(r.width) + 'x' + Math.round(r.height) + ' ' + getComputedStyle(e).display + (t && e.contains(t) ? ' ظاهر' : ' مغطى') + ' parent=' + e.parentElement.className; }),
+      tops: [...document.querySelectorAll('.top')].map(e => e.parentElement.className + ' > ' + e.className + ' h=' + Math.round(e.getBoundingClientRect().height) + ' app=' + !!e.closest('#app')), bars: [...document.querySelectorAll('#app > *, body > header, #app > * > *')].slice(0, 14).map(e => e.tagName + '.' + e.className)})"""
+    for tag, root in (("قبل", BEFORE), ("بعد", ROOT)):
+        url, n = serve(root); cx, pg, errs = open_(url, SIZES["جوال-رأسي"]); pg.wait_for_timeout(5000)
+        print(tag, "DIAG", json.dumps(pg.evaluate(DIAG), ensure_ascii=False), flush=True); cx.close()
     url, n = serve(ROOT)
     for name, size in SIZES.items():
         cx, pg, errs = open_(url, size); pg.wait_for_timeout(4000)
