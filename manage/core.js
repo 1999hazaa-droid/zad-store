@@ -133,60 +133,140 @@ const IC = {
 const ic = (k, c = "") => `<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${IC[k] || IC.dot}</svg>`;
 /* كل عنصر: [المفتاح، الأيقونة، الاسم، وصف قصير اختياري]. الأقسام تأتي من الوحدات الموجودة نفسها (SUB) فلا تكرار للشيفرة. */
 const NAV = [
-  { k: "main", items: [["home", "home", "لوحة المعلومات"]] },
-  { k: "content", t: "المحتوى التعليمي", items: [
-    ["gamesadm", "game", "الألعاب وفئاتها", "إظهار وإخفاء الألعاب وتحديد العمر والصف والقسم"],
+  { k: "main", t: "نظرة عامة", i: "home", items: [
+    ["home", "home", "لوحة المعلومات"],
+    ["statsadm", "chart", "الإحصائيات والتقارير", "الزيارات واستخدام الألعاب والمحتوى مع تصدير"],
+    ["overviewadm", "grid", "نظرة عامة وبحث"]
+  ] },
+  { k: "games", t: "الألعاب", i: "game", items: [
+    ["gamesadm", "game", "الألعاب وفئاتها", "إظهار وإخفاء الألعاب وتحديد العمر والصف والقسم"]
+  ] },
+  { k: "contest", t: "المسابقات وتحدي زاد", i: "quiz", items: [
+    ["quizadm", "quiz", "الاختبارات والمسابقات"],
+    ["quizzes", "quiz", "الاختبارات والتقييمات"],
+    ["qtests", "quiz", "اختبارات من البنك"],
+    ["x-review", "check", "مراجعة صور تحدي زاد", "تفتح صفحة المراجعة الحالية لتحدي زاد المباشر"]
+  ] },
+  { k: "content", t: "الأسئلة والمحتوى", i: "lib", items: [
+    ["qbank", "quiz", "بنك الأسئلة"],
     ["taxadm", "tag", "الصفوف والأعمار والمواد", "التصنيفات الموحدة المرتبطة بالمحتوى"],
-    ["libadm", "lib", "المكتبة التعليمية", "أقسام المكتبة ومستوياتها"],
+    ["#", "", "دروس ومعرفة"],
+    ["storiesadm", "story", "القصص"],
+    ["summariesadm", "layers", "الملخصات والمراجعات"],
+    ["guidesadm", "layers", "الأدلة الإرشادية"],
+    ["wikiadm", "layers", "الموسوعة المصغرة"],
+    ["expadm", "layers", "التجارب والثقافة العامة"],
+    ["langadm", "layers", "المحتوى اللغوي"],
+    ["dictadm", "layers", "المعجم المصور"],
+    ["#", "", "أنشطة ومهارات"],
+    ["activitiesadm", "puzzle", "الأنشطة التعليمية"],
+    ["bankadm", "puzzle", "بنك الأنشطة"],
+    ["integadm", "layers", "الأنشطة الشاملة"],
+    ["dailyadm", "layers", "المواقف اليومية"],
+    ["dtasksadm", "layers", "المهام اليومية"],
+    ["artsadm", "layers", "الإبداع والفنون"],
+    ["lifeadm", "layers", "المهارات الحياتية"],
+    ["digadm", "layers", "المهارات الرقمية"],
+    ["valadm", "layers", "التربية والقيم"],
+    ["readyadm", "layers", "الاستعداد المدرسي"],
+    ["projadm", "layers", "المشاريع والتحديات"],
+    ["evaladm", "layers", "معايير تقييم المشاريع"],
+    ["skpadm", "layers", "مهارات المشاريع"],
+    ["skillsadm", "layers", "المهارات التعليمية"],
+    ["relsadm", "layers", "الربط بين المهارات"],
+    ["reviewadm", "layers", "مراجعة المهارات"],
+    ["supportadm", "layers", "دعم التعلم"],
+    ["#", "", "خطط ومسارات"],
+    ["pathsadm", "route", "المسارات التعليمية"],
+    ["seriesadm", "route", "السلاسل المتدرجة"],
+    ["goalsadm", "layers", "الأهداف التعليمية"],
+    ["planadm", "layers", "خطتي التعليمية"],
+    ["wplansadm", "layers", "الخطط الأسبوعية"],
+    ["caladm", "layers", "التقويم التعليمي"],
+    ["recadm", "spark", "مركز التوصيات"],
+    ["recsmart", "spark", "المقترحات التعليمية"],
+    ["#", "", "الجودة والمراجعة"],
+    ["contentreviewadm", "check", "مراجعة المحتوى"],
+    ["qualityadm", "check", "مركز جودة المحتوى"],
+    ["libreviewadm", "check", "مراجعة المكتبة"],
+    ["libtestadm", "check", "الاختبار النهائي للمكتبة"],
+    ["versionsadm", "check", "تحديث المحتوى"],
+    ["sourcesadm", "check", "المصادر والمراجع"]
+  ] },
+  { k: "media", t: "الملفات والوسائط", i: "file", items: [
     ["products", "file", "الملفات وأوراق العمل", "إضافة الملفات وتعديلها ونشرها"],
-    ["storiesadm", "story", "القصص"], ["activitiesadm", "puzzle", "الأنشطة التعليمية"], ["bankadm", "puzzle", "بنك الأنشطة"],
-    ["quizadm", "quiz", "الاختبارات والمسابقات"], ["quizzes", "quiz", "الاختبارات والتقييمات"], ["qbank", "quiz", "بنك الأسئلة"], ["qtests", "quiz", "اختبارات من البنك"],
-    ["pathsadm", "route", "المسارات التعليمية"], ["seriesadm", "route", "السلاسل المتدرجة"],
-    ["badgesadm", "award", "الإنجازات والمكافآت"], ["heroadm", "award", "أبطال زاد", "لوحة المتصدرين: التشغيل وعدد المراكز ومراجعة النقاط"], ["achadm", "award", "صفحة إنجازاتي", "الأقسام والمستويات والأهداف الأسبوعية وأرقام الاستخدام"], ["pfadm", "award", "ملف الإنجاز والشهادات"], ["rifaqadm", "award", "رفاق زاد", "أسماء الرفاق وصورهم وشروط فتحهم"],
-    ["recsmart", "spark", "المقترحات التعليمية"], ["recadm", "spark", "مركز التوصيات"]
-  ] },
-  { k: "extra", t: "محتوى إضافي", items: [
-    ["cardsadm", "layers", "البطاقات"], ["summariesadm", "layers", "الملخصات والمراجعات"], ["mediaadm", "layers", "الوسائل التعليمية"], ["guidesadm", "layers", "الأدلة الإرشادية"],
-    ["wikiadm", "layers", "الموسوعة المصغرة"], ["expadm", "layers", "التجارب والثقافة العامة"], ["artsadm", "layers", "الإبداع والفنون"], ["langadm", "layers", "المحتوى اللغوي"],
-    ["lifeadm", "layers", "المهارات الحياتية"], ["digadm", "layers", "المهارات الرقمية"], ["readyadm", "layers", "الاستعداد المدرسي"], ["valadm", "layers", "التربية والقيم"],
-    ["songadm", "layers", "الأناشيد"], ["videoadm", "layers", "الفيديوهات"], ["projadm", "layers", "المشاريع والتحديات"], ["dictadm", "layers", "المعجم المصور"],
-    ["packsadm", "layers", "الحزم التعليمية"], ["caladm", "layers", "التقويم التعليمي"], ["planadm", "layers", "خطتي التعليمية"], ["wplansadm", "layers", "الخطط الأسبوعية"],
-    ["skillsadm", "layers", "المهارات التعليمية"], ["goalsadm", "layers", "الأهداف التعليمية"], ["relsadm", "layers", "الربط بين المهارات"], ["reviewadm", "layers", "مراجعة المهارات"],
-    ["supportadm", "layers", "دعم التعلم"], ["integadm", "layers", "الأنشطة الشاملة"], ["dailyadm", "layers", "المواقف اليومية"], ["dtasksadm", "layers", "المهام اليومية"],
-    ["evaladm", "layers", "معايير تقييم المشاريع"], ["skpadm", "layers", "مهارات المشاريع"], ["galleryadm", "layers", "معرض المشاريع"], ["rpadm", "layers", "تقارير تقدم الطفل"]
-  ] },
-  { k: "site", t: "الموقع والتصميم", items: [
-    ["siteadm", "layout", "الصفحة الرئيسية والتصميم", "العناوين والأقسام والهوية مع معاينة ونسخ سابقة"],
+    ["libadm", "lib", "المكتبة التعليمية", "أقسام المكتبة ومستوياتها"],
+    ["cardsadm", "layers", "البطاقات"],
+    ["packsadm", "layers", "الحزم التعليمية"],
+    ["mediaadm", "layers", "الوسائل التعليمية"],
+    ["videoadm", "layers", "الفيديوهات"],
+    ["songadm", "layers", "الأناشيد"],
     ["iconsadm", "spark", "مكتبة الرسومات", "الرسومات ثلاثية الأبعاد المعتمدة وربطها بالرموز والأقسام مع معاينة"],
-    ["noticesadm", "bell", "الإعلانات والتنبيهات"], ["searchadm", "search", "البحث في المكتبة"],
-    ["savedadm", "layers", "محتواي المحفوظ"], ["recentadm", "clock", "تابع من حيث توقفت"]
+    ["galleryadm", "layers", "معرض المشاريع"]
   ] },
-  { k: "assist", t: "المساعد", items: [["owlkb", "owl", "قاعدة معرفة البومة", "المعلومات التي ترد بها البومة وحالتها ومراجعتها"], ["assist", "owl", "إدارة مساعد بومة زاد", "الظهور والشخصية والاختصارات والمحادثة والخدمة مع معاينة مباشرة"]] },
-  { k: "quality", t: "الجودة والمراجعة", items: [
-    ["contentreviewadm", "check", "مراجعة المحتوى"], ["qualityadm", "check", "مركز جودة المحتوى"], ["libreviewadm", "check", "مراجعة المكتبة"],
-    ["libtestadm", "check", "الاختبار النهائي للمكتبة"], ["versionsadm", "check", "تحديث المحتوى"], ["sourcesadm", "check", "المصادر والمراجع"],
-    ["feedbackadm", "check", "ملاحظات أولياء الأمور"], ["reviews", "check", "تقييمات الملفات"]
+  { k: "people", t: "المستخدمون والطلاب", i: "users", items: [
+    ["usersadm", "users", "المستخدمون والصلاحيات"],
+    ["learn", "lock", "أكواد تعلّم والعب"],
+    ["feedbackadm", "check", "ملاحظات أولياء الأمور"]
   ] },
-  { k: "store", t: "المتجر والطلبات", items: [["orders", "cart", "الطلبات"], ["cats", "tag", "تصنيفات المتجر"], ["coupons", "tag", "أكواد الخصم"], ["customers", "users", "الزبائن"]] },
-  { k: "reports", t: "التقارير", items: [["statsadm", "chart", "الإحصائيات والتقارير", "الزيارات واستخدام الألعاب والمحتوى مع تصدير"], ["overviewadm", "grid", "نظرة عامة وبحث"]] },
-  { k: "owner", t: "قسم المالك", owner: true, items: [
-    ["usersadm", "users", "المستخدمون والصلاحيات"], ["accesslog", "shield", "سجل العمليات الحساسة"], ["logadm", "log", "سجل تعديلات المحتوى"],
-    ["backupadm", "cloud", "النسخ الاحتياطية"], ["services", "pulse", "حالة الخدمات"], ["settings", "gear", "إعدادات المنصة الأساسية"], ["learn", "lock", "أكواد تعلّم والعب"]
+  { k: "results", t: "الإنجازات والنتائج", i: "award", items: [
+    ["badgesadm", "award", "الإنجازات والمكافآت"],
+    ["achadm", "award", "صفحة إنجازاتي", "الأقسام والمستويات والأهداف الأسبوعية وأرقام الاستخدام"],
+    ["heroadm", "award", "أبطال زاد", "لوحة المتصدرين: التشغيل وعدد المراكز ومراجعة النقاط"],
+    ["rifaqadm", "award", "رفاق زاد", "أسماء الرفاق وصورهم وشروط فتحهم"],
+    ["pfadm", "award", "ملف الإنجاز والشهادات"],
+    ["rpadm", "layers", "تقارير تقدم الطفل"]
   ] },
-  { k: "acct", t: "الحساب", items: [["account", "user", "حسابي"]] }
+  { k: "store", t: "المتجر والطلبات", i: "cart", items: [
+    ["orders", "cart", "الطلبات"],
+    ["cats", "tag", "تصنيفات المتجر"],
+    ["coupons", "tag", "أكواد الخصم"],
+    ["customers", "users", "الزبائن"],
+    ["reviews", "check", "تقييمات الملفات"]
+  ] },
+  { k: "settings", t: "إعدادات المنصة", i: "gear", items: [
+    ["settings", "gear", "إعدادات المنصة الأساسية"],
+    ["siteadm", "layout", "الصفحة الرئيسية والتصميم", "العناوين والأقسام والهوية مع معاينة ونسخ سابقة"],
+    ["noticesadm", "bell", "الإعلانات والتنبيهات"],
+    ["searchadm", "search", "البحث في المكتبة"],
+    ["savedadm", "layers", "محتواي المحفوظ"],
+    ["recentadm", "clock", "تابع من حيث توقفت"],
+    ["assist", "owl", "إدارة مساعد بومة زاد", "الظهور والشخصية والاختصارات والمحادثة والخدمة مع معاينة مباشرة"],
+    ["owlkb", "owl", "قاعدة معرفة البومة", "المعلومات التي ترد بها البومة وحالتها ومراجعتها"],
+    ["services", "pulse", "حالة الخدمات"],
+    ["accesslog", "shield", "سجل العمليات الحساسة"],
+    ["logadm", "log", "سجل تعديلات المحتوى"],
+    ["backupadm", "cloud", "النسخ الاحتياطية"],
+    ["account", "user", "حسابي"]
+  ] },
 ];
-const NAVI = {}; NAV.forEach((g) => g.items.forEach((it) => { NAVI[it[0]] = { g, it }; }));
+const NAVI = {}; NAV.forEach((g) => g.items.forEach((it) => { if (it[0] !== "#") NAVI[it[0]] = { g, it }; }));
+/* روابط لصفحات إدارية قائمة خارج اللوحة (للمالك فقط، ولا تمنح صلاحية: الصفحة نفسها تتحقق من الدخول) */
+const LINKS = { "x-review": SITE + "live/review.html" };
+/* بحث يتجاهل الهمزات والتاء المربوطة */
+const norm = (s) => String(s || "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").trim().toLowerCase();
+/* عناصر المجموعة المسموحة والمطابقة، مع عناوينها الفرعية غير الفارغة */
+const groupItems = (g, q) => {
+  const qq = norm(q), inG = qq && norm(g.t).includes(qq), out = [];
+  g.items.forEach((it) => {
+    const [k, , l, d] = it;
+    if (k === "#") { if (out.length && out[out.length - 1][0] === "#") out.pop(); out.push(it); return; }
+    if (allowed(k) && (!qq || inG || norm(l).includes(qq) || norm(d).includes(qq) || norm(SUB[k]?.title).includes(qq))) out.push(it);
+  });
+  if (out.length && out[out.length - 1][0] === "#") out.pop();
+  return out;
+};
+const linkAttrs = (k) => LINKS[k] ? `href="${LINKS[k]}" target="_blank" rel="noopener"` : `href="#${k}"`;
 const OWNER_ONLY = new Set(["heroadm", "achadm", "rifaqadm", "iconsadm", "assist", "owlkb", "accesslog", "services", "settings", "learn", "orders", "cats", "coupons", "customers", "reviews", "usersadm", "logadm", "backupadm", "siteadm", "taxadm"]);
-const allowed = (k) => (OWNER_ONLY.has(k) ? isOwner() : canView(k)) && (VIEWS[k] || SUB[k]);
+const allowed = (k) => (LINKS[k] ? isOwner() : (OWNER_ONLY.has(k) ? isOwner() : canView(k)) && (VIEWS[k] || SUB[k]));
 const navHTML = (q = "") => {
   const qq = q.trim();
   return NAV.map((g) => {
-    if (g.owner && !isOwner()) return "";
-    const its = g.items.filter(([k, , l]) => allowed(k) && (!qq || l.includes(qq) || (SUB[k]?.title || "").includes(qq)));
+    const its = groupItems(g, qq);
     if (!its.length) return "";
     const open = qq || (NAVI[tab] && NAVI[tab].g === g);
-    return `<div class="ng${g.owner ? " own" : ""}">${g.t ? `<button class="ngh" data-ng="${g.k}" aria-expanded="${open}">${esc(g.t)}${g.owner ? ic("lock", "sm") : ""}<span class="cv"></span></button>` : ""}
-    <div class="ngl"${open ? "" : " hidden"}>${its.map(([k, i, l]) => `<a href="#${k}" class="ni" data-t="${k}">${ic(i)}<span>${esc(l)}</span><i hidden></i></a>`).join("")}</div></div>`;
+    return `<div class="ng"><button class="ngh" data-ng="${g.k}" aria-expanded="${!!open}">${ic(g.i)}<span>${esc(g.t)}</span><span class="cv"></span></button>
+    <div class="ngl"${open ? "" : " hidden"}>${its.map(([k, i, l]) => k === "#" ? `<p class="nsub">${esc(l)}</p>` : `<a ${linkAttrs(k)} class="ni" data-t="${k}">${ic(i)}<span>${esc(l)}</span>${LINKS[k] ? ic("ext", "sm") : ""}<i hidden></i></a>`).join("")}</div></div>`;
   }).join("") || `<p class="mut" style="padding:8px 14px">لا قسم بهذا الاسم</p>`;
 };
 let tab = "home", pendingCount = 0;
@@ -202,24 +282,30 @@ function shell() {
   <div class="mn"><header class="tb"><button class="ibx only-m" id="mb" aria-label="فتح القائمة">${ic("menu")}</button>
     <div class="tt"><small id="crumb"></small><h1 id="ttl">لوحة المعلومات</h1></div>
     <a class="ib" href="${SITE}" target="_blank" rel="noopener">${ic("ext")}<span class="hide-s">فتح الموقع</span></a></header>
-    <main id="main" tabindex="-1"></main></div>`;
+    <main id="main" tabindex="-1"></main></div><nav class="bb" id="bb" aria-label="وصول سريع"></nav>`;
   const drawNav = () => { $("#sbn").innerHTML = navHTML($("#nq").value); markNav(); };
   $("#nq").oninput = drawNav;
   $("#nq").onkeydown = (e) => { if (e.key === "Enter") { const a = $("#sbn .ni"); a && a.click(); } };
   $("#sbn").onclick = (e) => {
     const h = e.target.closest(".ngh"); if (h) { const l = h.nextElementSibling; l.hidden = !l.hidden; h.setAttribute("aria-expanded", String(!l.hidden)); return; }
-    const a = e.target.closest(".ni"); if (a) { e.preventDefault(); drawer(false); if ($("#nq").value) { $("#nq").value = ""; drawNav(); } go(a.dataset.t); }
+    const a = e.target.closest(".ni"); if (a && LINKS[a.dataset.t]) { drawer(false); return; } if (a) { e.preventDefault(); drawer(false); if ($("#nq").value) { $("#nq").value = ""; drawNav(); } go(a.dataset.t); }
   };
   const drawer = (o) => { $("#sb").classList.toggle("open", o); $("#scrim").hidden = !o; if (o) $("#nq").focus({ preventScroll: true }); };
   $("#mb").onclick = () => drawer(true); $("#sbx").onclick = () => drawer(false); $("#scrim").onclick = () => drawer(false);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("#sb.open")) drawer(false); });
   $("#lo").onclick = async () => { if (!(await ask("تسجيل الخروج من لوحة التحكم؟", "خروج"))) return; await sb.auth.signOut(); location.reload(); };
-  const start = () => { drawNav(); loadTax(); go(location.hash.slice(1) || "home"); };
+  const drawBar = () => {
+    const quick = [["home", "home", "الرئيسية"], ["gamesadm", "game", "الألعاب"], ["quizadm", "quiz", "المسابقات"], ["products", "file", "الملفات"]].filter(([k]) => allowed(k));
+    $("#bb").innerHTML = quick.map(([k, i, l]) => `<button data-t="${k}">${ic(i)}<span>${l}</span></button>`).join("") + `<button data-t="more">${ic("grid")}<span>الأقسام</span></button>`;
+    $$("#bb button").forEach((b) => b.onclick = () => go(b.dataset.t));
+  };
+  const start = () => { drawNav(); drawBar(); loadTax(); go(location.hash.slice(1) || "home"); };
   /* الوحدات تُسجَّل في SUB بعد هذا الملف؛ ننتظر اكتمال تحميلها قبل بناء القائمة */
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", start, { once: true }) : start();
 }
 function markNav() {
   $$("#sbn .ni").forEach((a) => { const on = a.dataset.t === tab; a.classList.toggle("on", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
+  $$("#bb button").forEach((b) => { const on = b.dataset.t === tab; b.classList.toggle("on", on); on ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"); });
   badge();
 }
 function badge() { const i = $('#sbn .ni[data-t="orders"] i'); if (i) { i.textContent = pendingCount; i.hidden = !pendingCount; } }
@@ -233,6 +319,7 @@ function go(t, force) {
   $("#ttl").textContent = name; document.title = name + " · لوحة تحكم زاد";
   $("#crumb").innerHTML = t === "home" ? "زاد" : `<a href="#home" onclick="window.__go('home');return false">الرئيسية</a>${n && n.g.t ? ` › <a href="#more" onclick="window.__go('more');return false">${esc(n.g.t)}</a>` : ""}`;
   if (n && n.g.t) { const h = $(`#sbn .ngh[data-ng="${n.g.k}"]`); if (h && h.nextElementSibling.hidden) h.click(); }
+  if (LINKS[t]) return;
   markNav();
   const m = $("#main"); m.className = "v-" + t; m.innerHTML = `<div class="spin"><span class="ld"></span>جاري التحميل…</div>`; window.scrollTo(0, 0);
   const f = VIEWS[t] || (SUB[t] && SUB[t].fn);
@@ -276,12 +363,16 @@ async function home(m) {
     ${st((D.activities || 0) + (D.bank || 0), "نشاط", "activitiesadm")}${st(D.quizzes, "اختبار", "quizadm")}
     ${v ? st(v.w7, "زيارة/أسبوع", "statsadm") : st(D.paths, "مسار", "pathsadm")}
   </div>
+  <h2 class="sec">الأقسام</h2>
+  <div class="secs">${NAV.map((g) => [g, groupItems(g, "").filter((x) => x[0] !== "#" && x[0] !== "home")]).filter(([, its]) => its.length).map(([g, its]) => `<button class="secc" data-sec="${g.k}">${ic(g.i)}<b>${esc(g.t)}</b><small>${nf(its.length)}</small></button>`).join("")}</div>
   <div class="cols">
     ${own ? panel("يحتاج انتباهك", "check", att.length ? `<ul class="lst sm">${att.map(([c, n, l, to]) => `<li class="${c}"><a href="#${to}" onclick="window.__go('${to}');return false"><b>${c === "n" ? nf(n) : "!"}</b><span>${esc(l)}</span>${ic("chev", "sm")}</a></li>`).join("")}</ul>` : `<p class="ok">${ic("check")} كل شي تمام، ما في شي ينتظرك.</p>`) : homeLimitedHTML()}
     ${own ? panel("آخر العمليات", "clock", (D.recent || []).length ? `<ul class="lst lg">${D.recent.slice(0, 5).map((x) => `<li><span>${esc(ACT_AR[x.act] || x.act)}${x.item && x.item !== "ok" ? " · " + esc(x.item === "error" ? "فشلت" : x.item) : ""}</span><small>${esc(ago(x.at))}</small></li>`).join("")}</ul>` : `<p class="mut">لا توجد عمليات بعد.</p>`, `<a class="lk" href="#accesslog" onclick="window.__go('accesslog');return false">الكل</a>`) : ""}
   </div>
   <div class="qk">${[["products", "file", "ملف جديد"], ["gamesadm", "game", "الألعاب"], ["siteadm", "layout", "الصفحة الرئيسية"], ["backupadm", "cloud", "نسخة احتياطية"]].filter(([k]) => allowed(k)).map(([k, i, l]) => `<a class="qb" href="#${k}" onclick="window.__go('${k}');return false">${ic(i)}<span>${esc(l)}</span></a>`).join("")}</div>`;
+  $$("[data-sec]", m).forEach((b) => b.onclick = () => { secF = b.dataset.sec; go("more"); });
 }
+let secF = "all";
 
 /* ---------- الطلبات ---------- */
 let oFilter = "new";
@@ -609,17 +700,27 @@ function codeSheet(code, plan, reload, c) {
 const SUB = {};
 /* ---------- كل الأقسام (صفحة مجمّعة؛ زر «رجوع» في الأقسام القديمة يعود إليها) ---------- */
 function more(m) {
-  const last = NAVI[lastTab] && NAVI[lastTab].g.k;
-  m.innerHTML = `<label class="sbs big">${ic("search")}<input type="search" id="aq" placeholder="ابحث في كل الأقسام…" aria-label="ابحث في كل الأقسام"></label><div id="al"></div>`;
+  const vis = NAV.filter((g) => groupItems(g, "").length);
+  if (secF !== "all" && !vis.some((g) => g.k === secF)) secF = "all";
+  m.innerHTML = `<label class="sbs big">${ic("search")}<input type="search" id="aq" placeholder="ابحث عن أداة…" aria-label="ابحث في كل الأقسام"></label><div class="chips" id="sf" role="group" aria-label="تصفية حسب القسم"></div><div id="al"></div>`;
   const draw = () => {
     const q = $("#aq", m).value.trim();
-    $("#al", m).innerHTML = NAV.filter((g) => g.t && (!g.owner || isOwner())).map((g) => {
-      const its = g.items.filter(([k, , l, d]) => allowed(k) && (!q || l.includes(q) || (d || "").includes(q)));
-      return its.length ? `<section class="grp" id="g-${g.k}"><h2>${esc(g.t)}</h2><div class="cards">${its.map(([k, i, l, d]) => `<a class="sc" href="#${k}" onclick="window.__go('${k}');return false">${ic(i)}<span><b>${esc(l)}</b>${d ? `<small>${esc(d)}</small>` : ""}</span></a>`).join("")}</div></section>` : "";
-    }).join("") || `<div class="empty">لا قسم بهذا الاسم</div>`;
+    $("#sf", m).innerHTML = [["all", "الكل"], ...vis.map((g) => [g.k, g.t])].map(([k, t]) => `<button class="chip${secF === k ? " on" : ""}" aria-pressed="${secF === k}" data-s="${k}">${esc(t)}</button>`).join("");
+    $$("[data-s]", m).forEach((c) => c.onclick = () => { secF = c.dataset.s; draw(); });
+    /* البحث يشمل كل الأقسام مهما كانت التصفية */
+    $("#al", m).innerHTML = vis.filter((g) => q || secF === "all" || g.k === secF).map((g) => {
+      const its = groupItems(g, q); if (!its.length) return "";
+      let html = "", open = false;
+      its.forEach(([k, i, l, d]) => {
+        if (k === "#") { if (open) html += "</div>"; open = false; html += `<h3 class="grs">${esc(l)}</h3>`; return; }
+        if (!open) { html += `<div class="cards">`; open = true; }
+        html += `<a class="sc" ${linkAttrs(k)} data-k="${k}">${ic(i)}<span><b>${esc(l)}</b>${d ? `<small>${esc(d)}</small>` : ""}</span></a>`;
+      });
+      return `<section class="grp" id="g-${g.k}"><h2>${ic(g.i)}${esc(g.t)}</h2>${html}${open ? "</div>" : ""}</section>`;
+    }).join("") || `<div class="empty">لا توجد أداة بهذا الاسم</div>`;
+    $$(".sc", m).forEach((a) => a.onclick = (e) => { if (LINKS[a.dataset.k]) return; e.preventDefault(); go(a.dataset.k); });
   };
   $("#aq", m).oninput = draw; draw();
-  if (last) { const s = $("#g-" + last, m); s && setTimeout(() => s.scrollIntoView({ block: "start" }), 30); }
 }
 let lastTab = "";
 SUB.accesslog = { title: "سجل العمليات الحساسة", fn: async (m) => {
