@@ -44,7 +44,7 @@
   }
   function owned() { try { var v = JSON.parse(localStorage.getItem(OWN)); return v && v.token && Date.now() - v.at < 216e5 ? v.token : null; } catch (e) { return null; } }
   function msg(t) { var e = document.getElementById("e"); if (e) e.textContent = t; }
-  var ERR = { no_players: "لم ينضم أحد بعد", no_questions: "لا توجد أسئلة جاهزة بهذا الاختيار", bad_questions: "راجع الأسئلة: كل سؤال يحتاج نصاً واختيارين وإجابة صحيحة", slow_down: "أُنشئت مسابقات كثيرة، انتظر قليلاً ثم حاول", closed: "إنشاء المسابقات متوقف حالياً" };
+  var ERR = { no_players: "لم ينضم أحد بعد", no_questions: "لا توجد أسئلة جاهزة بهذا الاختيار", bad_questions: "راجع الأسئلة: كل سؤال يحتاج نصاً واختيارين وإجابة صحيحة", slow_down: "أُنشئت مسابقات كثيرة، انتظر قليلاً ثم حاول", closed: "إنشاء المسابقات متوقف حالياً", bad_text: "في العنوان أو الأسئلة كلمة غير مناسبة، عدّلها ثم حاول" };
   function why(e) { for (var k in ERR) if (String(e.message).indexOf(k) >= 0) return ERR[k]; return "تعذّر التنفيذ، حاول مرة أخرى"; }
 
   /* المسودة تبقى على الجهاز حتى لا تضيع الأسئلة عند تحديث الصفحة */
