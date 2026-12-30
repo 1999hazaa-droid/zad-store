@@ -58,6 +58,7 @@ input{width:100%;border:1px solid #0b6b4a40;border-radius:12px;padding:10px 12px
   <div class="zk-msg" id="zk-msg" role="status" aria-live="polite"></div>
   <a class="zk-btn zk-sec" href="../">العودة للرئيسية</a>
 </main>
+<script src="../js/zmfa.js?v=1"></script>
 <script>
 /* قسم تعلّم والعب مع بومة زاد: خاص بمالك المنصة.
    المحتوى ليس في ملفات الموقع؛ هو في مخزن Supabase الخاص zozo-private،
@@ -165,7 +166,7 @@ input{width:100%;border:1px solid #0b6b4a40;border-radius:12px;padding:10px 12px
   $("zk-form").onsubmit = async function (ev) {
     ev.preventDefault(); msg("جاري الدخول...", true);
     try {
-      saveSess(await auth("token?grant_type=password", { email: $("zk-em").value.trim(), password: $("zk-pw").value }));
+      saveSess(await zMfa.rest(SB, SBK, await auth("token?grant_type=password", { email: $("zk-em").value.trim(), password: $("zk-pw").value })));
       $("zk-pw").value = "";
       var own = await render();
       msg(own ? "" : NOT_OWNER);
