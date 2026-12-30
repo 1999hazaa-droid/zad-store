@@ -1,0 +1,17 @@
+name: توافق المتصفحات - اختبار الإصلاح
+on:
+  push:
+    branches: ['audit/fixtest-**']
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji fonts-noto-core && pip install -q playwright && playwright install --with-deps chromium firefox webkit
+      - run: python3 maint/audit_browsers/fix_test.py $PWD/out
+      - if: always()
+        run: |
+          cd out && git init -q -b audit-fix-out && git config user.name audit && git config user.email audit@users.noreply.github.com && git add . && git commit -qm shots && git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" audit-fix-out
