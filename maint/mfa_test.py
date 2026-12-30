@@ -39,7 +39,7 @@ class Fake:
             return send({"id": "f1"})
         if "/auth/v1/logout" in url: return send({})
         if "/rpc/my_access" in url: return send({"role": "owner", "name": "مالك", "perms": {}})
-        if "/rpc/is_admin" in url: return send(True)
+        if "/rpc/is_admin" in url: return send("aal2" in base64.urlsafe_b64decode(req.headers.get("authorization", "..").split(".")[1] + "===").decode("utf-8", "ignore")) if self.factor == "verified" else send(True)
         if "/rpc/" in url: return send({})
         return send([])
 
@@ -104,7 +104,10 @@ def main():
         # صفحتا «تعلّم»
         for path, btn, em, pw in (("learn/index.html", "#zk-form [type=submit]", "#zk-em", "#zk-pw"), ("learn/admin/index.html", "#go", "#em", "#pw")):
             ctx, pg, errs = page(Fake("verified"))
-            pg.goto(base + path); pg.fill(em, "owner@example.test"); pg.fill(pw, "not-a-real-password"); pg.click(btn)
+            pg.goto(base + path)
+            if path == "learn/index.html":
+                pg.click("#zk-login summary")
+            pg.fill(em, "owner@example.test"); pg.fill(pw, "not-a-real-password"); pg.click(btn)
             try:
                 pg.wait_for_selector("#zm-code", timeout=8000); check(True, f"{path}: يطلب الرمز")
                 pg.screenshot(path=f"{a.out}/{path.replace('/', '-')}.png")
