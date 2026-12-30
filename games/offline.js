@@ -120,10 +120,15 @@
     const b = $("#zo-banner"); if (b) bannerFill(b);
     if ($("#zo-panel")) panelFill();
   }
-  function bannerFill(b) { const s = summary(); b.innerHTML = `<span class="zi">✈️</span><span><b>زاد بلا إنترنت</b><small>مع زاد، التعلّم يرافقك أينما ذهبت · ${s.short}</small></span><span class="zb">ألعابي المحمّلة</span>`; }
+  // سطر صغير في صفحة الألعاب: المدخل الوحيد الظاهر للتنزيل (لا تنزيل تلقائي)
+  function bannerFill(b) {
+    const busy = S.state === "busy", ready = S.state === "ready", part = S.state === "partial", pct = Math.round(S.done / Math.max(1, S.total) * 100);
+    const act = busy ? pct + "%" : updAvail() ? "حدّث" : ready ? "جاهزة ✓" : part ? "أكمل" : "نزّل";
+    const h = `${IL("gm/download")}<span>اللعب بلا إنترنت</span><b>${act}</b>`; if (b.innerHTML !== h) b.innerHTML = h;
+  }
   function injectBanner() {
-    const app = $("#app"); if (!app) return; const h = $(".hm-head", app);
-    if (h && !$("#zo-banner", app)) { const b = document.createElement("button"); b.id = "zo-banner"; b.type = "button"; b.onclick = openPanel; bannerFill(b); h.insertAdjacentElement("afterend", b); }
+    const app = $("#app"); if (!app || !supported || $("#zo-banner", app)) return; const sug = $(".zhub .zsug", app), head = $(".zhub .zhd", app), at = sug || head || $(".hm-head", app);
+    if (at) { const b = document.createElement("button"); b.id = "zo-banner"; b.type = "button"; b.onclick = openPanel; bannerFill(b); at.insertAdjacentElement("afterend", b); }
   }
   function openPanel() {
     if ($("#zo-panel")) return; const d = document.createElement("div"); d.id = "zo-panel"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "ألعابي المحمّلة"); if (V2) d.className = "v2"; document.body.appendChild(d); document.body.style.overflow = "hidden";
@@ -211,7 +216,7 @@
       const bk = $("#back"); if (!bk) return; bk.click(); await new Promise((r) => setTimeout(r, 600));
     }
   }
-  function tick() { const f = $("#zo-panel .zo-bar i"); const p = $("#zo-pill span"); const pct = Math.round(S.done / Math.max(1, S.total) * 100); if (f) { f.style.width = pct + "%"; const n = $("#zo-panel .zo-note"); n && (n.textContent = AD(pct) + "٪ · لا تغلق الصفحة"); } if (p) p.textContent = `نجهّز الألعاب ${AD(pct)}٪`; const q = $("#zo-strip span"); if (q) q.textContent = `نجهّز الألعاب ${AD(pct)}٪`; }
+  function tick() { const zb = $("#zo-banner"); if (zb) bannerFill(zb); const f = $("#zo-panel .zo-bar i"); const p = $("#zo-pill span"); const pct = Math.round(S.done / Math.max(1, S.total) * 100); if (f) { f.style.width = pct + "%"; const n = $("#zo-panel .zo-note"); n && (n.textContent = AD(pct) + "٪ · لا تغلق الصفحة"); } if (p) p.textContent = `نجهّز الألعاب ${AD(pct)}٪`; const q = $("#zo-strip span"); if (q) q.textContent = `نجهّز الألعاب ${AD(pct)}٪`; }
 
   /* ---------- الاتصال ---------- */
   function setOnline(v) {
