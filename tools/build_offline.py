@@ -50,7 +50,7 @@ for f in sorted(os.listdir(OW)):
 ZH = os.path.join(ZD, "h")
 for f in sorted(os.listdir(ZH)):
     if f.endswith((".webp", ".png")): add("../images/zad/h/" + f, "core")
-for u in ["../css/zad-next.css?v=6", "../fonts/rubik/rubik-arabic-700-normal.woff2", "../fonts/rubik/rubik-arabic-800-normal.woff2",
+for u in ["../css/zad-next.css?v=7", "../fonts/rubik/rubik-arabic-700-normal.woff2", "../fonts/rubik/rubik-arabic-800-normal.woff2",
           "../fonts/rubik/rubik-latin-700-normal.woff2", "../fonts/rubik/rubik-latin-800-normal.woff2"]: add(u, "core")
 add("adventures.json", "core")
 out = {"version": h.hexdigest()[:10], "total": sum(f["s"] for f in files), "files": files}
