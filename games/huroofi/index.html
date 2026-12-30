@@ -16,8 +16,8 @@
 <script>/* دليل زاد البصري: منشور للزوار، بنفس مفتاح games/zframe.js (?zlk=0 يطفئه في متصفح واحد) */
 (function(){var LIVE=true,on=LIVE;try{var m=location.search.match(/[?&]zlk=([01])/);if(m)sessionStorage.setItem("zlk",m[1]);var v=sessionStorage.getItem("zlk");if(v!==null)on=v==="1"}catch(e){}
 if(!on)return;document.body.classList.add("znl","hur");var l=document.createElement("link");l.rel="stylesheet";l.href="../zframe.css?v=13";document.head.appendChild(l)})();</script>
-<script>/* هوية ألعاب زاد (maint/GAMES_IDENTITY.md): معاينة ?zg=1 فقط إلى أن يأمر المالك بالنشر */
-(function(){var LIVE=false,on=LIVE;try{var m=location.search.match(/[?&]zg=([01])/);if(m)sessionStorage.setItem("zg",m[1]);var v=sessionStorage.getItem("zg");if(v!==null)on=v==="1"}catch(e){on=LIVE||/[?&]zg=1/.test(location.search)}
+<script>/* هوية ألعاب زاد (maint/GAMES_IDENTITY.md): منشور بموافقة المالك؛ ?zg=0 توقفه في تبويب واحد */
+(function(){var LIVE=true,on=LIVE;try{var m=location.search.match(/[?&]zg=([01])/);if(m)sessionStorage.setItem("zg",m[1]);var v=sessionStorage.getItem("zg");if(v!==null)on=v==="1"}catch(e){on=LIVE||/[?&]zg=1/.test(location.search)}
 if(!on)return;document.body.classList.add("zid");var l=document.createElement("link");l.rel="stylesheet";l.href="../zid.css?v=4";document.head.appendChild(l)})();</script>
 <script src="../../js/zbar.js?v=8"></script>
 <script src="huroofi.js?v=2"></script>

@@ -207,3 +207,8 @@ body.znl.zb3 #app #stage :is(.zmz-mz,.tg-am,.tg-cbd){background:linear-gradient(
 body.znl.zb3 #app #stage :is(.zmz-mz,.tg-am) svg :is(line,path,polyline){filter:drop-shadow(0 3px 0 #1f5c2a66)}
 body.znl.zb3 #app #stage .pie,body.znl.zb3 #app #stage [class*=pz] svg{filter:drop-shadow(0 7px 6px rgba(42,17,87,.25))}
 body.znl.zb3 #app #stage svg.frac{filter:drop-shadow(0 7px 6px rgba(42,17,87,.25))}
+/* الجوال الأفقي: صورة السؤال فوق مربعه لا عليه (كانت تغطي جزءًا من نص السؤال) */
+@media (orientation:landscape) and (max-height:500px){
+body.znl #app #stage .tg-g1t>.tg-top:not(.g1top)~.tg-top.g1top{grid-row:2!important}
+body.znl #app #stage .tg-g1t>.tg-top:not(.g1top):has(~.g1top){grid-row:1!important;justify-self:center}
+}

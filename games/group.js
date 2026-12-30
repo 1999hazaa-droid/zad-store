@@ -30,6 +30,24 @@
     k6_g1coop: { one: 1, q: text }
   };
   Object.keys(WRITTEN).forEach(function (id) { GAMES[id] = 10; });
+  /* الدفعة الثانية (الصف الثاني): منشورة للزوار (بقرار المالك «انشرها»). للتراجع: احذف السطر الذي يضيف NEXT */
+  function said(t) { return text(t); }
+  var NEXT = {
+    k6_g2syn: { one: 1, q: said },
+    k6_g2ant: { one: 1, q: said },
+    k6_g2pl: { one: 1, q: said },
+    /* نص السؤال واحد لكل الجولات: لا تتكرر الكلمة الصحيحة نفسها */
+    k6_g2err: { by: 1, q: said },
+    k6_g2punc: { one: 1, q: function (t) { return "أيّ علامة نضع في نهاية الجملة؟\n" + text(t.querySelector(".g1sent")) + " ……"; } },
+    k6_g2okay: { q: said },
+    k6_g2prev: { one: 1, q: WRITTEN.k6_g1prev.q },
+    /* النمط يُقرأ من اليمين لليسار كما في شاشة اللعبة */
+    k6_g2nseq: { one: 1, q: function (t) {
+      var n = Array.prototype.map.call(t.querySelectorAll(".g1seq > span"), function (e) { return e.classList.contains("g1blank") ? "……" : text(e); });
+      return "أكمل النمط (" + text(t.querySelector("small")) + "):\n" + n.join(" ، ");
+    } }
+  };
+  Object.keys(NEXT).forEach(function (id) { WRITTEN[id] = NEXT[id]; GAMES[id] = 10; });
   if (!LIVE) return;
 
   function node(h) { var t = document.createElement("template"); t.innerHTML = h || ""; return t.content; }
@@ -106,7 +124,7 @@
         var w = WRITTEN[game.id];
         try { q = w ? writtenItem(mk(i, 2), game.id) : touchItem(mk(i, 2), game.id); } catch (e) { /* */ }
         if (!q) continue;
-        var key = w && w.one ? q.q : q.q + "|" + q.img + "|" + q.choices.map(function (c) { return c.i || c.t; }).sort().join("|");
+        var key = w && w.one ? q.q : w && w.by ? q.choices[q.answer].t : q.q + "|" + q.img + "|" + q.choices.map(function (c) { return c.i || c.t; }).sort().join("|");
         if (!seen[key]) { seen[key] = 1; list.push(q); }
       }
     }
