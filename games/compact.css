@@ -192,3 +192,7 @@ html:has(main.zpp) #zas-btn{display:none!important}
 .zppd{background:#fff;border:2px solid #E9DFF9;border-radius:16px;padding:8px 12px;font-size:13px}
 .zppd summary{font-weight:700;cursor:pointer;min-height:26px}
 .zpp .zppd .zppb{display:block;width:100%;margin-top:8px}
+
+.zpp .zppacc{flex:none;width:100%}
+.lvpick .lvneed{display:inline-flex;gap:2px;vertical-align:middle;margin-inline-start:4px}
+.lvpick .lvneed img{width:16px!important;height:16px!important;margin:0}
