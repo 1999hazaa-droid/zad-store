@@ -29,11 +29,12 @@ with sync_playwright() as p:
         for w, h in SIZES:
             for name in ("stories", "videos"):
                 c = ctx(w, h); pg = c.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)[:150]))
-                pg.goto(base + name + "/")
-                try: pg.wait_for_selector('section a[href*="?s="]', timeout=20000)
-                except Exception: pass
+                for attempt in range(3):
+                    pg.goto(base + name + "/")
+                    try: pg.wait_for_selector('section a[href*="?s="]', timeout=20000); break
+                    except Exception: pass
                 pg.wait_for_timeout(1500); cards = pg.evaluate(CARDS)
-                res[f"{tag}_{name}_{w}x{h}"] = {"cards": len(cards), "repeated": sorted({x for x in cards if cards.count(x) > 1}), "errors": errs,
+                res[f"{tag}_{name}_{w}x{h}"] = {"in_dom": pg.evaluate("new Set([...document.querySelectorAll('section a[href*=\\'?s=\\']')].map(a=>a.href)).size"), "visible_unique": len(set(cards)), "more_buttons": pg.evaluate("[...document.querySelectorAll('#sres button,#sres summary,#vsecs summary')].filter(b=>b.offsetHeight).map(b=>b.innerText.trim()).slice(0,6)"), "cards": len(cards), "repeated": sorted({x for x in cards if cards.count(x) > 1}), "errors": errs,
                     "overflow": pg.evaluate("document.documentElement.scrollWidth-document.documentElement.clientWidth")}
                 if (w, h) in ((390, 844), (1366, 768)):
                     y = pg.evaluate("(()=>{const s=document.querySelector('#sres section, #vsecs');return s?s.getBoundingClientRect().top+scrollY:0})()")
@@ -53,7 +54,7 @@ with sync_playwright() as p:
                 if vis:
                     for k in range(5):
                         pg.evaluate("k=>{const b=document.querySelector('#buddy');b.dataset.p=k;b.classList.remove('hint')}", k); pg.wait_for_timeout(900)
-                        pics[f"pose{k}"][tag] = pg.locator("#buddy").screenshot(type="png")
+                        pics[f"pose{k}"][tag] = pg.locator("#buddy img").nth(k).screenshot(type="png")
             c.close()
     def img(b, w, mime="jpeg"): return f'<img style="width:{w}px;display:block" src="data:image/{mime};base64,{base64.b64encode(b).decode()}">'
     def sheet(name, cells, width):
