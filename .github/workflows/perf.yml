@@ -17,6 +17,7 @@ jobs:
           mkdir -p out
           git fetch -q --depth 1 origin main && mkdir -p /tmp/before && git archive FETCH_HEAD | tar -x -C /tmp/before
           what=$(cat maint/perf/run.txt)
+          [[ $what == *live* ]] && python3 -u maint/perf/live_check.py out/live 2>&1 | tee out/live.log
           [[ $what == *offline* ]] && python3 -u maint/perf/offline_test.py out/offline /tmp/before 2>&1 | tee out/offline.log
           [[ $what == *static* ]] && { python3 maint/check.py; echo check=$?; python3 maint/layout_test.py --out out/layout; echo layout=$?; } 2>&1 | tee out/static.log
           [[ $what == *web* ]] && python3 -u maint/perf/web.py out/web 2>&1 | tee out/web.log
