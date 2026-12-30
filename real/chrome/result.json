@@ -1,0 +1,68 @@
+{
+ "browser": "chrome",
+ "info": {
+  "browser": "chrome",
+  "version": "159.0.8154.58",
+  "platform": "linux ",
+  "device": "",
+  ":has": true,
+  "backdrop-filter": true,
+  "color-mix": true,
+  "container": true,
+  "dvh": true,
+  "requestIdleCallback": true,
+  "share": false,
+  "speech": true,
+  "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "vibrate": true,
+  "نموذج الدخول": {
+   "cons": [
+    22,
+    22,
+    "1"
+   ],
+   "err": [],
+   "li": true,
+   "txt": "انتقل إلى المحتوى\nمنصة زاد التعليمية\nالرئيسية\nالألعاب\nالمواد\nالمسابقات\nإنجازاتي\nرجوع\nالرئيسية › المكتبة التعليمية › ملف الإنجاز\nطفلي\n\n٥ سنوات\n\nتعديل الاسم والصورة والمرحلة\n٠\nنشاطًا مكتملًا\n٠\nقصة أو در"
+  },
+  "ضغط زر الدخول": "لمسة WebDriver"
+ },
+ "results": [
+  {
+   "s": "دخول",
+   "n": "تسجيل الدخول",
+   "ok": true,
+   "note": "[]"
+  },
+  {
+   "s": "دخول",
+   "n": "بقاء الجلسة بعد إعادة التحميل",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "s": "دخول",
+   "n": "بقاء الجلسة بعد التنقل",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "s": "دخول",
+   "n": "تجديد جلسة منتهية",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "s": "دخول",
+   "n": "تسجيل الخروج",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "s": "دخول",
+   "n": "بقاء الخروج بعد إعادة التحميل",
+   "ok": true,
+   "note": ""
+  }
+ ]
+}

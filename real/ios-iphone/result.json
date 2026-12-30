@@ -1,0 +1,269 @@
+{
+ "browser": "ios-iphone",
+ "info": {
+  "browser": "Safari",
+  "version": "26.5",
+  "platform": "iOS 26.5",
+  "device": "iPhone 17e",
+  "speech": true,
+  "color-mix": true,
+  "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1",
+  "vibrate": false,
+  "backdrop-filter": true,
+  "container": true,
+  ":has": true,
+  "share": true,
+  "requestIdleCallback": false,
+  "dvh": true,
+  "نموذج الدخول": {
+   "err": [],
+   "txt": "انتقل إلى المحتوى\n\nمنصة زاد\nالتعليمية\n\n\n\nرجوع\nالرئيسية › المكتبة التعليمية › ملف الإنجاز\n\nطفلي\n٥ سنوات\nتعديل الاسم والصورة والمرحلة\n٠\nنشاطًا مكتملًا\n٠\nقصة أو درسًا أتمّها\n٠\nعملًا محفوظًا\n٠\nاختبارًا مك",
+   "li": true,
+   "cons": [
+    22,
+    22,
+    "1"
+   ]
+  },
+  "ضغط زر الدخول": "لمسة WebDriver",
+  "أصوات الجهاز العربية (لا تستخدمها الألعاب)": [
+   "Majed"
+  ]
+ },
+ "results": [
+  {
+   "s": "صفحات",
+   "n": "الرئيسية",
+   "ok": true,
+   "note": "390x699 Cairo, system-ui, -apple-system, \"Segoe UI\", sans- / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "games/",
+   "ok": true,
+   "note": "390x699 Cairo, system-ui, sans-serif / ZRubik 700,Cairo 400"
+  },
+  {
+   "s": "صفحات",
+   "n": "live/",
+   "ok": true,
+   "note": "390x699 Cairo, system-ui, sans-serif / Cairo 400,Cairo 700 900"
+  },
+  {
+   "s": "صفحات",
+   "n": "live/host.html",
+   "ok": true,
+   "note": "390x699 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "live/family.html",
+   "ok": true,
+   "note": "390x699 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "portfolio/",
+   "ok": true,
+   "note": "390x699 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "about/",
+   "ok": true,
+   "note": "390x699 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "help/",
+   "ok": true,
+   "note": "390x699 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "stories/",
+   "ok": true,
+   "note": "390x699 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "adventures/",
+   "ok": true,
+   "note": "390x699 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "achievements/",
+   "ok": true,
+   "note": "390x699 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "language/",
+   "ok": true,
+   "note": "390x699 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "explore/",
+   "ok": true,
+   "note": "390x699 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "plans/",
+   "ok": true,
+   "note": "390x699 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "life/",
+   "ok": true,
+   "note": "390x699 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "find/",
+   "ok": true,
+   "note": "390x699 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "games/huroofi/",
+   "ok": true,
+   "note": "390x699 Cairo, system-ui, sans-serif / Cairo 400,Cairo 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "videos/",
+   "ok": true,
+   "note": "390x699 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "songs/",
+   "ok": true,
+   "note": "390x699 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "values/",
+   "ok": true,
+   "note": "390x699 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "digital/",
+   "ok": true,
+   "note": "390x699 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "ready/",
+   "ok": true,
+   "note": "390x699 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "projects/",
+   "ok": true,
+   "note": "390x699 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "gallery/",
+   "ok": true,
+   "note": "390x699 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "daily/",
+   "ok": true,
+   "note": "390x699 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "calendar/",
+   "ok": true,
+   "note": "390x699 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "library/",
+   "ok": true,
+   "note": "390x699 Cairo, system-ui, sans-serif / Cairo 700,ZRubik 800"
+  },
+  {
+   "s": "صفحات",
+   "n": "learn/",
+   "ok": true,
+   "note": "390x699 Cairo, system-ui, sans-serif / Cairo 400,Cairo 700"
+  },
+  {
+   "s": "صفحات",
+   "n": "games/#ach",
+   "ok": true,
+   "note": "390x699 Cairo, system-ui, sans-serif / ZRubik 800,ZRubik 800"
+  },
+  {
+   "s": "صفحات",
+   "n": "games/#profile",
+   "ok": true,
+   "note": "390x699 Cairo, system-ui, sans-serif / Cairo 400,Cairo 700"
+  },
+  {
+   "s": "دخول",
+   "n": "تسجيل الدخول",
+   "ok": false,
+   "note": "[]"
+  },
+  {
+   "s": "دخول",
+   "n": "بقاء الجلسة بعد إعادة التحميل",
+   "ok": false,
+   "note": ""
+  },
+  {
+   "s": "دخول",
+   "n": "بقاء الجلسة بعد التنقل",
+   "ok": false,
+   "note": ""
+  },
+  {
+   "s": "أداة",
+   "n": "auth",
+   "ok": false,
+   "note": "Message: A JavaScript exception occured: null is not an object (evaluating 's.exp=Date.now()-1000')"
+  },
+  {
+   "s": "لعب",
+   "n": "فتح لعبة السحب «ركّب الكلمة»",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "s": "لعب",
+   "n": "السحب والإفلات (مؤشر WebDriver)",
+   "ok": false,
+   "note": "zt-fb"
+  },
+  {
+   "s": "صوت",
+   "n": "تشغيل مقطع mp3 بعد لمسة",
+   "ok": false,
+   "note": "{}"
+  },
+  {
+   "s": "صوت",
+   "n": "فك ترميز mp3 للمؤثرات (WebAudio)",
+   "ok": false,
+   "note": "{}"
+  },
+  {
+   "s": "قوائم",
+   "n": "نافذة المساعد تفتح (الرئيسية)",
+   "ok": false,
+   "note": "لمسة WebDriver قبل {'exp': 'false', 'panel': [0, 0, 'visible'], 'btn': True, 'err': []} بعد {'exp': 'false', 'panel': [0, 0, 'visible'], 'btn': True, 'err': []}"
+  }
+ ]
+}

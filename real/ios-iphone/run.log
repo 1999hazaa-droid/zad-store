@@ -1,0 +1,61 @@
+session 0 Message: Could not create a session: The session timed out while connecting to a Safari instance. The following asynchronous operation timed out: Finding or launching a compatible remote Safari and wa
+{'browser': 'Safari', 'version': '26.5', 'platform': 'iOS 26.5', 'device': 'iPhone 17e'}
+PASS صفحات الرئيسية 390x699 Cairo, system-ui, -apple-system, "Segoe UI", sans- / ZRubik 700,ZRubik 700
+PASS صفحات games/ 390x699 Cairo, system-ui, sans-serif / ZRubik 700,Cairo 400
+PASS صفحات live/ 390x699 Cairo, system-ui, sans-serif / Cairo 400,Cairo 700 900
+PASS صفحات live/host.html 390x699 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات live/family.html 390x699 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات portfolio/ 390x699 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات about/ 390x699 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات help/ 390x699 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات stories/ 390x699 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات adventures/ 390x699 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات achievements/ 390x699 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات language/ 390x699 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات explore/ 390x699 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات plans/ 390x699 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات life/ 390x699 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات find/ 390x699 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات games/huroofi/ 390x699 Cairo, system-ui, sans-serif / Cairo 400,Cairo 700
+PASS صفحات videos/ 390x699 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات songs/ 390x699 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات values/ 390x699 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات digital/ 390x699 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات ready/ 390x699 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات projects/ 390x699 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات gallery/ 390x699 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات daily/ 390x699 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات calendar/ 390x699 Cairo, system-ui, sans-serif / ZRubik 700,ZRubik 700
+PASS صفحات library/ 390x699 Cairo, system-ui, sans-serif / Cairo 700,ZRubik 800
+PASS صفحات learn/ 390x699 Cairo, system-ui, sans-serif / Cairo 400,Cairo 700
+PASS صفحات games/#ach 390x699 Cairo, system-ui, sans-serif / ZRubik 800,ZRubik 800
+PASS صفحات games/#profile 390x699 Cairo, system-ui, sans-serif / Cairo 400,Cairo 700
+FORM {'err': [], 'txt': 'انتقل إلى المحتوى\n\nمنصة زاد\nالتعليمية\n\n\n\nرجوع\nالرئيسية › المكتبة التعليمية › ملف الإنجاز\n\nطفلي\n٥ سنوات\nتعديل الاسم والصورة والمرحلة\n٠\nنشاطًا مكتملًا\n٠\nقصة أو درسًا أتمّها\n٠\nعملًا محفوظًا\n٠\nاختبارًا مك', 'li': True, 'cons': [22, 22, '1']}
+FAIL دخول تسجيل الدخول []
+FAIL دخول بقاء الجلسة بعد إعادة التحميل 
+FAIL دخول بقاء الجلسة بعد التنقل 
+Traceback (most recent call last):
+  File "/Users/runner/work/zad-store/zad-store/maint/audit_browsers/real.py", line 209, in <module>
+    try: f()
+         ^^^
+  File "/Users/runner/work/zad-store/zad-store/maint/audit_browsers/real.py", line 102, in auth
+    js("var s=JSON.parse(localStorage.getItem('zad-sess'));s.exp=Date.now()-1000;localStorage.setItem('zad-sess',JSON.stringify(s))"); go("portfolio/", 3)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/runner/work/zad-store/zad-store/maint/audit_browsers/real.py", line 57, in <lambda>
+    js = lambda s, *a: d.execute_script(s, *a)
+                       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/selenium/webdriver/remote/webdriver.py", line 680, in execute_script
+    return self.execute(command, {"script": script, "args": converted_args})["value"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/selenium/webdriver/remote/webdriver.py", line 569, in execute
+    self.error_handler.check_response(response)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/selenium/webdriver/remote/errorhandler.py", line 234, in check_response
+    raise exception_class(message, screen, stacktrace)
+selenium.common.exceptions.JavascriptException: Message: A JavaScript exception occured: null is not an object (evaluating 's.exp=Date.now()-1000')
+
+FAIL أداة auth Message: A JavaScript exception occured: null is not an object (evaluating 's.exp=Date.now()-1000')
+PASS لعب فتح لعبة السحب «ركّب الكلمة» 
+FAIL لعب السحب والإفلات (مؤشر WebDriver) zt-fb
+FAIL صوت تشغيل مقطع mp3 بعد لمسة {}
+FAIL صوت فك ترميز mp3 للمؤثرات (WebAudio) {}
+FAIL قوائم نافذة المساعد تفتح (الرئيسية) لمسة WebDriver قبل {'exp': 'false', 'panel': [0, 0, 'visible'], 'btn': True, 'err': []} بعد {'exp': 'false', 'panel': [0, 0, 'visible'], 'btn': True, 'err': []}
