@@ -36,7 +36,7 @@ with sync_playwright() as pw:
                 pg.goto(BASE + f"live/?code={code}"); pg.wait_for_selector("#code"); pg.click("#go"); pg.wait_for_selector("#nm"); pg.fill("#nm", name); pg.click("#go"); pg.wait_for_selector("text=أنت في الغرفة")
             h.click("[data-a=start]")
             for pg in kids: pg.wait_for_selector(".opt:not([disabled])")
-            a = kids[0]; a.screenshot(path=f"{out}/{gid}-2-student.png")
+            a = kids[0]; a.wait_for_selector("text=استعد!", state="hidden"); a.wait_for_timeout(1200); a.screenshot(path=f"{out}/{gid}-2-student.png")
             ok(all(p.evaluate(FIT) for p in [h] + kids), f"{gid}: بلا تمرير أفقي")
             first = lst[0]; right = first["choices"][first["answer"]]["t"]
             texts = [t.strip() for t in a.locator(".opt").all_inner_texts()]
