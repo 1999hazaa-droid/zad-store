@@ -419,7 +419,7 @@ def libroom(b, base_url, out, bad):
     host.goto(base_url + "live/?lib=1"); host.wait_for_selector(".game", timeout=30000); host.wait_for_timeout(1500); shot(host, "1-card", True)
     want = open("maint/zc_lib.txt", encoding="utf-8").read().strip() if os.path.exists("maint/zc_lib.txt") else ""
     if want: host.locator(".game", has_text=want).first.locator("[data-g]").click()
-    else: host.click("[data-g='0']")
+    else: host.locator("[data-g]").first.click()
     host.wait_for_selector("#gstart"); shot(host, "2-detail", True)
     host.click("#gstart"); host.wait_for_selector(".bigcode", timeout=30000); code = host.inner_text(".bigcode").strip()
     for i, k in enumerate(kids):
