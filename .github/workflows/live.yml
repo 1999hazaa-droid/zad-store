@@ -16,6 +16,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p live-shots
+          if [ -f maint/zc_batch2.txt ]; then python3 -u maint/group_batch2_test.py --out live-shots 2>&1 | tee live-shots/run.log; exit ${PIPESTATUS[0]}; fi
           if [ -f maint/zc_lib.txt ]; then python3 -u maint/live_test.py --lib --out live-shots 2>&1 | tee live-shots/run.log
           elif [ -f maint/zc_open.txt ]; then python3 -u maint/live_test.py --open --out live-shots 2>&1 | tee live-shots/run.log
           elif [ -f maint/zc_code.txt ]; then ZC_CODE=$(cat maint/zc_code.txt) python3 -u maint/live_test.py --real --out live-shots 2>&1 | tee live-shots/run.log
