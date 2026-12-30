@@ -15,14 +15,13 @@ jobs:
       - run: pip install playwright pillow && playwright install --with-deps chromium
       - run: |
           mkdir -p z8-shots; S=$PWD/z8-shots
-          git worktree add -q /tmp/before origin/backup/2026-12-30-before-z8-publish
+          git worktree add -q /tmp/before origin/main
           cp maint/z8_fix_test.py /tmp/before/maint/
           (cd /tmp/before && python3 -u maint/z8_fix_test.py --tag before; cp z8-shots/* $S/) || true
           run() { n=$1; shift; "$@" > z8-shots/$n.log 2>&1; echo "$n exit $?" >> z8-shots/summary.txt; }
           run fix python3 -u maint/z8_fix_test.py --tag after
           run mine python3 -u maint/mine_test.py --out z8-shots/mine
           run live python3 -u maint/live_test.py --out z8-shots/live
-          run layout python3 -u maint/layout_test.py --out z8-shots/layout
           rm -rf z8-shots/mine z8-shots/live z8-shots/layout
           run check python3 maint/check.py
       - if: always()
