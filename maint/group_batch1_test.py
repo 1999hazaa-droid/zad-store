@@ -25,11 +25,13 @@ with sync_playwright() as pw:
     for gid in IDS:
         try:
             v = device("v-" + gid, 390, 844); v.goto(BASE + f"games/#g={gid}"); v.wait_for_selector(".lvpick"); v.wait_for_timeout(700)
-            ok(v.locator(".zgrp").count() == 0, f"{gid}: الزائر لا يرى الزر"); v.context.close()
-            h = device("h-" + gid, 390, 844); h.goto(BASE + f"games/?p6=1#g={gid}"); h.wait_for_selector(".zgrp")
+            ok(v.locator(".zgrp").count() == 1, f"{gid}: الزائر يرى الزر"); v.context.close()
+            h = device("h-" + gid, 390, 844); h.goto(BASE + f"games/#g={gid}"); h.wait_for_selector(".zgrp")
             h.screenshot(path=f"{out}/{gid}-1-button.png"); h.click(".zgrp"); h.wait_for_selector("#go")
             lst = json.loads(h.evaluate("sessionStorage.getItem('zc-game')"))["list"]; bank[gid] = lst
             ok(len(lst) >= (6 if gid == "k6_g1coop" else 8), f"{gid}: {len(lst)} أسئلة")
+            if gid == "k6_g1sent":
+                s = [x for x in lst if "بالصابون" in x["q"]]; ok(bool(s) and s[0]["q"].endswith("…… يدي بالصابون") and s[0]["choices"][s[0]["answer"]]["t"] == "أغسل", "جملة «أغسل» مصححة")
             h.click("#go"); h.wait_for_selector(".bigcode"); code = h.inner_text(".bigcode").strip()
             kids = [device("a-" + gid, 375, 667), device("b-" + gid, 820, 1180)]
             for pg, name in zip(kids, ("تجربة سالم", "تجربة مريم")):
