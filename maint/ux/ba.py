@@ -1,4 +1,5 @@
 """صور قبل وبعد لتعديلات تجربة المستخدم. python3 maint/ux/ba.py <مجلد قبل> <مجلد بعد>"""
+# يُعاد بعد دمج أحدث main قبل النشر
 import functools, http.server, json, os, sys, tempfile, threading, traceback
 from playwright.sync_api import sync_playwright
 def serve(root):
