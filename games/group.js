@@ -15,6 +15,26 @@
     k5_rel: "ما الذي يناسبها؟", k6_g1read: "اقرأ الكلمة واختر صورتها", k6_g1riddle: "من أنا؟", k6_g2pic: "اقرأ واختر الصورة"
   };
   if (PICTURES) Object.keys(PICS).forEach(function (id) { GAMES[id] = 10; });
+  /* الدفعة الأولى من ألعاب الأسئلة المكتوبة: معاينة فقط (games/?p6=1)، لا يراها الزائر.
+     لكل لعبة: نص السؤال من شاشتها، وهل يُعدّ السؤال مكرراً بنصه وحده */
+  var WRITTEN = {
+    k5_num50: { q: function (t) { return text(t).replace(/^أي /, "أيّ "); } },
+    k6_readq: { one: 1, q: function (t) { return Array.prototype.map.call(t.querySelectorAll(".st-tx"), text).join("\n"); } },
+    k6_g1madd: { q: text },
+    k6_g1form: { one: 1, q: function (t) { return "أيّ حرف هذا؟\n" + text(t.querySelector(".g1big")) + "\n" + text(t.querySelector("small")); } },
+    k6_g1sent: { one: 1, q: function (t) {
+      var w = t.querySelectorAll(".g1w, .g1blank");
+      return "أكمل الجملة:\n" + Array.prototype.map.call(w, function (e) { return e.classList.contains("g1blank") ? "……" : text(e); }).join(" ");
+    } },
+    k6_g1prev: { one: 1, q: function (t) { return "ما " + text(t.querySelector(".g1q")).replace("العدد الذي ", "العدد الذي يأتي ") + " " + text(t.querySelector(".g1big")) + "؟"; } },
+    k6_g1coop: { one: 1, q: text }
+  };
+  var P6 = false;
+  try {
+    if (/[?&]p6=1(&|$)/.test(location.search)) sessionStorage.setItem("zg-p6", "1");
+    P6 = sessionStorage.getItem("zg-p6") === "1";
+  } catch (e) { P6 = /[?&]p6=1(&|$)/.test(location.search); }
+  if (P6) Object.keys(WRITTEN).forEach(function (id) { GAMES[id] = 10; });
   if (!LIVE) return;
 
   function node(h) { var t = document.createElement("template"); t.innerHTML = h || ""; return t.content; }
@@ -70,6 +90,13 @@
     if (img) out.img = img;
     return out;
   }
+  function writtenItem(r, id) {
+    if (!r || !r.opts || r.pre || r.hide) return null;
+    var q = WRITTEN[id].q(node(r.top)), ok = -1;
+    var choices = r.opts.slice(0, 4).map(function (o, i) { if (o.ok) ok = i; return { t: text(node(o.h)) }; });
+    if (ok < 0 || !q || q.length > 200 || choices.length < 2 || choices.some(function (c) { return !c.t || c.t.length > 60; })) return null;
+    return { q: q, choices: choices, answer: ok };
+  }
   function touch(game) {
     var list = [], seen = {};
     /* كل تشغيل يختار مجموعة جديدة، فنكرر حتى تكتمل الأسئلة */
@@ -81,16 +108,17 @@
       if (!mk) break;
       for (var i = 0; list.length < GAMES[game.id] && i < n; i++) {
         var q = null;
-        try { q = touchItem(mk(i, 2), game.id); } catch (e) { /* */ }
+        var w = WRITTEN[game.id];
+        try { q = w ? writtenItem(mk(i, 2), game.id) : touchItem(mk(i, 2), game.id); } catch (e) { /* */ }
         if (!q) continue;
-        var key = q.q + "|" + q.img + "|" + q.choices.map(function (c) { return c.i || c.t; }).sort().join("|");
+        var key = w && w.one ? q.q : q.q + "|" + q.img + "|" + q.choices.map(function (c) { return c.i || c.t; }).sort().join("|");
         if (!seen[key]) { seen[key] = 1; list.push(q); }
       }
     }
     return list;
   }
   function build(game) {
-    if (PICS[game.id]) return touch(game);
+    if (PICS[game.id] || WRITTEN[game.id]) return touch(game);
     var gen = null, rounds = 10;
     window.__zgc = function (s, n) { gen = s; rounds = n || 10; };
     try { game.run(document.createElement("div")); } finally { delete window.__zgc; }
