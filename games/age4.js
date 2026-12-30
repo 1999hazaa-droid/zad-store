@@ -404,9 +404,10 @@ if (!on) return;
         frame(t, "za4-kit", k === 0 ? `هيا نحضّر ${rec.n}. ماذا نفعل أولًا؟` : "ماذا نفعل بعد ذلك؟",
           `<ol class="za4-line" style="--n:${steps.length}">${steps.map((s, j) => `<li class="${j < k ? "full" : j === k ? "now" : ""}">${j < k ? card(s) : `<b>${AR(j + 1)}</b>`}</li>`).join("")}</ol>
            <div class="za4-tray za4-opts">${show.map((s) => `<button class="za4-step" data-i="${steps.indexOf(s)}" aria-label="${s[0]}">${card(s)}</button>`).join("")}</div>`,
-          () => { glow(y(`.za4-step[data-i="${k}"]`, t)); say(steps[k][0]); });
+          () => { if (!steps[k]) return; glow(y(`.za4-step[data-i="${k}"]`, t)); say(steps[k][0]); });
         const slot = y(".za4-line li.now", t);
         const pick = (b) => {
+          if (b.dataset.done || k >= steps.length) return; /* لمسة ثانية سريعة */
           if (+b.dataset.i === k) {
             t.querySelectorAll(".za4-step").forEach((o) => (o.dataset.done = 1));
             miss || first++; slot.innerHTML = card(steps[k]); slot.className = "full"; b.classList.add("used"); good(t, slot); $.ok();

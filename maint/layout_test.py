@@ -4,7 +4,7 @@
 لا يرسل شيئًا: كل طلب خارج الخادم المحلي محجوب ما عدا الخطوط.
   python3 maint/layout_test.py [--out layout-shots] [--base http://127.0.0.1:8790/]
 """
-import argparse, functools, http.server, json, os, sys, threading
+import argparse, functools, http.server, json, os, sys, tempfile, threading
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -105,9 +105,11 @@ CHECK = r"""([play, kind]) => {
 def serve():
     class Q(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *a): pass
-    s = http.server.ThreadingHTTPServer(("127.0.0.1", 8790), functools.partial(Q, directory=ROOT))
+    # الموقع يستعمل روابط /zad-store/ فنخدمه تحت المسار نفسه، وإلا لا تُحمَّل ملفات الهوية أثناء الاختبار
+    top = tempfile.mkdtemp(); os.symlink(ROOT, os.path.join(top, "zad-store"))
+    s = http.server.ThreadingHTTPServer(("127.0.0.1", 8790), functools.partial(Q, directory=top))
     threading.Thread(target=s.serve_forever, daemon=True).start()
-    return "http://127.0.0.1:8790/"
+    return "http://127.0.0.1:8790/zad-store/"
 
 
 def route(r):
