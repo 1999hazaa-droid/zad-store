@@ -91,3 +91,7 @@
   :root:root:root[data-zsp] body .zv2.zhome .zhb #zksex .zks{min-height:0;padding-top:2px;padding-bottom:2px}
   :root:root:root[data-zsp] body .zv2.zhome .zhb #zksex img{height:46px!important;width:auto}
 }
+/* الجوال أفقيًا أثناء اللعب: مسافة بين بطاقة اللعبة وما فوقها حتى لا تغطي النجوم وكلام البومة */
+@media (max-height:500px) and (orientation:landscape){
+  :root:root body #app>#stage{margin-top:12px}
+}
