@@ -1,0 +1,4 @@
+fix exit 0
+mine exit 0
+live exit 0
+check exit 0
