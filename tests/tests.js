@@ -96,14 +96,16 @@ let vtok = 0;
 function vnorm(t) { return String(t).replace(/<[^>]*>/g, " ").replace(/[«»"“”:؛;…+=*\/()\[\]{}<>|_~^%$#@&`⁦-⁩‎‏]/g, " ").replace(/[^؀-ۿA-Za-z0-9 ،؟.!?,'\-]/g, " ").replace(/\s+/g, " ").trim(); }
 function vchunks(t) { if (t.length <= 88) return [t]; const o = []; let c = ""; t.split(/(?<=[.!?؟،,])\s+/).forEach((sn) => { sn.split(" ").forEach((w) => { (c + " " + w).trim().length > 86 ? (c && o.push(c), c = w) : c = (c + " " + w).trim(); }); c.length > 40 && (o.push(c), c = ""); }); c && o.push(c); return o; }
 async function vhash(t) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("hala1|" + t)); return [...new Uint8Array(b)].slice(0, 12).map((x) => x.toString(16).padStart(2, "0")).join(""); }
+function ttsToken() { try { const s = JSON.parse(localStorage.getItem("zad-sess")); return s && s.exp > Date.now() ? s.at : null; } catch (e) { return null; } }
 function vurl(t) {
   if (VC.has(t)) return VC.get(t);
   const pr = (async () => {
     try {
       const u = SB + "/storage/v1/object/public/wiam/" + await vhash(t) + ".mp3";
       let r = await fetch(u);
-      if (!r.ok && navigator.onLine !== false) {
-        const g = await fetch(SB + "/functions/v1/wiam-tts", { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify({ text: t }) }).then((x) => x.ok ? x.json() : null).catch(() => null);
+      const tk = ttsToken(); // التوليد المدفوع للحسابات المصرّح لها فقط
+      if (!r.ok && tk && navigator.onLine !== false) {
+        const g = await fetch(SB + "/functions/v1/wiam-tts", { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + tk, "Content-Type": "application/json" }, body: JSON.stringify({ text: t }) }).then((x) => x.ok ? x.json() : null).catch(() => null);
         if (g && g.url) r = await fetch(g.url);
       }
       if (r && r.ok) return URL.createObjectURL(await r.blob());
