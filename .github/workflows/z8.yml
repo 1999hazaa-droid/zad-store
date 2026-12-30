@@ -12,13 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji fonts-noto-core
       - run: pip install playwright pillow && playwright install --with-deps chromium
-      - run: |
-          mkdir -p z8-shots
-          python3 -u maint/z8_img_test.py --mock || echo "mock failed" >> z8-shots/summary.txt
-          if [ ! -f maint/z8_skip_real ]; then python3 -u maint/z8_img_test.py --real || echo "real failed" >> z8-shots/summary.txt; fi
-
-
-
+      - run: python3 -u maint/z8_student_test.py
       - if: always()
         run: |
           cd z8-shots
