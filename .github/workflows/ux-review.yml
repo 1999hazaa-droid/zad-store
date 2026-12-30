@@ -11,8 +11,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji fonts-noto-core && pip install -q playwright && playwright install --with-deps chromium
-      - run: python3 maint/check.py > check.log; echo "check=$?" >> check.log
-      - run: python3 maint/ux/journeys.py; cp check.log ux-out/
+      - run: |
+          git fetch -q --depth 1 origin backup/2026-12-30-before-ux-fixes && git worktree add -q /tmp/before FETCH_HEAD
+          git fetch -q --depth 1 origin layout/ux-fixes-preview && git worktree add -q /tmp/after FETCH_HEAD
+          python3 maint/ux/ba.py /tmp/before /tmp/after
       - run: |
           cd ux-out
           git init -q -b ux-shots
