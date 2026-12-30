@@ -129,7 +129,8 @@ def mock(br, url, out):
             cx = br.new_context(viewport={"width": w, "height": h}, locale="ar"); pg = cx.new_page(); errs = []
             pg.on("pageerror", lambda e: errs.append(str(e))); pg.route("**/*", route)
             body = None if kind == "gone" else (wide if kind == "ok" else tall)
-            pg.route("**/functions/v1/zc-img*", lambda r, body=body: r.fulfill(status=200 if body else 404, headers=H, content_type="image/jpeg", body=body or b""))
+            serve_img = (lambda b: (lambda r: r.fulfill(status=200 if b else 404, headers=H, content_type="image/jpeg", body=b or b"")))(body)
+            pg.route("**/functions/v1/zc-img*", serve_img)
             pg.route("**/js/supabase-config.js", lambda r: r.fulfill(content_type="application/javascript", body="window.ATHR_SUPABASE_URL='https://x.invalid';window.ATHR_SUPABASE_PUBLISHABLE_KEY='x';"))
             pg.route("**/js/vendor/supabase.js", lambda r: r.fulfill(content_type="application/javascript", body=HFAKE % json.dumps(st) + "window.supabase={createClient:()=>sb};"))
             cx.add_init_script("sessionStorage.setItem('zc-play', JSON.stringify({token:'x',topic:'y'}))")

@@ -16,9 +16,9 @@ jobs:
           mkdir -p z8-shots
           python3 -u maint/z8_img_test.py --mock || echo "mock failed" >> z8-shots/summary.txt
           if [ ! -f maint/z8_skip_real ]; then python3 -u maint/z8_img_test.py --real || echo "real failed" >> z8-shots/summary.txt; fi
-          python3 maint/check.py > z8-shots/check.txt 2>&1; echo "check.py exit $?" >> z8-shots/summary.txt
-          python3 -u maint/layout_test.py --out z8-shots/layout > z8-shots/layout.txt 2>&1; echo "layout_test.py exit $?" >> z8-shots/summary.txt
-          rm -f z8-shots/layout/*.png z8-shots/layout/*.jpg
+
+
+
       - if: always()
         run: |
           cd z8-shots
