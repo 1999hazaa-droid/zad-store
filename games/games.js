@@ -901,7 +901,7 @@ function show(){if(i>=ls.length)return tgend(t,ls.length,"تتبّعت الحر�
 t.innerHTML=`${R}<div class="tg tg-trace"><div class="lk-h" style="all:unset;display:block;text-align:center;font-size:18px;font-weight:800;color:#2A1157;margin:4px 0 8px">تتبّع الحرف بإصبعك</div><div class="tr-box"><canvas class="tr-cv"></canvas></div><div class="tr-bt"><button class="tgb tr-clear">امسح وأعد</button></div></div>`;
 const cv=t.querySelector(".tr-cv"),box=t.querySelector(".tr-box"),Wd=Math.min(340,Math.floor(box.getBoundingClientRect().width||320),matchMedia("(orientation:landscape) and (max-height:500px)").matches?Math.max(200,Math.floor((innerHeight-160)/.9)):340),Hd=Math.round(Wd*.9),dpr=Math.min(2,devicePixelRatio||1);
 cv.width=Wd*dpr;cv.height=Hd*dpr;cv.style.width=Wd+"px";cv.style.height=Hd+"px";const g=cv.getContext("2d");g.scale(dpr,dpr);
-const font=`800 ${Math.round(Hd*(TGL[li]==="أ"?.72:.78))}px Cairo,sans-serif`,gy=Hd*(TGL[li]==="أ"?.57:.55);
+const font=`800 ${Math.round(Hd*(TGL[li]==="أ"?.72:.78))}px Cairo,sans-serif`,gy=Hd*(TGL[li]==="أ"?.59:.55);
 const mk=()=>{const c=document.createElement("canvas");c.width=Wd;c.height=Hd;return c},mask=mk(),ink=mk(),mg=mask.getContext("2d"),ig=ink.getContext("2d");
 mg.font=font;mg.textAlign="center";mg.textBaseline="middle";mg.fillStyle="#000";mg.fillText(TGL[li],Wd/2,gy);
 const guide=()=>{g.clearRect(0,0,Wd,Hd);g.font=font;g.textAlign="center";g.textBaseline="middle";g.fillStyle="#DFD1F6";g.fillText(TGL[li],Wd/2,gy);g.setLineDash([8,10]);g.strokeStyle="#C0A5EC";g.lineWidth=3;g.strokeText(TGL[li],Wd/2,gy);g.setLineDash([])};guide();
