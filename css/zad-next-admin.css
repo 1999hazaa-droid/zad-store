@@ -1,0 +1,21 @@
+/* الهوية الرسمية الجديدة في لوحة التحكم (معاينة خلف ?zn=1): ألوان وخط وعناوين فقط، لا تغيير في الوظائف. */
+@font-face{font-family:ZadRubik;src:url(../fonts/rubik/rubik-arabic-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:ZadRubik;src:url(../fonts/rubik/rubik-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:ZadRubik;src:url(../fonts/rubik/rubik-arabic-800-normal.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:ZadRubik;src:url(../fonts/rubik/rubik-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+body.zx{--p:#4B1E91;--p2:#6A35B5;--pd:#2A1157;--gold:#FFC700;--gold2:#FFD84D;--bg:#F7F3FD;--t:#2A1157;--line:#EADFF8}
+body.zx h1,body.zx h2,body.zx h3,body.zx h4,body.zx .sbh b,body.zx .kpi b,body.zx .st2 b,body.zx .btn{font-family:ZadRubik,Cairo,system-ui,sans-serif}
+body.zx .tb{background:#FFC700;border-bottom:0;backdrop-filter:none}
+body.zx .tt h1,body.zx .tt small,body.zx .tt small a{color:#2A1157}
+body.zx .tb .ib,body.zx .tb .ibx{background:#fff;border:0;color:#4B1E91}
+body.zx .sbh{background:#FFC700}
+body.zx .sbh b,body.zx .sbh small{color:#2A1157}
+body.zx .sbh .ibx{background:#fff}
+body.zx .ni.on{background:#4B1E91;color:#fff}
+body.zx .hero{background:#FFC700;color:#2A1157}
+body.zx .hero img{background:#fff}
+body.zx .kic{background:#FFF6D6;color:#4B1E91}
+body.zx .btn:not(.g):not(.red):not(.ok):not(.fab):hover{background:#2A1157}
+body.zx .btn.fab{background:#FFC700;color:#2A1157;box-shadow:0 8px 20px #2a115733}
+body.zx .login h1{color:#4B1E91}
+body.zx .login{border-top:8px solid #FFC700}
