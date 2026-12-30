@@ -1,7 +1,7 @@
-/* معاينة المنصة على المرجع الرسمي الجديد (الرئيسية والألعاب وتحدي زاد) (صورة المالك + دليل الهوية). لا تظهر للزوار (LIVE=false): ?zn=1 يفعّلها و?zn=0 يوقفها. */
+/* المنصة على المرجع الرسمي الجديد (الرئيسية والألعاب وتحدي زاد). منشورة للزوار؛ للتراجع: LIVE=false ثم ارفع ?v=. */
 (function () {
   "use strict";
-  var LIVE = false, on = LIVE, D = document, H = D.documentElement;
+  var LIVE = true, on = LIVE, D = document, H = D.documentElement;
   try { var L = localStorage, q = location.search; if (/[?&]zn=1\b/.test(q)) L.setItem("zad-zn", "1"); if (/[?&]zn=0\b/.test(q)) L.removeItem("zad-zn"); on = LIVE || L.getItem("zad-zn") === "1"; } catch (e) { on = LIVE || /[?&]zn=1\b/.test(location.search); }
   if (!on || H.hasAttribute("data-zn")) return;
   var BASE = "/zad-store/";
