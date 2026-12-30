@@ -170,3 +170,20 @@ html[data-zn] body #ztb .ztb-r2,html[data-zn] body #ztb .ztb-r2 :is(b,span){colo
 html[data-zn][data-zf] body header.ztop{background:#fff!important;box-shadow:none!important;border:0!important}
 html[data-zn][data-zn] body .zfmore a{color:var(--zn-p)!important}
 html[data-zn][data-zn] body .zwh .zwh-bc a::after{color:#fff!important;-webkit-text-fill-color:#fff!important}
+
+/* صفحات المتجر: خلفية واحدة حتى التذييل (لا شريط أبيض) */
+html[data-zn]:has(link[href*="css/store.css"]) body{background:var(--bg,#F7F4FF)!important}
+html[data-zn]:has(link[href*="css/store.css"]) #view{display:block}
+
+/* شاشات تحدي زاد الداخلية: شريط أصفر، خلفية فاتحة، عناوين Rubik (ألوان خيارات الإجابة كما هي) */
+html[data-zn]:has(link[href*="live.css"]) body{background:#fff!important;color:var(--zn-ink)}
+html[data-zn] body.host .err{color:#b3261e}
+html[data-zn]:has(link[href*="live.css"]) .brand{width:100%;max-width:none;margin:0 0 12px;border-radius:16px;padding:10px 12px;background:var(--zn-y)!important;color:var(--zn-p)!important;font-family:var(--zn-head);font-weight:800}
+html[data-zn]:has(link[href*="live.css"]) :is(main h1,main h2,.q,.btn,.opt,.name,.zds-head h1){font-family:var(--zn-head)!important}
+html[data-zn]:has(link[href*="live.css"]) main :is(h1,h2){color:var(--zn-p)!important;-webkit-text-fill-color:var(--zn-p)}
+html[data-zn]:has(link[href*="live.css"]) .card{border:2px solid var(--zn-lav);box-shadow:0 6px 18px #2A115714}
+html[data-zn] body.host :is(main.zds-form,main.zds-play,.lib h2,.lib .lcount,.lib .lempty p){color:var(--zn-ink)!important}
+html[data-zn]:has(link[href*="live.css"]) .zds-head{background:var(--zn-y)!important;border-radius:18px;padding:8px 12px}
+html[data-zn]:has(link[href*="live.css"]) body.host .chip{border:2px solid var(--zn-lav)}
+html[data-zn]:has(link[href*="live.css"]) .btn.light{background:var(--zn-lav)!important;color:var(--zn-p)!important}
+html[data-zn]:has(link[href*="live.css"]) .opt{padding-bottom:14px}
