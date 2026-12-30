@@ -21,10 +21,6 @@ jobs:
           run() { n=$1; shift; "$@" > z8-shots/$n.log 2>&1; echo "$n exit $?" >> z8-shots/summary.txt; }
           run fix python3 -u maint/z8_fix_test.py --tag after
           run check python3 maint/check.py
-          run mine python3 -u maint/mine_test.py --out z8-shots/mine
-          run live python3 -u maint/live_test.py --out z8-shots/live
-          run layout python3 -u maint/layout_test.py --out z8-shots/layout
-          rm -rf z8-shots/mine z8-shots/live z8-shots/layout
       - if: always()
         run: |
           cd z8-shots

@@ -60,7 +60,7 @@ with sync_playwright() as p:
     pg.route("**/js/supabase-config.js", lambda r: r.fulfill(content_type="application/javascript", body=FAKE + CFG))
     def preview():
         pg.set_input_files("#up", files=[{"name": "a.jpg", "mimeType": "image/jpeg", "buffer": PIC}]); pg.wait_for_selector("#pv")
-    pg.goto(url + "live/host.html?zm=1"); pg.click("#new"); pg.fill("#ti", "تجربة"); pg.fill("#qq", "ماذا في الصورة؟"); pg.click("[data-pic=q]"); pg.wait_for_selector("#up", state="attached")
+    pg.goto(url + "live/host.html?zm=1"); pg.click("#new"); pg.fill("#ti", "تجربة"); pg.fill("#qq", "ماذا في الصورة؟"); pg.fill("[data-c='0']", "بيت"); pg.fill("[data-c='1']", "قطة"); pg.click("[data-pic=q]"); pg.wait_for_selector("#up", state="attached")
     preview(); mode["v"] = "500"; pg.click("#ok"); pg.wait_for_function("document.querySelector('#e').textContent && !document.querySelector('#ok').disabled")
     m = pg.inner_text("#e"); rec("رسالة خطأ الخادم", m, "غير مقبولة" not in m)
     mode["v"] = "hang"; pg.click("#ok"); pg.wait_for_timeout(33000); m = pg.inner_text("#e")
@@ -78,7 +78,8 @@ with sync_playwright() as p:
     mode["v"] = "offline"; pg.reload(); pg.wait_for_selector("#new"); pg.click(".set [data-edit]"); pg.wait_for_timeout(1500)
     calls.clear(); mode["v"] = "ok"; pg.evaluate("window.dispatchEvent(new Event('online'))"); pg.wait_for_timeout(2000)
     rec("الصورة المصغرة بعد رجوع الاتصال", f"طلبات الجلب={calls.count('mine')}", calls.count("mine") > 0)
-    color = pg.evaluate("(()=>{const e=document.querySelector('#e');e.textContent='صور لم تُعتمد بعد ولن تظهر للمشاركين: 1.';return getComputedStyle(e).color})()")
+    pg.click("#save"); pg.wait_for_selector("text=جاهزة للتشغيل"); pg.click("#back"); pg.click(".set [data-run]"); pg.wait_for_selector("text=صور لم تُعتمد", timeout=15000)
+    color = pg.evaluate("(()=>{const e=document.querySelector('#e');return getComputedStyle(e).color})()")
     pg.locator("#e").scroll_into_view_if_needed(); pg.screenshot(path=f"{out}/{T}-warn.png"); rec("لون تنبيه المضيف", color, color == "rgb(179, 38, 30)")
     rec("أخطاء JavaScript", errs or "لا شيء", not errs); cx.close(); br.close()
 open(f"{out}/{T}.txt", "w").write("\n".join(R)); sys.exit(1 if bad else 0)
