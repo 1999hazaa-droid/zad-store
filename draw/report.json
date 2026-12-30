@@ -1,0 +1,1839 @@
+[
+ {
+  "game": "k_paint",
+  "size": "phone-p",
+  "fail": [],
+  "info": {
+   "level_picker": 2,
+   "taps_without_click": 0,
+   "win_buttons": [
+    "nextg:اللعبة التالية\nلعبة البالونات",
+    "again:العب مرة أخرى",
+    "menu:العودة إلى القسم"
+   ]
+  },
+  "layout": {
+   "hscroll": 0,
+   "vscroll": 0,
+   "small": [],
+   "below": [],
+   "covered": [],
+   "clipped": []
+  },
+  "won": true,
+  "saved": {
+   "lv": [],
+   "log": [
+    {
+     "i": "k_paint",
+     "l": 0,
+     "s": 1,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "again_ok": true,
+  "saved_after_reload": {
+   "lv": [],
+   "log": [
+    {
+     "i": "k_paint",
+     "l": 0,
+     "s": 1,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "js_errors": [],
+  "http_errors": []
+ },
+ {
+  "game": "k_paint",
+  "size": "phone-l",
+  "fail": [],
+  "info": {
+   "level_picker": 2,
+   "taps_without_click": 0,
+   "win_buttons": [
+    "nextg:اللعبة التالية\nلعبة البالونات",
+    "again:العب مرة أخرى",
+    "menu:العودة إلى القسم"
+   ]
+  },
+  "layout": {
+   "hscroll": 0,
+   "vscroll": 0,
+   "small": [],
+   "below": [],
+   "covered": [],
+   "clipped": []
+  },
+  "won": true,
+  "saved": {
+   "lv": [],
+   "log": [
+    {
+     "i": "k_paint",
+     "l": 0,
+     "s": 1,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "again_ok": true,
+  "saved_after_reload": {
+   "lv": [],
+   "log": [
+    {
+     "i": "k_paint",
+     "l": 0,
+     "s": 1,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "js_errors": [],
+  "http_errors": []
+ },
+ {
+  "game": "k_paint",
+  "size": "ipad-p",
+  "fail": [],
+  "info": {
+   "level_picker": 2,
+   "taps_without_click": 0,
+   "win_buttons": [
+    "nextg:اللعبة التالية\nلعبة البالونات",
+    "again:العب مرة أخرى",
+    "menu:العودة إلى القسم"
+   ]
+  },
+  "layout": {
+   "hscroll": 0,
+   "vscroll": 0,
+   "small": [],
+   "below": [],
+   "covered": [],
+   "clipped": []
+  },
+  "won": true,
+  "saved": {
+   "lv": [],
+   "log": [
+    {
+     "i": "k_paint",
+     "l": 0,
+     "s": 1,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "again_ok": true,
+  "saved_after_reload": {
+   "lv": [],
+   "log": [
+    {
+     "i": "k_paint",
+     "l": 0,
+     "s": 1,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "js_errors": [],
+  "http_errors": []
+ },
+ {
+  "game": "k_paint",
+  "size": "ipad-l",
+  "fail": [],
+  "info": {
+   "level_picker": 2,
+   "taps_without_click": 0,
+   "win_buttons": [
+    "nextg:اللعبة التالية\nلعبة البالونات",
+    "again:العب مرة أخرى",
+    "menu:العودة إلى القسم"
+   ]
+  },
+  "layout": {
+   "hscroll": 0,
+   "vscroll": 0,
+   "small": [],
+   "below": [],
+   "covered": [],
+   "clipped": []
+  },
+  "won": true,
+  "saved": {
+   "lv": [],
+   "log": [
+    {
+     "i": "k_paint",
+     "l": 0,
+     "s": 1,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "again_ok": true,
+  "saved_after_reload": {
+   "lv": [],
+   "log": [
+    {
+     "i": "k_paint",
+     "l": 0,
+     "s": 1,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "js_errors": [],
+  "http_errors": []
+ },
+ {
+  "game": "k_paint",
+  "size": "pc-l",
+  "fail": [],
+  "info": {
+   "level_picker": 2,
+   "taps_without_click": 0,
+   "win_buttons": [
+    "nextg:اللعبة التالية\nلعبة البالونات",
+    "again:العب مرة أخرى",
+    "menu:العودة إلى القسم"
+   ]
+  },
+  "layout": {
+   "hscroll": 0,
+   "vscroll": 0,
+   "small": [],
+   "below": [],
+   "covered": [],
+   "clipped": []
+  },
+  "won": true,
+  "saved": {
+   "lv": [],
+   "log": [
+    {
+     "i": "k_paint",
+     "l": 0,
+     "s": 1,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "again_ok": true,
+  "saved_after_reload": {
+   "lv": [],
+   "log": [
+    {
+     "i": "k_paint",
+     "l": 0,
+     "s": 1,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "js_errors": [],
+  "http_errors": []
+ },
+ {
+  "game": "k_paint",
+  "size": "pc-p",
+  "fail": [],
+  "info": {
+   "level_picker": 2,
+   "taps_without_click": 0,
+   "win_buttons": [
+    "nextg:اللعبة التالية\nلعبة البالونات",
+    "again:العب مرة أخرى",
+    "menu:العودة إلى القسم"
+   ]
+  },
+  "layout": {
+   "hscroll": 0,
+   "vscroll": 0,
+   "small": [],
+   "below": [],
+   "covered": [],
+   "clipped": []
+  },
+  "won": true,
+  "saved": {
+   "lv": [],
+   "log": [
+    {
+     "i": "k_paint",
+     "l": 0,
+     "s": 1,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "again_ok": true,
+  "saved_after_reload": {
+   "lv": [],
+   "log": [
+    {
+     "i": "k_paint",
+     "l": 0,
+     "s": 1,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "js_errors": [],
+  "http_errors": []
+ },
+ {
+  "game": "k4_draw",
+  "size": "phone-p",
+  "fail": [],
+  "info": {
+   "level_picker": 2,
+   "canvas_css_vs_backing_h": [
+    371,
+    371
+   ],
+   "done_disabled_at_start": true,
+   "scroll_moved": 0,
+   "ink_under_finger": true,
+   "gap_stays_white": true,
+   "canvas_backing_matches": [
+    672,
+    672,
+    742,
+    743
+   ],
+   "done_enabled_after_drawing": true,
+   "color_change_works": true,
+   "clear_works": true,
+   "two_fingers_no_crossline": true,
+   "after_rotate_ink_under_finger": true,
+   "after_rotate_old_drawing_kept": true,
+   "taps_without_click": 2,
+   "win_buttons": [
+    "nextg:اللعبة التالية\nابحث عن الفروقات",
+    "again:العب مرة أخرى",
+    "menu:العودة إلى القسم"
+   ]
+  },
+  "layout": {
+   "hscroll": 0,
+   "vscroll": 66,
+   "small": [],
+   "below": [],
+   "covered": [],
+   "clipped": []
+  },
+  "won": true,
+  "saved": {
+   "lv": [],
+   "log": [
+    {
+     "i": "k4_draw",
+     "l": 0,
+     "s": 1,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "again_ok": true,
+  "saved_after_reload": {
+   "lv": [],
+   "log": [
+    {
+     "i": "k4_draw",
+     "l": 0,
+     "s": 1,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "js_errors": [],
+  "http_errors": []
+ },
+ {
+  "game": "k4_draw",
+  "size": "phone-l",
+  "fail": [],
+  "info": {
+   "level_picker": 2,
+   "canvas_css_vs_backing_h": [
+    220,
+    220
+   ],
+   "done_disabled_at_start": true,
+   "scroll_moved": 0,
+   "ink_under_finger": true,
+   "gap_stays_white": true,
+   "canvas_backing_matches": [
+    856,
+    856,
+    440,
+    440
+   ],
+   "done_enabled_after_drawing": true,
+   "color_change_works": true,
+   "clear_works": true,
+   "two_fingers_no_crossline": true,
+   "after_rotate_ink_under_finger": true,
+   "after_rotate_old_drawing_kept": true,
+   "taps_without_click": 3,
+   "win_buttons": [
+    "nextg:اللعبة التالية\nابحث عن الفروقات",
+    "again:العب مرة أخرى",
+    "menu:العودة إلى القسم"
+   ]
+  },
+  "layout": {
+   "hscroll": 0,
+   "vscroll": 0,
+   "small": [
+    "tgb.tg-donebtn.ghost 100x42",
+    "tgb.tg-donebtn 100x42"
+   ],
+   "below": [],
+   "covered": [],
+   "clipped": []
+  },
+  "won": true,
+  "saved": {
+   "lv": [],
+   "log": [
+    {
+     "i": "k4_draw",
+     "l": 0,
+     "s": 1,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "again_ok": true,
+  "saved_after_reload": {
+   "lv": [],
+   "log": [
+    {
+     "i": "k4_draw",
+     "l": 0,
+     "s": 1,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "js_errors": [],
+  "http_errors": []
+ },
+ {
+  "game": "k4_draw",
+  "size": "ipad-p",
+  "fail": [],
+  "info": {
+   "level_picker": 2,
+   "canvas_css_vs_backing_h": [
+    420,
+    420
+   ],
+   "done_disabled_at_start": true,
+   "scroll_moved": 0,
+   "ink_under_finger": true,
+   "gap_stays_white": true,
+   "canvas_backing_matches": [
+    1300,
+    1300,
+    840,
+    840
+   ],
+   "done_enabled_after_drawing": true,
+   "color_change_works": true,
+   "clear_works": true,
+   "two_fingers_no_crossline": true,
+   "after_rotate_ink_under_finger": true,
+   "after_rotate_old_drawing_kept": true,
+   "taps_without_click": 4,
+   "win_buttons": [
+    "nextg:اللعبة التالية\nابحث عن الفروقات",
+    "again:العب مرة أخرى",
+    "menu:العودة إلى القسم"
+   ]
+  },
+  "layout": {
+   "hscroll": 0,
+   "vscroll": 0,
+   "small": [],
+   "below": [],
+   "covered": [],
+   "clipped": []
+  },
+  "won": true,
+  "saved": {
+   "lv": [],
+   "log": [
+    {
+     "i": "k4_draw",
+     "l": 0,
+     "s": 1,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "again_ok": true,
+  "saved_after_reload": {
+   "lv": [],
+   "log": [
+    {
+     "i": "k4_draw",
+     "l": 0,
+     "s": 1,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "js_errors": [],
+  "http_errors": []
+ },
+ {
+  "game": "k4_draw",
+  "size": "ipad-l",
+  "fail": [],
+  "info": {
+   "level_picker": 2,
+   "canvas_css_vs_backing_h": [
+    361,
+    361
+   ],
+   "done_disabled_at_start": true,
+   "scroll_moved": 0,
+   "ink_under_finger": true,
+   "gap_stays_white": true,
+   "canvas_backing_matches": [
+    1412,
+    1412,
+    722,
+    722
+   ],
+   "done_enabled_after_drawing": true,
+   "color_change_works": true,
+   "clear_works": true,
+   "two_fingers_no_crossline": true,
+   "after_rotate_ink_under_finger": true,
+   "after_rotate_old_drawing_kept": true,
+   "taps_without_click": 4,
+   "win_buttons": [
+    "nextg:اللعبة التالية\nابحث عن الفروقات",
+    "again:العب مرة أخرى",
+    "menu:العودة إلى القسم"
+   ]
+  },
+  "layout": {
+   "hscroll": 0,
+   "vscroll": 0,
+   "small": [],
+   "below": [],
+   "covered": [],
+   "clipped": []
+  },
+  "won": true,
+  "saved": {
+   "lv": [],
+   "log": [
+    {
+     "i": "k4_draw",
+     "l": 0,
+     "s": 1,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "again_ok": true,
+  "saved_after_reload": {
+   "lv": [],
+   "log": [
+    {
+     "i": "k4_draw",
+     "l": 0,
+     "s": 1,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "js_errors": [],
+  "http_errors": []
+ },
+ {
+  "game": "k4_draw",
+  "size": "pc-l",
+  "fail": [],
+  "info": {
+   "level_picker": 2,
+   "canvas_css_vs_backing_h": [
+    338,
+    338
+   ],
+   "done_disabled_at_start": true,
+   "scroll_moved": 0,
+   "ink_under_finger": true,
+   "gap_stays_white": true,
+   "canvas_backing_matches": [
+    866,
+    866,
+    338,
+    338
+   ],
+   "done_enabled_after_drawing": true,
+   "color_change_works": true,
+   "clear_works": true,
+   "after_rotate_ink_under_finger": true,
+   "after_rotate_old_drawing_kept": true,
+   "taps_without_click": 0,
+   "win_buttons": [
+    "nextg:اللعبة التالية\nابحث عن الفروقات",
+    "again:العب مرة أخرى",
+    "menu:العودة إلى القسم"
+   ]
+  },
+  "layout": {
+   "hscroll": 0,
+   "vscroll": 33,
+   "small": [],
+   "below": [],
+   "covered": [],
+   "clipped": []
+  },
+  "won": true,
+  "saved": {
+   "lv": [],
+   "log": [
+    {
+     "i": "k4_draw",
+     "l": 0,
+     "s": 1,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "again_ok": true,
+  "saved_after_reload": {
+   "lv": [],
+   "log": [
+    {
+     "i": "k4_draw",
+     "l": 0,
+     "s": 1,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "js_errors": [],
+  "http_errors": []
+ },
+ {
+  "game": "k4_draw",
+  "size": "pc-p",
+  "fail": [],
+  "info": {
+   "level_picker": 2,
+   "canvas_css_vs_backing_h": [
+    420,
+    420
+   ],
+   "done_disabled_at_start": true,
+   "scroll_moved": 0,
+   "ink_under_finger": true,
+   "gap_stays_white": true,
+   "canvas_backing_matches": [
+    678,
+    678,
+    420,
+    420
+   ],
+   "done_enabled_after_drawing": true,
+   "color_change_works": true,
+   "clear_works": true,
+   "after_rotate_ink_under_finger": true,
+   "after_rotate_old_drawing_kept": true,
+   "taps_without_click": 0,
+   "win_buttons": [
+    "nextg:اللعبة التالية\nابحث عن الفروقات",
+    "again:العب مرة أخرى",
+    "menu:العودة إلى القسم"
+   ]
+  },
+  "layout": {
+   "hscroll": 0,
+   "vscroll": 0,
+   "small": [],
+   "below": [],
+   "covered": [],
+   "clipped": []
+  },
+  "won": true,
+  "saved": {
+   "lv": [],
+   "log": [
+    {
+     "i": "k4_draw",
+     "l": 0,
+     "s": 1,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "again_ok": true,
+  "saved_after_reload": {
+   "lv": [],
+   "log": [
+    {
+     "i": "k4_draw",
+     "l": 0,
+     "s": 1,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "js_errors": [],
+  "http_errors": []
+ },
+ {
+  "game": "k5_plant",
+  "size": "phone-p",
+  "fail": [],
+  "info": {
+   "level_picker": 5,
+   "wrong_feedback": true,
+   "taps_without_click": 0,
+   "win_buttons": [
+    "nextlv:المستوى التالي: تدريب",
+    "nextg:اللعبة التالية\nلعبة المزرعة",
+    "again:العب مرة أخرى",
+    "menu:العودة إلى القسم"
+   ]
+  },
+  "layout": {
+   "hscroll": 0,
+   "vscroll": 0,
+   "small": [],
+   "below": [],
+   "covered": [],
+   "clipped": []
+  },
+  "won": true,
+  "saved": {
+   "lv": [
+    [
+     3,
+     0,
+     0
+    ]
+   ],
+   "log": [
+    {
+     "i": "k5_plant",
+     "l": 1,
+     "s": 3,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "again_ok": true,
+  "saved_after_reload": {
+   "lv": [
+    [
+     3,
+     0,
+     0
+    ]
+   ],
+   "log": [
+    {
+     "i": "k5_plant",
+     "l": 1,
+     "s": 3,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "js_errors": [],
+  "http_errors": []
+ },
+ {
+  "game": "k5_plant",
+  "size": "phone-l",
+  "fail": [],
+  "info": {
+   "level_picker": 5,
+   "wrong_feedback": true,
+   "taps_without_click": 0,
+   "win_buttons": [
+    "nextlv:المستوى التالي: تدريب",
+    "nextg:اللعبة التالية\nلعبة المزرعة",
+    "again:العب مرة أخرى",
+    "menu:العودة إلى القسم"
+   ]
+  },
+  "layout": {
+   "hscroll": 0,
+   "vscroll": 0,
+   "small": [],
+   "below": [],
+   "covered": [],
+   "clipped": []
+  },
+  "won": true,
+  "saved": {
+   "lv": [
+    [
+     3,
+     0,
+     0
+    ]
+   ],
+   "log": [
+    {
+     "i": "k5_plant",
+     "l": 1,
+     "s": 3,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "again_ok": true,
+  "saved_after_reload": {
+   "lv": [
+    [
+     3,
+     0,
+     0
+    ]
+   ],
+   "log": [
+    {
+     "i": "k5_plant",
+     "l": 1,
+     "s": 3,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "js_errors": [],
+  "http_errors": []
+ },
+ {
+  "game": "k5_plant",
+  "size": "ipad-p",
+  "fail": [],
+  "info": {
+   "level_picker": 5,
+   "wrong_feedback": true,
+   "taps_without_click": 0,
+   "win_buttons": [
+    "nextlv:المستوى التالي: تدريب",
+    "nextg:اللعبة التالية\nلعبة المزرعة",
+    "again:العب مرة أخرى",
+    "menu:العودة إلى القسم"
+   ]
+  },
+  "layout": {
+   "hscroll": 0,
+   "vscroll": 0,
+   "small": [],
+   "below": [],
+   "covered": [],
+   "clipped": []
+  },
+  "won": true,
+  "saved": {
+   "lv": [
+    [
+     3,
+     0,
+     0
+    ]
+   ],
+   "log": [
+    {
+     "i": "k5_plant",
+     "l": 1,
+     "s": 3,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "again_ok": true,
+  "saved_after_reload": {
+   "lv": [
+    [
+     3,
+     0,
+     0
+    ]
+   ],
+   "log": [
+    {
+     "i": "k5_plant",
+     "l": 1,
+     "s": 3,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "js_errors": [],
+  "http_errors": []
+ },
+ {
+  "game": "k5_plant",
+  "size": "ipad-l",
+  "fail": [],
+  "info": {
+   "level_picker": 5,
+   "wrong_feedback": true,
+   "taps_without_click": 0,
+   "win_buttons": [
+    "nextlv:المستوى التالي: تدريب",
+    "nextg:اللعبة التالية\nلعبة المزرعة",
+    "again:العب مرة أخرى",
+    "menu:العودة إلى القسم"
+   ]
+  },
+  "layout": {
+   "hscroll": 0,
+   "vscroll": 0,
+   "small": [],
+   "below": [],
+   "covered": [],
+   "clipped": []
+  },
+  "won": true,
+  "saved": {
+   "lv": [
+    [
+     3,
+     0,
+     0
+    ]
+   ],
+   "log": [
+    {
+     "i": "k5_plant",
+     "l": 1,
+     "s": 3,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "again_ok": true,
+  "saved_after_reload": {
+   "lv": [
+    [
+     3,
+     0,
+     0
+    ]
+   ],
+   "log": [
+    {
+     "i": "k5_plant",
+     "l": 1,
+     "s": 3,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "js_errors": [],
+  "http_errors": []
+ },
+ {
+  "game": "k5_plant",
+  "size": "pc-l",
+  "fail": [],
+  "info": {
+   "level_picker": 5,
+   "wrong_feedback": true,
+   "taps_without_click": 0,
+   "win_buttons": [
+    "nextlv:المستوى التالي: تدريب",
+    "nextg:اللعبة التالية\nلعبة المزرعة",
+    "again:العب مرة أخرى",
+    "menu:العودة إلى القسم"
+   ]
+  },
+  "layout": {
+   "hscroll": 0,
+   "vscroll": 13,
+   "small": [],
+   "below": [],
+   "covered": [],
+   "clipped": []
+  },
+  "won": true,
+  "saved": {
+   "lv": [
+    [
+     3,
+     0,
+     0
+    ]
+   ],
+   "log": [
+    {
+     "i": "k5_plant",
+     "l": 1,
+     "s": 3,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "again_ok": true,
+  "saved_after_reload": {
+   "lv": [
+    [
+     3,
+     0,
+     0
+    ]
+   ],
+   "log": [
+    {
+     "i": "k5_plant",
+     "l": 1,
+     "s": 3,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "js_errors": [],
+  "http_errors": []
+ },
+ {
+  "game": "k5_plant",
+  "size": "pc-p",
+  "fail": [],
+  "info": {
+   "level_picker": 5,
+   "wrong_feedback": true,
+   "taps_without_click": 0,
+   "win_buttons": [
+    "nextlv:المستوى التالي: تدريب",
+    "nextg:اللعبة التالية\nلعبة المزرعة",
+    "again:العب مرة أخرى",
+    "menu:العودة إلى القسم"
+   ]
+  },
+  "layout": {
+   "hscroll": 0,
+   "vscroll": 0,
+   "small": [],
+   "below": [],
+   "covered": [],
+   "clipped": []
+  },
+  "won": true,
+  "saved": {
+   "lv": [
+    [
+     3,
+     0,
+     0
+    ]
+   ],
+   "log": [
+    {
+     "i": "k5_plant",
+     "l": 1,
+     "s": 3,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "again_ok": true,
+  "saved_after_reload": {
+   "lv": [
+    [
+     3,
+     0,
+     0
+    ]
+   ],
+   "log": [
+    {
+     "i": "k5_plant",
+     "l": 1,
+     "s": 3,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "js_errors": [],
+  "http_errors": []
+ },
+ {
+  "game": "k5_trace",
+  "size": "phone-p",
+  "fail": [],
+  "info": {
+   "level_picker": 5,
+   "letters_touching_edge": [
+    [
+     "أ",
+     20,
+     0,
+     0
+    ]
+   ],
+   "scroll_moved_while_tracing": 0,
+   "ink_under_finger": true,
+   "clear_works": true,
+   "two_fingers_no_crossline": true,
+   "taps_without_click": 0,
+   "win_buttons": [
+    "nextlv:المستوى التالي: تدريب",
+    "nextg:اللعبة التالية\nالحرف الناقص",
+    "again:العب مرة أخرى",
+    "menu:العودة إلى القسم"
+   ]
+  },
+  "layout": {
+   "hscroll": 0,
+   "vscroll": 0,
+   "small": [],
+   "below": [],
+   "covered": [],
+   "clipped": []
+  },
+  "won": true,
+  "saved": {
+   "lv": [
+    [
+     2,
+     0,
+     0
+    ]
+   ],
+   "log": [
+    {
+     "i": "k5_trace",
+     "l": 1,
+     "s": 2,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "again_ok": true,
+  "saved_after_reload": {
+   "lv": [
+    [
+     2,
+     0,
+     0
+    ]
+   ],
+   "log": [
+    {
+     "i": "k5_trace",
+     "l": 1,
+     "s": 2,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "js_errors": [],
+  "http_errors": []
+ },
+ {
+  "game": "k5_trace",
+  "size": "phone-l",
+  "fail": [],
+  "info": {
+   "level_picker": 5,
+   "scroll_moved_while_tracing": 0,
+   "ink_under_finger": true,
+   "clear_works": false,
+   "two_fingers_no_crossline": true,
+   "taps_without_click": 0,
+   "win_buttons": [
+    "nextlv:المستوى التالي: تدريب",
+    "nextg:اللعبة التالية\nالحرف الناقص",
+    "again:العب مرة أخرى",
+    "menu:العودة إلى القسم"
+   ]
+  },
+  "layout": {
+   "hscroll": 0,
+   "vscroll": 0,
+   "small": [],
+   "below": [],
+   "covered": [],
+   "clipped": []
+  },
+  "won": true,
+  "saved": {
+   "lv": [
+    [
+     2,
+     0,
+     0
+    ]
+   ],
+   "log": [
+    {
+     "i": "k5_trace",
+     "l": 1,
+     "s": 2,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "again_ok": true,
+  "saved_after_reload": {
+   "lv": [
+    [
+     2,
+     0,
+     0
+    ]
+   ],
+   "log": [
+    {
+     "i": "k5_trace",
+     "l": 1,
+     "s": 2,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "js_errors": [],
+  "http_errors": []
+ },
+ {
+  "game": "k5_trace",
+  "size": "ipad-p",
+  "fail": [],
+  "info": {
+   "level_picker": 5,
+   "scroll_moved_while_tracing": 0,
+   "ink_under_finger": true,
+   "clear_works": true,
+   "two_fingers_no_crossline": true,
+   "taps_without_click": 0,
+   "win_buttons": [
+    "nextlv:المستوى التالي: تدريب",
+    "nextg:اللعبة التالية\nالحرف الناقص",
+    "again:العب مرة أخرى",
+    "menu:العودة إلى القسم"
+   ]
+  },
+  "layout": {
+   "hscroll": 0,
+   "vscroll": 0,
+   "small": [],
+   "below": [],
+   "covered": [],
+   "clipped": []
+  },
+  "won": true,
+  "saved": {
+   "lv": [
+    [
+     2,
+     0,
+     0
+    ]
+   ],
+   "log": [
+    {
+     "i": "k5_trace",
+     "l": 1,
+     "s": 2,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "again_ok": true,
+  "saved_after_reload": {
+   "lv": [
+    [
+     2,
+     0,
+     0
+    ]
+   ],
+   "log": [
+    {
+     "i": "k5_trace",
+     "l": 1,
+     "s": 2,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "js_errors": [],
+  "http_errors": []
+ },
+ {
+  "game": "k5_trace",
+  "size": "ipad-l",
+  "fail": [],
+  "info": {
+   "level_picker": 5,
+   "scroll_moved_while_tracing": 0,
+   "ink_under_finger": true,
+   "clear_works": false,
+   "two_fingers_no_crossline": true,
+   "taps_without_click": 0,
+   "win_buttons": [
+    "nextlv:المستوى التالي: تدريب",
+    "nextg:اللعبة التالية\nالحرف الناقص",
+    "again:العب مرة أخرى",
+    "menu:العودة إلى القسم"
+   ]
+  },
+  "layout": {
+   "hscroll": 0,
+   "vscroll": 0,
+   "small": [],
+   "below": [],
+   "covered": [],
+   "clipped": []
+  },
+  "won": true,
+  "saved": {
+   "lv": [
+    [
+     2,
+     0,
+     0
+    ]
+   ],
+   "log": [
+    {
+     "i": "k5_trace",
+     "l": 1,
+     "s": 2,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "again_ok": true,
+  "saved_after_reload": {
+   "lv": [
+    [
+     2,
+     0,
+     0
+    ]
+   ],
+   "log": [
+    {
+     "i": "k5_trace",
+     "l": 1,
+     "s": 2,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "js_errors": [],
+  "http_errors": []
+ },
+ {
+  "game": "k5_trace",
+  "size": "pc-l",
+  "fail": [],
+  "info": {
+   "level_picker": 5,
+   "scroll_moved_while_tracing": 0,
+   "ink_under_finger": true,
+   "clear_works": true,
+   "taps_without_click": 0,
+   "win_buttons": [
+    "nextlv:المستوى التالي: تدريب",
+    "nextg:اللعبة التالية\nالحرف الناقص",
+    "again:العب مرة أخرى",
+    "menu:العودة إلى القسم"
+   ]
+  },
+  "layout": {
+   "hscroll": 0,
+   "vscroll": 0,
+   "small": [],
+   "below": [],
+   "covered": [],
+   "clipped": []
+  },
+  "won": true,
+  "saved": {
+   "lv": [
+    [
+     2,
+     0,
+     0
+    ]
+   ],
+   "log": [
+    {
+     "i": "k5_trace",
+     "l": 1,
+     "s": 2,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "again_ok": true,
+  "saved_after_reload": {
+   "lv": [
+    [
+     2,
+     0,
+     0
+    ]
+   ],
+   "log": [
+    {
+     "i": "k5_trace",
+     "l": 1,
+     "s": 2,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "js_errors": [],
+  "http_errors": []
+ },
+ {
+  "game": "k5_trace",
+  "size": "pc-p",
+  "fail": [],
+  "info": {
+   "level_picker": 5,
+   "scroll_moved_while_tracing": 0,
+   "ink_under_finger": true,
+   "clear_works": true,
+   "taps_without_click": 0,
+   "win_buttons": [
+    "nextlv:المستوى التالي: تدريب",
+    "nextg:اللعبة التالية\nالحرف الناقص",
+    "again:العب مرة أخرى",
+    "menu:العودة إلى القسم"
+   ]
+  },
+  "layout": {
+   "hscroll": 0,
+   "vscroll": 0,
+   "small": [],
+   "below": [],
+   "covered": [],
+   "clipped": []
+  },
+  "won": true,
+  "saved": {
+   "lv": [
+    [
+     2,
+     0,
+     0
+    ]
+   ],
+   "log": [
+    {
+     "i": "k5_trace",
+     "l": 1,
+     "s": 2,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "again_ok": true,
+  "saved_after_reload": {
+   "lv": [
+    [
+     2,
+     0,
+     0
+    ]
+   ],
+   "log": [
+    {
+     "i": "k5_trace",
+     "l": 1,
+     "s": 2,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "js_errors": [],
+  "http_errors": []
+ },
+ {
+  "game": "k5_float",
+  "size": "phone-p",
+  "fail": [],
+  "info": {
+   "level_picker": 5,
+   "wrong_tried": true,
+   "taps_without_click": 0,
+   "win_buttons": [
+    "nextlv:المستوى التالي: تدريب",
+    "nextg:اللعبة التالية\nاسقِ الزهرة",
+    "again:العب مرة أخرى",
+    "menu:العودة إلى القسم"
+   ]
+  },
+  "layout": {
+   "hscroll": 0,
+   "vscroll": 0,
+   "small": [],
+   "below": [],
+   "covered": [],
+   "clipped": []
+  },
+  "won": true,
+  "saved": {
+   "lv": [
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "log": [
+    {
+     "i": "k5_float",
+     "l": 1,
+     "s": 1,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "again_ok": true,
+  "saved_after_reload": {
+   "lv": [
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "log": [
+    {
+     "i": "k5_float",
+     "l": 1,
+     "s": 1,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "js_errors": [],
+  "http_errors": []
+ },
+ {
+  "game": "k5_float",
+  "size": "phone-l",
+  "fail": [],
+  "info": {
+   "level_picker": 5,
+   "wrong_tried": true,
+   "taps_without_click": 0,
+   "win_buttons": [
+    "nextlv:المستوى التالي: تدريب",
+    "nextg:اللعبة التالية\nاسقِ الزهرة",
+    "again:العب مرة أخرى",
+    "menu:العودة إلى القسم"
+   ]
+  },
+  "layout": {
+   "hscroll": 0,
+   "vscroll": 0,
+   "small": [],
+   "below": [],
+   "covered": [],
+   "clipped": []
+  },
+  "won": true,
+  "saved": {
+   "lv": [
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "log": [
+    {
+     "i": "k5_float",
+     "l": 1,
+     "s": 1,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "again_ok": true,
+  "saved_after_reload": {
+   "lv": [
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "log": [
+    {
+     "i": "k5_float",
+     "l": 1,
+     "s": 1,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "js_errors": [],
+  "http_errors": []
+ },
+ {
+  "game": "k5_float",
+  "size": "ipad-p",
+  "fail": [],
+  "info": {
+   "level_picker": 5,
+   "wrong_tried": true,
+   "taps_without_click": 0,
+   "win_buttons": [
+    "nextlv:المستوى التالي: تدريب",
+    "nextg:اللعبة التالية\nاسقِ الزهرة",
+    "again:العب مرة أخرى",
+    "menu:العودة إلى القسم"
+   ]
+  },
+  "layout": {
+   "hscroll": 0,
+   "vscroll": 0,
+   "small": [],
+   "below": [],
+   "covered": [],
+   "clipped": []
+  },
+  "won": true,
+  "saved": {
+   "lv": [
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "log": [
+    {
+     "i": "k5_float",
+     "l": 1,
+     "s": 1,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "again_ok": true,
+  "saved_after_reload": {
+   "lv": [
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "log": [
+    {
+     "i": "k5_float",
+     "l": 1,
+     "s": 1,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "js_errors": [],
+  "http_errors": []
+ },
+ {
+  "game": "k5_float",
+  "size": "ipad-l",
+  "fail": [],
+  "info": {
+   "level_picker": 5,
+   "wrong_tried": true,
+   "taps_without_click": 0,
+   "win_buttons": [
+    "nextlv:المستوى التالي: تدريب",
+    "nextg:اللعبة التالية\nاسقِ الزهرة",
+    "again:العب مرة أخرى",
+    "menu:العودة إلى القسم"
+   ]
+  },
+  "layout": {
+   "hscroll": 0,
+   "vscroll": 0,
+   "small": [],
+   "below": [],
+   "covered": [],
+   "clipped": []
+  },
+  "won": true,
+  "saved": {
+   "lv": [
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "log": [
+    {
+     "i": "k5_float",
+     "l": 1,
+     "s": 1,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "again_ok": true,
+  "saved_after_reload": {
+   "lv": [
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "log": [
+    {
+     "i": "k5_float",
+     "l": 1,
+     "s": 1,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "js_errors": [],
+  "http_errors": []
+ },
+ {
+  "game": "k5_float",
+  "size": "pc-l",
+  "fail": [],
+  "info": {
+   "level_picker": 5,
+   "wrong_tried": true,
+   "taps_without_click": 0,
+   "win_buttons": [
+    "nextlv:المستوى التالي: تدريب",
+    "nextg:اللعبة التالية\nاسقِ الزهرة",
+    "again:العب مرة أخرى",
+    "menu:العودة إلى القسم"
+   ]
+  },
+  "layout": {
+   "hscroll": 0,
+   "vscroll": 0,
+   "small": [],
+   "below": [],
+   "covered": [],
+   "clipped": []
+  },
+  "won": true,
+  "saved": {
+   "lv": [
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "log": [
+    {
+     "i": "k5_float",
+     "l": 1,
+     "s": 1,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "again_ok": true,
+  "saved_after_reload": {
+   "lv": [
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "log": [
+    {
+     "i": "k5_float",
+     "l": 1,
+     "s": 1,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "js_errors": [],
+  "http_errors": []
+ },
+ {
+  "game": "k5_float",
+  "size": "pc-p",
+  "fail": [],
+  "info": {
+   "level_picker": 5,
+   "wrong_tried": true,
+   "taps_without_click": 0,
+   "win_buttons": [
+    "nextlv:المستوى التالي: تدريب",
+    "nextg:اللعبة التالية\nاسقِ الزهرة",
+    "again:العب مرة أخرى",
+    "menu:العودة إلى القسم"
+   ]
+  },
+  "layout": {
+   "hscroll": 0,
+   "vscroll": 0,
+   "small": [],
+   "below": [],
+   "covered": [],
+   "clipped": []
+  },
+  "won": true,
+  "saved": {
+   "lv": [
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "log": [
+    {
+     "i": "k5_float",
+     "l": 1,
+     "s": 1,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "again_ok": true,
+  "saved_after_reload": {
+   "lv": [
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "log": [
+    {
+     "i": "k5_float",
+     "l": 1,
+     "s": 1,
+     "d": "2026-12-30"
+    }
+   ]
+  },
+  "js_errors": [],
+  "http_errors": []
+ }
+]
