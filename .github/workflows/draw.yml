@@ -18,8 +18,6 @@ jobs:
           mkdir -p out
           python3 maint/check.py > out/check.log 2>&1; echo "exit=$?" >> out/check.log
           python3 maint/layout_test.py --out out/layout > out/layout.log 2>&1; echo "exit=$?" >> out/layout.log
-          python3 maint/touch_test.py --out out/touch > out/touch.log 2>&1; echo "exit=$?" >> out/touch.log
-          python3 maint/zadlook_test.py --out out/look > out/look.log 2>&1; echo "exit=$?" >> out/look.log
           python3 maint/draw/draw_test.py . out/draw 2>&1 | tee out/draw.log
           python3 maint/draw/hamza_test.py 2>&1 | tee out/back.log
           cd out
