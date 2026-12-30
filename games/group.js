@@ -53,9 +53,9 @@
   var PRE = { k6_g2wtr: "هذا الماء عذب أم مالح؟", k6_g3fill: "أكمل الجملة:", k6_g3msw: "أكمل الجملة:", k6_g3rel2: "أكمل العلاقة:" };
   var G23 = "k6_g2story k6_g2wtr k6_g2logic k6_g2pred k6_g2solv k6_g2rsp k6_g2res k6_g3exp k6_g3est k6_g3fill k6_g3msw k6_g3wt k6_g3gerr k6_g3read k6_g3spell k6_g3dual k6_g3hund k6_g3big k6_g3mea k6_g3time k6_g3sys k6_g3eat k6_g3hab k6_g3sun k6_g3mat k6_g3rec k6_g3rel2 k6_g3out k6_g3inf k6_g3dec k6_g3sit k6_g3sch k6_g3main";
   /* qa: لا يتكرر السؤال نفسه بالإجابة نفسها */
-  function full(ids) {
+  function full(ids, max) {
     ids.split(" ").forEach(function (id) {
-      WRITTEN[id] = { qa: 1, q: function (t) { return (PRE[id] ? PRE[id] + "\n" : "") + screen(t); } };
+      WRITTEN[id] = { qa: 1, max: max, q: function (t) { return (PRE[id] ? PRE[id] + "\n" : "") + screen(t); } };
       GAMES[id] = 10;
     });
   }
@@ -67,6 +67,9 @@
   /* الإحدى عشرة التي صُحّحت نصوصها: منشورة للزوار بقرار المالك «أصلحها وأضفها». للتراجع: احذف السطر full(G5) */
   var G5 = "k6_g2food k6_g3eng k6_g3logic k6_g3flw k6_g4conv k6_g4fof k6_g4multi k6_g3word k6_g4word k6_g4who k6_g4place";
   full(G5);
+  /* لعبتا القصص: القصة مع سؤالها أطول من ٢٠٠ حرف، وحد الخادم ٣٠٠. منشورتان بقرار المالك «أضفهما». للتراجع: احذف السطر full(G6, 300) */
+  var G6 = "k6_g4read k6_g4main";
+  full(G6, 300);
   if (!LIVE) return;
 
   function node(h) { var t = document.createElement("template"); t.innerHTML = h || ""; return t.content; }
@@ -149,7 +152,7 @@
     if (!r || !r.opts || r.pre || r.hide) return null;
     var q = WRITTEN[id].q(node(r.top)), ok = -1;
     var choices = r.opts.slice(0, 4).map(function (o, i) { if (o.ok) ok = i; return { t: text(node(o.h)) }; });
-    if (ok < 0 || !q || q.length > 200 || choices.length < 2 || choices.some(function (c) { return !c.t || c.t.length > 60; })) return null;
+    if (ok < 0 || !q || q.length > (WRITTEN[id].max || 200) || choices.length < 2 || choices.some(function (c) { return !c.t || c.t.length > 60; })) return null;
     return { q: q, choices: choices, answer: ok };
   }
   function touch(game) {

@@ -241,8 +241,10 @@
   function gameSetup(g, note) {
     view("zds-form");
     app.oninput = app.onchange = null;
-    app.innerHTML = C.brand + '<div class="card panel"><h2>' + C.esc(g.title) + " · لعب جماعي</h2><p>" + g.list.length + ' أسئلة، وكل طفل يجيب من جهازه.</p><p class="q" dir="auto">' + C.esc(g.list[0].q) + "</p>" +
-      '<label class="f">وقت الإجابة<select id="s">' + opt(TIMES, d.s) + "</select></label>" +
+    /* القصص الطويلة تحتاج وقت قراءة: ٦٠ ثانية مبدئياً، وللمنشئ أن يغيّرها */
+    var long = g.list.some(function (x) { return x.q.length > 150; });
+    app.innerHTML = C.brand + '<div class="card panel"><h2>' + C.esc(g.title) + " · لعب جماعي</h2><p>" + g.list.length + ' أسئلة، وكل طفل يجيب من جهازه.</p><p class="q' + (long ? " long" : "") + '" dir="auto">' + C.esc(g.list[0].q) + "</p>" +
+      '<label class="f">وقت الإجابة<select id="s">' + opt(TIMES, long ? "60" : d.s) + "</select></label>" +
       '<button type="button" class="btn gold" id="go">أنشئ الغرفة</button><p class="err" id="e" role="alert">' + C.esc(note || "") + '</p><p><a class="btn light mini" href="../games/">رجوع للألعاب</a></p></div>';
     $("#go").onclick = async function () {
       unlock(); var go = $("#go"), secs = +$("#s").value; go.disabled = true;

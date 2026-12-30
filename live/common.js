@@ -40,7 +40,7 @@ window.ZC = (function () {
   var P4 = true;
   function question(q) {
     var h = q.ps ? '<p dir="auto">' + esc(q.ps) + "</p>" : "";
-    h += '<div class="q" dir="auto">' + esc(q.q) + "</div>";
+    h += '<div class="q' + (q.q.length > 150 ? " long" : "") + '" dir="auto">' + esc(q.q) + "</div>";
     if (q.img) h += '<div class="vis">' + img(q.img, "one") + "</div>";
     if (isVid(q.vid)) h += '<div class="vis"><video class="qvid" src="' + vfn() + "?id=" + q.vid.slice(3) + '#t=0.001" muted playsinline controls preload="metadata" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback aria-label="مقطع السؤال"></video></div>';
     if (q.cnt) { h += '<div class="vis">'; for (var i = 0; i < Math.min(q.cnt[1], 30); i++) h += img(q.cnt[0]); h += "</div>"; }

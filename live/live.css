@@ -126,3 +126,5 @@ details>summary{cursor:pointer;padding:10px 0;font-weight:700}
 
 /* سؤال من عدة أسطر (ألعاب «العب جماعياً») */
 .q{white-space:pre-line}
+/* قصة مع سؤالها: خط أصغر كي تظهر الاختيارات */
+.q.long{font-size:clamp(1.05rem,4.3vw,1.5rem)!important;line-height:1.7}
