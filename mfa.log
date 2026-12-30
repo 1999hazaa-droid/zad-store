@@ -1,0 +1,39 @@
+✓ manage/index.html: دخول دون رمز لمن لم يفعّل
+✓ manage/index.html: رابط تطبيق المصادقة
+✓ تفعيل بلا تمرير أفقي: جوال
+✓ تفعيل بلا تمرير أفقي: جوال-أفقي
+✓ تفعيل بلا تمرير أفقي: آيباد
+✓ تفعيل بلا تمرير أفقي: آيباد-أفقي
+✓ تفعيل بلا تمرير أفقي: كمبيوتر
+✓ تفعيل بلا تمرير أفقي: كمبيوتر-طولي
+✓ manage/index.html: رفض رمز خاطئ عند التفعيل
+✓ manage/index.html: التفعيل برمز صحيح
+✓ manage/index.html: بلا أخطاء JS []
+✓ manage/index.html: يطلب الرمز بعد كلمة المرور
+✓ الرمز بلا تمرير أفقي: جوال
+✓ الرمز بلا تمرير أفقي: جوال-أفقي
+✓ الرمز بلا تمرير أفقي: آيباد
+✓ الرمز بلا تمرير أفقي: آيباد-أفقي
+✓ الرمز بلا تمرير أفقي: كمبيوتر
+✓ الرمز بلا تمرير أفقي: كمبيوتر-طولي
+✓ manage/index.html: رفض رمز خاطئ
+✓ manage/index.html: إعادة التحميل لا تتخطى الرمز
+✓ manage/index.html: يدخل برمز صحيح (أرقام عربية)
+✓ manage/index.html: بلا أخطاء JS []
+✓ manage/classic.html: دخول دون رمز لمن لم يفعّل
+✓ manage/classic.html: رابط تطبيق المصادقة
+✓ manage/classic.html: رفض رمز خاطئ عند التفعيل
+✓ manage/classic.html: التفعيل برمز صحيح
+✓ manage/classic.html: بلا أخطاء JS []
+✓ manage/classic.html: يطلب الرمز بعد كلمة المرور
+✓ manage/classic.html: رفض رمز خاطئ
+✓ manage/classic.html: إعادة التحميل لا تتخطى الرمز
+✓ manage/classic.html: يدخل برمز صحيح (أرقام عربية)
+✓ manage/classic.html: بلا أخطاء JS []
+✓ learn/index.html: يطلب الرمز
+✓ learn/index.html: يكمل بعد الرمز
+✓ learn/index.html: بلا أخطاء JS []
+✓ learn/admin/index.html: يطلب الرمز
+✓ learn/admin/index.html: يكمل بعد الرمز
+✓ learn/admin/index.html: بلا أخطاء JS []
+فشل: 0
