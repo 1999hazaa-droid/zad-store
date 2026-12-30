@@ -77,3 +77,11 @@
 
 /* صفحة «إنجازاتي»: عرض مريح على الكمبيوتر */
 @media (min-width:1000px){:root:root body:has(.za) #app{max-width:1080px!important}}
+
+/* اختيار العمر على الجوال: 3 بطاقات في الصف ليظهر «ابدأ اللعب» دون تمرير */
+@media (max-width:599px){
+  :root:root:root[data-zsp] body .zv2.zhome .zhb #zka{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px}
+}
+@media (max-height:500px) and (orientation:landscape){
+  :root:root:root[data-zsp] body .zv2.zhome .zhb #zka{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:6px}
+}

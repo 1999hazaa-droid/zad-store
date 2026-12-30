@@ -31,8 +31,14 @@ const SRC = {
   stories: { tb: "stories", cols: "slug,title,summary,topic,cover_url", tab: "les", type: "قصة تعليمية", lab: "القراءة والقصص", url: (s) => `${ROOT}stories/read/?s=${encodeURIComponent(s)}` },
 };
 const lget = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch { return d; } };
+/* ما لم يضبط وليّ الأمر ملف الإنجاز بنفسه: نعرض اسم طفل الألعاب ومرحلته دون حفظها فيه */
+const untouched = () => !P.nick && !S.name && !S.age && !P.lvSet && !P.gp;
+function gCur() { const ps = gProfiles(); if (Object.keys(DB.kids).length !== 1) return ""; let c = ""; try { c = localStorage.getItem("hg_cur") || ""; } catch {} return ps.includes(c) ? c : ps.length === 1 ? ps[0] : ""; }
+function gKid() { const id = untouched() ? gCur() : ""; return id ? lget("hg_kid:" + id, null) : null; }
+const gLv = (k) => k.grade >= 1 ? "g" + Math.min(4, k.grade) : k.age ? (k.age <= 2 ? "a2" : k.age <= 6 ? "a" + k.age : "g" + Math.min(4, k.age - 6)) : "";
+let KEPT_LV = "";
 const gProfiles = () => { const a = lget("hg_profiles", []); return Array.isArray(a) ? a.filter((x) => typeof x === "string" && lget("hg_kid:" + x, null)) : []; };
-function gId() { const ps = gProfiles(); if (P.gp && ps.includes(P.gp)) return P.gp; if (P.gp === "-") return ""; const nm = [P.nick, S.name].filter(Boolean); const m = ps.find((x) => nm.includes(x)); return m || (ps.length === 1 && Object.keys(DB.kids).length === 1 ? ps[0] : ""); }
+function gId() { const ps = gProfiles(); if (P.gp && ps.includes(P.gp)) return P.gp; if (P.gp === "-") return ""; if (untouched() && gCur()) return gCur(); const nm = [P.nick, S.name].filter(Boolean); const m = ps.find((x) => nm.includes(x)); return m || (ps.length === 1 && Object.keys(DB.kids).length === 1 ? ps[0] : ""); }
 function gameRecords() { const id = gId(); if (!id) return []; const prog = lget("hg_prog:" + id, {}), gt = lget("hg_gt:" + id, {}); return Object.entries(prog).filter(([, v]) => v > 0).map(([k, v]) => ({ src: "games", slug: k, t: +gt[k] || 0, stars: v })); }
 const TABS = [["ws", "أوراق العمل"], ["proj", "المشروعات والأنشطة"], ["les", "القصص والدروس"], ["quiz", "الاختبارات والمسابقات"], ["cert", "الشهادات"]];
 let DB = null, S = null, P = null, META = {}, CERTS = [], REC = [], EARNED = [], CERR = false;
@@ -43,8 +49,9 @@ function loadDB() {
   S = DB.kids[DB.cur]; const p = (S.pf = S.pf || {}); p.hide = p.hide || {}; p.notes = p.notes || {}; p.certs = p.certs || {}; p.badges = p.badges || {}; p.pdone = p.pdone || {};
   if (!p.lv) { const a = parseInt(S.age, 10); p.lv = !a ? "a5" : a <= 2 ? "a2" : a <= 6 ? "a" + a : "g" + Math.min(4, a - 6); }
   if (!LV[p.lv]) p.lv = "a5"; if (!CHS[p.ch]) p.ch = "boy"; P = p;
+  KEPT_LV = ""; const k = gKid(), lv = k && gLv(k); if (LV[lv] && lv !== p.lv) { KEPT_LV = p.lv; p.lv = lv; }
 }
-function save() { DB._t = Date.now(); try { localStorage.setItem(LK, JSON.stringify(DB)); } catch {} syncSoon(); }
+function save() { DB._t = Date.now(); const lv = P.lv; if (KEPT_LV) P.lv = KEPT_LV; try { localStorage.setItem(LK, JSON.stringify(DB)); } catch {} P.lv = lv; syncSoon(); }
 /* ---- الحساب والمزامنة (نفس حساب «زاد» والجدول learn_saves: صف واحد لكل حساب، لا يقرؤه غيره) ---- */
 const SBK2 = W.ATHR_SUPABASE_ANON || "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpjbnd6cGV2ZWh1ZGhuc3VsamR5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIwNDc4MDIsImV4cCI6MjEwNzYyMzgwMn0.WNr3b4xybHT7bb7Z0lnDHJq3QimA5-Ds9x-Pwic5840";
 let SESS = null; try { SESS = JSON.parse(localStorage.getItem("zad-sess")); } catch {}
@@ -76,7 +83,7 @@ const photoDel = (k) => idbDo("readwrite", (st) => st.delete(pk(k))).catch(() =>
 const photoKeys = () => idbDo("readonly", (st) => st.getAllKeys()).catch(() => []);
 async function photoClear() { const pre = DB.cur + "|"; for (const k of await photoKeys()) if (String(k).startsWith(pre)) await idbDo("readwrite", (st) => st.delete(k)).catch(() => {}); }
 const toJpeg = (file) => new Promise((ok, no) => { const u = URL.createObjectURL(file), im = new Image(); im.onload = () => { const m = Math.min(1, 640 / Math.max(im.width, im.height)), c = D.createElement("canvas"); c.width = Math.max(1, Math.round(im.width * m)); c.height = Math.max(1, Math.round(im.height * m)); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); ok(c.toDataURL("image/jpeg", 0.8)); }; im.onerror = () => { URL.revokeObjectURL(u); no(new Error("img")); }; im.src = u; });
-const kidName = () => P.nick || S.name || "طفلي";
+const kidName = () => P.nick || S.name || (gKid() || {}).n || "طفلي";
 const young = () => P.lv === "a2" || P.lv === "a3";
 async function rest(path) { const r = await fetch(SB + "/rest/v1/" + path, { headers: H }); if (!r.ok) throw new Error("rest " + r.status); return r.json(); }
 function reportErr(kind, msg) { try { fetch(SB + "/rest/v1/pf_errors", { method: "POST", headers: Object.assign({ "Content-Type": "application/json", Prefer: "return=minimal" }, H), body: JSON.stringify({ kind: String(kind).slice(0, 40), msg: String(msg).slice(0, 300), ua: (navigator.userAgent || "").slice(0, 200) }) }).catch(() => {}); } catch {} }
@@ -147,7 +154,7 @@ function bindKid() {
     const f = $("#pfform"); if (f.innerHTML) { f.innerHTML = ""; return; }
     f.innerHTML = `<form class="pfedit" id="pff"><label>الاسم الذي يظهر في الملف والشهادات<input type="text" id="pfn" maxlength="24" value="${esc(P.nick || S.name || "")}" autocomplete="off"></label><fieldset><legend>الصورة الرمزية</legend><div class="pfchs">${Object.entries(CHS).map(([k, n]) => `<label class="pfch"><input type="radio" name="pfc" value="${k}"${P.ch === k ? " checked" : ""}><img src="${ROOT}games/chars/${k}-160.png" alt="" width="64" height="64"><span>${n}</span></label>`).join("")}</div></fieldset><label>ملف الألعاب المرتبط بهذا الطفل<select id="pfg"><option value="">تلقائي</option>${gProfiles().map((x) => `<option value="${esc(x)}"${P.gp === x ? " selected" : ""}>${esc(x)}</option>`).join("")}<option value="-"${P.gp === "-" ? " selected" : ""}>بدون ربط</option></select></label><label>العمر أو الصف<select id="pfl">${Object.entries(LV).map(([k, v]) => `<option value="${k}"${P.lv === k ? " selected" : ""}>${v}</option>`).join("")}</select></label><div class="btns"><button class="abtn go" type="submit">حفظ</button><button class="abtn" type="button" id="pfx">إلغاء</button></div><p class="hint">الاسم والصورة يبقيان على هذا الجهاز فقط ولا يُرفعان إلى أي مكان.</p></form>`;
     $("#pfx").onclick = () => (f.innerHTML = "");
-    $("#pff").onsubmit = (e) => { e.preventDefault(); P.nick = $("#pfn").value.trim().slice(0, 24); P.ch = ($("input[name=pfc]:checked") || { value: P.ch }).value; P.lv = $("#pfl").value; const g = $("#pfg").value; if (g) P.gp = g; else delete P.gp; save(); location.reload(); };
+    $("#pff").onsubmit = (e) => { e.preventDefault(); P.nick = $("#pfn").value.trim().slice(0, 24); P.ch = ($("input[name=pfc]:checked") || { value: P.ch }).value; P.lv = $("#pfl").value; P.lvSet = 1; KEPT_LV = ""; const g = $("#pfg").value; if (g) P.gp = g; else delete P.gp; save(); location.reload(); };
   };
 }
 function nav(on) { return `<nav class="pfnav" aria-label="أقسام ملف الإنجاز">${abtn(ROOT + "portfolio/", "الرئيسية", on === "hub" ? "go" : "")}${TABS.map(([k, n]) => abtn(ROOT + "portfolio/works/?tab=" + k, n, on === k ? "go" : "")).join("")}${abtn(ROOT + "portfolio/report/", "تقرير التقدّم", on === "rep" ? "go" : "")}${abtn(ROOT + "reports/", "تقارير التقدم", "")}</nav>`; }
