@@ -25,7 +25,14 @@ window.ZC = (function () {
       fetch(v ? vfn() : fn(), { method: "POST", headers: { "Content-Type": "application/json", apikey: window.ATHR_SUPABASE_PUBLISHABLE_KEY }, body: JSON.stringify({ action: "report", id: v ? id.slice(3) : id }) }).catch(function () { b.disabled = false; b.textContent = was; });
     });
   });
-  var img = function (c, cls) { return '<img class="' + (cls || "") + '" src="' + icon(c) + '" alt="">'; };
+  var img = function (c, cls) { return '<img class="' + (cls || "") + (/^(my|up)_/.test(c) ? " photo" : "") + '" src="' + icon(c) + '" alt="">'; };
+  /* صورة أُخفيت أو تعذّر تحميلها: لا نترك مربعاً مكسوراً */
+  document.addEventListener("error", function (e) {
+    var i = e.target; if (!i.matches || !i.matches("img.photo") || i.hidden) return;
+    i.hidden = true;
+    var o = i.closest(".opt");
+    if (o && !o.querySelector("span")) { var s = document.createElement("span"); s.textContent = "الصورة غير متاحة"; o.appendChild(s); }
+  }, true);
   var avatar = function (i) { return "../games/chars/" + AV[(i | 0) % AV.length] + "-160.png"; };
   /* الاسم الذي كتبه المشارك؛ ومن دخل من الصفحة القديمة يظهر باسمه القديم */
   var name = function (p) { return p.nick || W1[p.w1] + " " + W2[p.w2] + " " + p.num; };

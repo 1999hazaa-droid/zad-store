@@ -128,3 +128,10 @@ details>summary{cursor:pointer;padding:10px 0;font-weight:700}
 .q{white-space:pre-line}
 /* قصة مع سؤالها: خط أصغر كي تظهر الاختيارات */
 .q.long{font-size:clamp(1.05rem,4.3vw,1.5rem)!important;line-height:1.7}
+
+/* صور الأسئلة التي يرفعها صاحب المسابقة: أكبر من الرسومات، حسب مقاس الشاشة */
+#app .vis img.photo{width:100%;max-width:440px;height:clamp(150px,28vh,300px);object-fit:contain}
+#app .opt img.photo{margin-top:16px;width:100%;max-width:200px;height:clamp(80px,15vh,150px);object-fit:contain}
+#app img.photo[hidden]{display:none}
+@media(orientation:landscape) and (max-height:500px){#app .vis img.photo{height:34vh}#app .opt img.photo{height:56px}}
+body.host .panel .err{color:#b3261e}
