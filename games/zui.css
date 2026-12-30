@@ -2016,3 +2016,23 @@ html.zv-mute body .rep .zx,html.zv-mute body .zrp .zx{display:inline}
 :root body .zak-table.n4 .zak-cup{width:clamp(70px,20vmin,150px)}
 @media (orientation:portrait) and (max-height:700px){:root body .zmz.big .zmz-board{height:278px}}
 :root body .zak-table.n4 .zak-cup{width:min(23%,clamp(70px,20vmin,150px))}
+
+/* الهاتف الأفقي: ألعاب الرسم والسحب الخمس تظهر كاملة دون تمرير (اللوحة بجانب الأزرار) */
+@media (orientation:landscape) and (max-height:500px){
+:root body #stage .tg-drw{grid-template-columns:minmax(0,1fr) auto;align-content:center;align-items:center;gap:8px 14px}
+:root body #stage .tg-drw .tg-cv{grid-column:1;grid-row:1/span 2;height:max(180px,calc(100dvh - 170px))}
+:root body #stage .tg-drw .tg-pal2{grid-column:2;display:grid;grid-template-columns:repeat(5,44px);gap:8px;padding:0}
+:root body #stage .tg-drw .tg-drb{grid-column:2;gap:8px}
+:root body #stage .tg-drw .tg-donebtn{min-width:100px;padding:12px 18px}
+:root body #stage .tg-trace{display:grid;grid-template-columns:auto auto;justify-content:center;align-content:center;align-items:center;gap:8px 24px}
+:root body #stage .tg-trace .tr-box{grid-column:1;grid-row:1/span 2;margin:0;min-width:min(340px,45vw)}
+:root body #stage .tg-paint{grid-template-columns:auto auto;justify-content:center;align-items:center;gap:8px 24px}
+:root body #stage .tg-paint .tg-pic{width:max(180px,calc(100dvh - 180px))}
+:root body #stage .tg-paint .tg-pal2{display:grid;grid-template-columns:repeat(4,44px);gap:12px}
+:root body #stage .tg-float{display:grid;grid-template-columns:auto minmax(0,300px);justify-content:center;align-items:center;gap:8px 24px}
+:root body #stage .tg-float .tg-tank{width:max(200px,calc((100dvh - 180px)*1.25));margin:0}
+:root body #stage .tg-float .tg-ch{margin:0;width:100%}
+:root body #stage .tg-plant{grid-template-columns:auto auto;justify-content:center;align-items:center;gap:8px 24px}
+:root body #stage .tg-plant .tg-plbox{width:auto;padding:6px}
+:root body #stage .tg-plant .tg-plsvg{height:max(180px,calc(100dvh - 180px));width:auto}
+}
