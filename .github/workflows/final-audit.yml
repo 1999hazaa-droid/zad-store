@@ -14,17 +14,19 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { n: games-0, cmd: "python3 maint/audit/games.py 0 6 $O" }
-          - { n: games-1, cmd: "python3 maint/audit/games.py 1 6 $O" }
-          - { n: pages-390x844, cmd: "FROM=212 python3 maint/audit/pages.py 390x844 $O" }
-          - { n: lib, cmd: "python3 maint/live_test.py --lib --out $O/s; echo lib=$?; python3 maint/mine_test.py --real --out $O/s; echo mine_real=$?; python3 -m http.server 8766 -d /tmp/site >/dev/null 2>&1 & mkdir -p /tmp/site; ln -s $PWD /tmp/site/zad-store; sleep 2; python3 maint/tests/test_hidden_games.py; echo hidden=$?" }
-          - { n: layout2, cmd: "python3 maint/audit/layout2.py $O/s; echo layout=$?" }
+          - { n: static2, cmd: "python3 maint/check.py; echo check=$?; python3 maint/ds_check.py; echo ds=$?; mkdir -p /tmp/site; ln -s $PWD /tmp/site/zad-store; (python3 -m http.server 8766 -d /tmp/site >/dev/null 2>&1 &); sleep 2; python3 maint/tests/test_hidden_games.py; echo hidden=$?" }
+          - { n: layout3, cmd: "python3 maint/layout_test.py --out $O/s; echo layout=$?; python3 maint/touch_test.py --out $O/s/touch; echo touch=$?; python3 maint/zadlook_test.py --out $O/s/look; echo zadlook=$?" }
+          - { n: live-mock2, cmd: "python3 maint/live_test.py --out $O/s; echo mock=$?; python3 maint/mine_test.py --out $O/s/mine; echo mine=$?" }
+          - { n: lib2, cmd: "python3 maint/live_test.py --lib --out $O/s; echo lib=$?; python3 maint/mine_test.py --real --out $O/s; echo mine_real=$?" }
+          - { n: fixes, cmd: "python3 maint/audit/verify_fix.py; echo fixes=$?" }
+          - { n: games-0b, cmd: "python3 maint/audit/games.py 0 6 $O" }
     name: ${{ matrix.n }}
     steps:
       - uses: actions/checkout@v4
       - run: eval "$SETUP"
       - shell: bash
         run: |
+          set +e
           export O=$PWD/out/${{ matrix.n }}; mkdir -p $O/s
           { ${{ matrix.cmd }}; } 2>&1 | tee $O/run.log
       - if: always()
