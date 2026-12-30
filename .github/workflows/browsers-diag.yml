@@ -1,0 +1,14 @@
+name: توافق المتصفحات - تشخيص
+on:
+  push:
+    branches: ['audit/diag-**']
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji fonts-noto-core && pip install -q playwright && playwright install --with-deps chromium firefox webkit
+      - run: python3 maint/audit_browsers/diag3.py
