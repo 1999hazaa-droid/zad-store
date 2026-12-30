@@ -11,20 +11,25 @@
   var ERR = { slow_down: "حُفظت مسابقات كثيرة، انتظر قليلاً ثم حاول", too_many: "وصلت إلى ٥٠ مسابقة، احذف بعضها", bad_image: "إحدى الصور غير مقبولة", bad_data: "المسابقة كبيرة جداً، قلّل الأسئلة", draft: "المسابقة مسودة: أكمل العنوان وكل سؤال", bad_video: "مقطع مرفوض أو محذوف: أزله من سؤاله", gone: "هذه المسابقة لم تعد موجودة", pending_images: "اختيار فيه صورة فقط لم تُعتمد بعد: اكتب له نصاً أو انتظر المراجعة", closed: "إنشاء المسابقات متوقف حالياً" };
   /* رفع صور الجهاز (منشور؛ للإيقاف: UP = false) */
   var UP = true, pics = {}, asking = {};
+  var UPERR = { slow_down: "رفعت صوراً كثيرة، انتظر ساعة", offline: "الرفع يحتاج اتصالاً", timeout: "الرفع تأخر، تأكد من الاتصال وأعد المحاولة", bad_image: "هذه الصورة غير مقبولة، جرّب صورة ثانية", bad_data: "هذه الصورة غير مقبولة، جرّب صورة ثانية", too_big: "الصورة كبيرة، جرّب صورة ثانية" };
   var STATE = { pending: "بانتظار المراجعة", rejected: "هذه الصورة غير مناسبة، جرّب صورة ثانية", approved: "" };
   function isMine(c) { return /^my_[0-9a-f]{32}$/.test(c || ""); }
   async function fnCall(body) {
     try {
-      var r = await fetch(window.ATHR_SUPABASE_URL + "/functions/v1/zc-img", { method: "POST", headers: { "Content-Type": "application/json", apikey: window.ATHR_SUPABASE_PUBLISHABLE_KEY }, body: JSON.stringify(body) });
-      return await r.json();
-    } catch (e) { return { error: "offline" }; }
+      /* مهلة حتى لا يعلق «جارٍ الرفع» */
+      var ac = new AbortController(), t = setTimeout(function () { ac.abort(); }, 30000);
+      try {
+        var r = await fetch(window.ATHR_SUPABASE_URL + "/functions/v1/zc-img", { method: "POST", signal: ac.signal, headers: { "Content-Type": "application/json", apikey: window.ATHR_SUPABASE_PUBLISHABLE_KEY }, body: JSON.stringify(body) });
+        return await r.json();
+      } finally { clearTimeout(t); }
+    } catch (e) { return { error: e && e.name === "AbortError" ? "timeout" : "offline" }; }
   }
   /* صورة صاحب المسابقة تُجلب بمفتاحه، حتى قبل اعتمادها */
   async function fetchPic(code) {
     if (pics[code] || asking[code]) return;
     asking[code] = true;
     var r = await fnCall({ action: "mine", key: key, id: code.slice(3) });
-    if (!r.status) return;
+    if (!r.status) { asking[code] = false; return; }
     pics[code] = { status: r.status, src: r.data ? "data:image/jpeg;base64," + r.data : "../images/owl/owl-face.webp" };
     app.querySelectorAll('img[data-my="' + code + '"]').forEach(function (i) { i.src = pics[code].src; i.title = STATE[r.status]; });
     var n = $("#pn"); if (n && cur && sets[cur]) n.textContent = picNote(sets[cur]);
@@ -186,6 +191,7 @@
     clearTimeout(timer); var id = cur; timer = setTimeout(function () { sync(id); }, 2000);
   }
   window.addEventListener("online", syncAll);
+  window.addEventListener("online", function () { app.querySelectorAll("img[data-my]").forEach(function (i) { fetchPic(i.getAttribute("data-my")); }); });
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") syncAll(); });
   setInterval(function () { if (!document.hidden) syncAll(); }, 15000);
 
@@ -383,7 +389,8 @@
       $("#ok").onclick = async function () {
         var b = this; b.disabled = true; msg("جارٍ الرفع…");
         var r = await fnCall({ action: "upload", key: key, data: url.split(",")[1] });
-        if (!r.code) { b.disabled = false; return msg(r.error === "slow_down" ? "رفعت صوراً كثيرة، انتظر ساعة" : r.error === "offline" ? "الرفع يحتاج اتصالاً" : "هذه الصورة غير مقبولة، جرّب صورة ثانية"); }
+        if (!b.isConnected) return; /* ألغى أو غيّر الصورة أثناء الرفع */
+        if (!r.code) { b.disabled = false; return msg(UPERR[r.error] || "تعذّر الرفع، حاول مرة أخرى"); }
         pics[r.code] = { status: "pending", src: url }; use(r.code);
       };
     };
