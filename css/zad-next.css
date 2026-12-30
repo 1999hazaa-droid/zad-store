@@ -187,3 +187,12 @@ html[data-zn]:has(link[href*="live.css"]) .zds-head{background:var(--zn-y)!impor
 html[data-zn]:has(link[href*="live.css"]) body.host .chip{border:2px solid var(--zn-lav)}
 html[data-zn]:has(link[href*="live.css"]) .btn.light{background:var(--zn-lav)!important;color:var(--zn-p)!important}
 html[data-zn]:has(link[href*="live.css"]) .opt{padding-bottom:14px}
+
+/* المرحلة الثالثة: لا فراغ زائد تحت الرأس، وأيقونات شريط الألعاب موحّدة، وأزرار ملف الإنجاز شبكة على الجوال */
+:root[data-zn][data-zn][data-zn] body header.ztop{margin-bottom:4px!important;animation:none!important}
+html[data-zn] body .zhub .h3nav button img{width:22px;height:22px;display:block;margin:0 auto}
+html[data-zn] body .zhub .h3nav button.on img{filter:brightness(0) invert(1)}
+@media (max-width:599px){html[data-zn] body.pf .pfmain{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}html[data-zn] body.pf .pfmain .abtn{display:flex;align-items:center;justify-content:center;text-align:center;margin:0}}
+html[data-zn] body .zhub .h3nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+html[data-zn] body .zhub .h3nav button:nth-child(2){display:none!important}
+:root[data-zn][data-zn][data-zn] body .zhub .h3nav button{flex-direction:column!important;justify-content:center!important;gap:2px!important;padding-inline:0!important;line-height:1.3}

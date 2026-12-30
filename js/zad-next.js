@@ -66,6 +66,8 @@
     var n = D.querySelector(".zhub .h3nav"); if (!n || n.querySelector("a[data-zn]")) return;
     n.setAttribute("data-zn", "");
     [NAV[0], NAV[2], NAV[3]].forEach(function (t) { n.insertAdjacentHTML("beforeend", '<a data-zn="' + t[2] + '" href="' + BASE + t[0] + '">' + img("images/ill/" + t[2] + ".svg", 22) + "<span>" + t[1] + "</span></a>"); });
+    /* أيقونات الشريط نفسها المستعملة في بقية الصفحات (بدل الرموز الخطية) */
+    [[1, "blocks"], [3, "star"], [4, "more"]].forEach(function (x) { var s = n.querySelector("button:nth-child(" + x[0] + ") svg"); if (s) s.outerHTML = img("images/ill/" + x[1] + ".svg", 22); });
     var more = D.querySelector('.zhub .h3sheet [data-s="more"]'), path = n.querySelector("button:nth-child(2)");
     if (!more || !path) return;
     var b = D.createElement("button"); b.type = "button"; b.className = "h3r zn-path";
