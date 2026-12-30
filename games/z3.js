@@ -186,6 +186,7 @@ if (!on) return;
           api.ask(s === 0 && k === 0 ? "ساعد بومة زاد لتعبر النهر" : "ماذا يأتي بعد؟");
           wire(root, o, api, function (b) {
             var q = root.querySelector(".z3-pad.q");
+            if (!q) return; /* لمسة ثانية سريعة بعد الإجابة الصحيحة */
             q.classList.remove("q"); q.innerHTML = img(ans);
             var pads = root.querySelectorAll(".z3-pad"), ow = root.querySelector(".z3-owl.hop");
             pads.forEach(function (p, j) {
