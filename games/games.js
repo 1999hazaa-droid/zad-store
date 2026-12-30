@@ -828,11 +828,11 @@ t.querySelectorAll(".tg-sk").forEach(b=>b.onclick=()=>{Ft();const k=b.dataset.k,
 dn.onclick=()=>{if(dn.disabled)return;Ft();zfx("sparkle",.7);tgboom(sc,40);$.ok();tgs(tgpr(1));tgend(t,1,"حديقتك رائعة الجمال!",1200)}}
 function tgDraw(t){const C=["#2A1157","#EF4444","#F97316","#FFC700","#22C55E","#3B82F6","#4B1E91","#EC4899","#92400E"];let cur=C[1],n=0;
 t.innerHTML=`${R}<div class="tg tg-drw"><canvas class="tg-cv" id="tgcv"></canvas><div class="tg-pal2">${C.map((c,j)=>`<button class="tgb tg-clr${j===1?" sel":""}" data-c="${c}" style="--c:${c}" aria-label="لون"></button>`).join("")}</div><div class="tg-drb"><button class="tgb tg-donebtn ghost" id="tgclr">امسح</button><button class="tgb tg-donebtn" id="tgdn" disabled>انتهيت</button></div></div>`;
-tgintro(t,"q4.draw");Xc(0,10);const cv=y("#tgcv"),dn=y("#tgdn");let cx,dpr=Math.min(2,devicePixelRatio||1);const fit=()=>{const r=cv.getBoundingClientRect();cv.width=r.width*dpr;cv.height=r.height*dpr;cx=cv.getContext("2d");cx.scale(dpr,dpr);cx.lineCap=cx.lineJoin="round";cx.lineWidth=12;cx.fillStyle="#fff";cx.fillRect(0,0,r.width,r.height)};fit();
-let dr=0,lx=0,ly=0;const pt=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};cv.style.touchAction="none";
-cv.onpointerdown=e=>{Ft();dr=1;try{cv.setPointerCapture(e.pointerId)}catch{}[lx,ly]=pt(e);cx.strokeStyle=cur;cx.beginPath();cx.arc(lx,ly,6,0,7);cx.fillStyle=cur;cx.fill()};
-cv.onpointermove=e=>{if(!dr)return;const[x,y2]=pt(e);cx.strokeStyle=cur;cx.beginPath();cx.moveTo(lx,ly);cx.lineTo(x,y2);cx.stroke();lx=x;ly=y2;n++;Xc(Math.floor(n/4),10);n>40&&(dn.disabled=!1)};
-cv.onpointerup=cv.onpointercancel=()=>{dr=0};
+tgintro(t,"q4.draw");Xc(0,10);const cv=y("#tgcv"),dn=y("#tgdn");let cx,dpr=Math.min(2,devicePixelRatio||1);const fit=keep=>{const W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;let old=null;if(keep&&cv.width){old=document.createElement("canvas");old.width=cv.width;old.height=cv.height;old.getContext("2d").drawImage(cv,0,0)}cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cx=cv.getContext("2d");cx.scale(dpr,dpr);cx.lineCap=cx.lineJoin="round";cx.lineWidth=12;cx.fillStyle="#fff";cx.fillRect(0,0,W,H);old&&cx.drawImage(old,0,0,W,H)};fit();window.ResizeObserver&&new ResizeObserver(()=>{cv.isConnected&&(Math.round(cv.clientWidth*dpr)!==cv.width||Math.round(cv.clientHeight*dpr)!==cv.height)&&fit(!0)}).observe(cv);
+const fg=new Map,pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.clientWidth/r.width,(e.clientY-r.top)*cv.clientHeight/r.height]};cv.style.touchAction="none";
+cv.onpointerdown=e=>{e.preventDefault();Ft();try{cv.setPointerCapture(e.pointerId)}catch{}const q=pt(e);fg.set(e.pointerId,q);cx.beginPath();cx.arc(q[0],q[1],6,0,7);cx.fillStyle=cur;cx.fill()};
+cv.onpointermove=e=>{const q=fg.get(e.pointerId);if(!q)return;const[x,y2]=pt(e);cx.strokeStyle=cur;cx.beginPath();cx.moveTo(q[0],q[1]);cx.lineTo(x,y2);cx.stroke();fg.set(e.pointerId,[x,y2]);n++;Xc(Math.floor(n/4),10);n>40&&(dn.disabled=!1)};
+cv.onpointerup=cv.onpointercancel=e=>{fg.delete(e.pointerId)};
 t.querySelectorAll(".tg-clr").forEach(b=>b.onclick=()=>{Ft();cur=b.dataset.c;t.querySelectorAll(".tg-clr").forEach(x=>x.classList.toggle("sel",x===b))});
 y("#tgclr").onclick=()=>{Ft();fit();n=0;Xc(0,10);dn.disabled=!0;zfx("pop",.4)};dn.onclick=()=>{if(dn.disabled)return;Ft();zfx("sparkle",.7);tgboom(cv,40);$.ok();tgs(tgpr(1));tgend(t,1,"رسمة جميلة! أنت فنان",1200)}}
 
@@ -899,21 +899,21 @@ return{cls:"tg-numw",top:`<div class="tg-top"><span class="lk-h" style="font-siz
 function tgTrace(t){const ls=m([0,1,2,5,7,9,11,12,17,19,22,23,24,25],4),thr=[.5,.6,.68][Math.min(2,(zl.l||1)-1)]||.6;let i=0,fc=0;tgpre("chime","boing");
 function show(){if(i>=ls.length)return tgend(t,ls.length,"تتبّعت الحروف كالأبطال!",900,fc);X(ls.length,i);const li=ls[i];let tries=0;
 t.innerHTML=`${R}<div class="tg tg-trace"><div class="lk-h" style="all:unset;display:block;text-align:center;font-size:18px;font-weight:800;color:#2A1157;margin:4px 0 8px">تتبّع الحرف بإصبعك</div><div class="tr-box"><canvas class="tr-cv"></canvas></div><div class="tr-bt"><button class="tgb tr-clear">امسح وأعد</button></div></div>`;
-const cv=t.querySelector(".tr-cv"),box=t.querySelector(".tr-box"),Wd=Math.min(340,Math.floor(box.getBoundingClientRect().width||320)),Hd=Math.round(Wd*.9),dpr=Math.min(2,devicePixelRatio||1);
+const cv=t.querySelector(".tr-cv"),box=t.querySelector(".tr-box"),Wd=Math.min(340,Math.floor(box.getBoundingClientRect().width||320),matchMedia("(orientation:landscape) and (max-height:500px)").matches?Math.max(200,Math.floor((innerHeight-160)/.9)):340),Hd=Math.round(Wd*.9),dpr=Math.min(2,devicePixelRatio||1);
 cv.width=Wd*dpr;cv.height=Hd*dpr;cv.style.width=Wd+"px";cv.style.height=Hd+"px";const g=cv.getContext("2d");g.scale(dpr,dpr);
-const font=`800 ${Math.round(Hd*.78)}px Cairo,sans-serif`;
+const font=`800 ${Math.round(Hd*(TGL[li]==="أ"?.72:.78))}px Cairo,sans-serif`,gy=Hd*(TGL[li]==="أ"?.57:.55);
 const mk=()=>{const c=document.createElement("canvas");c.width=Wd;c.height=Hd;return c},mask=mk(),ink=mk(),mg=mask.getContext("2d"),ig=ink.getContext("2d");
-mg.font=font;mg.textAlign="center";mg.textBaseline="middle";mg.fillStyle="#000";mg.fillText(TGL[li],Wd/2,Hd*.55);
-const guide=()=>{g.clearRect(0,0,Wd,Hd);g.font=font;g.textAlign="center";g.textBaseline="middle";g.fillStyle="#DFD1F6";g.fillText(TGL[li],Wd/2,Hd*.55);g.setLineDash([8,10]);g.strokeStyle="#C0A5EC";g.lineWidth=3;g.strokeText(TGL[li],Wd/2,Hd*.55);g.setLineDash([])};guide();
+mg.font=font;mg.textAlign="center";mg.textBaseline="middle";mg.fillStyle="#000";mg.fillText(TGL[li],Wd/2,gy);
+const guide=()=>{g.clearRect(0,0,Wd,Hd);g.font=font;g.textAlign="center";g.textBaseline="middle";g.fillStyle="#DFD1F6";g.fillText(TGL[li],Wd/2,gy);g.setLineDash([8,10]);g.strokeStyle="#C0A5EC";g.lineWidth=3;g.strokeText(TGL[li],Wd/2,gy);g.setLineDash([])};guide();
 const md=mg.getImageData(0,0,Wd,Hd).data;let tot=0;for(let k=3;k<md.length;k+=4)md[k]>100&&tot++;
-let dr=0,lx=0,ly=0,done=0;const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*Wd/r.width,(e.clientY-r.top)*Hd/r.height]};
+let done=0;const fg=new Map;const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*Wd/r.width,(e.clientY-r.top)*Hd/r.height]};
 const lw=Math.round(Wd*.075);
 const seg=(x1,y1,x2,y2)=>{for(const c of[g,ig]){c.strokeStyle=c===g?"#4B1E91":"#000";c.lineWidth=lw;c.lineCap="round";c.lineJoin="round";c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke()}};
 cv.style.touchAction="none";
-cv.addEventListener("pointerdown",e=>{if(done)return;e.preventDefault();cv.setPointerCapture&&cv.setPointerCapture(e.pointerId);dr=1;[lx,ly]=pt(e);seg(lx,ly,lx+.01,ly+.01)});
-cv.addEventListener("pointermove",e=>{if(!dr||done)return;const[x,y]=pt(e);seg(lx,ly,x,y);lx=x;ly=y});
+cv.addEventListener("pointerdown",e=>{if(done)return;e.preventDefault();cv.setPointerCapture&&cv.setPointerCapture(e.pointerId);const[x,y]=pt(e);fg.set(e.pointerId,[x,y]);seg(x,y,x+.01,y+.01)});
+cv.addEventListener("pointermove",e=>{const q=fg.get(e.pointerId);if(!q||done)return;const[x,y]=pt(e);seg(q[0],q[1],x,y);fg.set(e.pointerId,[x,y])});
 const cov=()=>{const d=ig.getImageData(0,0,Wd,Hd).data;let hit=0,ik=0;for(let k=3;k<md.length;k+=4){d[k]>100&&ik++;md[k]>100&&d[k]>100&&hit++}return ik&&hit/ik>=.4?hit/tot:0};
-const end=()=>{if(!dr||done)return;dr=0;if(cov()>=thr){done=1;tries||fc++;cv.classList.add("ok");tgok(t,box);zfx("chime");$.ok();tgboom(box,22);tgs(tgsay(tglk(li)),()=>G(200)).then(()=>{t.isConnected&&setTimeout(()=>{t.isConnected&&(i++,show())},700)})}};
+const end=e=>{if(!fg.delete(e.pointerId)||done)return;if(cov()>=thr){done=1;tries||fc++;cv.classList.add("ok");tgok(t,box);zfx("chime");$.ok();tgboom(box,22);tgs(tgsay(tglk(li)),()=>G(200)).then(()=>{t.isConnected&&setTimeout(()=>{t.isConnected&&(i++,show())},700)})}};
 cv.addEventListener("pointerup",end);cv.addEventListener("pointercancel",end);
 t.querySelector(".tr-clear").onclick=()=>{if(done)return;tries++;$.bad&&0;ig.clearRect(0,0,Wd,Hd);guide();if(tries>=2)Fe("hint","غطِّ الحرف الملوّن كله بإصبعك")};
 setTimeout(()=>{t.isConnected&&tgs(tgsay(tglk(li)))},350)}show()}
