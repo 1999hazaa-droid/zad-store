@@ -1,0 +1,12 @@
+name: تحقق الموقع الحي (المهمة الثامنة)
+on:
+  push:
+    branches: ['z8test/**']
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright && playwright install --with-deps chromium
+      - run: python3 -u maint/z8_live_check.py
