@@ -86,7 +86,9 @@
     ".zfx-panel button[aria-pressed=true]{background:#FFC700;border-color:#FFC700}" +
     ".zfx-panel label{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:700;color:#4B1E91;width:100%;justify-content:center}.zfx-panel input{width:55%;min-height:44px;accent-color:#FFC700}" +
     ".zfx-wrap{position:relative;width:max-content;max-width:100%;margin:0 auto}.zfx-wrap img{display:block}" +
-    ".zfx-sub{font-weight:900;color:#4B1E91;margin:2px 0}" +
+    ".zfx-streak{width:max-content;max-width:100%;margin:4px auto;padding:4px 16px;border-radius:999px;background:#FFC700;color:#2A1157;font-weight:900}" +
+    ".zfx-grow{animation:zfx-grow .7s ease-out}" +
+    "@keyframes zfx-grow{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:none}}" +
     ".zfx-jump{animation:zfx-jump .6s ease-in-out .2s 3}.zfx-fly{animation:zfx-up 1.6s ease-in-out .2s}.zfx-dance{animation:zfx-sway .6s ease-in-out .2s 3}" +
     ".owl.zfx-sway{animation:zfx-sway 1.2s ease-in-out 2}" +
     ".zfx-star{position:absolute;left:50%;top:50%;width:22px;height:22px;pointer-events:none;background:#FFC700;clip-path:polygon(50% 0,62% 36%,100% 38%,70% 61%,81% 98%,50% 76%,19% 98%,30% 61%,0 38%,38% 36%);animation:zfx-burst 1.1s ease-out forwards}" +
@@ -98,7 +100,7 @@
     "@keyframes zfx-sway{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}" +
     "@keyframes zfx-glow{50%{box-shadow:0 0 0 7px #FFC700,0 0 26px 10px #FFC70099;transform:scale(1.05)}}" +
     "@keyframes zfx-burst{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.1) rotate(200deg);opacity:0}}" +
-    "@media(prefers-reduced-motion:reduce){.owl,.opt.zfx-hit{animation:none!important}.zfx-star{display:none}}";
+    "@media(prefers-reduced-motion:reduce){.owl,.opt.zfx-hit,.zfx-grow{animation:none!important}.zfx-star{display:none}}";
   document.head.appendChild(css);
   function still() { document.documentElement.classList.toggle("zfx-still", !visual); }
   still();
@@ -119,9 +121,9 @@
     owl.classList.add("zfx-" + move);
     if (burst) { stars(box, 16, 120); if (window.scrollTo) window.scrollTo(0, 0); }
   }
-  function line(after, text) {
+  function line(after, text, isNew) {
     if (!after || !text) return;
-    var el = document.createElement("p"); el.className = "zfx-sub"; el.textContent = text; after.parentNode.insertBefore(el, after.nextSibling);
+    var el = document.createElement("p"); el.className = "zfx-streak" + (isNew && visual ? " zfx-grow" : ""); el.textContent = text; after.parentNode.insertBefore(el, after.nextSibling);
   }
 
   /* زر واحد يفتح ثلاثة إعدادات: الأصوات، الحركات، مستوى الصوت. تُحفظ على الجهاز */
@@ -158,13 +160,18 @@
     if (sget("zfx-done") === key) return false;
     sset("zfx-done", key); return true;
   }
-  /* إجابات صحيحة متتالية (على هذا الجهاز فقط، للعرض) */
+  /* سلسلة الإجابات الصحيحة: على جهاز الطالب وحده، للعرض فقط ولا تدخل في النقاط. تعود إلى الصفر
+     عند الخطأ أو انتهاء الوقت، أو إذا فات الجهاز سؤال (انقطاع) فلا نعرف نتيجته */
   function streak(s, ok, isNew) {
     var t = token().slice(0, 8), v = {};
     try { v = JSON.parse(sget("zfx-streak")) || {}; } catch (e) { /* */ }
-    if (v.t !== t) v = { t: t, n: 0 };
-    if (isNew) { v.n = ok ? v.n + 1 : 0; sset("zfx-streak", JSON.stringify(v)); }
+    if (v.t !== t) v = { t: t, n: 0, cur: -1 };
+    if (isNew) { v.n = !ok ? 0 : s.cur === v.cur + 1 ? v.n + 1 : 1; v.cur = s.cur; sset("zfx-streak", JSON.stringify(v)); }
     return v.n;
+  }
+  function count(n) {
+    var d = String(n).replace(/\d/g, function (c) { return "٠١٢٣٤٥٦٧٨٩"[c]; });
+    return n === 2 ? "إجابتان صحيحتان متتاليتان" : d + (n <= 10 ? " إجابات صحيحة متتالية" : " إجابة صحيحة متتالية");
   }
   function seed() { var t = token(); return t ? t.charCodeAt(t.length - 1) : 0; }
 
@@ -190,7 +197,8 @@
     var list = ok ? GOOD : SOFT, pick = list[i % list.length], right = app.querySelector(".opt.right"), move = MOVES[i % MOVES.length];
     if (h) h.textContent = pick[0];
     if (ok) {
-      if (n >= 3) { if (owl) owl.src = "../images/owl/owl-welcome.webp"; line(h, n + " إجابات صحيحة متتالية! زاد متحمسة"); }
+      if (n >= 3 && owl) owl.src = "../images/owl/owl-welcome.webp";
+      if (n >= 2) line(h, "🔥 " + count(n), isNew);
       cheer(owl, move, isNew);
     } else if (owl && visual) owl.classList.add("zfx-sway");
     if (ok && right && visual) { right.classList.add("zfx-hit"); stars(right, 8, 74); }

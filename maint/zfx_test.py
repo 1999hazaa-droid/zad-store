@@ -97,6 +97,16 @@ def main():
             go(p1, rev, 700); go(p2, st("reveal", my_choice=0, answer=1, points=0), 700)
             need(p1.evaluate(SEEN)["cheer"] and not p2.evaluate(SEEN)["cheer"], "تفاعل طالب ظهر عند الآخر")
             c1.close(); c2.close()
+            # سلسلة الإجابات: تظهر من ٢، وتصفر عند الخطأ وعند فوات سؤال، ولا تغيّر النقاط
+            cx, pg = open_("?zfx=1")
+            for cur, mine, want in ((0, 1, ""), (1, 1, "إجابتان"), (2, 1, "٣ إجابات"), (3, 0, ""), (4, 1, ""), (5, 1, "إجابتان"), (7, 1, "")):
+                go(pg, st("question", cur=cur), 200)
+                go(pg, st("reveal", cur=cur, my_choice=mine, answer=1, points=990), 500)
+                got = pg.evaluate("(document.querySelector('.zfx-streak')||{}).textContent||''")
+                need(want in got if want else not got, f"السلسلة عند السؤال {cur}: «{got}»")
+                need("990" in pg.inner_text("#app"), "تغيّرت النقاط")
+                if cur == 2: pg.wait_for_timeout(900); shot(pg, "after-streak"); need(not pg.evaluate(CHECK) and not pg.errs, "شاشة السلسلة")
+            cx.close()
             cx, pg = open_("?zfx=demo")
             pg.click(".opt[data-k='1']"); pg.wait_for_timeout(1500); x = pg.evaluate(SEEN)
             need(x["cheer"] and not x["pop"] and x["hala"] >= 1 and not x["calls"], f"التجربة {x}")
