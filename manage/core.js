@@ -5,7 +5,9 @@ const URL_ = "https://zcnwzpevehudhnsuljdy.supabase.co";
 const KEY = "sb_publishable_BX7sdXrDSCMBBJVPGscMMg_jKbSmmam";
 const SITE = new URL("../", location.href).href;
 /* رسالة واضحة عند منع النشر من أي صفحة إدارة (المنع نفسه في قاعدة البيانات: مركز الجودة) */
-{ const of = window.fetch.bind(window); window.fetch = async function () { const r = await of.apply(null, arguments); try { if (!r.ok && r.status >= 400 && r.status < 500) r.clone().text().then((t) => { const i = t.indexOf("QUALITY_GATE:"); if (i >= 0) { const msg = t.slice(i + 13).split('"')[0].trim(); setTimeout(() => toast(msg || "لا يمكن النشر قبل اجتياز مراجعة الجودة"), 250); } }).catch(() => {}); } catch (e) { /* */ } return r; }; }
+/* رفض الخادم لسبب معروف (بوابة الجودة أو حارس النسخ): نعرض رسالته بدل «تأكد من الإنترنت». */
+function gateMsg(t) { const m = /(?:QUALITY_GATE|VERSION_REQUIRED):\s*([^"]*)/.exec(String(t || "")); return m ? m[1].trim() : null; }
+{ const of = window.fetch.bind(window); window.fetch = async function () { const r = await of.apply(null, arguments); try { if (!r.ok && r.status >= 400 && r.status < 500) r.clone().text().then((t) => { const msg = gateMsg(t); if (msg !== null) setTimeout(() => toast(msg || "لا يمكن النشر قبل اجتياز مراجعة الجودة", 8000), 250); }).catch(() => {}); } catch (e) { /* */ } return r; }; }
 const sb = supabase.createClient(URL_, KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "zad-admin-auth" } });
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -17,7 +19,7 @@ const ago = (d) => { const m = (Date.now() - Date.parse(d)) / 6e4; if (m < 1) re
 const digits = (s) => String(s || "").replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g, "");
 const wa = (phone, text) => `https://wa.me/${digits(phone)}${text ? "?text=" + encodeURIComponent(text) : ""}`;
 let tt;
-function toast(m) { $(".toast")?.remove(); const e = document.createElement("div"); e.className = "toast"; e.textContent = m; document.body.appendChild(e); clearTimeout(tt); tt = setTimeout(() => e.remove(), 2400); }
+function toast(m, ms) { $(".toast")?.remove(); const e = document.createElement("div"); e.className = "toast"; e.textContent = m; document.body.appendChild(e); clearTimeout(tt); tt = setTimeout(() => e.remove(), ms || 2400); }
 function sheet(html, onOpen) {
   closeSheet();
   const o = document.createElement("div"); o.className = "ov"; o.id = "ov";
@@ -34,7 +36,7 @@ function ask(msg, okText = "نعم، احذف") {
     $("#y", s).onclick = () => { closeSheet(); res(true); }; $("#n", s).onclick = () => { closeSheet(); res(false); };
   });
 }
-const fail = (e) => { console.error(e); toast("تعذّر الحفظ. تأكد من الإنترنت وحاول مرة ثانية"); };
+const fail = (e) => { console.error(e); const g = gateMsg(e && e.message); if (g) return toast(g, 8000); toast("تعذّر الحفظ. تأكد من الإنترنت وحاول مرة ثانية"); };
 
 /* ---------- الصلاحيات (واجهة فقط؛ الحماية الفعلية في الخادم عبر has_perm وسياسات RLS) ---------- */
 let ACCESS = { role: "owner", name: "", perms: {} };
