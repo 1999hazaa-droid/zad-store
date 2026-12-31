@@ -5,7 +5,18 @@
 import argparse, json, os, sys
 from playwright.sync_api import sync_playwright
 from layout_test import SIZES, serve, route
-from live_test import CHECK, Q, ME
+# لا نستورد live_test: استيراده يشغّل اختباره هو
+Q = {"t": "mc", "q": "ما لون الموزة؟", "img": "1f34c", "choices": [{"t": "أخضر", "i": "rd_circle_green"}, {"t": "أصفر", "i": "rd_circle_yellow"}, {"t": "أحمر", "i": "rd_circle_red"}]}
+ME = {"w1": 0, "w2": 0, "num": 1, "avatar": 0, "score": 990}
+CHECK = """() => { const vw = document.documentElement.clientWidth, out = [];
+  if (document.documentElement.scrollWidth > vw + 1) out.push('تمرير أفقي');
+  for (const e of document.querySelectorAll('#app button,#app span,#app .q,#app .step,#app li,#app .bigcode,#app select,#app img')) {
+    const r = e.getBoundingClientRect(); if (!r.width) continue;
+    if (r.right > vw + 1.5 || r.left < -1.5) out.push('خارج الشاشة ' + e.className);
+    if (e.matches('button,select,input:not([type=radio]):not([type=checkbox])') && e.closest('.zds-form,.zds-home,.zds-detail,.zds-play') && r.height < 43.5) out.push('زر صغير ' + (e.textContent || e.id || e.tagName).slice(0, 20) + ' ' + Math.round(r.height));
+    if (e.tagName === 'BUTTON' && e.scrollWidth > e.clientWidth + 2) out.push('نص مقصوص ' + e.textContent);
+    if (e.tagName === 'IMG' && e.complete && !e.naturalWidth) out.push('صورة مفقودة ' + e.src); }
+  return [...new Set(out)]; }"""
 
 def st(status, **kw):
     d = {"teams": 0, "approved": True, "cur": 0, "total": 10, "me": ME, "status": status, "question": Q, "my_choice": None, "seconds": 20, "left_ms": 15000}
