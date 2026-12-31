@@ -1,12 +1,10 @@
 /* ===== «هوية ألعاب زاد» — الطبقة الموحّدة (المرحلة الرابعة). الدليل: maint/GAMES_IDENTITY.md
    كل القواعد تحت body.zid فقط. شكل فقط: لا تغيّر سؤالًا ولا مستوى ولا نجمة ولا طريقة لعب.
    الفعّالة حاليًا معاينة (?zg=1) على لعبة النموذج وحدها إلى أن يعتمدها المالك. ===== */
-@font-face{font-family:ZRubik;src:url(../fonts/rubik/rubik-arabic-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:ZRubik;src:url(../fonts/rubik/rubik-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
-@font-face{font-family:ZRubik;src:url(../fonts/rubik/rubik-arabic-800-normal.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:ZRubik;src:url(../fonts/rubik/rubik-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Cairo;src:url(../fonts/cairo-regular.woff) format("woff");font-weight:400 600;font-display:swap}
+@font-face{font-family:Cairo;src:url(../fonts/cairo-bold.woff) format("woff");font-weight:700 900;font-display:swap}
 
-body.zid{--zg-y:#FFC700;--zg-p:#4B1E91;--zg-ink:#2A1157;--zg-lav:#F1EAFB;--zg-soft:#FFF6D6;--zg-amber:#E5A800;--zg-head:ZRubik,Cairo,system-ui,sans-serif}
+body.zid{--zg-y:#FFC700;--zg-p:#4B1E91;--zg-ink:#2A1157;--zg-lav:#F1EAFB;--zg-soft:#FFF6D6;--zg-amber:#E5A800;--zg-head:Cairo,system-ui,sans-serif}
 
 /* الخلفية: أصفر زاد بنمط قطع الشعار، وموجة بنفسجية في الأسفل */
 body.zid.zid::before{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27160%27%20height%3D%27160%27%20viewBox%3D%270%200%20160%20160%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FFFFFF%27%20stroke-width%3D%2711%27%20stroke-linecap%3D%27round%27%20opacity%3D%270.28%27%3E%3Cpath%20d%3D%27M12%2042A30%2030%200%200%201%2042%2012%27/%3E%3Cpath%20d%3D%27M96%2014v30%27/%3E%3Cpath%20d%3D%27M150%2078a30%2030%200%200%201-30%2030%27/%3E%3Cpath%20d%3D%27M14%20104h30%27/%3E%3Cpath%20d%3D%27M62%20148a30%2030%200%200%201%2030-30%27/%3E%3C/g%3E%3Cpath%20fill%3D%27%23FFFFFF%27%20opacity%3D%270.28%27%20d%3D%27M76%2058q3%2015%2018%2018-15%203-18%2018-3-15-18-18%2015-3%2018-18Z%27/%3E%3C/svg%3E") repeat,radial-gradient(120% 80% at 50% 30%,#FFE47A 0,#FFC700 70%)}

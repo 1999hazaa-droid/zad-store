@@ -1,10 +1,8 @@
-/* هوية زاد الرسمية الجديدة (مرجع المالك + دليل الهوية): الرأس والتنقل والرئيسية والألعاب وتحدي زاد.: تعمل فقط مع html[data-zn]. العناوين والأزرار Rubik والنصوص Cairo (دليل الهوية). */
-@font-face{font-family:ZRubik;src:url(../fonts/rubik/rubik-arabic-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:ZRubik;src:url(../fonts/rubik/rubik-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
-@font-face{font-family:ZRubik;src:url(../fonts/rubik/rubik-arabic-800-normal.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:ZRubik;src:url(../fonts/rubik/rubik-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+/* هوية زاد الرسمية الجديدة (مرجع المالك + دليل الهوية): الرأس والتنقل والرئيسية والألعاب وتحدي زاد.: تعمل فقط مع html[data-zn]. خط Cairo للعناوين والأزرار والنصوص (طلب المالك 31 ديسمبر). */
+@font-face{font-family:Cairo;src:url(../fonts/cairo-regular.woff) format("woff");font-weight:400 600;font-display:swap}
+@font-face{font-family:Cairo;src:url(../fonts/cairo-bold.woff) format("woff");font-weight:700 900;font-display:swap}
 
-html[data-zn]{--zn-y:#FFC700;--zn-p:#4B1E91;--zn-ink:#2A1157;--zn-lav:#F1EAFB;--zn-soft:#FFF6D6;--zn-amber:#E5A800;--zn-head:ZRubik,Cairo,system-ui,sans-serif}
+html[data-zn]{--zn-y:#FFC700;--zn-p:#4B1E91;--zn-ink:#2A1157;--zn-lav:#F1EAFB;--zn-soft:#FFF6D6;--zn-amber:#E5A800;--zn-head:Cairo,system-ui,sans-serif}
 html[data-zn] body{background:#fff!important}
 html[data-zn] :is(#view h1,#view h2,#view .zgc-play,#view .zgc-more,#view .zch-go,#view .zm-card b,.zn-cats b,.zn-nav a,.ztab a span,.ztb-name,.zm-kick,.zch-tag){font-family:var(--zn-head)!important}
 
@@ -175,7 +173,7 @@ html[data-zn][data-zn] body .zwh .zwh-bc a::after{color:#fff!important;-webkit-t
 html[data-zn]:has(link[href*="css/store.css"]) body{background:var(--bg,#F7F4FF)!important}
 html[data-zn]:has(link[href*="css/store.css"]) #view{display:block}
 
-/* شاشات تحدي زاد الداخلية: شريط أصفر، خلفية فاتحة، عناوين Rubik (ألوان خيارات الإجابة كما هي) */
+/* شاشات تحدي زاد الداخلية: شريط أصفر، خلفية فاتحة، عناوين Cairo (ألوان خيارات الإجابة كما هي) */
 html[data-zn]:has(link[href*="live.css"]) body{background:#fff!important;color:var(--zn-ink)}
 html[data-zn] body.host .err{color:#b3261e}
 html[data-zn]:has(link[href*="live.css"]) .brand{width:100%;max-width:none;margin:0 0 12px;border-radius:16px;padding:10px 12px;background:var(--zn-y)!important;color:var(--zn-p)!important;font-family:var(--zn-head);font-weight:800}

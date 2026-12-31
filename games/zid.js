@@ -17,7 +17,7 @@ try {
 if (!on) return;
 
 var link = document.createElement("link");
-link.rel = "stylesheet"; link.href = "zid.css?v=4";
+link.rel = "stylesheet"; link.href = "zid.css?v=5";
 document.head.appendChild(link);
 
 var KID = "chars/poses/boy-", back = 0;

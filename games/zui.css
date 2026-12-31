@@ -583,7 +583,7 @@
 :root body .tg-sqslots{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:10px;margin-bottom:18px;direction:rtl}
 :root body .tg-sqslots.n3{--n:3}:root body .tg-sqslots.n4{--n:4}
 :root body .tg-sqs{position:relative;aspect-ratio:1;border-radius:22px;border:4px dashed #CEB8F1;background:#fff;display:grid;place-items:center;padding:12%}
-:root body .tg-sqs b{position:absolute;top:-12px;inset-inline-start:-8px;width:30px;height:30px;border-radius:50%;background:#4B1E91;color:#fff;display:grid;place-items:center;font:800 16px/1 system-ui;box-shadow:0 0 0 3px #fff}
+:root body .tg-sqs b{position:absolute;top:-12px;inset-inline-start:-8px;width:30px;height:30px;border-radius:50%;background:#4B1E91;color:#fff;display:grid;place-items:center;font:800 16px/1 Cairo,system-ui;box-shadow:0 0 0 3px #fff}
 :root body .tg-sqs.in{border:4px solid #22C55E;animation:tgPop .45s}
 :root body .tg-sq .tg-opt{background:linear-gradient(180deg,#F1FBEA,#DDF3CF);box-shadow:0 0 0 4px #fff,0 8px 0 #B6DE9C}
 :root body .tg-sq .tg-opt.used{opacity:.2;pointer-events:none}
