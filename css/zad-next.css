@@ -213,7 +213,7 @@ html[data-zn] #view .zn-owl{height:var(--zk);bottom:15px;right:4px}
 html[data-zn] #view .zn-wave{height:24px;margin-top:-18px}
 }
 /* الهاتف بالعرض */
-@media (orientation:landscape) and (max-height:500px) and (max-width:999px){
+@media (orientation:landscape) and (max-height:500px) and (max-width:1199px){
 html[data-zn] #view .zm-hero{padding-top:0!important}
 html[data-zn] #view .zm-hg{min-height:112px}
 html[data-zn] #view .zm-ht{padding:0;gap:1px}

@@ -42,7 +42,7 @@ def main():
                 r = pg.evaluate(M); r["errors"] = errs; rep[f"{side}_{tag}"] = r
                 pg.screenshot(path=f"{a.out}/{side}_{tag}.png"); ctx.close()
             b, x = rep["before_" + tag], rep["after_" + tag]
-            phone = w < 600 or (h <= 500 and w < 1000)
+            phone = w < 600 or (h <= 500 and w < 1200)
             if phone and (x["out"] or x["errors"] or x["hero"] >= b["hero"]): fails.append(f"{tag}: {x}")
             if not phone and (x["hero"], x["white"]) != (b["hero"], b["white"]): fails.append(f"{tag} تغير خارج الهاتف: {b['hero']} -> {x['hero']}")
         br.close()
