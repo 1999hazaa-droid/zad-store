@@ -402,7 +402,9 @@
     };
     $("#save").onclick = async function () {
       if (!worth(s)) return msg("اكتب عنواناً أو سؤالاً أولاً");
-      clearTimeout(timer); s.dirty = true; var id = cur; await sync(id);
+      clearTimeout(timer); var id = cur;
+      while (saving[id]) await new Promise(function (ok) { setTimeout(ok, 150); }); /* حفظ تلقائي جارٍ: ننتظره حتى تظهر رسالة «حُفظت» */
+      s.dirty = true; await sync(id);
       if (cur && sets[cur] && !sets[cur].dirty) msg(isReady(sets[cur]) ? "حُفظت، وهي جاهزة للتشغيل" : "حُفظت كمسودة: تجهز بعد العنوان وإكمال كل سؤال");
     };
     $("#back").onclick = function () {

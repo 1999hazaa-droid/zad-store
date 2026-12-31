@@ -32,7 +32,7 @@ sb.rpc=(n,a)=>{window.calls.push([n,a]);
   if(n==='zc_set_list')return res([{id:'11111111-1111-1111-1111-111111111111',title:SET.title,level:'g1',count:2,ready:true,rounds:1,created_at:SET.updated_at,updated_at:SET.updated_at}]);
   if(n==='zc_set_get')return res(SET);
   if(n==='zc_set_save'){window.saved=a;return res({id:a.p_id,updated_at:'2026-12-31T11:00:00Z',ready:true});}
-  if(n==='zc_set_run'){window.ran=a;return res({token:'r',code:'482915',room:'x',total:2});}
+  if(n==='zc_set_run'){window.ran=a;sessionStorage.setItem('ran','1');return res({token:'r',code:'482915',room:'x',total:2});}
   return r1(n,a)};
 sb.auth.getUser=()=>res({user:null});window.athrLoadSupabase=()=>Promise.resolve(sb);
 """
@@ -112,9 +112,9 @@ def mock(b, url, out, bad):
         if pg.locator(".pv").count() != 3: errs.append("معاينة المحرر")
         pg.click("#pback"); pg.wait_for_selector("#bank"); pg.click("#back"); pg.wait_for_selector("[data-run]:not([disabled])"); pg.click("[data-run]")
         pg.wait_for_selector("#go"); pg.click("#go"); pg.wait_for_selector("#pgo"); shot(pg, "after-run-preview")
-        if pg.evaluate("window.ran"): errs.append("بدأت قبل التأكيد")
+        if pg.evaluate("sessionStorage.getItem('ran')"): errs.append("بدأت قبل التأكيد")
         pg.click("#pgo"); pg.wait_for_selector(".bigcode")
-        if not pg.evaluate("window.ran"): errs.append("لم تبدأ")
+        if not pg.evaluate("sessionStorage.getItem('ran')"): errs.append("لم تبدأ")
         cx.close()
         bad += [f"{w}x{h}: {e}" for e in errs]
         print(f"{w}x{h}: {'OK' if not errs else errs}", flush=True)
@@ -176,31 +176,34 @@ def real(b, url, out, bad):
     play(host, [k1, k2], 3, "open")
 
     # ٢) «مسابقاتي»: حفظ من البنك، ثم تشغيلان، والسجل يحتفظ بالاثنين
-    host = new(390, 844)
-    host.goto(url + "live/host.html?zm=1&b3=1"); host.wait_for_selector("#new", timeout=30000); host.click("#new")
-    host.fill("#ti", "تجربة آلية — المرحلة ٣"); host.click("#bank"); host.wait_for_selector("#bl input", timeout=40000)
-    host.locator("#bl input").nth(0).check(); host.locator("#bl input").nth(1).check(); host.click("#badd"); host.wait_for_selector("[data-mv]")
-    host.click("#save"); host.wait_for_selector("text=جاهزة للتشغيل", timeout=30000)
-    host.reload(); host.wait_for_selector("[data-edit]", timeout=30000); check(True, "الحفظ باقٍ بعد إعادة التحميل")
-    host.click("[data-edit]"); host.wait_for_selector("#qq"); host.fill("#ti", "تجربة آلية — بعد التعديل"); host.click("#save"); host.wait_for_selector("text=جاهزة للتشغيل", timeout=30000)
-    host.click("#back"); host.wait_for_selector("text=تجربة آلية — بعد التعديل", timeout=30000); check(True, "التعديل حُفظ")
-    host.click("[data-copy]"); host.wait_for_selector("text=أُنشئت نسخة مستقلة", timeout=30000); check(host.locator(".set").count() == 2, "النسخ")
-    for round_ in (1, 2):
-        if round_ == 2:
-            host.goto(url + "live/host.html?zm=1"); host.wait_for_selector("[data-his]", timeout=30000)
-        card = host.locator(".set").filter(has_text="تجربة آلية — بعد التعديل").filter(has_not_text="نسخة")
-        card.first.locator("[data-run]").click(); host.wait_for_selector("#go"); host.click("#go"); host.wait_for_selector("#pgo", timeout=30000); host.click("#pgo")
-        host.wait_for_selector(".bigcode", timeout=30000); code = host.inner_text(".bigcode").strip()
-        k1, k2 = new(390, 844), new(820, 1180); join(k1, code, "تجربة 1"); join(k2, code, "تجربة 2")
-        host.wait_for_selector("text=2 في الغرفة", timeout=30000)
-        play(host, [k1, k2], 2, f"set{round_}")
-    host.goto(url + "live/host.html?zm=1"); host.wait_for_selector("[data-his]", timeout=30000)
-    check("السجل (2)" in host.inner_text("#app"), "السجل يحتفظ بالجولتين")
-    # تنظيف: حذف مسابقتي التجربة فقط
-    while host.locator(".set").count():
-        n = host.locator(".set").count(); d = host.locator(".set [data-del]").first
-        d.click(); d.click(); host.wait_for_function("n => document.querySelectorAll('.set').length < n", arg=n, timeout=30000)
-    check(True, "حُذفت مسابقتا التجربة")
+    host = owner = new(390, 844)
+    try:
+        host.goto(url + "live/host.html?zm=1&b3=1"); host.wait_for_selector("#new", timeout=30000); host.click("#new")
+        host.fill("#ti", "تجربة آلية — المرحلة ٣"); host.click("#bank"); host.wait_for_selector("#bl input", timeout=40000)
+        host.locator("#bl input").nth(0).check(); host.locator("#bl input").nth(1).check(); host.click("#badd"); host.wait_for_selector("[data-mv]")
+        host.click("#save"); host.wait_for_selector("text=جاهزة للتشغيل", timeout=30000)
+        host.reload(); host.wait_for_selector("[data-edit]", timeout=30000); check(True, "الحفظ باقٍ بعد إعادة التحميل")
+        host.click("[data-edit]"); host.wait_for_selector("#qq"); host.fill("#ti", "تجربة آلية — بعد التعديل"); host.click("#save"); host.wait_for_selector("text=جاهزة للتشغيل", timeout=30000)
+        host.click("#back"); host.wait_for_selector("text=تجربة آلية — بعد التعديل", timeout=30000); check(True, "التعديل حُفظ")
+        host.click("[data-copy]"); host.wait_for_selector("text=أُنشئت نسخة مستقلة", timeout=30000); check(host.locator(".set").count() == 2, "النسخ")
+        for round_ in (1, 2):
+            if round_ == 2:
+                host.goto(url + "live/host.html?zm=1"); host.wait_for_selector("[data-his]", timeout=30000)
+            card = host.locator(".set").filter(has_text="تجربة آلية — بعد التعديل").filter(has_not_text="نسخة")
+            card.first.locator("[data-run]").click(); host.wait_for_selector("#go"); host.click("#go"); host.wait_for_selector("#pgo", timeout=30000); host.click("#pgo")
+            host.wait_for_selector(".bigcode", timeout=30000); code = host.inner_text(".bigcode").strip()
+            k1, k2 = new(390, 844), new(820, 1180); join(k1, code, "تجربة 1"); join(k2, code, "تجربة 2")
+            host.wait_for_selector("text=2 في الغرفة", timeout=30000)
+            play(host, [k1, k2], 2, f"set{round_}")
+        host.goto(url + "live/host.html?zm=1"); host.wait_for_selector("[data-his]", timeout=30000)
+        check("السجل (2)" in host.inner_text("#app"), "السجل يحتفظ بالجولتين")
+    finally:
+        # تنظيف: حذف مسابقتي التجربة فقط (بمفتاح هذا المتصفح الذي أنشأها)
+        pg = owner; pg.goto(url + "live/host.html?zm=1"); pg.wait_for_selector("#new", timeout=30000); pg.wait_for_timeout(2500)
+        while pg.locator(".set").count():
+            n = pg.locator(".set").count(); d = pg.locator(".set [data-del]").first
+            d.click(); d.click(); pg.wait_for_function("n => document.querySelectorAll('.set').length < n", arg=n, timeout=30000)
+        check(True, "حُذفت مسابقتا التجربة")
 
 
 if __name__ == "__main__":
