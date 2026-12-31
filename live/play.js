@@ -205,5 +205,5 @@
   document.addEventListener("visibilitychange", function () { if (!document.hidden) refresh(); });
   try { me = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) { me = null; }
   var k = linked && window.ZCSELF.kid(linked);
-  if (window.ZFX && window.ZFX.demo) window.ZFX.demo(app, playView); else if (k) window.ZCSELF.play({ app: app, sb: sb, token: k.token }); else if (me && me.token) start(); else if (linked && !saved()) { code = linked; codeView(); } else offer();
+  if (window.ZFX && window.ZFX.demo) { me = null; window.ZFX.demo(app, playView); } else if (k) window.ZCSELF.play({ app: app, sb: sb, token: k.token }); else if (me && me.token) start(); else if (linked && !saved()) { code = linked; codeView(); } else offer();
 })();
