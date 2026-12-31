@@ -9,9 +9,11 @@ import adminfix_shots as af
 VIDEO = {"id": 1, "slug": "vd-demo", "cat": "letters", "title": "حرف الألف", "icon": "i_tablet", "levels": ["a4", "g1"], "subject": "اللغة العربية", "skill": "تمييز الحرف", "descr": "درس تجريبي", "kind": "anim",
          "scenes": [{"t": "هذا حرف الألف", "img": "i_star"}] * 3, "video_url": None, "poster_url": None, "source": None, "license": None, "duration_s": 60,
          "quiz": {"q": "أين الألف", "o": ["أ", "ب", "ت"], "a": 0, "why": "هذه الألف"}, "link": {}, "review_note": "تجربة", "reviewed": True, "status": "published", "sort_order": 1, "updated_at": "2026-12-30T00:00:00Z"}
+VMSG = "لا يُعدَّل المورد المنشور مباشرة. افتح «مركز تحديث المحتوى» واختر «إنشاء نسخة جديدة للتعديل» ليُراجَع التحديث قبل نشره."
 MOCK = af.MOCK.replace("rec_overrides: [] };", "rec_overrides: [], video_items: [" + json.dumps(VIDEO, ensure_ascii=False) + "] };")
+MOCK = MOCK.replace("(() => {", "(() => { const MSG = " + json.dumps(VMSG, ensure_ascii=False) + ";", 1)
 # محاكاة رفض الخادم تعديل مورد منشور (حارس النسخ)
-MOCK = MOCK.replace("from: (t) => q(T[t] || []),", """from: (t) => { const o = q(T[t] || []); return t !== 'video_items' ? o : new Proxy(function () {}, { get: (_, k) => k === 'update' ? () => ({ eq: async () => ({ error: { message: 'VERSION_REQUIRED: demo' } }) }) : o[k] }); },""")
+MOCK = MOCK.replace("from: (t) => q(T[t] || []),", """from: (t) => { const o = q(T[t] || []); return t !== 'video_items' ? o : new Proxy(function () {}, { get: (_, k) => k === 'update' ? () => ({ eq: async () => ({ error: { message: 'VERSION_REQUIRED: ' + MSG } }) }) : o[k] }); },""")
 SIZES = [(375, 667), (390, 844), (844, 390), (744, 1133), (820, 1180), (1180, 820), (1366, 768), (1920, 1080)]
 VIEWS = ["home", "more", "gamesadm", "products", "storiesadm", "videoadm", "quizadm", "qbank", "taxadm", "qualityadm", "versionsadm", "mediaadm", "usersadm"]
 INFO = """() => ({ over: document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -35,6 +37,9 @@ def main():
                 u = r.request.url
                 if "js/vendor/supabase.js" in u:
                     return r.fulfill(status=200, content_type="application/javascript", body=MOCK)
+                if "fetchgate=" in u:
+                    pre = u.split("fetchgate=")[1]
+                    return r.fulfill(status=400, content_type="application/json", body=json.dumps({"message": pre + ": " + VMSG}, ensure_ascii=False), headers={"Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "*"})
                 if "supabase.co/" in u:
                     return r.fulfill(status=200, content_type="application/json", body="[]", headers={"Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "*"})
                 if u.startswith("http://127.0.0.1") or u.startswith("data:"):
@@ -53,6 +58,13 @@ def main():
                     i = pg.evaluate(INFO)
                     pg.screenshot(path=f"{a.out}/{v}_{w}x{h}.jpg", type="jpeg", quality=70)
                     rows.append({"view": v, "size": f"{w}x{h}", **i, "errors": errs})
+                    if v == "home":
+                        for pre in ("VERSION_REQUIRED", "QUALITY_GATE"):
+                            pg.evaluate("p => fetch('https://demo.supabase.co/rest/v1/x?fetchgate=' + p)", pre)
+                            pg.wait_for_timeout(700)
+                            t = pg.evaluate("(document.querySelector('.toast')||{}).textContent||''")
+                            extra.append(f"- {w}x{h} fetch {pre}: " + ("OK" if t == VMSG else "FAIL «" + t + "»"))
+                            pg.evaluate("document.querySelector('.toast')?.remove()")
                     if v == "videoadm":
                         pg.click("#fls [data-i]")
                         pg.wait_for_timeout(500)
