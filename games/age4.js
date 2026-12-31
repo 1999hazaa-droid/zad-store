@@ -172,9 +172,26 @@ if (!on) return;
     } catch {}
     more && Object.assign(clips, {"محطة البيت.":"0b70db6c2856bfe60a173386","محطة الحديقة.":"7978766cf0a7ec083b07b0ce","محطة السوق.":"45bd8de2eadadc4c98888964","محطة القلعة.":"95406a3e6224e677fa227ba5","محطة المدرسة.":"0f89e85c6b312918a1bea2e8","محطة المسجد.":"9913cae5ff1a0e3096494b25","ما الحرف الأول في كلمة أَرنب؟ اسحبه إلى اللوحة":"8d4ebb093a1a1c0b0775e4bf","ما الحرف الأول في كلمة بَطّة؟ اسحبه إلى اللوحة":"f4d8007290d3687df1b121c7","ما الحرف الأول في كلمة تُفّاحة؟ اسحبه إلى اللوحة":"2fd33166738ed6c2709b011d","ما الحرف الأول في كلمة جَمَل؟ اسحبه إلى اللوحة":"34b55964bc768e645a993e9b","ما الحرف الأول في كلمة حِصان؟ اسحبه إلى اللوحة":"6cf8325ee03c7c17a2baf68b","ما الحرف الأول في كلمة خَروف؟ اسحبه إلى اللوحة":"660fa94c7eb00a4c31b8c8b2","ما الحرف الأول في كلمة دِيك؟ اسحبه إلى اللوحة":"bd35b1b358938376c5bda73c","ما الحرف الأول في كلمة زَرافة؟ اسحبه إلى اللوحة":"055d152539d815c3191e19b5","ما الحرف الأول في كلمة سَمَكة؟ اسحبه إلى اللوحة":"05e082c6f4a05e48723317e4","ما الحرف الأول في كلمة شَمس؟ اسحبه إلى اللوحة":"37d9c46d153418915eafb51b","ما الحرف الأول في كلمة عِنَب؟ اسحبه إلى اللوحة":"4b224b94443f440d5f92a796","ما الحرف الأول في كلمة فِيل؟ اسحبه إلى اللوحة":"d92ef29f5ef6095235e7fb30","ما الحرف الأول في كلمة قَمَر؟ اسحبه إلى اللوحة":"3ec3e3ec04988e5ff7ba2f28","ما الحرف الأول في كلمة كِتاب؟ اسحبه إلى اللوحة":"927edc9f4123574862fd8994","ما الحرف الأول في كلمة لَيمون؟ اسحبه إلى اللوحة":"10832371e7e835ae98331a43","ما الحرف الأول في كلمة مَوز؟ اسحبه إلى اللوحة":"125cb8b9e0472edd954178b1","ما الحرف الأول في كلمة نَحلة؟ اسحبه إلى اللوحة":"814420fdb8e3c70e726399ed","ما الحرف الأول في كلمة وَردة؟ اسحبه إلى اللوحة":"865ab22d42f39ad30046d604","أيهما طعام صحي؟":"2a3f8b504592b107fc9b5bb0","ابنِ البرج العالي مثل النموذج. ضع كل قطعة في مكانها":"80f1aa059b02ac69af75c9b7","ابنِ البرج مثل النموذج. ضع كل قطعة في مكانها":"c11f5120090518b352e37b0e","ابنِ البيت مثل النموذج. ضع كل قطعة في مكانها":"b600c671b934fccd629daa86","ابنِ الجسر الكبير مثل النموذج. ضع كل قطعة في مكانها":"148a126611bc0f686c7aa28a","ابنِ الجسر مثل النموذج. ضع كل قطعة في مكانها":"fa4c003fcef1b0d9f5b68637","ابنِ القلعة مثل النموذج. ضع كل قطعة في مكانها":"8e5e56071d0493b4a61b8857","ابنِ المدرسة مثل النموذج. ضع كل قطعة في مكانها":"d0e6a368d5c4f01877ae6a73","ماذا نفعل بعد ذلك؟":"3911246277c9e5aad11b4318","هيا نحضّر الحليب بالعسل. ماذا نفعل أولًا؟":"cfc59d913932fcecdec7f41e","هيا نحضّر سلطة الفواكه. ماذا نفعل أولًا؟":"012541f74e31b04f2c026600","هيا نحضّر شطيرة الجبن. ماذا نفعل أولًا؟":"e87a2b9a0b798b6ed8a0398a"});
     const norm = (s) => String(s).replace(/<[^>]*>/g, " ").replace(/[«»"“”:؛;…+=*/()\[\]{}<>|_~^%$#@&`\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, " ").replace(/[^\u0600-\u06ff0-9a-zA-Z\s،؟.!?,'-]/g, " ").replace(/\s+/g, " ").trim();
+    const SILENT = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=";
     const au = new Audio(); let finish = null;
-    const unlock = () => { if (au.src) return; au.src = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA="; const r = au.play(); r && r.catch && r.catch(() => {}); };
-    document.addEventListener("pointerdown", unlock, { once: true, capture: true });
+    const unlock = () => { if (au.src) return; au.src = SILENT; const r = au.play(); r && r.catch && r.catch(() => {}); };
+    /* إصلاح آيفون — معاينة فقط: ‎?zhf=1. للنشر: FIXED = true
+       آيفون لا يعدّ pointerdown باللمس إذنًا بتشغيل الصوت، فنفتح الصوت عند رفع الإصبع أو النقر ونعيد المحاولة حتى تنجح */
+    const FIXED = false;
+    let fix = FIXED;
+    try {
+      const q = /[?&]zhf=([01])/.exec(location.search);
+      if (q) sessionStorage.setItem("zhf", q[1]);
+      const v = sessionStorage.getItem("zhf"); if (v) fix = v === "1";
+    } catch {}
+    let open = false;
+    const wake = () => {
+      if (open || finish) return;
+      au.onended = au.onerror = null; au.src = SILENT;
+      const r = au.play(); r && r.then && r.then(() => { open = true; }, () => {});
+    };
+    if (fix) ["touchend", "pointerup", "click", "keydown"].forEach((n) => document.addEventListener(n, wake, { capture: true, passive: true }));
+    else document.addEventListener("pointerdown", unlock, { once: true, capture: true });
     const urlOf = (k) => clips[k] ? "hala/" + clips[k] + ".mp3" : cached[k] && db && db.url ? db.url + "/storage/v1/object/public/wiam/" + cached[k] + ".mp3" : "";
     let turn = 0;
     const one = (url) => new Promise((done) => {
@@ -185,7 +202,7 @@ if (!on) return;
       const r = au.play(); r && r.catch && r.catch(() => setTimeout(end, 600));
     });
     /* تُرجع null إن لم يوجد تسجيل، فتبقى الجملة صامتة ولا تقطع ما قبلها */
-    return (text) => {
+    const speak = (text) => {
       const k = norm(text);
       let urls = [urlOf(k)];
       /* «محطة كذا. ما الحرف…؟» مسجّلة على جزأين يُشغَّلان بالتتابع */
@@ -199,11 +216,14 @@ if (!on) return;
       const first = one(urls[0]);
       return urls[1] ? first.then(() => mine === turn && one(urls[1])) : first;
     };
+    speak.fix = fix;
+    return speak;
   })();
   const say = (...a) => {
     const text = a.filter(Boolean).join(". "), sy = window.speechSynthesis;
     if (HALA) {
-      let hushed = muted(); try { hushed = hushed || localStorage.getItem("hg_vmute") === "1"; } catch {}
+      /* زر الموسيقى لا يُسكت صوت هلا؛ يُسكته زر الصوت فقط */
+      let hushed = !HALA.fix && muted(); try { hushed = hushed || localStorage.getItem("hg_vmute") === "1"; } catch {}
       return (!hushed && text && HALA(text)) || new Promise((done) => setTimeout(done, 600));
     }
     return new Promise((done) => {
