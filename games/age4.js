@@ -175,9 +175,9 @@ if (!on) return;
     const SILENT = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=";
     const au = new Audio(); let finish = null;
     const unlock = () => { if (au.src) return; au.src = SILENT; const r = au.play(); r && r.catch && r.catch(() => {}); };
-    /* إصلاح آيفون — معاينة فقط: ‎?zhf=1. للنشر: FIXED = true
+    /* إصلاح آيفون — منشور. للإيقاف: ‎?zhf=0 أو FIXED = false
        آيفون لا يعدّ pointerdown باللمس إذنًا بتشغيل الصوت، فنفتح الصوت عند رفع الإصبع أو النقر ونعيد المحاولة حتى تنجح */
-    const FIXED = false;
+    const FIXED = true;
     let fix = FIXED;
     try {
       const q = /[?&]zhf=([01])/.exec(location.search);
