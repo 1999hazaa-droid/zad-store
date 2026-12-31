@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""نموذج احتفال الإجابة (live/zfx.js) على 8 مقاسات ببيانات وهمية: لا أثر دون الرابط، ولا مؤثرات قبل وصول النتيجة،
+ولا طلبات خادم إضافية، والكتم يعمل. لا يسمع الصوت: يتحقق فقط من طلب تشغيله.
+  python3 maint/zfx_test.py [--out zfx-shots]"""
+import argparse, json, os, sys
+from playwright.sync_api import sync_playwright
+from layout_test import SIZES, serve, route
+from live_test import CHECK, Q, ME
+
+def st(status, **kw):
+    d = {"teams": 0, "approved": True, "cur": 0, "total": 10, "me": ME, "status": status, "question": Q, "my_choice": None, "seconds": 20, "left_ms": 15000}
+    d.update(kw); return d
+
+FAKE = """window.S=%s;window.CALLS=[];const res=d=>Promise.resolve({data:d,error:null});
+const sb={rpc:(n,a)=>{CALLS.push(n);if(n==='zc_answer'){S=Object.assign({},S,{my_choice:a.p_choice});return res({ok:true});}return res(JSON.parse(JSON.stringify(S)));},
+channel:()=>({on(t,f,cb){window.ping=cb;return this},subscribe(){return this}}),removeChannel(){}};
+window.supabase={createClient:()=>sb};""" % json.dumps(st("question"))
+SPY = """window.PLAYS=[];window.OSC=0;
+HTMLMediaElement.prototype.play=function(){PLAYS.push(this.src);return Promise.resolve()};
+const o=AudioContext.prototype.createOscillator;AudioContext.prototype.createOscillator=function(){OSC++;return o.call(this)};
+sessionStorage.setItem('zc-play', JSON.stringify({token:'x',topic:'y'}));"""
+SEEN = "() => ({pop:!!document.querySelector('.zfx-pop'),hit:!!document.querySelector('.opt.zfx-hit'),mute:!!document.querySelector('.zfx-mute'),osc:OSC,hala:PLAYS.filter(s=>s.includes('/wiam/')).length,h2:(document.querySelector('#app h2')||{}).textContent||'',calls:[...new Set(CALLS)].sort()})"
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("--out", default="zfx-shots"); a = ap.parse_args()
+    os.makedirs(a.out, exist_ok=True); url = serve(); bad = []
+    with sync_playwright() as p:
+        b = p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"])
+        for w, h in SIZES:
+            def open_(q):
+                cx = b.new_context(viewport={"width": w, "height": h}, locale="ar"); pg = cx.new_page()
+                pg.errs = []; pg.on("pageerror", lambda e: pg.errs.append(str(e)))
+                pg.route("**/*", route); cx.add_init_script(SPY)
+                pg.route("**/js/vendor/supabase.js", lambda r: r.fulfill(content_type="application/javascript", body=FAKE))
+                pg.goto(url + "live/" + q); pg.wait_for_timeout(900); return cx, pg
+            def go(pg, s, wait=600):
+                pg.evaluate("s=>{window.S=s;window.ping()}", s); pg.wait_for_timeout(wait)
+            def need(cond, msg):
+                if not cond: bad.append(f"{w}x{h}: {msg}")
+            def shot(pg, n): pg.screenshot(path=f"{a.out}/{n}-{w}x{h}.png")
+            calls = {}
+            for flag in ("0", "1"):
+                for ok in (True, False):
+                    tag = ("after" if flag == "1" else "before") + ("-right" if ok else "-wrong")
+                    cx, pg = open_("?zfx=" + flag)
+                    pg.click(f".opt[data-k='{1 if ok else 0}']"); pg.wait_for_timeout(500)
+                    x = pg.evaluate(SEEN); need(not x["pop"] and not x["osc"] and not x["hala"] and not x["hit"], f"{tag}: مؤثرات قبل النتيجة {x}")
+                    rev = st("reveal", my_choice=1 if ok else 0, answer=1, points=990 if ok else 0, rank=1, why="الموزة صفراء.")
+                    go(pg, rev, 650); shot(pg, tag)
+                    pg.wait_for_timeout(700); x = pg.evaluate(SEEN)
+                    if flag == "0": need(not (x["pop"] or x["hit"] or x["mute"] or x["osc"] or x["hala"]), f"{tag}: ظهر أثر دون الرابط {x}")
+                    elif ok: need(x["pop"] and x["hit"] and x["mute"] and x["osc"] >= 4 and x["hala"] == 1, f"{tag}: الاحتفال ناقص {x}")
+                    else: need(not x["pop"] and not x["hit"] and not x["osc"] and x["hala"] == 1 and ("لا بأس" in x["h2"] or "حاول" in x["h2"]), f"{tag}: تفاعل الخطأ {x}")
+                    pg.wait_for_timeout(2000); shot(pg, tag + "-settled")
+                    go(pg, dict(rev, me=dict(ME, score=1500)))
+                    y = pg.evaluate(SEEN); need(y["hala"] == x["hala"] and y["osc"] == x["osc"] and y["h2"] == x["h2"], f"{tag}: تكرر مع إعادة الرسم {y}")
+                    problems = pg.evaluate(CHECK) + pg.errs; need(not problems, f"{tag}: {problems}")
+                    go(pg, st("question", cur=1))
+                    need(not pg.evaluate(SEEN)["pop"], f"{tag}: بقي الاحتفال في السؤال التالي")
+                    calls[(flag, ok)] = pg.evaluate(SEEN)["calls"]
+                    cx.close()
+            need(calls[("0", True)] == calls[("1", True)], f"طلبات الخادم اختلفت {calls}")
+            cx, pg = open_("?zfx=1")
+            pg.click(".zfx-mute"); need(pg.evaluate("localStorage.getItem('zc-mute')") == "1", "لم يُحفظ الكتم")
+            go(pg, st("reveal", my_choice=1, answer=1, points=990), 1500); x = pg.evaluate(SEEN)
+            need(x["pop"] and not x["osc"] and not x["hala"], f"الكتم لا يعمل {x}")
+            pg.reload(); pg.wait_for_timeout(900); need(pg.inner_text(".zfx-mute") == "🔇", "الكتم لم يبق بعد التحديث")
+            cx.close()
+            cx, pg = open_("?zfx=demo")
+            pg.click(".opt[data-k='1']"); pg.wait_for_timeout(1500); x = pg.evaluate(SEEN)
+            need(x["pop"] and x["hala"] == 1 and not x["calls"], f"التجربة {x}")
+            pg.click("#nx"); pg.click(".opt[data-k='0']"); pg.wait_for_timeout(400)
+            need(not pg.evaluate(SEEN)["pop"] and not pg.errs and not pg.evaluate(CHECK), "تجربة الخطأ")
+            cx.close()
+        b.close()
+    print("\n".join(bad) or "zfx: الكل ناجح على 8 مقاسات"); sys.exit(1 if bad else 0)
+
+
+main()
