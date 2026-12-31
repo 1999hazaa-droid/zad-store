@@ -1,0 +1,30 @@
+name: اختبار بنك الأسئلة
+on:
+  push:
+    branches: ['layout/bank3']
+permissions:
+  contents: write
+jobs:
+  bank:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji fonts-noto-core
+      - run: pip install playwright && playwright install --with-deps chromium
+      - shell: bash
+        run: |
+          set -o pipefail; mkdir -p bank-shots; code=0
+          python3 -u maint/bank_test.py --out bank-shots 2>&1 | tee bank-shots/mock.log || code=1
+          python3 -u maint/bank_test.py --real --out bank-shots 2>&1 | tee bank-shots/real.log || code=1
+          python3 -u maint/live_test.py --out bank-shots/live 2>&1 | tee bank-shots/live.log || code=1
+          python3 -u maint/mine_test.py --out bank-shots/mine 2>&1 | tee bank-shots/mine.log || code=1
+          exit $code
+      - if: always()
+        name: حفظ الصور في فرع bank-shots
+        run: |
+          cd bank-shots
+          git init -q -b bank-shots
+          git config user.name "bank-test" && git config user.email "bank-test@users.noreply.github.com"
+          git add . && git commit -qm "صور ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" bank-shots

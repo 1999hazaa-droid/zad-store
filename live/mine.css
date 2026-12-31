@@ -13,3 +13,35 @@
 
 /* المكتبة داخل «أنشئ مسابقة»: العناوين فاتحة على خلفية المضيف البنفسجية */
 body.host .lib h2,body.host .lib .lcount,body.host .lib .lempty p{color:#fff!important}
+
+/* المرحلة ٣: البنك والمعاينة والترتيب */
+.bankhead{display:flex;align-items:center;justify-content:space-between;gap:8px;max-width:640px;margin:0 auto}
+.bankhead h1{margin:0}
+.bankbtn{width:100%;border:2px solid #FFC700!important;margin:0 0 8px}
+.bankf{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:640px;margin:8px auto}
+.bankf input,.bankf select{width:100%;min-width:0;min-height:44px;margin:0;padding:4px 10px;border:1.5px solid #E8DFF8;border-radius:14px;background:#fff;color:#2A1157;font:700 16px Cairo,system-ui,sans-serif}
+.bankf input{grid-column:1/-1}
+.bankn{text-align:center;margin:4px 0}
+.bank{list-style:none;margin:0 auto;padding:0;display:grid;gap:8px;max-width:640px;text-align:right}
+.bank label{display:flex;gap:8px;align-items:flex-start;background:#fff;color:#2A1157;border:1.5px solid #E8DFF8;border-radius:14px;padding:8px;cursor:pointer}
+.bank label:has(input:checked){border-color:#4B1E91;background:#FFF6D6}
+.bank label.used{opacity:.6;cursor:default}
+.bank input{width:24px;height:24px;min-height:24px;flex:none;margin:2px 0 0;accent-color:#4B1E91}
+.bq{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.bt{font-weight:800;overflow-wrap:anywhere}
+.bank img{width:28px;height:28px;object-fit:contain;vertical-align:middle;margin-inline-end:4px}
+.bc{display:flex;flex-wrap:wrap;gap:4px}
+.bc span{background:#F1EAFB;border-radius:999px;padding:0 10px;font-size:.85rem;overflow-wrap:anywhere}
+.bc span.ok{background:#d8f5e5;color:#14623c;font-weight:800}
+.bank small{color:#6b5a8e}
+.dup{display:inline-block;background:#FFF6D6;color:#4B1E91!important;border-radius:999px;padding:0 8px;font-weight:800}
+.x2{display:inline-block;background:#FFC700;color:#4B1E91;border-radius:999px;padding:0 8px;font-weight:900;font-size:.85rem}
+.bankbar{position:sticky;bottom:0;z-index:5;text-align:center;padding:8px 0 calc(8px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#fff 45%)}
+.bankbar .btn{width:min(100%,420px);margin:0}
+.pvs{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start;margin:8px 0}
+.pv{margin:0!important;text-align:center}
+.pvh{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:0 0 4px}
+.pv .opt{min-height:56px}.pv .opt img{width:48px;height:48px}.pv .q{font-size:1.1rem}
+.pv .vis img{max-height:72px}
+.list .btn.move{min-width:44px;min-height:44px;padding:0;margin:2px}
+.list li{flex-wrap:wrap}

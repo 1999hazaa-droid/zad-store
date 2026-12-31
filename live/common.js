@@ -45,6 +45,13 @@ window.ZC = (function () {
   var P3 = true;
   /* فيديو في السؤال، يرفعه المنشئ من «مسابقاتي» (منشور). للتراجع: false */
   var P4 = true;
+  /* المرحلة ٣: بنك الأسئلة والمعاينة والترتيب. معاينة فقط (?b3=1 في هذا اللسان، و?b3=0 يوقفها). النشر: true */
+  var B3 = false;
+  try {
+    if (/[?&]b3=1(&|$)/.test(location.search)) sessionStorage.setItem("zc-b3", "1");
+    if (/[?&]b3=0(&|$)/.test(location.search)) sessionStorage.removeItem("zc-b3");
+    B3 = B3 || sessionStorage.getItem("zc-b3") === "1";
+  } catch (e) { B3 = B3 || /[?&]b3=1(&|$)/.test(location.search); }
   function question(q) {
     var h = q.ps ? '<p dir="auto">' + esc(q.ps) + "</p>" : "";
     h += '<div class="q' + (q.q.length > 150 ? " long" : "") + '" dir="auto">' + esc(q.q) + "</div>";
@@ -118,5 +125,5 @@ window.ZC = (function () {
     first.parentNode.insertBefore(box, first);
     [a, b].forEach(function (sel) { var col = document.createElement("div"); root.querySelectorAll(sel).forEach(function (n) { col.appendChild(n); }); box.appendChild(col); });
   }
-  return { cols: cols, countdown: countdown, team: team, teamBoard: teamBoard, TEAMS: TEAMS, podium: podium, dots: dots, confetti: confetti, brand: brand, W1: W1, W2: W2, AV: AV, esc: esc, avatar: avatar, face: face, NEW: NEW, P2: P2, P3: P3, P4: P4, keep: keep, name: name, question: question, options: options, board: board };
+  return { cols: cols, countdown: countdown, team: team, teamBoard: teamBoard, TEAMS: TEAMS, podium: podium, dots: dots, confetti: confetti, brand: brand, W1: W1, W2: W2, AV: AV, esc: esc, avatar: avatar, face: face, NEW: NEW, P2: P2, P3: P3, P4: P4, B3: B3, keep: keep, name: name, question: question, options: options, board: board };
 })();

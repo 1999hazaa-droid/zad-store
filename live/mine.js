@@ -139,7 +139,7 @@
   function opt(list, v) { return list.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === v ? " selected" : "") + ">" + x[1] + "</option>"; }).join(""); }
   function levels(v) { return opt(Object.keys(LV).map(function (k) { return [k, LV[k]]; }), v); }
   function day(t) { return t ? new Date(t).toLocaleDateString("ar-OM", { day: "numeric", month: "long" }) : ""; }
-  function blankQ() { return { q: "", img: "", vid: "", c: [{ t: "" }, { t: "" }, { t: "" }, { t: "" }], answer: 0, why: "", sec: "" }; }
+  function blankQ() { return { q: "", img: "", vid: "", c: [{ t: "" }, { t: "" }, { t: "" }, { t: "" }], answer: 0, why: "", sec: "", x2: false }; }
   function emptyQ(q) { return !q.q.trim() && !q.img && !q.vid && !q.why && !q.c.some(function (c) { return (c.t || "").trim() || c.i; }); }
   function doneQ(q) { var a = q.c[q.answer]; return q.q.trim().length > 1 && q.c.filter(function (c) { return (c.t || "").trim() || c.i; }).length > 1 && !!a && !!((a.t || "").trim() || a.i); }
   function filled(s) { return s.questions.filter(function (q) { return !emptyQ(q); }); }
@@ -293,11 +293,36 @@
       if (r.data) {
         var d = r.data;
         s = sets[id] = { title: d.title, cover: d.cover || "", level: d.level, base: d.updated_at, dirty: false, v: 0, updated_at: d.updated_at, created_at: (server.filter(function (x) { return x.id === id; })[0] || {}).created_at,
-          questions: d.questions.map(function (q) { var x = blankQ(); x.q = q.q; x.img = q.img; x.vid = q.vid || ""; x.answer = q.answer; x.why = q.why; x.sec = q.sec; q.c.forEach(function (c, k) { x.c[k] = { t: c.t || "", i: c.i }; }); return x; }) };
+          questions: d.questions.map(function (q) { var x = blankQ(); x.q = q.q; x.img = q.img; x.vid = q.vid || ""; x.answer = q.answer; x.why = q.why; x.sec = q.sec; x.x2 = !!q.x2; q.c.forEach(function (c, k) { x.c[k] = { t: c.t || "", i: c.i }; }); return x; }) };
         persist();
       } else if (!s) return msg(ERR[r.error] || "فتح المسابقة يحتاج اتصالاً");
     }
     cur = id; qi = 0; if (!s.questions.length) s.questions.push(blankQ()); editor();
+  }
+
+  /* ---------- المرحلة ٣ (?b3=1) ---------- */
+  var feats = null;
+  function asked(q) {
+    var ch = [], ans = -1;
+    q.c.forEach(function (c, k) { if (!(c.t || "").trim() && !c.i) return; if (k === q.answer) ans = ch.length; var x = {}; if ((c.t || "").trim()) x.t = c.t.trim(); if (c.i) x.i = c.i; ch.push(x); });
+    return { q: q.q.trim(), img: q.img, vid: q.vid, choices: ch, answer: ans, why: q.why, sec: q.sec, x2: q.x2 };
+  }
+  function likeNote(s, k) {
+    if (emptyQ(s.questions[k])) return "";
+    var t = window.ZCB.twin(asked(s.questions[k]), s.questions.slice(0, k).map(asked));
+    return t < 0 ? "" : " <small class='dup'>يشبه السؤال " + (t + 1) + "</small>";
+  }
+  function fromBank() {
+    var s = sets[cur], id = cur; view = "bank";
+    window.ZCB.pick({ app: app, sb: sb, ownPics: true, level: s.level, have: filled(s).map(asked), max: 30 - filled(s).length, back: function () { cur = id; editor(); },
+      add: function (got) {
+        cur = id;
+        s.questions = filled(s).concat(got.map(function (q) {
+          var x = blankQ(); x.q = q.q; x.img = q.img || ""; x.vid = q.vid || ""; x.answer = q.answer; x.why = q.why || ""; x.sec = q.sec || ""; x.x2 = !!q.x2;
+          q.choices.forEach(function (c, k) { x.c[k] = { t: c.t || "", i: c.i }; }); return x;
+        })).slice(0, 30);
+        qi = 0; touch(); editor("أُضيفت الأسئلة من البنك");
+      } });
   }
 
   /* ---------- المحرر ---------- */
@@ -306,21 +331,25 @@
     var s = sets[cur]; if (!s) return list();
     if (qi >= s.questions.length) qi = s.questions.length - 1;
     var e = s.questions[qi];
+    if (C.B3 && !feats) {
+      feats = { x2: false };
+      (async function () { try { if (!sb) sb = await window.athrLoadSupabase(); feats = await window.ZCB.features(sb); if (feats.x2 && view === "edit" && cur) editor(note); } catch (er) { /* */ } })();
+    }
     app.innerHTML = C.brand + "<h1>تعديل المسابقة</h1><p class='chip' id='st' role='status'></p>" +
       "<div class='card panel'><label class='f'>عنوان المسابقة<input class='note' id='ti' maxlength='80' placeholder='مثلاً: مسابقة العائلة' value='" + C.esc(s.title) + "'></label>" +
       "<label class='f'>الصف أو العمر<select id='lv'>" + levels(s.level) + "</select></label>" +
       "<div class='row'><span class='grow'>صورة الغلاف (اختيارية)</span>" + picBtn("cover", s.cover, "صورة الغلاف") + "</div></div>" +
       "<div class='card'><p>الأسئلة: " + s.questions.length + "</p><ul class='list'>" + s.questions.map(function (q, k) {
-        return "<li" + (k === qi ? " class='on'" : "") + "><span class='grow' dir='auto'>" + (k + 1) + ". " + C.esc(q.q || "(سؤال جديد)") + (emptyQ(q) || doneQ(q) ? "" : " <small>ناقص</small>") + "</span><button type='button' class='btn mini' data-q='" + k + "'>تعديل</button><button type='button' class='btn mini light2' data-qdel='" + k + "'>حذف</button></li>";
+        return "<li" + (k === qi ? " class='on'" : "") + "><span class='grow' dir='auto'>" + (k + 1) + ". " + C.esc(q.q || "(سؤال جديد)") + (emptyQ(q) || doneQ(q) ? "" : " <small>ناقص</small>") + (C.B3 ? (q.x2 ? " <span class='x2'>×٢</span>" : "") + likeNote(s, k) : "") + "</span>" + (C.B3 ? window.ZCB.moves(k, s.questions.length) : "") + "<button type='button' class='btn mini' data-q='" + k + "'>تعديل</button><button type='button' class='btn mini light2' data-qdel='" + k + "'>حذف</button></li>";
       }).join("") + "</ul></div>" +
-      "<div class='card panel qform'><h2>السؤال " + (qi + 1) + "</h2><label class='f'>السؤال<textarea class='note' id='qq' maxlength='200' rows='2'>" + C.esc(e.q) + "</textarea></label>" +
+      "<div class='card panel qform'>" + (C.B3 ? "<button type='button' class='btn light bankbtn' id='bank'>🗂 اختر من بنك الأسئلة</button>" : "") + "<h2>السؤال " + (qi + 1) + "</h2><label class='f'>السؤال<textarea class='note' id='qq' maxlength='200' rows='2'>" + C.esc(e.q) + "</textarea></label>" +
       "<div class='row'><span class='grow'>صورة للسؤال (اختيارية)</span>" + picBtn("q", e.img, "صورة السؤال") + "</div>" + vidRow(e) + "<p><small>اضغط الدائرة بجانب الإجابة الصحيحة</small></p>" +
       e.c.map(function (c, k) {
         return "<div class='row'><input type='radio' name='ok' value='" + k + "'" + (e.answer === k ? " checked" : "") + " aria-label='الإجابة الصحيحة " + (k + 1) + "'><input class='note grow' data-c='" + k + "' maxlength='60' placeholder='اختيار " + (k + 1) + (k > 1 ? " (اختياري)" : "") + "' value='" + C.esc(c.t || "") + "'>" + picBtn(k, c.i, "صورة الاختيار " + (k + 1)) + "</div>";
       }).join("") +
-      "<details><summary>إضافات لهذا السؤال</summary><label class='f'>شرح يظهر بعد الإجابة<input class='note' id='qw' maxlength='200' value='" + C.esc(e.why) + "'></label><label class='f'>وقت هذا السؤال<select id='qt'>" + opt([["", "مثل وقت المسابقة"]].concat(TIMES), e.sec) + "</select></label></details>" +
+      "<details><summary>إضافات لهذا السؤال</summary><label class='f'>شرح يظهر بعد الإجابة<input class='note' id='qw' maxlength='200' value='" + C.esc(e.why) + "'></label><label class='f'>وقت هذا السؤال<select id='qt'>" + opt([["", "مثل وقت المسابقة"]].concat(TIMES), e.sec) + "</select></label>" + (C.B3 && feats && feats.x2 ? "<label class='f'>نقاط السؤال<select id='qp'>" + opt([["1", "عادية"], ["2", "مضاعفة ×٢"]], e.x2 ? "2" : "1") + "</select></label>" : "") + "</details>" +
       "<button type='button' class='btn' id='add'>➕ سؤال آخر</button></div>" +
-      "<p class='pend' id='pn'>" + C.esc(picNote(s)) + "</p><p class='err' id='e' role='alert'>" + C.esc(note || "") + "</p><button type='button' class='btn gold' id='save'>حفظ</button> <button type='button' class='btn light' id='back'>رجوع إلى مسابقاتي</button>" +
+      "<p class='pend' id='pn'>" + C.esc(picNote(s)) + "</p><p class='err' id='e' role='alert'>" + C.esc(note || "") + "</p><button type='button' class='btn gold' id='save'>حفظ</button> " + (C.B3 ? "<button type='button' class='btn light' id='pvw'>👁 معاينة</button> " : "") + "<button type='button' class='btn light' id='back'>رجوع إلى مسابقاتي</button>" +
       "<p><small>لا تكتب أسماء أطفال حقيقية في الأسئلة</small></p>";
     C.cols(app, ".card:not(.qform)", ".qform");
     state();
@@ -331,12 +360,29 @@
       else if (t.id === "qq") { e.q = t.value; var on = $(".list li.on .grow"); if (on) on.textContent = (qi + 1) + ". " + (t.value || "(سؤال جديد)"); }
       else if (t.id === "qw") e.why = t.value;
       else if (t.id === "qt") e.sec = t.value;
+      else if (t.id === "qp") e.x2 = t.value === "2";
       else if (t.name === "ok") e.answer = +t.value;
       else if (t.dataset.c != null) e.c[+t.dataset.c].t = t.value;
       else return;
       touch();
     };
     if ($("#vadd")) $("#vadd").onclick = pickVideo;
+    if ($("#bank")) $("#bank").onclick = fromBank;
+    all("[data-mv]", function (b) {
+      b.onclick = function () {
+        var p = b.dataset.mv.split(":"), k = +p[0], to = k + +p[1], x = s.questions[k];
+        s.questions[k] = s.questions[to]; s.questions[to] = x;
+        if (qi === k) qi = to; else if (qi === to) qi = k;
+        touch(); editor();
+      };
+    });
+    if ($("#pvw")) $("#pvw").onclick = async function () {
+      if (!isReady(s)) return msg("أكمل العنوان وكل سؤال ثم عاين");
+      var id = cur; clearTimeout(timer); await sync(id);
+      if (cur !== id) return;
+      view = "preview";
+      window.ZCB.preview({ app: app, title: s.title, secs: 20, questions: filled(s).map(asked), back: function () { cur = id; editor(); }, start: function () { cur = null; list().then(function () { runScreen(id); }); } });
+    };
     if ($("#vdel")) $("#vdel").onclick = function () { e.vid = ""; touch(); editor(); };
     all("[data-pic]", function (b) { b.onclick = function () { pick(b.dataset.pic); }; });
     all("[data-q]", function (b) { b.onclick = function () { qi = +b.dataset.q; editor(); }; });
@@ -424,9 +470,8 @@
       (openRoom() ? "<p><small>عندك مسابقة مفتوحة على هذا الجهاز، وبدء مسابقة جديدة يترك التحكم فيها</small></p>" : "") +
       "<p class='err' id='e' role='alert'></p><button type='button' class='btn gold big' id='go'>ابدأ المسابقة</button><button type='button' class='btn light2' id='back'>رجوع</button></div>";
     $("#back").onclick = function () { list(); };
-    $("#go").onclick = async function () {
-      var b = this; b.disabled = true;
-      var secs = +$("#s").value, teams = +$("#tm2").value, speed = $("#sp").checked;
+    async function launch(b, secs, teams, speed) {
+      b.disabled = true;
       var r = await rpc("zc_set_run", { p_key: key, p_id: id, p_seconds: secs });
       if (!r.data) { b.disabled = false; return msg(ERR[r.error] || (r.offline ? "التشغيل يحتاج اتصالاً" : "تعذّر البدء، حاول مرة أخرى")); }
       var tok = r.data.token;
@@ -435,6 +480,18 @@
       put(OWN, JSON.stringify({ token: tok, at: Date.now() }));
       try { sessionStorage.setItem(TAB, "1"); } catch (e) { /* */ }
       location.href = "host.html";
+    }
+    $("#go").onclick = async function () {
+      var b = this, secs = +$("#s").value, teams = +$("#tm2").value, speed = $("#sp").checked;
+      if (!C.B3) return launch(b, secs, teams, speed);
+      /* المعاينة قبل البدء */
+      b.disabled = true;
+      var r = await rpc("zc_set_get", { p_key: key, p_id: id });
+      b.disabled = false;
+      if (!r.data) return msg("المعاينة تحتاج اتصالاً");
+      var qs = r.data.questions.map(function (q) { var x = blankQ(); x.q = q.q; x.img = q.img; x.vid = q.vid || ""; x.answer = q.answer; x.why = q.why; x.sec = q.sec; x.x2 = !!q.x2; q.c.forEach(function (c, n) { x.c[n] = { t: c.t || "", i: c.i }; }); return asked(x); });
+      view = "preview";
+      window.ZCB.preview({ app: app, title: r.data.title, secs: secs, questions: qs, back: function () { runScreen(id); }, start: function (go) { launch(go, secs, teams, speed); } });
     };
     hiddenNote(id);
   }

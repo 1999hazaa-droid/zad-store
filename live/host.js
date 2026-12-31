@@ -48,7 +48,7 @@
   function why(e) { for (var k in ERR) if (String(e.message).indexOf(k) >= 0) return ERR[k]; return "تعذّر التنفيذ، حاول مرة أخرى"; }
 
   /* المسودة تبقى على الجهاز حتى لا تضيع الأسئلة عند تحديث الصفحة */
-  function blank() { return { q: "", img: "", c: [{ t: "" }, { t: "" }, { t: "" }, { t: "" }], answer: 0, why: "", sec: "" }; }
+  function blank() { return { q: "", img: "", c: [{ t: "" }, { t: "" }, { t: "" }, { t: "" }], answer: 0, why: "", sec: "", x2: false }; }
   function fresh() { return { title: "", mode: "own", list: [], ed: blank(), ei: null, lv: "g1", n: "10", s: "20", teams: "0", df: "", au: "", sp: true }; }
   var d = fresh(), by = {}, more = false;
   function loadDraft() { try { var v = JSON.parse(localStorage.getItem(DRAFT)); if (v && Array.isArray(v.list) && v.ed && Array.isArray(v.ed.c)) d = Object.assign(fresh(), v); } catch (e) { /* */ } }
@@ -76,9 +76,10 @@
     if (e.img) out.img = e.img;
     if (e.why.trim()) out.why = e.why.trim();
     if (e.sec !== "") out.sec = e.sec;
+    if (e.x2) out.x2 = true;
     return out;
   }
-  function unbuilt(q) { var e = blank(); e.q = q.q; e.img = q.img || ""; e.answer = q.answer; e.why = q.why || ""; e.sec = q.sec || ""; q.choices.forEach(function (c, k) { e.c[k] = { t: c.t || "", i: c.i }; }); return e; }
+  function unbuilt(q) { var e = blank(); e.q = q.q; e.img = q.img || ""; e.answer = q.answer; e.why = q.why || ""; e.sec = q.sec || ""; e.x2 = !!q.x2; q.choices.forEach(function (c, k) { e.c[k] = { t: c.t || "", i: c.i }; }); return e; }
 
   function read() {
     if (!$("#ti")) return;
@@ -87,6 +88,7 @@
       d.ed.q = $("#qq").value; d.ed.why = $("#qw").value; d.ed.sec = $("#qt").value;
       app.querySelectorAll("[data-c]").forEach(function (i) { d.ed.c[+i.dataset.c].t = i.value; });
       var r = app.querySelector("input[name=ok]:checked"); d.ed.answer = r ? +r.value : 0;
+      if ($("#qp")) d.ed.x2 = $("#qp").value === "2";
     }
     if ($("#lv")) { d.lv = $("#lv").value; d.n = $("#n").value; d.df = $("#df").value; d.au = $("#au").value; }
     more = !!($("#more") && $("#more").open);
@@ -111,16 +113,16 @@
       '<div class="seg" role="group" aria-label="مصدر الأسئلة"><button type="button" class="btn mini' + (own ? " gold" : " light") + '" data-m="own" aria-pressed="' + own + '">أكتب أسئلتي</button> <button type="button" class="btn mini' + (own ? " light" : " gold") + '" data-m="bank" aria-pressed="' + !own + '">أسئلة جاهزة من زاد</button>' + (C.P2 ? ' <button type="button" class="btn mini light" id="fromlib">📚 لعبة من المكتبة</button>' : "") + "</div></div>";
     if (own) {
       h += (d.list.length ? '<div class="card"><p>أسئلتك: ' + d.list.length + '</p><ul class="list">' + d.list.map(function (q, k) {
-        return '<li><span class="grow" dir="auto">' + (k + 1) + ". " + C.esc(q.q) + '</span><button type="button" class="btn mini" data-ed="' + k + '">تعديل</button><button type="button" class="btn mini light" data-del="' + k + '">حذف</button></li>';
+        return '<li><span class="grow" dir="auto">' + (k + 1) + ". " + C.esc(q.q) + (C.B3 ? (q.x2 ? ' <span class="x2">×٢</span>' : "") + likeNote(d.list, k) + '</span>' + window.ZCB.moves(k, d.list.length) : '</span>') + '<button type="button" class="btn mini" data-ed="' + k + '">تعديل</button><button type="button" class="btn mini light" data-del="' + k + '">حذف</button></li>';
       }).join("") + "</ul></div>" : "") +
-        '<div class="card panel qform"><h2>' + (d.ei != null ? "تعديل السؤال " + (d.ei + 1) : "السؤال " + (d.list.length + 1)) + "</h2>" +
+        '<div class="card panel qform">' + (C.B3 ? '<button type="button" class="btn light bankbtn" id="bank">🗂 اختر من بنك الأسئلة</button>' : "") + '<h2>' + (d.ei != null ? "تعديل السؤال " + (d.ei + 1) : "السؤال " + (d.list.length + 1)) + "</h2>" +
         '<label class="f">السؤال<textarea class="note" id="qq" maxlength="200" rows="2">' + C.esc(e.q) + "</textarea></label>" +
         '<div class="row"><span class="grow">صورة للسؤال (اختيارية)</span>' + picBtn("q", e.img, "صورة السؤال") + "</div>" +
         "<p><small>اضغط الدائرة بجانب الإجابة الصحيحة</small></p>" +
         e.c.map(function (c, k) {
           return '<div class="row"><input type="radio" name="ok" value="' + k + '"' + (e.answer === k ? " checked" : "") + ' aria-label="الإجابة الصحيحة ' + (k + 1) + '"><input class="note grow" data-c="' + k + '" maxlength="60" placeholder="اختيار ' + (k + 1) + (k > 1 ? " (اختياري)" : "") + '" value="' + C.esc(c.t || "") + '">' + picBtn(k, c.i, "صورة الاختيار " + (k + 1)) + "</div>";
         }).join("") +
-        '<details><summary>إضافات لهذا السؤال</summary><label class="f">شرح يظهر بعد الإجابة<input class="note" id="qw" maxlength="200" value="' + C.esc(e.why) + '"></label><label class="f">وقت هذا السؤال<select id="qt">' + opt([["", "مثل وقت المسابقة"]].concat(TIMES), e.sec) + "</select></label></details>" +
+        '<details><summary>إضافات لهذا السؤال</summary><label class="f">شرح يظهر بعد الإجابة<input class="note" id="qw" maxlength="200" value="' + C.esc(e.why) + '"></label><label class="f">وقت هذا السؤال<select id="qt">' + opt([["", "مثل وقت المسابقة"]].concat(TIMES), e.sec) + "</select></label>" + (C.B3 && feats.x2 ? '<label class="f">نقاط السؤال<select id="qp">' + opt([["1", "عادية"], ["2", "مضاعفة ×٢"]], e.x2 ? "2" : "1") + "</select></label>" : "") + "</details>" +
         '<button type="button" class="btn light" id="add">' + (d.ei != null ? "حفظ التعديل" : "＋ أضف سؤالاً آخر") + "</button>" +
         (admin ? ' <button type="button" class="btn light mini" id="imp">أضف من أسئلتي المحفوظة</button>' : "") + "</div>";
     } else {
@@ -152,15 +154,37 @@
       read(); var q = built(d.ed);
       if (!q || typeof q === "string") return msg(q || "اكتب السؤال");
       if (d.ei == null && d.list.length >= 30) return msg("الحد ٣٠ سؤالاً");
+      if (C.B3) {
+        /* سؤال مشابه: تنبيه أولاً، والضغطة الثانية تضيفه */
+        var rest = d.list.filter(function (x, k) { return k !== d.ei; }), t = window.ZCB.twin(q, rest), mark = JSON.stringify(q);
+        if (t >= 0 && twinOk !== mark) { twinOk = mark; return msg("يوجد سؤال مشابه في مسابقتك. اضغط مرة أخرى لإضافته"); }
+      }
       if (d.ei != null) d.list[d.ei] = q; else d.list.push(q);
       d.ei = null; d.ed = blank(); saveDraft(); form();
     };
     if ($("#imp")) $("#imp").onclick = importSaved;
+    if ($("#bank")) $("#bank").onclick = bank;
+    app.querySelectorAll("[data-mv]").forEach(function (b) {
+      b.onclick = function () {
+        read(); var p = b.dataset.mv.split(":"), k = +p[0], to = k + +p[1], x = d.list[k];
+        d.list[k] = d.list[to]; d.list[to] = x;
+        if (d.ei === k) d.ei = to; else if (d.ei === to) d.ei = k;
+        saveDraft(); form();
+      };
+    });
     if ($("#fromlib")) $("#fromlib").onclick = library;
     if ($("#his")) $("#his").onclick = history;
     if ($("#myq")) $("#myq").onclick = function () { read(); app.oninput = app.onchange = null; window.ZCQ({ app: app, rpc: function (n, a) { return sb.rpc(n, a); }, sb: sb, admin: true, levels: LV, back: form }); };
     $("#go").onclick = create;
     if ($("#selfs")) $("#selfs").onclick = selfList;
+  }
+  /* المرحلة ٣ (?b3=1): ملاحظة التشابه، والبنك */
+  var feats = { x2: false }, twinOk = "";
+  function likeNote(list, k) { var t = window.ZCB.twin(list[k], list.slice(0, k)); return t < 0 ? "" : ' <small class="dup">يشبه السؤال ' + (t + 1) + "</small>"; }
+  function bank() {
+    read();
+    window.ZCB.pick({ app: app, sb: sb, admin: admin, ownPics: false, level: d.lv, have: d.list, max: 30 - d.list.length, back: form,
+      add: function (got) { d.list = d.list.concat(got).slice(0, 30); saveDraft(); form(); window.scrollTo(0, 0); } });
   }
   /* ألعاب المكتبة نفسها داخل «أنشئ مسابقة» */
   function library() {
@@ -209,14 +233,17 @@
       };
     });
   }
-  async function create() {
-    read(); unlock();
-    var go = $("#go"), own = d.mode !== "bank", list = d.list.slice();
-    if (own) {
+  async function create(ev, ready) {
+    if (!ready) read();
+    unlock();
+    var go = ready ? ready.go : $("#go"), own = ready ? true : d.mode !== "bank", list = ready ? ready.list : d.list.slice();
+    if (own && !ready) {
       var q = built(d.ed);
       if (typeof q === "string") return msg(q);
       if (q) { if (d.ei != null) list[d.ei] = q; else if (list.length < 30) list.push(q); }
       if (!list.length) return msg("اكتب سؤالاً واحداً على الأقل");
+      /* المعاينة قبل البدء */
+      if (C.B3) return window.ZCB.preview({ app: app, title: d.title, secs: +d.s, questions: list, back: form, start: function (b) { create(null, { go: b, list: list }); } });
     }
     go.disabled = true;
     var r = await sb.rpc("zc_open_create", { p_title: d.title, p_questions: own ? list : null, p_level: own ? null : d.lv + (d.df ? ":" + d.df : ""), p_count: own ? list.length : +d.n, p_seconds: +d.s });
@@ -395,6 +422,7 @@
     if (/[?&]zm=1(&|$)/.test(location.search)) return; /* شاشة «مسابقاتي»: mine.js */
     try {
       sb = await window.athrLoadSupabase();
+      if (C.B3) feats = await window.ZCB.features(sb);
       try { var u = await sb.auth.getUser(), ad = u.data && u.data.user ? await sb.rpc("is_admin") : null; admin = !!ad && ad.data === true; } catch (e) { admin = false; }
       var tok = owned(), tab = false, g = fromGame(), start = g ? function () { gameSetup(g); } : setup;
       if (!tok) return start();
