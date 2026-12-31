@@ -30,7 +30,7 @@ SPY = """window.PLAYS=[];window.OSC=0;
 const f=window.fetch;window.fetch=(u,o)=>{if(String(u).includes('/wiam/')){PLAYS.push(String(u));return Promise.resolve(new Response(new ArrayBuffer(8)))}return f(u,o)};
 const o=AudioContext.prototype.createOscillator;AudioContext.prototype.createOscillator=function(){OSC++;return o.call(this)};
 sessionStorage.setItem('zc-play', JSON.stringify({token:'x',topic:'y'}));"""
-SEEN = "() => ({pop:!!document.querySelector('.zfx-pop'),hit:!!document.querySelector('.opt.zfx-hit'),mute:!!document.querySelector('.zfx-set'),osc:OSC,hala:PLAYS.filter(s=>s.includes('/wiam/')).length,h2:(document.querySelector('#app h2')||{}).textContent||'',calls:[...new Set(CALLS)].sort()})"
+SEEN = "() => ({pop:!!document.querySelector('.zfx-pop,.zfx-card'),cheer:!!document.querySelector('.zfx-wrap img.owl'),hit:!!document.querySelector('.opt.zfx-hit'),mute:!!document.querySelector('.zfx-set'),osc:OSC,hala:PLAYS.filter(s=>s.includes('/wiam/')).length,h2:(document.querySelector('#app h2')||{}).textContent||'',calls:[...new Set(CALLS)].sort()})"
 
 
 def main():
@@ -61,7 +61,7 @@ def main():
                     go(pg, rev, 650); shot(pg, tag)
                     pg.wait_for_timeout(700); x = pg.evaluate(SEEN)
                     if flag == "0": need(not (x["pop"] or x["hit"] or x["mute"] or x["osc"] or x["hala"]), f"{tag}: ظهر أثر دون الرابط {x}")
-                    elif ok: need(x["pop"] and x["hit"] and x["mute"] and x["osc"] >= 4 and x["hala"] >= 1, f"{tag}: الاحتفال ناقص {x}")
+                    elif ok: need(not x["pop"] and x["cheer"] and x["hit"] and x["mute"] and x["osc"] >= 4 and x["hala"] >= 1, f"{tag}: الاحتفال ناقص {x}")
                     else: need(not x["pop"] and not x["hit"] and x["osc"] >= 2 and any(k in x["h2"] for k in ("لا بأس", "تتعلم", "اقتربت")), f"{tag}: تفاعل الخطأ {x}")
                     pg.wait_for_timeout(2000); shot(pg, tag + "-settled")
                     go(pg, dict(rev, me=dict(ME, score=1500)))
@@ -69,7 +69,7 @@ def main():
                     problems = pg.evaluate(CHECK) + pg.errs; need(not problems, f"{tag}: {problems}")
                     n = pg.evaluate("OSC"); go(pg, st("question", cur=1))
                     if flag == "1": need(pg.evaluate("OSC") == n + 2, f"{tag}: صوت بدء السؤال")
-                    need(not pg.evaluate(SEEN)["pop"], f"{tag}: بقي الاحتفال في السؤال التالي")
+                    need(not pg.evaluate(SEEN)["cheer"], f"{tag}: بقي الاحتفال في السؤال التالي")
                     calls[(flag, ok)] = pg.evaluate(SEEN)["calls"]
                     cx.close()
             need(calls[("0", True)] == calls[("1", True)], f"طلبات الخادم اختلفت {calls}")
@@ -79,7 +79,7 @@ def main():
             pg.click(".zfx-set"); shot(pg, "settings"); pg.click("[data-z=s]"); pg.click("[data-z=v]")
             need(not pg.evaluate(CHECK), "لوحة الإعدادات")
             before = pg.evaluate(SEEN)["osc"]; go(pg, rev, 1500); x = pg.evaluate(SEEN)
-            need(not x["pop"] and not x["hit"] and x["osc"] == before and not x["hala"], f"الكتم أو إيقاف الحركات لا يعمل {x}")
+            need(not x["cheer"] and not x["hit"] and x["osc"] == before and not x["hala"], f"الكتم أو إيقاف الحركات لا يعمل {x}")
             pg.reload(); pg.wait_for_timeout(900); need(pg.inner_text(".zfx-set") == "🔇", "الكتم لم يبق بعد التحديث")
             cx.close()
             # انتهاء الوقت، ونهاية المسابقة، وعدم التكرار بعد تحديث الصفحة
@@ -87,19 +87,19 @@ def main():
             go(pg, st("reveal", answer=1, points=0), 800); x = pg.evaluate(SEEN); shot(pg, "after-timeup")
             need(x["h2"] == "انتهى الوقت" and not x["pop"] and x["osc"] >= 3, f"انتهاء الوقت {x}")
             end = st("ended", rank=1, top=[ME], cur=9)
-            go(pg, end, 700); x = pg.evaluate(SEEN); shot(pg, "after-ended"); need(x["pop"], f"نهاية المسابقة {x}")
+            go(pg, end, 700); x = pg.evaluate(SEEN); shot(pg, "after-ended"); need(x["cheer"] and not x["pop"], f"نهاية المسابقة {x}")
             pg.add_init_script("window.__r=1")
             pg.route("**/js/vendor/supabase.js", lambda r: r.fulfill(content_type="application/javascript", body=FAKE + "window.S=%s;" % json.dumps(end)))
-            pg.reload(); pg.wait_for_timeout(1200); x = pg.evaluate(SEEN); need(not x["pop"] and not x["osc"], f"تكرر الاحتفال بعد التحديث {x}")
+            pg.reload(); pg.wait_for_timeout(1200); x = pg.evaluate(SEEN); need(not x["osc"], f"تكرر الاحتفال بعد التحديث {x}")
             cx.close()
             # طالبان معًا: كلٌّ يرى تفاعله فقط
             c1, p1 = open_("?zfx=1"); c2, p2 = open_("?zfx=1")
             go(p1, rev, 700); go(p2, st("reveal", my_choice=0, answer=1, points=0), 700)
-            need(p1.evaluate(SEEN)["pop"] and not p2.evaluate(SEEN)["pop"], "تفاعل طالب ظهر عند الآخر")
+            need(p1.evaluate(SEEN)["cheer"] and not p2.evaluate(SEEN)["cheer"], "تفاعل طالب ظهر عند الآخر")
             c1.close(); c2.close()
             cx, pg = open_("?zfx=demo")
             pg.click(".opt[data-k='1']"); pg.wait_for_timeout(1500); x = pg.evaluate(SEEN)
-            need(x["pop"] and x["hala"] >= 1 and not x["calls"], f"التجربة {x}")
+            need(x["cheer"] and not x["pop"] and x["hala"] >= 1 and not x["calls"], f"التجربة {x}")
             pg.click("#nx"); pg.click(".opt[data-k='0']"); pg.wait_for_timeout(400)
             z = (pg.evaluate(SEEN)["pop"], pg.errs, pg.evaluate(CHECK)); need(not any(z), f"تجربة الخطأ {z}")
             cx.close()

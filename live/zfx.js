@@ -85,26 +85,20 @@
     ".zfx-panel button{min-height:44px;border:2px solid #AA84E6;border-radius:12px;background:#fff;color:#2A1157;font:700 1rem Cairo,system-ui,sans-serif;padding:0 12px;cursor:pointer}" +
     ".zfx-panel button[aria-pressed=true]{background:#FFC700;border-color:#FFC700}" +
     ".zfx-panel label{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:700;color:#4B1E91;width:100%;justify-content:center}.zfx-panel input{width:55%;min-height:44px;accent-color:#FFC700}" +
-    ".zfx-pop{position:fixed;inset:0;z-index:30;pointer-events:none;display:flex;align-items:center;justify-content:center;animation:zfx-out 2.3s ease forwards}" +
-    ".zfx-card{position:relative;text-align:center;background:linear-gradient(#FFF6D6,#fff 60%);border:4px solid #FFC700;border-radius:28px;box-shadow:0 14px 40px #2A115755;padding:10px 18px 14px;max-width:min(86vw,360px);animation:zfx-in .45s cubic-bezier(.2,1.6,.4,1)}" +
-    ".zfx-card img{display:block;margin:0 auto;width:clamp(120px,30vh,210px);height:auto}" +
-    ".zfx-card b{display:block;font:900 clamp(1.2rem,5.4vw,1.6rem)/1.4 Cairo,system-ui,sans-serif;color:#4B1E91}" +
-    ".zfx-card small{display:block;font:700 1rem Cairo,system-ui,sans-serif;color:#2A1157}" +
+    ".zfx-wrap{position:relative;width:max-content;max-width:100%;margin:0 auto}.zfx-wrap img{display:block}" +
+    ".zfx-sub{font-weight:900;color:#4B1E91;margin:2px 0}" +
     ".zfx-jump{animation:zfx-jump .6s ease-in-out .2s 3}.zfx-fly{animation:zfx-up 1.6s ease-in-out .2s}.zfx-dance{animation:zfx-sway .6s ease-in-out .2s 3}" +
     ".owl.zfx-sway{animation:zfx-sway 1.2s ease-in-out 2}" +
     ".zfx-star{position:absolute;left:50%;top:50%;width:22px;height:22px;pointer-events:none;background:#FFC700;clip-path:polygon(50% 0,62% 36%,100% 38%,70% 61%,81% 98%,50% 76%,19% 98%,30% 61%,0 38%,38% 36%);animation:zfx-burst 1.1s ease-out forwards}" +
     ".zfx-star.v{background:#AA84E6}.zfx-star.w{background:#fff;filter:drop-shadow(0 0 3px #FFC700)}" +
     ".opt.right.zfx-hit{overflow:visible;z-index:2;animation:zfx-glow .7s ease-in-out 3}" +
     "html.zfx-still .confetti{display:none}" +
-    "@keyframes zfx-in{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}" +
-    "@keyframes zfx-out{0%,80%{opacity:1}100%{opacity:0;visibility:hidden}}" +
     "@keyframes zfx-jump{40%{transform:translateY(-16px) rotate(-4deg)}70%{transform:translateY(0) scale(1.04,.96)}}" +
     "@keyframes zfx-up{30%{transform:translate(-40px,-30px) rotate(-9deg)}60%{transform:translate(40px,-38px) rotate(9deg)}}" +
     "@keyframes zfx-sway{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}" +
     "@keyframes zfx-glow{50%{box-shadow:0 0 0 7px #FFC700,0 0 26px 10px #FFC70099;transform:scale(1.05)}}" +
     "@keyframes zfx-burst{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.1) rotate(200deg);opacity:0}}" +
-    "@media(orientation:landscape) and (max-height:500px){.zfx-card img{width:110px}}" +
-    "@media(prefers-reduced-motion:reduce){.zfx-pop,.zfx-card,.zfx-card img,.owl,.opt.zfx-hit{animation:none!important}.zfx-star{display:none}}";
+    "@media(prefers-reduced-motion:reduce){.owl,.opt.zfx-hit{animation:none!important}.zfx-star{display:none}}";
   document.head.appendChild(css);
   function still() { document.documentElement.classList.toggle("zfx-still", !visual); }
   still();
@@ -117,15 +111,17 @@
       box.appendChild(s);
     }
   }
-  function clear() { var p = document.querySelector(".zfx-pop"); if (p) p.remove(); }
-  function pop(owl, move, text, sub) {
-    clear();
-    if (!visual) return;
-    var el = document.createElement("div"); el.className = "zfx-pop"; el.setAttribute("aria-hidden", "true");
-    el.innerHTML = '<div class="zfx-card"><img class="zfx-' + move + '" src="../images/owl/owl-' + owl + '.webp" alt=""><b></b><small></small></div>';
-    el.querySelector("b").textContent = text; el.querySelector("small").textContent = sub || "";
-    document.body.appendChild(el); stars(el.firstChild, 16, 190);
-    setTimeout(function () { el.remove(); }, 2400);
+  /* لا بطاقة ولا نافذة فوق الشاشة (طلب المالك): البومة التي في الصفحة هي التي تحتفل، والنجوم حولها */
+  function cheer(owl, move, burst) {
+    if (!owl || !visual) return;
+    var box = owl.parentNode;
+    if (box.className !== "zfx-wrap") { box = document.createElement("div"); box.className = "zfx-wrap"; owl.parentNode.insertBefore(box, owl); box.appendChild(owl); }
+    owl.classList.add("zfx-" + move);
+    if (burst) { stars(box, 16, 120); if (window.scrollTo) window.scrollTo(0, 0); }
+  }
+  function line(after, text) {
+    if (!after || !text) return;
+    var el = document.createElement("p"); el.className = "zfx-sub"; el.textContent = text; after.parentNode.insertBefore(el, after.nextSibling);
   }
 
   /* زر واحد يفتح ثلاثة إعدادات: الأصوات، الحركات، مستوى الصوت. تُحفظ على الجهاز */
@@ -145,7 +141,7 @@
     }
     b.onclick = function () { open = !open; paint(); };
     box.querySelector("[data-z=s]").onclick = function () { sound = !sound; set("zc-mute", sound ? "0" : "1"); if (!sound) quiet(); paint(); };
-    box.querySelector("[data-z=v]").onclick = function () { visual = !visual; set("zc-still", visual ? "0" : "1"); still(); if (!visual) { clear(); app.querySelectorAll(".zfx-star").forEach(function (x) { x.remove(); }); } paint(); };
+    box.querySelector("[data-z=v]").onclick = function () { visual = !visual; set("zc-still", visual ? "0" : "1"); still(); if (!visual) { app.querySelectorAll(".zfx-star").forEach(function (x) { x.remove(); }); } paint(); };
     box.querySelector("input").onchange = function () { volume = +this.value; set("zc-vol", String(volume)); if (master) master.gain.value = volume / 100; play([[880, 0, 0.25]]); };
     paint(); top.appendChild(b); top.parentNode.insertBefore(box, top.nextSibling);
   }
@@ -158,7 +154,7 @@
   function enter(s) {
     var key = token().slice(0, 8) + "|" + s.status + "|" + s.cur;
     if (key === last) return false;
-    last = key; clear(); quiet();
+    last = key; quiet();
     if (sget("zfx-done") === key) return false;
     sset("zfx-done", key); return true;
   }
@@ -178,7 +174,8 @@
     var isNew = enter(s), h = app.querySelector("h2"), owl = app.querySelector("img.owl");
     if (s.status === "question") { if (isNew && s.approved && s.my_choice == null) play(START); return; }
     if (s.status === "ended") {
-      if (isNew) { play(FANFARE); pop("success", "fly", s.rank && s.rank <= 3 ? "مبروك! أنت من الأبطال" : "مبروك للفائزين!", "زاد تحتفل معكم"); }
+      cheer(owl, "fly", isNew);
+      if (isNew) play(FANFARE);
       return;
     }
     if (s.status !== "reveal" || !s.approved) return;
@@ -192,13 +189,14 @@
     var ok = s.my_choice === s.answer, n = streak(s, ok, isNew), i = seed() + Math.max(0, s.cur | 0);
     var list = ok ? GOOD : SOFT, pick = list[i % list.length], right = app.querySelector(".opt.right"), move = MOVES[i % MOVES.length];
     if (h) h.textContent = pick[0];
-    if (owl && visual) owl.classList.add(ok ? "zfx-" + move : "zfx-sway");
+    if (ok) {
+      if (n >= 3) { if (owl) owl.src = "../images/owl/owl-welcome.webp"; line(h, n + " إجابات صحيحة متتالية! زاد متحمسة"); }
+      cheer(owl, move, isNew);
+    } else if (owl && visual) owl.classList.add("zfx-sway");
     if (ok && right && visual) { right.classList.add("zfx-hit"); stars(right, 8, 74); }
     if (!isNew) return;
     if (ok) {
       play(TUNES[i % TUNES.length], pick[1]);
-      var streaked = n >= 3;
-      pop(streaked ? "welcome" : "success", move, pick[0], streaked ? n + " إجابات صحيحة متتالية! زاد متحمسة" : "");
     } else play(SOFTLY, pick[1], "sine");
   }
 
@@ -206,9 +204,10 @@
   function host(app, s) {
     settings(app);
     var isNew = enter(s);
+    if (s.status === "ended" && s.players && s.players.length) cheer(app.querySelector("img.owl"), "fly", isNew);
     if (!isNew) return;
     if (s.status === "reveal") play(TIMEUP);
-    if (s.status === "ended" && s.players && s.players.length) { play(FANFARE); pop("success", "fly", "مبروك للأبطال!", "زاد تحتفل معكم"); }
+    if (s.status === "ended" && s.players && s.players.length) play(FANFARE);
   }
 
   /* تجربة على جهاز واحد (?zfx=demo): سؤال ثابت بلا غرفة ولا خادم */
@@ -217,7 +216,7 @@
     var q = { q: "ما لون الموزة؟", choices: [{ t: "أخضر" }, { t: "أصفر" }, { t: "أحمر" }, { t: "أزرق" }] };
     function head() { return C.brand + '<div class="top"><span class="chip">تجربة</span><span class="chip">⭐ ' + (n * 100) + "</span></div>"; }
     function ask() {
-      playView(); clear(); quiet(); last = ""; open = false;
+      playView(); quiet(); last = ""; open = false;
       app.innerHTML = head() + '<div class="card qcard enter">' + C.question(q) + "</div>" + C.options(q, {}) + "<p><small>أصفر = إجابة صحيحة، وغيرها خاطئة</small></p>";
       settings(app);
       app.querySelectorAll(".opt").forEach(function (b) {
