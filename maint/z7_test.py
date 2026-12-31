@@ -17,7 +17,7 @@ GRID = """() => { const out = new Set();
     const r = e.getBoundingClientRect(); if (!r.width || !r.height) continue;
     const s = getComputedStyle(e);
     for (const k of ['paddingTop','paddingBottom','paddingLeft','paddingRight','marginTop','marginBottom','rowGap','columnGap']) {
-      if (e.matches('.panel') && /margin(Left|Right)/.test(k)) continue;
+      if (e.id === 'app' && /margin/.test(k)) continue;  /* توسيط الصفحة */
       const v = parseFloat(s[k]); if (v && Math.abs(v % 8) > .5 && Math.abs(v % 8 - 8) > .5) out.add(e.tagName + '.' + String(e.className).split(' ')[0] + ' ' + k + '=' + Math.round(v * 10) / 10);
     } }
   return [...out]; }"""
@@ -81,7 +81,7 @@ def main():
                 before, after = f"{OUT}/all/{name}-{w}x{h}-before.png", f"{OUT}/all/{name}-{w}x{h}-after.png"
                 if pg.evaluate("!!document.getElementById('z7css')"): bad.append(f"{name}: المعاينة مفعّلة للزائر")
                 pg.screenshot(path=before, full_page=True)
-                pg.evaluate("""() => new Promise(done => { document.documentElement.setAttribute('data-z7',''); const l = document.createElement('link'); l.rel='stylesheet'; l.id='z7css'; l.href='/zad-store/live/z7.css?v=1'; l.onload=()=>done(); document.head.appendChild(l); })""")
+                pg.evaluate("""() => new Promise(done => { document.documentElement.setAttribute('data-z7',''); const l = document.createElement('link'); l.rel='stylesheet'; l.id='z7css'; l.href='/zad-store/live/z7.css?v=2'; l.onload=()=>done(); document.head.appendChild(l); })""")
                 pg.wait_for_timeout(400)
                 pg.screenshot(path=after, full_page=True)
                 bad += [f"{name} {w}x{h}: {x}" for x in pg.evaluate(L["CHECK"]) + errs]

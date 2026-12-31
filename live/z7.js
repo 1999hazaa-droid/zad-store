@@ -10,7 +10,7 @@
   } catch (e) { on = LIVE || /[?&]z7=1\b/.test(location.search); }
   if (!on) return;
   document.documentElement.setAttribute("data-z7", "");
-  var l = document.createElement("link"); l.rel = "stylesheet"; l.id = "z7css"; l.href = me.src.replace(/z7\.js.*$/, "z7.css?v=1"); l.setAttribute("blocking", "render");
+  var l = document.createElement("link"); l.rel = "stylesheet"; l.id = "z7css"; l.href = me.src.replace(/z7\.js.*$/, "z7.css?v=2"); l.setAttribute("blocking", "render");
   /* بعد بقية الأنماط حتى تكون لها الأولوية */
   document.addEventListener("DOMContentLoaded", function () { document.head.appendChild(l); });
 })();
