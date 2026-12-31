@@ -95,6 +95,7 @@
     ".zfx-star.v{background:#AA84E6}.zfx-star.w{background:#fff;filter:drop-shadow(0 0 3px #FFC700)}" +
     ".opt.right.zfx-hit{overflow:visible;z-index:2;animation:zfx-glow .7s ease-in-out 3}" +
     "html.zfx-still .confetti{display:none}" +
+    "html,body{overflow-x:hidden}@supports(overflow:clip){html,body{overflow-x:clip}}" +
     "@keyframes zfx-jump{40%{transform:translateY(-16px) rotate(-4deg)}70%{transform:translateY(0) scale(1.04,.96)}}" +
     "@keyframes zfx-up{30%{transform:translate(-40px,-30px) rotate(-9deg)}60%{transform:translate(40px,-38px) rotate(9deg)}}" +
     "@keyframes zfx-sway{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}" +

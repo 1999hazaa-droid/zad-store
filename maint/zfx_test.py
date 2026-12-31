@@ -105,7 +105,7 @@ def main():
                 got = pg.evaluate("(document.querySelector('.zfx-streak')||{}).textContent||''")
                 need(want in got if want else not got, f"السلسلة عند السؤال {cur}: «{got}»")
                 need("990" in pg.inner_text("#app"), "تغيّرت النقاط")
-                if cur == 2: pg.wait_for_timeout(900); shot(pg, "after-streak"); need(not pg.evaluate(CHECK) and not pg.errs, "شاشة السلسلة")
+                if cur == 2: pg.wait_for_timeout(900); shot(pg, "after-streak"); z = pg.evaluate(CHECK) + pg.errs; need(not z, f"شاشة السلسلة {z}")
             cx.close()
             cx, pg = open_("?zfx=demo")
             pg.click(".opt[data-k='1']"); pg.wait_for_timeout(1500); x = pg.evaluate(SEEN)
