@@ -22,6 +22,7 @@ M = """() => {
     if (a.left < -1 || a.right > vw + 1) out.push('قص ' + i.className);
     if (!i.naturalWidth) out.push('صورة لم تحمل ' + i.className); });
   text.forEach(t => { const r = document.createRange(); r.selectNodeContents(t); const a = r.getBoundingClientRect(), b = R(t); if (a.left < b.left - 1 || a.right > b.right + 1) out.push('نص خارج إطاره ' + (t.className || t.tagName)); });
+  if (vw < 600) text.forEach(t => { const r = document.createRange(); r.selectNodeContents(t); if (r.getBoundingClientRect().height > parseFloat(getComputedStyle(t).fontSize) * 2.3) out.push('أكثر من سطر ' + (t.className || t.tagName)); });
   if (document.documentElement.scrollWidth > vw + 1) out.push('تمرير أفقي');
   const cats = q('.zn-cats');
   return { hero: Math.round(R(hero).height), white: Math.round(R(wave).bottom), cats: cats ? Math.round(R(cats).top) : null, out };

@@ -199,12 +199,12 @@ html[data-zn] body .zhub .h3nav button:nth-child(2){display:none!important}
 
 /* الرئيسية على الهاتف فقط: قسم أصفر أقصر والحد المتموّج أعلى، والشخصيات فوق الحد بلا قص (طلب المالك 2026-12-31). الآيباد والكمبيوتر كما هما. */
 @media (max-width:599px){
-html[data-zn] #view .zm-hero{--zs:clamp(72px,22vw,96px);padding-top:4px!important}
+html[data-zn] #view .zm-hero{--zs:clamp(62px,19vw,88px);padding-top:4px!important}
 html[data-zn] #view .zm-hg{min-height:calc(var(--zs) * 1.1 + 18px);padding:0}
-html[data-zn] #view .zm-ht{box-sizing:border-box;width:calc(100% - var(--zs) * 2 - 8px);gap:2px;padding:0 0 18px;text-wrap:balance}
-html[data-zn] #view .zm-kick{padding:2px 8px;font-size:clamp(10.5px,3vw,12px);line-height:1.5;border-radius:12px;display:block;white-space:normal;max-width:100%;text-align:center}
-html[data-zn] #view .zm-hero h1{font-size:clamp(20px,6.2vw,27px)!important;line-height:1.3;margin:2px 0 0!important}
-html[data-zn] #view .zm-lead{font-size:clamp(11px,3.1vw,13px);line-height:1.5}
+html[data-zn] #view .zm-ht{box-sizing:border-box;width:calc(100% - var(--zs) * 2 - 4px);gap:2px;padding:0 0 18px;text-wrap:balance}
+html[data-zn] #view .zm-kick{padding:2px 8px;font-size:clamp(9.5px,2.8vw,12px);line-height:1.6;white-space:nowrap}
+html[data-zn] #view .zm-hero h1{font-size:clamp(17px,5.3vw,23px)!important;line-height:1.4;margin:1px 0 0!important;white-space:nowrap}
+html[data-zn] #view .zm-lead{font-size:clamp(10px,2.95vw,12.5px);line-height:1.5;white-space:nowrap}
 html[data-zn] #view .zm-hv{height:calc(var(--zs) * 1.1 + 18px)!important}
 html[data-zn] #view .zm-hv .zm-kid{height:calc(var(--zs) * 1.1)!important;bottom:15px!important}
 html[data-zn] #view .zm-hv .k1{left:2px!important}
