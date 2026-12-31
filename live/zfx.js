@@ -112,6 +112,8 @@
       s.className = "zfx-star" + (i % 3 === 1 ? " v" : i % 3 === 2 ? " w" : ""); s.setAttribute("aria-hidden", "true");
       s.style.setProperty("--x", Math.cos(a) * d + "px"); s.style.setProperty("--y", Math.sin(a) * d + "px"); s.style.animationDelay = Math.random() * 0.25 + "s";
       box.appendChild(s);
+      /* تُزال بعد انتهاء حركتها: بقاؤها يوسّع الزر أو الصفحة */
+      setTimeout(s.remove.bind(s), 1600);
     }
   }
   /* لا بطاقة ولا نافذة فوق الشاشة (طلب المالك): البومة التي في الصفحة هي التي تحتفل، والنجوم حولها */
