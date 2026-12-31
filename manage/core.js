@@ -19,7 +19,7 @@ const ago = (d) => { const m = (Date.now() - Date.parse(d)) / 6e4; if (m < 1) re
 const digits = (s) => String(s || "").replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g, "");
 const wa = (phone, text) => `https://wa.me/${digits(phone)}${text ? "?text=" + encodeURIComponent(text) : ""}`;
 let tt;
-function toast(m, ms) { $(".toast")?.remove(); const e = document.createElement("div"); e.className = "toast"; e.textContent = m; document.body.appendChild(e); clearTimeout(tt); tt = setTimeout(() => e.remove(), ms || 2400); }
+function toast(m, ms) { $(".toast")?.remove(); const e = document.createElement("div"); e.className = "toast"; e.textContent = m; if (ms) e.style.cssText = "width:min(90%,420px);border-radius:18px;line-height:1.7"; document.body.appendChild(e); clearTimeout(tt); tt = setTimeout(() => e.remove(), ms || 2400); }
 function sheet(html, onOpen) {
   closeSheet();
   const o = document.createElement("div"); o.className = "ov"; o.id = "ov";
