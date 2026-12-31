@@ -162,23 +162,42 @@ if (!on) return;
     const clips = {"أي سلة فيها أقل؟":"2e22d4a6cb5a9aac9b96eb03","أي سلة فيها أكثر؟":"ea41e822b9c8664d536581f3","وصلت إلى الكنز! المس الصندوق لتفتحه":"08fde1ccab7bb8501823ec10","المفتاح فوق. حرّك البومة إلى فوق":"10bdafd8456cdd18ef71efb0","المفتاح تحت. حرّك البومة إلى تحت":"743fd173837ccb5bd644100b","المفتاح على اليمين. حرّك البومة إلى اليمين":"a2f319855c000324bd4d3c0e","المفتاح على اليسار. حرّك البومة إلى اليسار":"7f6f2326ac3b694f4b291859","عُدّ كم من تفاحات تراها؟":"e4fef4d62d5367f9fba89e26","عُدّ كم من موزات تراها؟":"6039f396a8f0430264df5fe3","عُدّ كم من كرات تراها؟":"a30021fda099195c132ae2b1","عُدّ كم من مفاتيح تراها؟":"b94d9b0442053ea9180aa665","عُدّ كم من زهرات تراها؟":"c63f336f5f3a5ae7620ca91d","عُدّ كم من حبات فراولة تراها؟":"6912d0bd75e6b6e0479e9e3f","مبروك! وجدت الكنز":"f14716c08eb83b30748ab928","انظر إلى هذه السلة":"0db69170415c22338c00e0e6","عُدّ ما في كل سلة":"c2e78f9396b9e2ede30c0ca5","المس الأشياء وعُدّها واحدًا واحدًا":"ed7b7e1b125393dd2e992bca","واحد":"599377677d5e856b9dc3b0dd","اثنان":"cc47475665369e66d9f329ba","ثلاثة":"c822a0dd4ac9d9b648517fd1","أربعة":"c05b5b617198ef9750366726","خمسة":"0cecd2c9258ca551d1912513","ستة":"d049dd29432fb11ad0c11ca5","سبعة":"184c6cbc9d766eff2e39fcb0","تسعة":"8e8544fd2d76bb1c6b8595a3","فوق":"dcaacdd0911cb2b5ee1b5d79","تحت":"8fbdf762e25b25e144e055b6","اليمين":"ae2da3409b7dd9fed6eb6e9e","اليسار":"d5f55c70497ff6c17aa45ad5","هذا هو فوق":"ac491add8a7341cc07717ad0","هذا هو تحت":"80de5b551555cb206dcb7b64","هذا هو اليمين":"77a56a1c4d139132be266239","هذا هو اليسار":"858e3fc7ecb812c8e113625e","فوق، أحسنت":"eba7a6ad09c1ed84fb471013","تحت، أحسنت":"cc769174247c038ec4ea17cb","اليمين، أحسنت":"a2d9b2e4f202a26fb05b850b","اليسار، أحسنت":"42baca2d01790ff334d25ccd","صحيح، اثنان":"7ec56022db7298b896383c31","صحيح، ثلاثة":"1748c707720e668b48790903","صحيح، أربعة":"eb94a60f1a1f7830bcb27387"};
     /* جملتان مسجّلتان من قبل في مخزن أصوات المنصة */
     const cached = { "أحسنت": "efcac63a98bf1e032cbd7148", "ثمانية": "8deb2ff5fa7fdc4271cef114" };
+    /* تسجيلات باقي ألعاب عمر ٤ (التعليمات والأسئلة) — معاينة فقط: ‎?zh4=1. للنشر: MORE = true */
+    const MORE = false;
+    let more = MORE;
+    try {
+      const q = /[?&]zh4=([01])/.exec(location.search);
+      if (q) sessionStorage.setItem("zh4", q[1]);
+      const v = sessionStorage.getItem("zh4"); if (v) more = v === "1";
+    } catch {}
+    more && Object.assign(clips, {"محطة البيت.":"0b70db6c2856bfe60a173386","محطة الحديقة.":"7978766cf0a7ec083b07b0ce","محطة السوق.":"45bd8de2eadadc4c98888964","محطة القلعة.":"95406a3e6224e677fa227ba5","محطة المدرسة.":"0f89e85c6b312918a1bea2e8","محطة المسجد.":"9913cae5ff1a0e3096494b25","ما الحرف الأول في كلمة أَرنب؟ اسحبه إلى اللوحة":"8d4ebb093a1a1c0b0775e4bf","ما الحرف الأول في كلمة بَطّة؟ اسحبه إلى اللوحة":"f4d8007290d3687df1b121c7","ما الحرف الأول في كلمة تُفّاحة؟ اسحبه إلى اللوحة":"2fd33166738ed6c2709b011d","ما الحرف الأول في كلمة جَمَل؟ اسحبه إلى اللوحة":"34b55964bc768e645a993e9b","ما الحرف الأول في كلمة حِصان؟ اسحبه إلى اللوحة":"6cf8325ee03c7c17a2baf68b","ما الحرف الأول في كلمة خَروف؟ اسحبه إلى اللوحة":"660fa94c7eb00a4c31b8c8b2","ما الحرف الأول في كلمة دِيك؟ اسحبه إلى اللوحة":"bd35b1b358938376c5bda73c","ما الحرف الأول في كلمة زَرافة؟ اسحبه إلى اللوحة":"055d152539d815c3191e19b5","ما الحرف الأول في كلمة سَمَكة؟ اسحبه إلى اللوحة":"05e082c6f4a05e48723317e4","ما الحرف الأول في كلمة شَمس؟ اسحبه إلى اللوحة":"37d9c46d153418915eafb51b","ما الحرف الأول في كلمة عِنَب؟ اسحبه إلى اللوحة":"4b224b94443f440d5f92a796","ما الحرف الأول في كلمة فِيل؟ اسحبه إلى اللوحة":"d92ef29f5ef6095235e7fb30","ما الحرف الأول في كلمة قَمَر؟ اسحبه إلى اللوحة":"3ec3e3ec04988e5ff7ba2f28","ما الحرف الأول في كلمة كِتاب؟ اسحبه إلى اللوحة":"927edc9f4123574862fd8994","ما الحرف الأول في كلمة لَيمون؟ اسحبه إلى اللوحة":"10832371e7e835ae98331a43","ما الحرف الأول في كلمة مَوز؟ اسحبه إلى اللوحة":"125cb8b9e0472edd954178b1","ما الحرف الأول في كلمة نَحلة؟ اسحبه إلى اللوحة":"814420fdb8e3c70e726399ed","ما الحرف الأول في كلمة وَردة؟ اسحبه إلى اللوحة":"865ab22d42f39ad30046d604","أيهما طعام صحي؟":"2a3f8b504592b107fc9b5bb0","ابنِ البرج العالي مثل النموذج. ضع كل قطعة في مكانها":"80f1aa059b02ac69af75c9b7","ابنِ البرج مثل النموذج. ضع كل قطعة في مكانها":"c11f5120090518b352e37b0e","ابنِ البيت مثل النموذج. ضع كل قطعة في مكانها":"b600c671b934fccd629daa86","ابنِ الجسر الكبير مثل النموذج. ضع كل قطعة في مكانها":"148a126611bc0f686c7aa28a","ابنِ الجسر مثل النموذج. ضع كل قطعة في مكانها":"fa4c003fcef1b0d9f5b68637","ابنِ القلعة مثل النموذج. ضع كل قطعة في مكانها":"8e5e56071d0493b4a61b8857","ابنِ المدرسة مثل النموذج. ضع كل قطعة في مكانها":"d0e6a368d5c4f01877ae6a73","ماذا نفعل بعد ذلك؟":"3911246277c9e5aad11b4318","هيا نحضّر الحليب بالعسل. ماذا نفعل أولًا؟":"cfc59d913932fcecdec7f41e","هيا نحضّر سلطة الفواكه. ماذا نفعل أولًا؟":"012541f74e31b04f2c026600","هيا نحضّر شطيرة الجبن. ماذا نفعل أولًا؟":"e87a2b9a0b798b6ed8a0398a"});
     const norm = (s) => String(s).replace(/<[^>]*>/g, " ").replace(/[«»"“”:؛;…+=*/()\[\]{}<>|_~^%$#@&`\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, " ").replace(/[^\u0600-\u06ff0-9a-zA-Z\s،؟.!?,'-]/g, " ").replace(/\s+/g, " ").trim();
     const au = new Audio(); let finish = null;
     const unlock = () => { if (au.src) return; au.src = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA="; const r = au.play(); r && r.catch && r.catch(() => {}); };
     document.addEventListener("pointerdown", unlock, { once: true, capture: true });
+    const urlOf = (k) => clips[k] ? "hala/" + clips[k] + ".mp3" : cached[k] && db && db.url ? db.url + "/storage/v1/object/public/wiam/" + cached[k] + ".mp3" : "";
+    let turn = 0;
+    const one = (url) => new Promise((done) => {
+      let timer = 0;
+      const end = () => { if (finish !== end) return; finish = null; clearTimeout(timer); done(); };
+      finish = end; timer = setTimeout(end, 8000);
+      au.onended = au.onerror = end; au.src = url;
+      const r = au.play(); r && r.catch && r.catch(() => setTimeout(end, 600));
+    });
     /* تُرجع null إن لم يوجد تسجيل، فتبقى الجملة صامتة ولا تقطع ما قبلها */
     return (text) => {
       const k = norm(text);
-      const url = clips[k] ? "hala/" + clips[k] + ".mp3" : cached[k] && db && db.url ? db.url + "/storage/v1/object/public/wiam/" + cached[k] + ".mp3" : "";
-      if (!url) return null;
+      let urls = [urlOf(k)];
+      /* «محطة كذا. ما الحرف…؟» مسجّلة على جزأين يُشغَّلان بالتتابع */
+      if (!urls[0] && more) {
+        const cut = k.indexOf(". ");
+        if (cut > 0) urls = [urlOf(k.slice(0, cut + 1)), urlOf(k.slice(cut + 2))];
+      }
+      if (!urls.every(Boolean)) return null;
+      const mine = ++turn;
       finish && finish();
-      return new Promise((done) => {
-        let timer = 0;
-        const end = () => { if (finish !== end) return; finish = null; clearTimeout(timer); done(); };
-        finish = end; timer = setTimeout(end, 8000);
-        au.onended = au.onerror = end; au.src = url;
-        const r = au.play(); r && r.catch && r.catch(() => setTimeout(end, 600));
-      });
+      const first = one(urls[0]);
+      return urls[1] ? first.then(() => mine === turn && one(urls[1])) : first;
     };
   })();
   const say = (...a) => {
