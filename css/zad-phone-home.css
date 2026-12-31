@@ -8,24 +8,28 @@ html[data-zsm] .zn-cats img{width:36px!important;height:36px!important}
 html[data-zsm] .zn-cats b{font-size:12.5px!important;line-height:1.5}
 /* بطاقتا الألعاب والتحدي: أضيق قليلًا من الجانبين */
 html[data-zsm] #view #sections,html[data-zsm] #view .zm-live{margin:0 0 8px!important}
-html[data-zsm] #view .zgc,html[data-zsm] #view .zch{width:calc(100% - clamp(4px,calc((100vw - 320px) * .25),12px))!important;margin:0 auto!important;border-radius:18px!important}
-html[data-zsm] #view .zgc{padding:9px 12px 10px!important;gap:6px 4px!important}
+html[data-zsm] #view .zgc,html[data-zsm] #view .zch{width:calc(100% - clamp(8px,calc((100vw - 320px) * .4),24px))!important;margin:0 auto!important;border-radius:18px!important}
+html[data-zsm] #view .zgc{padding:7px 12px 9px!important;gap:5px 4px!important}
 html[data-zsm] #view .zgc .zgc-tx{gap:1px!important}
-html[data-zsm] #view .zgc .zgc-t{font-size:17px!important;margin:0!important}
-html[data-zsm] #view .zgc .zgc-d{font-size:12.5px!important;line-height:1.45!important}
-html[data-zsm] #view .zgc .zgc-v{width:68px!important;height:58px!important}
-html[data-zsm] #view .zgc img.zgc-kid{height:76px!important;margin-bottom:-8px!important}
-html[data-zsm] #view .zgc .zgc-play,html[data-zsm] #view .zgc .zgc-more,html[data-zsm] #view .zch-go{position:relative;min-height:40px!important;font-size:13.5px!important}
+html[data-zsm] #view .zgc .zgc-t{font-size:16px!important;margin:0!important}
+html[data-zsm] #view .zgc .zgc-d{font-size:12px!important;line-height:1.4!important}
+html[data-zsm] #view .zgc .zgc-v{width:72px!important;height:64px!important;align-self:center!important}
+html[data-zsm] #view .zgc img.zgc-kid{height:64px!important;margin:0!important}
+html[data-zsm] #view .zgc .zgc-play,html[data-zsm] #view .zgc .zgc-more,html[data-zsm] #view .zch-go{position:relative;min-height:32px!important;height:32px;font-size:12.5px!important}
+html[data-zsm] #view .zgc .zgc-b{justify-content:flex-start;gap:10px!important}
+html[data-zsm] #view .zgc .zgc-b .zgc-play{flex:0 0 auto!important;padding:0 20px!important}
+html[data-zsm] #view .zgc .zgc-b .zgc-more{flex:0 0 auto!important}
+html[data-zsm] #view .zch-go{justify-self:center;width:min(62%,220px);min-width:170px}
 /* مساحة اللمس تبقى 44px */
-html[data-zsm] #view .zgc .zgc-play:after,html[data-zsm] #view .zgc .zgc-more:after,html[data-zsm] #view .zch-go:after{content:"";position:absolute;inset:-2px 0}
-html[data-zsm] #view .zch{padding:9px 12px 12px!important;gap:6px 8px!important}
-html[data-zsm] #view .zch-tx{gap:2px!important}
-html[data-zsm] #view .zch-tag{line-height:1.45!important}
-html[data-zsm] #view .zch h2.zch-t{font-size:17px!important;margin:0!important}
-html[data-zsm] #view .zch-d{font-size:12.5px!important;line-height:1.45!important}
-html[data-zsm] #view .zch-v{height:74px!important}
-html[data-zsm] #view .zch-a,html[data-zsm] #view .zch-b{height:72px!important}
-html[data-zsm] #view .zch-o{height:44px!important}
+html[data-zsm] #view .zgc .zgc-play:after,html[data-zsm] #view .zgc .zgc-more:after,html[data-zsm] #view .zch-go:after{content:"";position:absolute;inset:-6px 0}
+html[data-zsm] #view .zch{padding:6px 12px 10px!important;gap:4px 8px!important}
+html[data-zsm] #view .zch-tx{gap:1px!important}
+html[data-zsm] #view .zch-tag{line-height:1.35!important}
+html[data-zsm] #view .zch h2.zch-t{font-size:16px!important;margin:0!important}
+html[data-zsm] #view .zch-d{font-size:12px!important;line-height:1.4!important}
+html[data-zsm] #view .zch .zch-v{height:62px!important;transform:none!important}
+html[data-zsm] #view .zch-a,html[data-zsm] #view .zch-b{height:60px!important}
+html[data-zsm] #view .zch-o{height:36px!important}
 }
 /* الهاتف بالعرض: البطاقات الأربع صف أقصر */
 @media (orientation:landscape) and (max-height:500px) and (max-width:1199px){
