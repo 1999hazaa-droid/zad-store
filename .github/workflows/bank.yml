@@ -19,6 +19,7 @@ jobs:
           python3 -u maint/bank_test.py --real --out bank-shots 2>&1 | tee bank-shots/real.log || code=1
           python3 -u maint/live_test.py --out bank-shots/live 2>&1 | tee bank-shots/live.log || code=1
           python3 -u maint/mine_test.py --out bank-shots/mine 2>&1 | tee bank-shots/mine.log || code=1
+          python3 -u maint/z7_test.py --out bank-shots/z7 2>&1 | tee bank-shots/z7.log || code=1
           exit $code
       - if: always()
         name: حفظ الصور في فرع bank-shots
