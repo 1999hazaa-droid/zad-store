@@ -1,0 +1,37 @@
+/* تصغير بطاقات الرئيسية على الهاتف فقط (طلب المالك، 31 ديسمبر 2026).
+   معاينة ?zsm=1 وإيقافها ?zsm=0؛ النشر: ZSM_LIVE=true في index.html. الآيباد والكمبيوتر لا يتأثران. */
+@media (max-width:599px),(orientation:landscape) and (max-height:500px) and (max-width:1199px){
+/* البطاقات الأربع */
+html[data-zsm] .zn-cats{gap:6px!important;padding:0 clamp(14px,calc(14px + (100vw - 320px) * .16),22px)!important;margin:4px auto 8px!important}
+html[data-zsm] .zn-cats a{padding:7px 2px 5px!important;gap:2px!important;border-radius:14px!important}
+html[data-zsm] .zn-cats img{width:36px!important;height:36px!important}
+html[data-zsm] .zn-cats b{font-size:12.5px!important;line-height:1.5}
+/* بطاقتا الألعاب والتحدي: أضيق قليلًا من الجانبين */
+html[data-zsm] #view #sections,html[data-zsm] #view .zm-live{margin:0 0 8px!important}
+html[data-zsm] #view .zgc,html[data-zsm] #view .zch{width:calc(100% - clamp(4px,calc((100vw - 320px) * .25),12px))!important;margin:0 auto!important;border-radius:18px!important}
+html[data-zsm] #view .zgc{padding:9px 12px 10px!important;gap:6px 4px!important}
+html[data-zsm] #view .zgc .zgc-tx{gap:1px!important}
+html[data-zsm] #view .zgc .zgc-t{font-size:17px!important;margin:0!important}
+html[data-zsm] #view .zgc .zgc-d{font-size:12.5px!important;line-height:1.45!important}
+html[data-zsm] #view .zgc .zgc-v{width:68px!important;height:58px!important}
+html[data-zsm] #view .zgc img.zgc-kid{height:76px!important;margin-bottom:-8px!important}
+html[data-zsm] #view .zgc .zgc-play,html[data-zsm] #view .zgc .zgc-more,html[data-zsm] #view .zch-go{position:relative;min-height:40px!important;font-size:13.5px!important}
+/* مساحة اللمس تبقى 44px */
+html[data-zsm] #view .zgc .zgc-play:after,html[data-zsm] #view .zgc .zgc-more:after,html[data-zsm] #view .zch-go:after{content:"";position:absolute;inset:-2px 0}
+html[data-zsm] #view .zch{padding:9px 12px 12px!important;gap:6px 8px!important}
+html[data-zsm] #view .zch-tx{gap:2px!important}
+html[data-zsm] #view .zch-tag{line-height:1.45!important}
+html[data-zsm] #view .zch h2.zch-t{font-size:17px!important;margin:0!important}
+html[data-zsm] #view .zch-d{font-size:12.5px!important;line-height:1.45!important}
+html[data-zsm] #view .zch-v{height:74px!important}
+html[data-zsm] #view .zch-a,html[data-zsm] #view .zch-b{height:72px!important}
+html[data-zsm] #view .zch-o{height:44px!important}
+}
+/* الهاتف بالعرض: البطاقات الأربع صف أقصر */
+@media (orientation:landscape) and (max-height:500px) and (max-width:1199px){
+html[data-zsm] .zn-cats{padding:0 22px!important}
+html[data-zsm] .zn-cats a{padding:5px 6px!important;gap:6px!important}
+html[data-zsm] .zn-cats img{width:30px!important;height:30px!important}
+html[data-zsm] .zn-cats b{font-size:13px!important}
+html[data-zsm] #view .zgc,html[data-zsm] #view .zch{width:calc(100% - 44px)!important}
+}
