@@ -7,7 +7,7 @@
   var BASE = "/zad-store/";
   try { BASE = new URL(D.currentScript.src).pathname.replace(/js\/zad-next\.js$/, ""); } catch (e) { /* */ }
   H.setAttribute("data-zn", "");
-  var css = D.createElement("link"); css.rel = "stylesheet"; css.href = BASE + "css/zad-next.css?v=8"; css.setAttribute("blocking", "render"); D.head.appendChild(css);
+  var css = D.createElement("link"); css.rel = "stylesheet"; css.href = BASE + "css/zad-next.css?v=9"; css.setAttribute("blocking", "render"); D.head.appendChild(css);
 
   var CATS = [["subject/", "1f4da", "المواد"], ["games/", "1f3ae", "الألعاب"], ["activities/", "1f9e9", "الأنشطة"], ["live/", "1f3c6", "المسابقات"]];
   var NAV = [["", "الرئيسية", "home"], ["games/", "الألعاب", "blocks"], ["subject/", "المواد", "books"], ["live/", "المسابقات", "trophy"], ["achievements/", "إنجازاتي", "star"]];
