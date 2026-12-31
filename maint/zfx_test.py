@@ -44,7 +44,7 @@ def main():
                 pg.errs = []; pg.on("pageerror", lambda e: pg.errs.append(str(e)))
                 pg.route("**/*", route); cx.add_init_script(SPY)
                 pg.route("**/js/vendor/supabase.js", lambda r: r.fulfill(content_type="application/javascript", body=FAKE))
-                pg.goto(url + "live/" + q); pg.wait_for_timeout(900); return cx, pg
+                pg.goto(url + "live/" + q); pg.wait_for_timeout(900); pg.mouse.click(2, 2); return cx, pg
             def go(pg, s, wait=600):
                 pg.evaluate("s=>{window.S=s;window.ping()}", s); pg.wait_for_timeout(wait)
             def need(cond, msg):
@@ -56,18 +56,19 @@ def main():
                     tag = ("after" if flag == "1" else "before") + ("-right" if ok else "-wrong")
                     cx, pg = open_("?zfx=" + flag)
                     pg.click(f".opt[data-k='{1 if ok else 0}']"); pg.wait_for_timeout(500)
-                    x = pg.evaluate(SEEN); need(not x["pop"] and not x["hala"] and not x["hit"] and x["osc"] == (2 if flag == "1" else 0), f"{tag}: مؤثرات قبل النتيجة {x}")
+                    x = pg.evaluate(SEEN); need(not x["pop"] and not x["hala"] and not x["hit"] and not x["osc"], f"{tag}: مؤثرات قبل النتيجة {x}")
                     rev = st("reveal", my_choice=1 if ok else 0, answer=1, points=990 if ok else 0, rank=1, why="الموزة صفراء.")
                     go(pg, rev, 650); shot(pg, tag)
                     pg.wait_for_timeout(700); x = pg.evaluate(SEEN)
                     if flag == "0": need(not (x["pop"] or x["hit"] or x["mute"] or x["osc"] or x["hala"]), f"{tag}: ظهر أثر دون الرابط {x}")
-                    elif ok: need(x["pop"] and x["hit"] and x["mute"] and x["osc"] >= 6 and x["hala"] >= 1, f"{tag}: الاحتفال ناقص {x}")
-                    else: need(not x["pop"] and not x["hit"] and x["osc"] >= 4 and any(k in x["h2"] for k in ("لا بأس", "تتعلم", "اقتربت")), f"{tag}: تفاعل الخطأ {x}")
+                    elif ok: need(x["pop"] and x["hit"] and x["mute"] and x["osc"] >= 4 and x["hala"] >= 1, f"{tag}: الاحتفال ناقص {x}")
+                    else: need(not x["pop"] and not x["hit"] and x["osc"] >= 2 and any(k in x["h2"] for k in ("لا بأس", "تتعلم", "اقتربت")), f"{tag}: تفاعل الخطأ {x}")
                     pg.wait_for_timeout(2000); shot(pg, tag + "-settled")
                     go(pg, dict(rev, me=dict(ME, score=1500)))
                     y = pg.evaluate(SEEN); need(y["hala"] == x["hala"] and y["osc"] == x["osc"] and y["h2"] == x["h2"], f"{tag}: تكرر مع إعادة الرسم {y}")
                     problems = pg.evaluate(CHECK) + pg.errs; need(not problems, f"{tag}: {problems}")
-                    go(pg, st("question", cur=1))
+                    n = pg.evaluate("OSC"); go(pg, st("question", cur=1))
+                    if flag == "1": need(pg.evaluate("OSC") == n + 2, f"{tag}: صوت بدء السؤال")
                     need(not pg.evaluate(SEEN)["pop"], f"{tag}: بقي الاحتفال في السؤال التالي")
                     calls[(flag, ok)] = pg.evaluate(SEEN)["calls"]
                     cx.close()
@@ -84,7 +85,7 @@ def main():
             # انتهاء الوقت، ونهاية المسابقة، وعدم التكرار بعد تحديث الصفحة
             cx, pg = open_("?zfx=1")
             go(pg, st("reveal", answer=1, points=0), 800); x = pg.evaluate(SEEN); shot(pg, "after-timeup")
-            need(x["h2"] == "انتهى الوقت" and not x["pop"] and x["osc"] >= 5, f"انتهاء الوقت {x}")
+            need(x["h2"] == "انتهى الوقت" and not x["pop"] and x["osc"] >= 3, f"انتهاء الوقت {x}")
             end = st("ended", rank=1, top=[ME], cur=9)
             go(pg, end, 700); x = pg.evaluate(SEEN); shot(pg, "after-ended"); need(x["pop"], f"نهاية المسابقة {x}")
             pg.add_init_script("window.__r=1")
@@ -100,7 +101,7 @@ def main():
             pg.click(".opt[data-k='1']"); pg.wait_for_timeout(1500); x = pg.evaluate(SEEN)
             need(x["pop"] and x["hala"] >= 1 and not x["calls"], f"التجربة {x}")
             pg.click("#nx"); pg.click(".opt[data-k='0']"); pg.wait_for_timeout(400)
-            need(not pg.evaluate(SEEN)["pop"] and not pg.errs and not pg.evaluate(CHECK), "تجربة الخطأ")
+            z = (pg.evaluate(SEEN)["pop"], pg.errs, pg.evaluate(CHECK)); need(not any(z), f"تجربة الخطأ {z}")
             cx.close()
         b.close()
     print("\n".join(bad) or "zfx: الكل ناجح على 8 مقاسات"); sys.exit(1 if bad else 0)

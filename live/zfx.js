@@ -34,7 +34,7 @@
   function clip(hash) {
     if (!buffers[hash]) buffers[hash] = fetch(window.ATHR_SUPABASE_URL + "/storage/v1/object/public/wiam/" + hash + ".mp3")
       .then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); })
-      .then(function (b) { return new Promise(function (ok, no) { ac.decodeAudioData(b, ok, no); }); })
+      .then(function (b) { return new Promise(function (ok, no) { var p = ac.decodeAudioData(b, ok, no); if (p) p.catch(no); }); })
       .catch(function () { delete buffers[hash]; return null; }); /* تبقى النغمة والعبارة */
     return buffers[hash];
   }
