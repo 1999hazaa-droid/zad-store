@@ -1,4 +1,4 @@
-/* معايير تصميم «تحدي زاد» السبعة: معاينة فقط (?z7=1). شكل فقط: لا يمس اللعب ولا النقاط ولا الخادم. */
+/* معايير تصميم «تحدي زاد» السبعة: منشورة (للتراجع: live/z7.js). شكل فقط: لا يمس اللعب ولا النقاط ولا الخادم. */
 html[data-z7][data-z7][data-z7] body{--y:#FFC700;--p:#4B1E91;--w:#FFFFFF;--ink:#2A1157;--sub:#5B4A80;--lav:#F1EAFB;--soft:#FFF6D6;--line:#E4D8F7;--ok:#1C7F4E;--no:#B3261E;background:var(--w)!important;color:var(--ink);font-size:16px}
 /* المسافات: 8 16 24 32 */
 html[data-z7][data-z7][data-z7] body main#app{padding:16px!important;font-size:16px}

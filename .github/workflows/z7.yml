@@ -17,6 +17,8 @@ jobs:
           set -o pipefail; mkdir -p z7-shots; code=0
           python3 -u maint/z7_test.py --out z7-shots 2>&1 | tee z7-shots/run.log || code=1
           python3 -u maint/live_test.py --out z7-shots/base 2>&1 | tee z7-shots/base.log || code=1
+          python3 -u maint/ds_test.py --out z7-shots/ds 2>&1 | tee z7-shots/ds.log || code=1
+          python3 -u maint/mine_test.py --out z7-shots/mine 2>&1 | tee z7-shots/mine.log || code=1
           python3 -u maint/check.py 2>&1 | tee z7-shots/check.log || code=1
           exit $code
       - if: always()

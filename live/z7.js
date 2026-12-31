@@ -1,7 +1,7 @@
-/* معاينة معايير التصميم لـ«تحدي زاد»: ?z7=1 يفعّلها في هذا اللسان و?z7=0 يوقفها.
-   لا يتغير شيء على الزائر ما دام LIVE=false. */
+/* معايير التصميم لـ«تحدي زاد»: منشورة للزوار. ?z7=0 يوقفها في هذا اللسان للمقارنة.
+   للتراجع: LIVE=false ثم ارفع ?v= في صفحات live/. */
 (function () {
-  var LIVE = false, on = LIVE, me = document.currentScript;
+  var LIVE = true, on = LIVE, me = document.currentScript;
   try {
     var q = location.search;
     if (/[?&]z7=1\b/.test(q)) sessionStorage.setItem("zc-z7", "1");

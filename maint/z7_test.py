@@ -35,6 +35,7 @@ SCREENS = [("start", "البداية", None, None), ("name", "اكتب اسمك"
 
 def open_screen(b, base, name, who, state, w, h):
     cx = b.new_context(viewport={"width": w, "height": h}, locale="ar"); pg = cx.new_page(); errs = []
+    cx.add_init_script("sessionStorage.setItem('zc-z7','0')")  # «قبل»: الشكل السابق، ثم نضيف الأنماط للـ«بعد»
     pg.on("pageerror", lambda e: errs.append(str(e))); pg.route("**/*", L["route"])
     js = lambda s: L["FAKE"] % json.dumps(s)
     cfg = "window.ATHR_SUPABASE_URL='https://x.invalid';window.ATHR_SUPABASE_PUBLISHABLE_KEY='x';"
@@ -79,7 +80,7 @@ def main():
             for name, title, who, state in SCREENS:
                 cx, pg, errs = open_screen(b, base, name, who, state, w, h)
                 before, after = f"{OUT}/all/{name}-{w}x{h}-before.png", f"{OUT}/all/{name}-{w}x{h}-after.png"
-                if pg.evaluate("!!document.getElementById('z7css')"): bad.append(f"{name}: المعاينة مفعّلة للزائر")
+                if pg.evaluate("!!document.getElementById('z7css')"): bad.append(f"{name}: الالشكل السابق لم يتوقف بـ z7=0")
                 pg.screenshot(path=before, full_page=True)
                 pg.evaluate("""() => new Promise(done => { document.documentElement.setAttribute('data-z7',''); const l = document.createElement('link'); l.rel='stylesheet'; l.id='z7css'; l.href='/zad-store/live/z7.css?v=2'; l.onload=()=>done(); document.head.appendChild(l); })""")
                 pg.wait_for_timeout(400)
@@ -95,6 +96,9 @@ def main():
         pair(b, pick(["question", "lobby"], (820, 1180)), f"{OUT}/ipad.png", 1200, 1)
         pair(b, pick(["question", "start"], (1366, 768)), f"{OUT}/desktop.png", 1400, 1)
         pair(b, pick(["question", "reveal"], (844, 390)), f"{OUT}/landscape.png", 1400, 1)
+        # الزائر العادي يرى التصميم الجديد
+        cx = b.new_context(); pg = cx.new_page(); pg.route("**/*", L["route"])
+        pg.goto(base + "live/family.html"); pg.wait_for_selector("#z7css", state="attached"); cx.close()
         # المعاينة بالرابط ?z7=1 تبقى في اللسان، و?z7=0 توقفها
         cx = b.new_context(); pg = cx.new_page(); pg.route("**/*", L["route"])
         pg.goto(base + "live/family.html?z7=1"); pg.wait_for_selector("#z7css", state="attached")
