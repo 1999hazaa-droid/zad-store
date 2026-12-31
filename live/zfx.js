@@ -10,70 +10,104 @@
   } catch (e) { flag = (/[?&]zfx=(1|demo)/.exec(location.search) || [])[1] || ""; }
   if (!LIVE && flag !== "1" && flag !== "demo") return;
 
-  var MUTE = "zc-mute", muted = false;
-  try { muted = localStorage.getItem(MUTE) === "1"; } catch (e) { /* */ }
-  try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) { /* */ }
+  function get(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
+  function set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* */ } }
+  function sget(k) { try { return sessionStorage.getItem(k) || ""; } catch (e) { return ""; } }
+  function sset(k, v) { try { sessionStorage.setItem(k, v); } catch (e) { /* */ } }
+  var sound = get("zc-mute", "0") !== "1", visual = get("zc-still", "0") !== "1", volume = Math.max(0, Math.min(100, +get("zc-vol", "70") || 0));
+  var HOST = /host\.html/.test(location.pathname);
+  /* شاشة الطالب: «ambient» تجعل الأصوات تحترم وضع الصامت في الآيفون. شاشة المضيف تبقى كما هي لأن صوت السؤال فيها */
+  try { if (!HOST && navigator.audioSession) navigator.audioSession.type = "ambient"; } catch (e) { /* */ }
 
-  /* ——— الأصوات: نغمات مولّدة في المتصفح + تسجيلات هالة الموجودة (لا صوت جهاز ولا توليد جديد) ——— */
-  var AC = window.AudioContext || window.webkitAudioContext, ac = null, voice = new Audio(), opened = false, later = 0;
-  var SILENT = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=";
+  /* ——— الأصوات كلها عبر Web Audio: نغمات مولّدة + تسجيلات هالة الموجودة (لا صوت جهاز ولا توليد جديد).
+     مسار واحد يعني: مستوى صوت يعمل على الآيفون، ولا صوتان فوق بعض ——— */
+  var AC = window.AudioContext || window.webkitAudioContext, ac = null, master = null, live = [], turn = 0, buffers = {};
   function unlock() {
-    try { if (AC) { ac = ac || new AC(); if (ac.state !== "running") ac.resume(); } } catch (e) { /* */ }
-    if (opened) return;
-    try { voice.src = SILENT; var p = voice.play(); if (p) p.then(function () { opened = true; }, function () { /* */ }); } catch (e) { /* */ }
+    try {
+      if (!AC) return;
+      if (!ac) { ac = new AC(); master = ac.createGain(); master.gain.value = volume / 100; master.connect(ac.destination); }
+      if (ac.state !== "running") ac.resume();
+    } catch (e) { /* */ }
   }
   ["touchend", "pointerup", "click", "keydown"].forEach(function (n) { document.addEventListener(n, unlock, { capture: true, passive: true }); });
+  function quiet() { turn++; live.forEach(function (n) { try { n.stop(); } catch (e) { /* */ } }); live = []; }
+  function clip(hash) {
+    if (!buffers[hash]) buffers[hash] = fetch(window.ATHR_SUPABASE_URL + "/storage/v1/object/public/wiam/" + hash + ".mp3")
+      .then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); })
+      .then(function (b) { return new Promise(function (ok, no) { ac.decodeAudioData(b, ok, no); }); })
+      .catch(function () { delete buffers[hash]; return null; }); /* تبقى النغمة والعبارة */
+    return buffers[hash];
+  }
+  /* notes: [[تردد, بداية, طول, قوة]] ثم تسجيل هالة إن وُجد بعد آخر نغمة */
+  function play(notes, hash, wave) {
+    quiet();
+    if (!sound || !ac || ac.state === "closed") return;
+    var mine = turn, end = 0;
+    notes.forEach(function (n) {
+      var o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + n[1], len = n[2] || 0.3;
+      o.type = wave || "triangle"; o.frequency.value = n[0];
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(n[3] || 0.22, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+      o.connect(g); g.connect(master); o.start(t); o.stop(t + len + 0.02); live.push(o);
+      end = Math.max(end, n[1] + len);
+    });
+    if (!hash || !window.ATHR_SUPABASE_URL) return;
+    var at = ac.currentTime + end;
+    clip(hash).then(function (buf) {
+      if (!buf || mine !== turn || !sound) return;
+      var src = ac.createBufferSource(); src.buffer = buf; src.connect(master); src.start(Math.max(at, ac.currentTime)); live.push(src);
+    });
+  }
   var TUNES = [
     [[523, 0], [659, 0.09], [784, 0.18], [1047, 0.28]],
     [[784, 0], [784, 0.12], [1047, 0.24], [1319, 0.36]],
     [[659, 0], [880, 0.1], [1109, 0.2], [880, 0.3], [1319, 0.4]]
   ];
-  function tune(notes) {
-    if (muted || !ac || ac.state !== "running") return;
-    notes.forEach(function (n) {
-      var o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + n[1];
-      o.type = "triangle"; o.frequency.value = n[0];
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.22, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.32);
-      o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 0.34);
-    });
-  }
-  function hala(hash) {
-    if (muted || !window.ATHR_SUPABASE_URL) return;
-    try { voice.src = window.ATHR_SUPABASE_URL + "/storage/v1/object/public/wiam/" + hash + ".mp3"; var p = voice.play(); if (p) p.catch(function () { /* تبقى النغمة والعبارة */ }); } catch (e) { /* */ }
-  }
-  function quiet() { clearTimeout(later); try { voice.pause(); } catch (e) { /* */ } }
+  var SOFTLY = [[523, 0, 0.3, 0.12], [440, 0.18, 0.4, 0.1]];      /* إجابة خاطئة: هادئ، بلا صفارة */
+  var START = [[659, 0, 0.14, 0.14], [988, 0.13, 0.24, 0.14]];     /* بدء السؤال */
+  var TIMEUP = [[784, 0, 0.2, 0.14], [659, 0.2, 0.2, 0.14], [523, 0.4, 0.4, 0.14]];
+  var FANFARE = [[523, 0, 0.18], [523, 0.16, 0.14], [523, 0.3, 0.14], [698, 0.44, 0.4], [880, 0.84, 0.3], [1047, 1.12, 0.7]];
 
-  /* العبارة المكتوبة، ومعها تسجيل هالة الأقرب لها */
+  /* العبارة المكتوبة، ومعها تسجيل هالة إن كان يناسبها */
   var GOOD = [
-    ["أحسنت! إجابة رائعة!", "4ec602281b2adaa8d4fe0c3f"],
-    ["ممتاز يا بطل!", "ef1317a354948f42fd17c91d"],
-    ["رائع! واصل", "62907b689bd6ee0590d901dd"],
-    ["برافو! إجابة صحيحة", "5a946ea2577a8ee8b3595f50"],
-    ["جميل جداً!", "2bfc7b3d65f86ce27192083f"]
+    ["أحسنت يا بطل!", "efcac63a98bf1e032cbd7148"],
+    ["رائع جدًا!", "62907b689bd6ee0590d901dd"],
+    ["زاد فخورة بك!", "5a946ea2577a8ee8b3595f50"],
+    ["إجابة عبقرية!", "2bfc7b3d65f86ce27192083f"],
+    ["ممتاز، واصل التقدم!", "ef1317a354948f42fd17c91d"]
   ];
-  var SOFT = [["لا بأس، أنت تتعلم!", "8bc94af55fdabd26ae70fd5e"], ["حاول مرة أخرى في السؤال القادم", "98ca38a0dcb7fe97840bcdfc"]];
-  var seq = { g: Math.floor(Math.random() * 5), s: 0, t: 0 };
+  var SOFT = [["لا بأس، حاول مرة أخرى!", "e03312d924c283714e0dcf1b"], ["أنت تتعلم، استمر!", ""], ["اقتربت من الإجابة الصحيحة!", ""]];
+  var MOVES = ["jump", "fly", "dance"];
 
   var css = document.createElement("style");
   css.textContent =
-    ".zfx-mute{min-width:48px;min-height:44px;border:2px solid #AA84E6;border-radius:14px;background:#fff;font-size:1.2rem;cursor:pointer;padding:0 8px}" +
+    ".zfx-set{min-width:48px;min-height:44px;border:2px solid #FFC700;border-radius:14px;background:#fff;font-size:1.2rem;cursor:pointer;padding:0 8px}" +
+    ".zfx-panel{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;background:#fff;border:3px solid #FFC700;border-radius:18px;padding:8px;margin:8px auto;max-width:420px}" +
+    ".zfx-panel button{min-height:44px;border:2px solid #AA84E6;border-radius:12px;background:#fff;color:#2A1157;font:700 1rem Cairo,system-ui,sans-serif;padding:0 12px;cursor:pointer}" +
+    ".zfx-panel button[aria-pressed=true]{background:#FFC700;border-color:#FFC700}" +
+    ".zfx-panel label{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:700;color:#4B1E91;width:100%;justify-content:center}.zfx-panel input{width:55%;min-height:44px;accent-color:#FFC700}" +
     ".zfx-pop{position:fixed;inset:0;z-index:30;pointer-events:none;display:flex;align-items:center;justify-content:center;animation:zfx-out 2.3s ease forwards}" +
-    ".zfx-card{position:relative;text-align:center;background:#fff;border:4px solid #FFC700;border-radius:28px;box-shadow:0 14px 40px #2A115755;padding:10px 18px 14px;max-width:min(86vw,360px);animation:zfx-in .45s cubic-bezier(.2,1.6,.4,1)}" +
-    ".zfx-card img{display:block;margin:0 auto;width:clamp(120px,30vh,210px);height:auto;animation:zfx-jump .6s ease-in-out .25s 3}" +
+    ".zfx-card{position:relative;text-align:center;background:linear-gradient(#FFF6D6,#fff 60%);border:4px solid #FFC700;border-radius:28px;box-shadow:0 14px 40px #2A115755;padding:10px 18px 14px;max-width:min(86vw,360px);animation:zfx-in .45s cubic-bezier(.2,1.6,.4,1)}" +
+    ".zfx-card img{display:block;margin:0 auto;width:clamp(120px,30vh,210px);height:auto}" +
     ".zfx-card b{display:block;font:900 clamp(1.2rem,5.4vw,1.6rem)/1.4 Cairo,system-ui,sans-serif;color:#4B1E91}" +
-    ".zfx-star{position:absolute;left:50%;top:50%;width:22px;height:22px;pointer-events:none;background:#FFC700;clip-path:polygon(50% 0,62% 36%,100% 38%,70% 61%,81% 98%,50% 76%,19% 98%,30% 61%,0 38%,38% 36%);animation:zfx-fly 1.1s ease-out forwards}" +
+    ".zfx-card small{display:block;font:700 1rem Cairo,system-ui,sans-serif;color:#2A1157}" +
+    ".zfx-jump{animation:zfx-jump .6s ease-in-out .2s 3}.zfx-fly{animation:zfx-up 1.6s ease-in-out .2s}.zfx-dance{animation:zfx-sway .6s ease-in-out .2s 3}" +
+    ".owl.zfx-sway{animation:zfx-sway 1.2s ease-in-out 2}" +
+    ".zfx-star{position:absolute;left:50%;top:50%;width:22px;height:22px;pointer-events:none;background:#FFC700;clip-path:polygon(50% 0,62% 36%,100% 38%,70% 61%,81% 98%,50% 76%,19% 98%,30% 61%,0 38%,38% 36%);animation:zfx-burst 1.1s ease-out forwards}" +
     ".zfx-star.v{background:#AA84E6}.zfx-star.w{background:#fff;filter:drop-shadow(0 0 3px #FFC700)}" +
     ".opt.right.zfx-hit{overflow:visible;z-index:2;animation:zfx-glow .7s ease-in-out 3}" +
-    ".owl.zfx-hop{animation:zfx-jump .6s ease-in-out 3}.owl.zfx-sway{animation:zfx-sway 1.2s ease-in-out 2}" +
+    "html.zfx-still .confetti{display:none}" +
     "@keyframes zfx-in{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}" +
     "@keyframes zfx-out{0%,80%{opacity:1}100%{opacity:0;visibility:hidden}}" +
     "@keyframes zfx-jump{40%{transform:translateY(-16px) rotate(-4deg)}70%{transform:translateY(0) scale(1.04,.96)}}" +
-    "@keyframes zfx-sway{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}" +
+    "@keyframes zfx-up{30%{transform:translate(-40px,-30px) rotate(-9deg)}60%{transform:translate(40px,-38px) rotate(9deg)}}" +
+    "@keyframes zfx-sway{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}" +
     "@keyframes zfx-glow{50%{box-shadow:0 0 0 7px #FFC700,0 0 26px 10px #FFC70099;transform:scale(1.05)}}" +
-    "@keyframes zfx-fly{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.1) rotate(200deg);opacity:0}}" +
+    "@keyframes zfx-burst{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.1) rotate(200deg);opacity:0}}" +
     "@media(orientation:landscape) and (max-height:500px){.zfx-card img{width:110px}}" +
-    "@media(prefers-reduced-motion:reduce){.zfx-pop,.zfx-card,.zfx-card img,.owl.zfx-hop,.owl.zfx-sway,.opt.zfx-hit{animation:none}.zfx-star{display:none}}";
+    "@media(prefers-reduced-motion:reduce){.zfx-pop,.zfx-card,.zfx-card img,.owl,.opt.zfx-hit{animation:none!important}.zfx-star{display:none}}";
   document.head.appendChild(css);
+  function still() { document.documentElement.classList.toggle("zfx-still", !visual); }
+  still();
 
   function stars(box, n, r) {
     for (var i = 0; i < n; i++) {
@@ -83,59 +117,115 @@
       box.appendChild(s);
     }
   }
-  function clear() { var p = document.querySelector(".zfx-pop"); if (p) p.remove(); quiet(); }
-  function good(text) {
-    var pop = document.createElement("div"); pop.className = "zfx-pop"; pop.setAttribute("aria-hidden", "true");
-    pop.innerHTML = '<div class="zfx-card"><img src="../images/owl/owl-success.webp" alt=""><b></b></div>';
-    pop.querySelector("b").textContent = text;
-    document.body.appendChild(pop); stars(pop.firstChild, 16, 190);
-    setTimeout(function () { pop.remove(); }, 2400);
-  }
-  function muteButton(app) {
-    var top = app.querySelector(".top") || app.querySelector(".brand");
-    if (!top || app.querySelector(".zfx-mute")) return;
-    var b = document.createElement("button"); b.type = "button"; b.className = "zfx-mute";
-    function paint() { b.textContent = muted ? "🔇" : "🔊"; b.setAttribute("aria-label", muted ? "تشغيل الأصوات" : "كتم الأصوات"); b.setAttribute("aria-pressed", String(muted)); }
-    b.onclick = function () { muted = !muted; try { localStorage.setItem(MUTE, muted ? "1" : "0"); } catch (e) { /* */ } if (muted) quiet(); paint(); };
-    paint(); top.appendChild(b);
+  function clear() { var p = document.querySelector(".zfx-pop"); if (p) p.remove(); }
+  function pop(owl, move, text, sub) {
+    clear();
+    if (!visual) return;
+    var el = document.createElement("div"); el.className = "zfx-pop"; el.setAttribute("aria-hidden", "true");
+    el.innerHTML = '<div class="zfx-card"><img class="zfx-' + move + '" src="../images/owl/owl-' + owl + '.webp" alt=""><b></b><small></small></div>';
+    el.querySelector("b").textContent = text; el.querySelector("small").textContent = sub || "";
+    document.body.appendChild(el); stars(el.firstChild, 16, 190);
+    setTimeout(function () { el.remove(); }, 2400);
   }
 
-  /* تُستدعى من play.js بعد رسم الشاشة. fresh: أول رسم لهذه المرحلة، فلا يتكرر الاحتفال */
-  var shown = null;
-  function render(app, s, fresh) {
-    muteButton(app);
-    if (s.status !== "reveal") { if (shown) { shown = null; clear(); } return; }
-    if (s.my_choice == null) return;
-    var ok = s.my_choice === s.answer, key = s.cur;
-    if (fresh || !shown || shown.key !== key) {
-      clear();
-      var list = ok ? GOOD : SOFT, k = ok ? "g" : "s", pick = list[seq[k]++ % list.length];
-      shown = { key: key, ok: ok, text: pick[0] };
-      if (ok) { tune(TUNES[seq.t++ % TUNES.length]); good(pick[0]); later = setTimeout(function () { hala(pick[1]); }, 750); }
-      else hala(pick[1]);
+  /* زر واحد يفتح ثلاثة إعدادات: الأصوات، الحركات، مستوى الصوت. تُحفظ على الجهاز */
+  var open = false;
+  function settings(app) {
+    var top = app.querySelector(".top") || app.querySelector(".brand");
+    if (!top || app.querySelector(".zfx-set")) return;
+    var b = document.createElement("button"); b.type = "button"; b.className = "zfx-set";
+    var box = document.createElement("div"); box.className = "zfx-panel";
+    box.innerHTML = '<button type="button" data-z="s">🔊 الأصوات</button><button type="button" data-z="v">✨ الحركات</button><label>مستوى الصوت<input type="range" min="10" max="100" step="10"></label>';
+    function paint() {
+      b.textContent = sound ? "🔊" : "🔇"; b.setAttribute("aria-label", "إعدادات الأصوات والحركات"); b.setAttribute("aria-expanded", String(open));
+      box.hidden = !open; box.style.display = open ? "" : "none";
+      box.querySelector("[data-z=s]").setAttribute("aria-pressed", String(sound));
+      box.querySelector("[data-z=v]").setAttribute("aria-pressed", String(visual));
+      box.querySelector("input").value = volume;
     }
-    /* إعادة الرسم أثناء النتيجة تُبقي العبارة دون إعادة الصوت */
-    var h = app.querySelector("h2"), owl = app.querySelector("img.owl"), right = app.querySelector(".opt.right");
-    if (h) h.textContent = shown.text;
-    if (owl) owl.classList.add(ok ? "zfx-hop" : "zfx-sway");
-    if (ok && right) { right.classList.add("zfx-hit"); stars(right, 8, 74); }
+    b.onclick = function () { open = !open; paint(); };
+    box.querySelector("[data-z=s]").onclick = function () { sound = !sound; set("zc-mute", sound ? "0" : "1"); if (!sound) quiet(); paint(); };
+    box.querySelector("[data-z=v]").onclick = function () { visual = !visual; set("zc-still", visual ? "0" : "1"); still(); if (!visual) { clear(); app.querySelectorAll(".zfx-star").forEach(function (x) { x.remove(); }); } paint(); };
+    box.querySelector("input").onchange = function () { volume = +this.value; set("zc-vol", String(volume)); if (master) master.gain.value = volume / 100; play([[880, 0, 0.25]]); };
+    paint(); top.appendChild(b); top.parentNode.insertBefore(box, top.nextSibling);
+  }
+
+  function token() {
+    try { return String((JSON.parse(HOST ? localStorage.getItem("zc-own") : sessionStorage.getItem("zc-play")) || {}).token || ""); } catch (e) { return ""; }
+  }
+  /* هل هذه المرحلة جديدة؟ تُحفظ في اللسان حتى لا يتكرر الاحتفال بعد انقطاع أو تحديث */
+  var last = "";
+  function enter(s) {
+    var key = token().slice(0, 8) + "|" + s.status + "|" + s.cur;
+    if (key === last) return false;
+    last = key; clear(); quiet();
+    if (sget("zfx-done") === key) return false;
+    sset("zfx-done", key); return true;
+  }
+  /* إجابات صحيحة متتالية (على هذا الجهاز فقط، للعرض) */
+  function streak(s, ok, isNew) {
+    var t = token().slice(0, 8), v = {};
+    try { v = JSON.parse(sget("zfx-streak")) || {}; } catch (e) { /* */ }
+    if (v.t !== t) v = { t: t, n: 0 };
+    if (isNew) { v.n = ok ? v.n + 1 : 0; sset("zfx-streak", JSON.stringify(v)); }
+    return v.n;
+  }
+  function seed() { var t = token(); return t ? t.charCodeAt(t.length - 1) : 0; }
+
+  /* شاشة الطالب: تُستدعى من play.js بعد رسمها. لا ترسل شيئًا للخادم */
+  function render(app, s) {
+    settings(app);
+    var isNew = enter(s), h = app.querySelector("h2"), owl = app.querySelector("img.owl");
+    if (s.status === "question") { if (isNew && s.approved && s.my_choice == null) play(START); return; }
+    if (s.status === "ended") {
+      if (isNew) { play(FANFARE); pop("success", "fly", s.rank && s.rank <= 3 ? "مبروك! أنت من الأبطال" : "مبروك للفائزين!", "زاد تحتفل معكم"); }
+      return;
+    }
+    if (s.status !== "reveal" || !s.approved) return;
+    if (s.my_choice == null) {
+      if (h) h.textContent = "انتهى الوقت";
+      if (owl) { owl.src = "../images/owl/owl-waiting.webp"; if (visual) owl.classList.add("zfx-sway"); }
+      streak(s, false, isNew);
+      if (isNew) play(TIMEUP);
+      return;
+    }
+    var ok = s.my_choice === s.answer, n = streak(s, ok, isNew), i = seed() + Math.max(0, s.cur | 0);
+    var list = ok ? GOOD : SOFT, pick = list[i % list.length], right = app.querySelector(".opt.right"), move = MOVES[i % MOVES.length];
+    if (h) h.textContent = pick[0];
+    if (owl && visual) owl.classList.add(ok ? "zfx-" + move : "zfx-sway");
+    if (ok && right && visual) { right.classList.add("zfx-hit"); stars(right, 8, 74); }
+    if (!isNew) return;
+    if (ok) {
+      play(TUNES[i % TUNES.length], pick[1]);
+      var streaked = n >= 3;
+      pop(streaked ? "welcome" : "success", move, pick[0], streaked ? n + " إجابات صحيحة متتالية! زاد متحمسة" : "");
+    } else play(SOFTLY, pick[1], "sine");
+  }
+
+  /* شاشة المضيف: صوت انتهاء السؤال، واحتفال بالفائزين في النهاية. صوت السؤال لا يُمس */
+  function host(app, s) {
+    settings(app);
+    var isNew = enter(s);
+    if (!isNew) return;
+    if (s.status === "reveal") play(TIMEUP);
+    if (s.status === "ended" && s.players && s.players.length) { play(FANFARE); pop("success", "fly", "مبروك للأبطال!", "زاد تحتفل معكم"); }
   }
 
   /* تجربة على جهاز واحد (?zfx=demo): سؤال ثابت بلا غرفة ولا خادم */
   function demo(app, playView) {
-    var C = window.ZC, n = 0;
+    var C = window.ZC, n = 0, tries = 0;
     var q = { q: "ما لون الموزة؟", choices: [{ t: "أخضر" }, { t: "أصفر" }, { t: "أحمر" }, { t: "أزرق" }] };
     function head() { return C.brand + '<div class="top"><span class="chip">تجربة</span><span class="chip">⭐ ' + (n * 100) + "</span></div>"; }
     function ask() {
-      playView(); clear(); shown = null;
+      playView(); clear(); quiet(); last = ""; open = false;
       app.innerHTML = head() + '<div class="card qcard enter">' + C.question(q) + "</div>" + C.options(q, {}) + "<p><small>أصفر = إجابة صحيحة، وغيرها خاطئة</small></p>";
-      muteButton(app);
+      settings(app);
       app.querySelectorAll(".opt").forEach(function (b) {
         b.onclick = function () {
           var mine = +b.dataset.k, ok = mine === 1; if (ok) n++;
           app.innerHTML = head() + '<img class="owl" src="../images/owl/owl-' + (ok ? "success" : "encouraging") + '.webp" alt="بومة زاد"><h2></h2>' +
             C.options(q, { answer: 1, mine: mine, off: true }) + '<button type="button" class="btn gold big" id="nx">مرة أخرى</button>';
-          render(app, { status: "reveal", cur: Math.random(), my_choice: mine, answer: 1 }, true);
+          sset("zfx-done", ""); render(app, { status: "reveal", approved: true, cur: tries++, my_choice: mine, answer: 1 });
           app.querySelector("#nx").onclick = ask;
         };
       });
@@ -143,5 +233,5 @@
     ask();
   }
 
-  window.ZFX = { render: render, demo: flag === "demo" ? demo : null };
+  window.ZFX = { render: render, host: host, demo: flag === "demo" ? demo : null };
 })();

@@ -16,10 +16,10 @@ const sb={rpc:(n,a)=>{CALLS.push(n);if(n==='zc_answer'){S=Object.assign({},S,{my
 channel:()=>({on(t,f,cb){window.ping=cb;return this},subscribe(){return this}}),removeChannel(){}};
 window.supabase={createClient:()=>sb};""" % json.dumps(st("question"))
 SPY = """window.PLAYS=[];window.OSC=0;
-HTMLMediaElement.prototype.play=function(){PLAYS.push(this.src);return Promise.resolve()};
+const f=window.fetch;window.fetch=(u,o)=>{if(String(u).includes('/wiam/')){PLAYS.push(String(u));return Promise.resolve(new Response(new ArrayBuffer(8)))}return f(u,o)};
 const o=AudioContext.prototype.createOscillator;AudioContext.prototype.createOscillator=function(){OSC++;return o.call(this)};
 sessionStorage.setItem('zc-play', JSON.stringify({token:'x',topic:'y'}));"""
-SEEN = "() => ({pop:!!document.querySelector('.zfx-pop'),hit:!!document.querySelector('.opt.zfx-hit'),mute:!!document.querySelector('.zfx-mute'),osc:OSC,hala:PLAYS.filter(s=>s.includes('/wiam/')).length,h2:(document.querySelector('#app h2')||{}).textContent||'',calls:[...new Set(CALLS)].sort()})"
+SEEN = "() => ({pop:!!document.querySelector('.zfx-pop'),hit:!!document.querySelector('.opt.zfx-hit'),mute:!!document.querySelector('.zfx-set'),osc:OSC,hala:PLAYS.filter(s=>s.includes('/wiam/')).length,h2:(document.querySelector('#app h2')||{}).textContent||'',calls:[...new Set(CALLS)].sort()})"
 
 
 def main():
@@ -45,13 +45,13 @@ def main():
                     tag = ("after" if flag == "1" else "before") + ("-right" if ok else "-wrong")
                     cx, pg = open_("?zfx=" + flag)
                     pg.click(f".opt[data-k='{1 if ok else 0}']"); pg.wait_for_timeout(500)
-                    x = pg.evaluate(SEEN); need(not x["pop"] and not x["osc"] and not x["hala"] and not x["hit"], f"{tag}: مؤثرات قبل النتيجة {x}")
+                    x = pg.evaluate(SEEN); need(not x["pop"] and not x["hala"] and not x["hit"] and x["osc"] == (2 if flag == "1" else 0), f"{tag}: مؤثرات قبل النتيجة {x}")
                     rev = st("reveal", my_choice=1 if ok else 0, answer=1, points=990 if ok else 0, rank=1, why="الموزة صفراء.")
                     go(pg, rev, 650); shot(pg, tag)
                     pg.wait_for_timeout(700); x = pg.evaluate(SEEN)
                     if flag == "0": need(not (x["pop"] or x["hit"] or x["mute"] or x["osc"] or x["hala"]), f"{tag}: ظهر أثر دون الرابط {x}")
-                    elif ok: need(x["pop"] and x["hit"] and x["mute"] and x["osc"] >= 4 and x["hala"] == 1, f"{tag}: الاحتفال ناقص {x}")
-                    else: need(not x["pop"] and not x["hit"] and not x["osc"] and x["hala"] == 1 and ("لا بأس" in x["h2"] or "حاول" in x["h2"]), f"{tag}: تفاعل الخطأ {x}")
+                    elif ok: need(x["pop"] and x["hit"] and x["mute"] and x["osc"] >= 6 and x["hala"] >= 1, f"{tag}: الاحتفال ناقص {x}")
+                    else: need(not x["pop"] and not x["hit"] and x["osc"] >= 4 and any(k in x["h2"] for k in ("لا بأس", "تتعلم", "اقتربت")), f"{tag}: تفاعل الخطأ {x}")
                     pg.wait_for_timeout(2000); shot(pg, tag + "-settled")
                     go(pg, dict(rev, me=dict(ME, score=1500)))
                     y = pg.evaluate(SEEN); need(y["hala"] == x["hala"] and y["osc"] == x["osc"] and y["h2"] == x["h2"], f"{tag}: تكرر مع إعادة الرسم {y}")
@@ -61,15 +61,33 @@ def main():
                     calls[(flag, ok)] = pg.evaluate(SEEN)["calls"]
                     cx.close()
             need(calls[("0", True)] == calls[("1", True)], f"طلبات الخادم اختلفت {calls}")
+            rev = st("reveal", my_choice=1, answer=1, points=990)
+            # إعدادات: كتم + إيقاف الحركات، وتبقى بعد التحديث
             cx, pg = open_("?zfx=1")
-            pg.click(".zfx-mute"); need(pg.evaluate("localStorage.getItem('zc-mute')") == "1", "لم يُحفظ الكتم")
-            go(pg, st("reveal", my_choice=1, answer=1, points=990), 1500); x = pg.evaluate(SEEN)
-            need(x["pop"] and not x["osc"] and not x["hala"], f"الكتم لا يعمل {x}")
-            pg.reload(); pg.wait_for_timeout(900); need(pg.inner_text(".zfx-mute") == "🔇", "الكتم لم يبق بعد التحديث")
+            pg.click(".zfx-set"); shot(pg, "settings"); pg.click("[data-z=s]"); pg.click("[data-z=v]")
+            need(not pg.evaluate(CHECK), "لوحة الإعدادات")
+            before = pg.evaluate(SEEN)["osc"]; go(pg, rev, 1500); x = pg.evaluate(SEEN)
+            need(not x["pop"] and not x["hit"] and x["osc"] == before and not x["hala"], f"الكتم أو إيقاف الحركات لا يعمل {x}")
+            pg.reload(); pg.wait_for_timeout(900); need(pg.inner_text(".zfx-set") == "🔇", "الكتم لم يبق بعد التحديث")
             cx.close()
+            # انتهاء الوقت، ونهاية المسابقة، وعدم التكرار بعد تحديث الصفحة
+            cx, pg = open_("?zfx=1")
+            go(pg, st("reveal", answer=1, points=0), 800); x = pg.evaluate(SEEN); shot(pg, "after-timeup")
+            need(x["h2"] == "انتهى الوقت" and not x["pop"] and x["osc"] >= 5, f"انتهاء الوقت {x}")
+            end = st("ended", rank=1, top=[ME], cur=9)
+            go(pg, end, 700); x = pg.evaluate(SEEN); shot(pg, "after-ended"); need(x["pop"], f"نهاية المسابقة {x}")
+            pg.add_init_script("window.__r=1")
+            pg.route("**/js/vendor/supabase.js", lambda r: r.fulfill(content_type="application/javascript", body=FAKE + "window.S=%s;" % json.dumps(end)))
+            pg.reload(); pg.wait_for_timeout(1200); x = pg.evaluate(SEEN); need(not x["pop"] and not x["osc"], f"تكرر الاحتفال بعد التحديث {x}")
+            cx.close()
+            # طالبان معًا: كلٌّ يرى تفاعله فقط
+            c1, p1 = open_("?zfx=1"); c2, p2 = open_("?zfx=1")
+            go(p1, rev, 700); go(p2, st("reveal", my_choice=0, answer=1, points=0), 700)
+            need(p1.evaluate(SEEN)["pop"] and not p2.evaluate(SEEN)["pop"], "تفاعل طالب ظهر عند الآخر")
+            c1.close(); c2.close()
             cx, pg = open_("?zfx=demo")
             pg.click(".opt[data-k='1']"); pg.wait_for_timeout(1500); x = pg.evaluate(SEEN)
-            need(x["pop"] and x["hala"] == 1 and not x["calls"], f"التجربة {x}")
+            need(x["pop"] and x["hala"] >= 1 and not x["calls"], f"التجربة {x}")
             pg.click("#nx"); pg.click(".opt[data-k='0']"); pg.wait_for_timeout(400)
             need(not pg.evaluate(SEEN)["pop"] and not pg.errs and not pg.evaluate(CHECK), "تجربة الخطأ")
             cx.close()
