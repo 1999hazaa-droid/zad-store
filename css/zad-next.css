@@ -2,6 +2,8 @@
 @font-face{font-family:Cairo;src:url(../fonts/cairo-regular.woff) format("woff");font-weight:400 600;font-display:swap}
 @font-face{font-family:Cairo;src:url(../fonts/cairo-bold.woff) format("woff");font-weight:700 900;font-display:swap}
 
+/* الأزرار والحقول والقوائم ترث خط الصفحة (Cairo) بدل خط المتصفح الافتراضي؛ أي قاعدة خاصة تغلبها */
+:where(html[data-zn]) :where(button,input,select,textarea){font-family:inherit}
 html[data-zn]{--zn-y:#FFC700;--zn-p:#4B1E91;--zn-ink:#2A1157;--zn-lav:#F1EAFB;--zn-soft:#FFF6D6;--zn-amber:#E5A800;--zn-head:Cairo,system-ui,sans-serif}
 html[data-zn] body{background:#fff!important}
 html[data-zn] :is(#view h1,#view h2,#view .zgc-play,#view .zgc-more,#view .zch-go,#view .zm-card b,.zn-cats b,.zn-nav a,.ztab a span,.ztb-name,.zm-kick,.zch-tag){font-family:var(--zn-head)!important}
