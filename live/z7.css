@@ -1,0 +1,123 @@
+/* معايير تصميم «تحدي زاد» السبعة: معاينة فقط (?z7=1). شكل فقط: لا يمس اللعب ولا النقاط ولا الخادم. */
+html[data-z7][data-z7][data-z7] body{--y:#FFC700;--p:#4B1E91;--w:#FFFFFF;--ink:#2A1157;--sub:#5B4A80;--lav:#F1EAFB;--soft:#FFF6D6;--line:#E4D8F7;--ok:#1C7F4E;--no:#B3261E;background:var(--w)!important;color:var(--ink);font-size:16px}
+/* المسافات: 8 16 24 32 */
+html[data-z7][data-z7][data-z7] body main#app{padding:16px!important;font-size:16px}
+html[data-z7][data-z7][data-z7] body main#app p{margin:8px 0}
+html[data-z7][data-z7][data-z7] body main#app .card{margin:16px 0;padding:16px;background:var(--w);color:var(--ink);border:2px solid var(--line);border-radius:16px;box-shadow:none}
+html[data-z7][data-z7][data-z7] body main#app .card .card{margin:8px 0;background:var(--lav);border-color:var(--lav)}
+/* التسلسل النصي: خط Cairo */
+html[data-z7][data-z7][data-z7] body main#app :is(h1,h2,h3,p,small,label,summary,input,select,textarea,li,span,b,button,a){font-family:Cairo,system-ui,sans-serif}
+html[data-z7][data-z7][data-z7] body main#app h1{margin:8px 0;font-size:24px;line-height:1.4;font-weight:800;color:var(--p)!important;-webkit-text-fill-color:var(--p);text-shadow:none}
+html[data-z7][data-z7][data-z7] body main#app h2{margin:8px 0;font-size:20px;line-height:1.4;font-weight:800;color:var(--p)!important;-webkit-text-fill-color:var(--p);text-shadow:none}
+html[data-z7][data-z7][data-z7] body main#app p{font-weight:600}
+html[data-z7][data-z7][data-z7] body main#app :is(.count,.url,small,.sent){font-size:14px;color:var(--sub);font-weight:600}
+html[data-z7][data-z7][data-z7] body main#app .q{margin:8px 0;font-size:24px;line-height:1.5;font-weight:800;color:var(--ink)}
+html[data-z7][data-z7][data-z7] body main#app .q.long{font-size:18px!important}
+html[data-z7][data-z7][data-z7] body main#app .name{font-size:20px;font-weight:800}
+/* الأزرار: شكل واحد وارتفاعان (48 و56) */
+html[data-z7][data-z7][data-z7] body main#app :is(.btn,.zds-btn){min-height:48px;margin:8px 0;padding:8px 24px;border-radius:999px;border:2px solid var(--p)!important;background:var(--w)!important;color:var(--p)!important;font-size:16px;line-height:1.4;font-weight:800;box-shadow:none!important}
+html[data-z7][data-z7][data-z7] body main#app :is(.btn.gold,.zds-btn--gold){background:var(--p)!important;color:var(--w)!important;box-shadow:0 2px 8px #2A115733!important}
+html[data-z7][data-z7][data-z7] body main#app :is(.btn.light,.zds-btn--light){background:var(--lav)!important;border-color:var(--lav)!important;color:var(--p)!important}
+html[data-z7][data-z7][data-z7] body main#app .btn.big{min-height:56px;font-size:18px;width:100%}
+html[data-z7][data-z7][data-z7] body main#app .btn.mini{min-height:48px;padding:8px 16px;font-size:14px}
+html[data-z7][data-z7][data-z7] body main#app :is(.btn,.zds-btn,.opt):active:not(:disabled){transform:scale(.97)}
+html[data-z7][data-z7][data-z7] body main#app :is(.btn,.zds-btn):disabled{opacity:.45}
+html[data-z7][data-z7][data-z7] body main#app :focus-visible{outline:4px solid var(--y);outline-offset:2px}
+html[data-z7][data-z7][data-z7] body main#app :is(input.note,input.code,select,textarea){min-height:48px;padding:8px 16px;border:2px solid var(--line);border-radius:16px;background:var(--w);color:var(--ink);font-size:16px}
+html[data-z7][data-z7][data-z7] body main#app input.code{min-height:56px;font-size:32px;background:var(--soft);border-color:var(--y)}
+html[data-z7][data-z7][data-z7] body main#app .err{min-height:24px;margin:8px 0;color:var(--no);font-weight:700}
+html[data-z7][data-z7][data-z7] body main#app .err:not(:empty){padding:8px 16px;border-radius:16px;background:#FDECEA}
+/* رأس الصفحة: أصفر صلب */
+html[data-z7][data-z7][data-z7] body main#app :is(.brand,.zds-head){margin:0 0 16px!important;padding:8px 16px!important;border-radius:16px;background:var(--y)!important;color:var(--p)!important;box-shadow:none!important}
+html[data-z7][data-z7][data-z7] body main#app .brand img{width:32px;height:32px}
+html[data-z7][data-z7][data-z7] body main#app .zds-head h1{margin:0;font-size:20px}
+html[data-z7][data-z7][data-z7] body main#app .zds-head img{width:56px;height:56px}
+html[data-z7][data-z7][data-z7] body main#app :is(.zds-top,.zds-row){gap:8px}
+html[data-z7][data-z7][data-z7] body main#app .zds-row{margin:0}
+html[data-z7][data-z7][data-z7] body main#app .zds-fam{margin:8px 0}
+html[data-z7][data-z7][data-z7] body main#app .panel{margin:16px auto}
+html[data-z7][data-z7][data-z7] body main#app .owl{width:auto;height:88px;filter:none}
+html[data-z7][data-z7][data-z7] body main#app .chip{padding:8px 16px;gap:8px;border:2px solid var(--line)!important;border-radius:999px;background:var(--w);color:var(--p);font-size:14px;font-weight:800;box-shadow:none}
+html[data-z7][data-z7][data-z7] body main#app .chip img{width:24px;height:24px}
+html[data-z7][data-z7][data-z7] body main#app .top{gap:8px}
+/* السؤال والإجابات: ألوان صلبة من الهوية */
+html[data-z7][data-z7][data-z7] body main#app .qcard{padding:16px!important;margin:16px 0;background:var(--soft);border-color:var(--y)}
+html[data-z7][data-z7][data-z7] body main#app .vis{margin:8px 0;gap:8px}
+html[data-z7][data-z7][data-z7] body main#app .timer{gap:8px}
+html[data-z7][data-z7][data-z7] body main#app .timer b{min-width:40px;height:40px;border:0;background:var(--y);color:var(--p)}
+html[data-z7][data-z7][data-z7] body main#app .bar{height:8px;margin:8px 0;border:0;border-radius:8px;background:var(--lav)}
+html[data-z7][data-z7][data-z7] body main#app .bar i{background:var(--p)}
+html[data-z7][data-z7][data-z7] body main#app .dots{margin:8px 0;gap:8px}
+html[data-z7][data-z7][data-z7] body main#app .dots i{width:8px;height:8px;background:var(--line)}
+html[data-z7][data-z7][data-z7] body main#app .dots i.done{background:var(--p)}
+html[data-z7][data-z7][data-z7] body main#app .dots i.now{width:24px;background:var(--y)}
+html[data-z7][data-z7][data-z7] body main#app .opts{gap:8px;margin:16px 0 0}
+html[data-z7][data-z7][data-z7] body main#app .opt{min-height:96px;padding:16px 8px;gap:8px;border:4px solid transparent;border-radius:16px;box-shadow:none;font-size:18px;font-weight:800}
+html[data-z7][data-z7][data-z7] body main#app .opt img{width:64px;height:64px;border-radius:16px;padding:8px}
+html[data-z7][data-z7][data-z7] body main#app .opt:nth-child(1){background:var(--p);color:var(--w)}
+html[data-z7][data-z7][data-z7] body main#app .opt:nth-child(2){background:var(--y);color:var(--ink)}
+html[data-z7][data-z7][data-z7] body main#app .opt:nth-child(3){background:#7A4BC4;color:var(--w)}
+html[data-z7][data-z7][data-z7] body main#app .opt:nth-child(4){background:var(--lav);border-color:var(--p);color:var(--p)}
+html[data-z7][data-z7][data-z7] body main#app .opt.mine{border-color:var(--w);outline:4px solid var(--ink)}
+html[data-z7][data-z7][data-z7] body main#app .opts:has(.right) .opt.mine:not(.right){outline-color:var(--no)}
+html[data-z7][data-z7][data-z7] body main#app .opt.right{border-color:var(--w);outline:4px solid var(--ok);opacity:1}
+html[data-z7][data-z7][data-z7] body main#app .opt.dim{opacity:.45}
+html[data-z7][data-z7][data-z7] body main#app .tick{background:var(--ok);width:32px;height:32px}
+html[data-z7][data-z7][data-z7] body main#app .pts{display:inline-block;margin:8px 0;padding:0 24px;border-radius:999px;background:#E6F4EC;color:var(--ok);font-size:32px;box-shadow:none}
+html[data-z7][data-z7][data-z7] body main#app .rank{font-size:18px;font-weight:800;color:var(--p)}
+html[data-z7][data-z7][data-z7] body main#app .why{background:var(--lav);border-color:var(--lav)}
+html[data-z7][data-z7][data-z7] body main#app :is(.sent,.pulse){display:block;background:transparent;padding:0}
+/* القوائم والمشاركون والمنصة */
+html[data-z7][data-z7][data-z7] body main#app .list li{gap:8px;padding:8px 0;border-bottom:2px solid var(--lav)}
+html[data-z7][data-z7][data-z7] body main#app .list li>b:last-child{padding:0 8px;border-radius:999px;background:var(--soft);color:var(--p)}
+html[data-z7][data-z7][data-z7] body main#app .people{margin:16px 0;gap:8px}
+html[data-z7][data-z7][data-z7] body main#app .people li{padding:8px;border:2px solid var(--line);border-radius:16px;box-shadow:none}
+html[data-z7][data-z7][data-z7] body main#app .people li.in{border-color:var(--ok)}
+html[data-z7][data-z7][data-z7] body main#app .people li.wait{border-color:var(--y)}
+html[data-z7][data-z7][data-z7] body main#app .people img{width:48px;height:48px}
+html[data-z7][data-z7][data-z7] body main#app .teams{margin:16px auto;gap:8px}
+html[data-z7][data-z7][data-z7] body main#app .teams li{padding:8px 16px;border-radius:16px}
+html[data-z7][data-z7][data-z7] body main#app .bigcode{padding:8px 24px;border:4px solid var(--y);border-radius:16px;background:var(--soft);color:var(--p);box-shadow:none}
+html[data-z7][data-z7][data-z7] body main#app .podium{margin:16px 0;gap:8px;padding:0;background:transparent;box-shadow:none}
+html[data-z7][data-z7][data-z7] body main#app .block{margin:8px 0 0;box-shadow:none;border-radius:16px 16px 0 0}
+html[data-z7][data-z7][data-z7] body main#app .p1 .block{background:var(--y)}
+html[data-z7][data-z7][data-z7] body main#app .p2 .block{background:var(--line)}
+html[data-z7][data-z7][data-z7] body main#app .p3 .block{background:var(--soft)}
+html[data-z7][data-z7][data-z7] body main#app .choice{box-shadow:none;border-radius:16px;margin:16px auto}
+html[data-z7][data-z7][data-z7] body main#app summary{min-height:48px;padding:8px 0}
+html[data-z7][data-z7][data-z7] body main#app .row{margin:8px 0;gap:8px}
+html[data-z7][data-z7][data-z7] body main#app label.f{margin:8px 0;font-size:14px}
+/* المكتبة: أغلفة بلون صلب */
+html[data-z7][data-z7][data-z7] body main#app .lib h2{margin:24px 0 8px}
+html[data-z7][data-z7][data-z7] body main#app .games{gap:8px}
+html[data-z7][data-z7][data-z7] body main#app .lib .game{padding:8px;gap:8px;border:2px solid var(--line);border-radius:16px;box-shadow:none}
+html[data-z7][data-z7][data-z7] body main#app .cover.c1{background:#E6F4EC}
+html[data-z7][data-z7][data-z7] body main#app .cover.c2{background:var(--soft)}
+html[data-z7][data-z7][data-z7] body main#app .cover.c3{background:var(--lav)}
+html[data-z7][data-z7][data-z7] body main#app .cover.c4{background:#FDECEF}
+html[data-z7][data-z7][data-z7] body .cd{background:var(--p)}
+@media(min-width:600px) and (min-height:501px){
+html[data-z7][data-z7][data-z7] body main#app{padding:24px!important}
+html[data-z7][data-z7][data-z7] body main#app h1{font-size:32px}
+html[data-z7][data-z7][data-z7] body main#app h2{font-size:24px}
+html[data-z7][data-z7][data-z7] body main#app .q{font-size:32px}
+html[data-z7][data-z7][data-z7] body main#app .zds-head h1{font-size:24px}
+html[data-z7][data-z7][data-z7] body main#app .owl{height:120px}
+html[data-z7][data-z7][data-z7] body main#app .card{padding:24px}
+html[data-z7][data-z7][data-z7] body main#app .opts{gap:16px}
+html[data-z7][data-z7][data-z7] body main#app .opt{min-height:128px;font-size:24px}
+html[data-z7][data-z7][data-z7] body main#app .opt img{width:88px;height:88px}
+}
+@media(min-width:1200px){
+html[data-z7][data-z7][data-z7] body main#app{padding:32px!important}
+}
+@media(orientation:landscape) and (max-height:500px){
+html[data-z7][data-z7][data-z7] body main#app{padding:8px 16px!important}
+html[data-z7][data-z7][data-z7] body main#app .owl{height:48px}
+html[data-z7][data-z7][data-z7] body main#app :is(.card,.qcard){margin:8px 0;padding:8px 16px!important}
+html[data-z7][data-z7][data-z7] body main#app .q{font-size:20px}
+html[data-z7][data-z7][data-z7] body main#app .opts{gap:8px;margin:8px 0 0}
+html[data-z7][data-z7][data-z7] body main#app .opt{min-height:72px;padding:8px;font-size:16px}
+html[data-z7][data-z7][data-z7] body main#app .opt img{width:40px;height:40px;padding:0}
+html[data-z7][data-z7][data-z7] body main#app :is(.brand,.dots,.count){display:none}
+}
