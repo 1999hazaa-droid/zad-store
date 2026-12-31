@@ -1,0 +1,7 @@
+pages 285
+font failures 0
+pages without a loaded Cairo face 2
+learn/admin/index.html
+manage/_site.html
+non-Cairo text groups 0
+errors 0
