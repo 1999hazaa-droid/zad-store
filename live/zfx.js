@@ -86,7 +86,7 @@
     ".zfx-panel button[aria-pressed=true]{background:#FFC700;border-color:#FFC700}" +
     ".zfx-panel label{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:700;color:#4B1E91;width:100%;justify-content:center}.zfx-panel input{width:55%;min-height:44px;accent-color:#FFC700}" +
     ".zfx-wrap{position:relative;width:max-content;max-width:100%;margin:0 auto}.zfx-wrap img{display:block}" +
-    ".zfx-streak{width:max-content;max-width:100%;margin:4px auto;padding:4px 16px;border-radius:999px;background:#FFC700;color:#2A1157;font-weight:900}" +
+    ".zfx-streak{display:table;margin:4px auto!important;padding:4px 16px;border-radius:999px;background:#FFC700;color:#2A1157;font-weight:900}" +
     ".zfx-grow{animation:zfx-grow .7s ease-out}" +
     "@keyframes zfx-grow{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:none}}" +
     ".zfx-jump{animation:zfx-jump .6s ease-in-out .2s 3}.zfx-fly{animation:zfx-up 1.6s ease-in-out .2s}.zfx-dance{animation:zfx-sway .6s ease-in-out .2s 3}" +
