@@ -28,6 +28,16 @@ PAGES = [
 ]
 
 
+def switch_off(pg, file, *names):
+    """يقدّم ملف live/<file> بمفاتيح النشر مطفأة (طريقة التراجع)."""
+    with open(os.path.join(ROOT, "live", file), encoding="utf-8") as fh:
+        body = fh.read()
+    for n in names:
+        assert f"var {n} = true" in body, f"مفتاح {n} غير موجود في {file}"
+        body = body.replace(f"var {n} = true", f"var {n} = false")
+    pg.route(f"**/live/{file}*", lambda r: r.fulfill(content_type="application/javascript", body=body))
+
+
 def expected_cols(w, h):
     if w < 600: return (2, 2)
     if w < 1200: return (4, 4) if w > h else (3, 3)

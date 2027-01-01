@@ -45,15 +45,15 @@ window.ZC = (function () {
   var P3 = true;
   /* فيديو في السؤال، يرفعه المنشئ من «مسابقاتي» (منشور). للتراجع: false */
   var P4 = true;
-  /* المرحلة ٣: بنك الأسئلة والمعاينة والترتيب. معاينة فقط (?b3=1 في هذا اللسان، و?b3=0 يوقفها). النشر: true */
-  var B3 = false;
+  /* المرحلة ٣: بنك الأسئلة والمعاينة والترتيب. (منشورة). للتراجع: false */
+  var B3 = true;
   try {
     if (/[?&]b3=1(&|$)/.test(location.search)) sessionStorage.setItem("zc-b3", "1");
     if (/[?&]b3=0(&|$)/.test(location.search)) sessionStorage.removeItem("zc-b3");
     B3 = B3 || sessionStorage.getItem("zc-b3") === "1";
   } catch (e) { B3 = B3 || /[?&]b3=1(&|$)/.test(location.search); }
-  /* المرحلة ٤: «رتّب» و«وصّل». إنشاؤهما معاينة فقط (?t4=1، و?t4=0 يوقفها). النشر: true */
-  var T4 = false;
+  /* المرحلة ٤: «رتّب» و«وصّل». (منشورة). للتراجع: false */
+  var T4 = true;
   try {
     if (/[?&]t4=1(&|$)/.test(location.search)) sessionStorage.setItem("zc-t4", "1");
     if (/[?&]t4=0(&|$)/.test(location.search)) sessionStorage.removeItem("zc-t4");
@@ -118,8 +118,8 @@ window.ZC = (function () {
     if (b.textContent !== n) b.textContent = n;
   }
   var TEAMS = ["الأحمر", "الأزرق", "الأخضر", "الأصفر"];
-  /* نموذج الفريقين (معاينة ?tm=1): اسم يكتبه المضيف، وإلا لون الفريق */
-  var TM = (function () { try { if (/[?&]tm=1(&|$)/.test(location.search)) sessionStorage.setItem("zc-tm", "1"); return sessionStorage.getItem("zc-tm") === "1"; } catch (e) { return false; } })();
+  /* اسم يكتبه المضيف لكل فريق من الفريقين، وإلا لون الفريق (منشور). للتراجع: false */
+  var TM = true;
   function teamName(k, names) { return (names && names[k - 1]) ? esc(names[k - 1]) : "الفريق " + TEAMS[k - 1]; }
   function team(k, names) { return k ? '<span class="tm t' + k + '" dir="auto">' + teamName(k, names) + "</span>" : ""; }
   function teamBoard(list, names) {

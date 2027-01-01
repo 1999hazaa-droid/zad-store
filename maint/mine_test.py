@@ -148,7 +148,7 @@ def real_images(br, url, out, bad):
             time.sleep(5)
         else: raise Exception("لم تُعتمد الصورة خلال ١٥ دقيقة")
         print("اعتُمدت", flush=True)
-        host.click("#back"); host.locator(".set:has-text('صور') [data-run]").click(); host.click("#go"); host.wait_for_selector(".bigcode", timeout=30000)
+        host.click("#back"); host.locator(".set:has-text('صور') [data-run]").click(); host.click("#go"); host.click("#pgo"); host.wait_for_selector(".bigcode", timeout=30000)
         room = host.inner_text(".bigcode").strip()
         kid.goto(url + "live/?code=" + room); kid.click("#go"); kid.fill("#nm", "تجربة"); kid.click("#go"); kid.wait_for_selector("text=أنت في الغرفة", timeout=30000)
         host.wait_for_selector("text=1 في الغرفة", timeout=30000); host.click("[data-a=start]")
@@ -194,7 +194,7 @@ def real(br, url, out, bad):
         other.click("[data-edit]"); other.wait_for_selector("#ti"); print("فتح على المتصفح الثاني: نجح")
         host.click("[data-copy]"); card = host.locator(".set:has-text('نسخة من')"); card.wait_for(timeout=30000); shot(host, "3-copy")
         card.locator("[data-del]").click(); card.locator("[data-del]").click(); host.wait_for_selector("text=حُذفت المسابقة", timeout=30000); print("نسخ ثم حذف النسخة: نجح")
-        host.click("[data-run]"); host.click("#go"); host.wait_for_selector(".bigcode", timeout=30000); room = host.inner_text(".bigcode").strip()
+        host.click("[data-run]"); host.click("#go"); host.click("#pgo"); host.wait_for_selector(".bigcode", timeout=30000); room = host.inner_text(".bigcode").strip()
         kid.goto(url + "live/?code=" + room); kid.click("#go"); kid.fill("#nm", "تجربة"); kid.click("#go"); kid.wait_for_selector("text=أنت في الغرفة", timeout=30000)
         host.wait_for_selector("text=1 في الغرفة", timeout=30000); host.click("[data-a=start]")
         for n in range(2):

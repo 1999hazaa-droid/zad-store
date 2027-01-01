@@ -4,7 +4,7 @@
    python3 maint/types_test.py --out types-shots"""
 import argparse, json, os, random, sys
 from playwright.sync_api import sync_playwright
-from layout_test import SIZES, serve, route
+from layout_test import SIZES, serve, route, switch_off
 from live_test import CHECK
 
 SB = """(()=>{
@@ -140,16 +140,19 @@ def run(b, url, out, bad, w, h):
 
     # قبل: بلا ?t4=1 لا يظهر شيء جديد
     host = page(b, w, h, srv, errs)
+    switch_off(host, "common.js", "T4")
     host.goto(url + "live/host.html"); host.wait_for_selector("#qq")
-    if host.locator("[data-kind]").count(): errs.append("ظهر النوعان دون ?t4=1")
+    if host.locator("[data-kind]").count(): errs.append("ظهر النوعان والمفتاح مطفأ")
     shot(host, "before-create")
+    host.context.close()
+    host = page(b, w, h, srv, errs)
     # وبقاعدة لا تدعمهما لا يظهر الزر
     old = page(b, w, h, Server(types=False), errs)
     old.goto(url + "live/host.html?t4=1"); old.wait_for_selector("#qq"); old.wait_for_timeout(500)
     if old.locator("[data-kind]").count(): errs.append("ظهر النوعان قبل دعم القاعدة")
     old.context.close()
 
-    host.goto(url + "live/host.html?t4=1"); host.wait_for_selector("[data-kind=order]")
+    host.goto(url + "live/host.html"); host.wait_for_selector("[data-kind=order]")
     host.fill("#ti", "تجربة"); host.click("[data-kind=order]"); host.fill("#qq", "رتّب الأعداد من الأصغر")
     for i, t in enumerate(NUMS):
         host.fill(f"[data-c='{i}']", t)
@@ -171,7 +174,7 @@ def run(b, url, out, bad, w, h):
     if host.input_value("input[data-r='2']") != "خوار": errs.append("التعديل لا يعيد الأزواج")
     host.click("#add")
 
-    host.click("#go"); host.wait_for_selector(".bigcode")
+    host.click("#go"); host.click("#pgo"); host.wait_for_selector(".bigcode")
     sent = srv.sent["p_questions"]
     if [q.get("kind") for q in sent] != ["order", "match"]: errs.append("المُرسل: " + json.dumps(sent, ensure_ascii=False))
     k1, k2 = page(b, w, h, srv, errs), page(b, w, h, srv, errs)
