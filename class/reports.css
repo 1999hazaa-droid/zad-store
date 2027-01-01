@@ -1,0 +1,25 @@
+/* تقارير «فصلي»: ألوان زاد الهادئة، بطاقات قصيرة، وأعمدة بسيطة. */
+.zr-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;max-width:700px;margin:6px auto}
+.zr-stat{background:#fff;border:2px solid #FFC700;border-radius:14px;padding:6px 2px;display:flex;flex-direction:column;align-items:center}
+.zr-stat b{font-size:22px;color:#4B1E91}
+.zr-stat small{font-size:12px;font-weight:700;text-align:center}
+.zr-card{max-width:700px;margin:8px auto;background:#fff;border-radius:14px;padding:8px 10px;text-align:right}
+#zs .zr-card h3{margin:0 0 6px}
+.zr-bars{display:flex;flex-direction:column;gap:6px}
+.zr-bar{display:grid;grid-template-columns:minmax(0,30%) minmax(0,1fr) auto;gap:6px;align-items:center;font-size:12px;font-weight:700}
+.zr-bar>div{height:12px;background:#F4F0FB;border-radius:99px;overflow:hidden}
+.zr-bar i{display:block;height:100%;background:#4B1E91;border-radius:99px}
+.zr-bar i.good{background:#00853E}
+.zr-bar i.need{background:#F57C00}
+.zr-bar i.mid{background:#FFC700}
+.zr-last{display:flex;flex-direction:column;border-bottom:1px solid #0001;padding:4px 0}
+.zr-last b{font-size:13px}.zr-last small{font-size:12px}
+.zr-rec,.zr-hard{flex-wrap:wrap}
+.zr-error{color:#C8102E;font-weight:700}
+.zr-summary{font-weight:700;text-align:center}
+.zr-summary p{margin:4px 0}
+.zr-stars{font-size:20px}
+.zr-wrong{list-style:none;margin:4px 0;padding:0;font-size:13px}
+.zr-kids{margin:4px 0}
+#lb .zr-kids .ls-chip[aria-pressed=true],#zs .zr-kids .ls-chip[aria-pressed=true]{background:#FFC700}
+.ls-dialog .zr-summary{max-height:40vh;overflow:auto}

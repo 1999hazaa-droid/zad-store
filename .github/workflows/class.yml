@@ -24,6 +24,7 @@ jobs:
           python3 -u maint/live_class_test.py --out class-shots 2>&1 | tee class-shots/live.log
           python3 -u maint/library_test.py --out class-shots 2>&1 | tee class-shots/library.log
           python3 -u maint/sessions_test.py --out class-shots 2>&1 | tee class-shots/sessions.log
+          python3 -u maint/reports_test.py --out class-shots 2>&1 | tee class-shots/reports.log
       - if: always()
         name: حفظ الصور في فرع class-shots
         run: |

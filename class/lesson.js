@@ -20,7 +20,13 @@
     { id: "sort", name: "التصنيف", levels: "abcd", run: sort },
     { id: "pics", name: "الصور", levels: "abcd", run: gallery }
   ];
-  var ui, session = null, ROUNDS = 5;
+  var ui, session = null, ROUNDS = 5, run_ = null;
+  function R() { return W.ZadReports; }
+  function score(key, firstTry, q, right) {   // تسجيل إجابة من النشاط الجاري
+    if (!R() || !session) return;
+    if (!run_) run_ = R().start({ act: session.act, title: actName(session.act), level: session.level });
+    run_.answer(key, firstTry, q, right);
+  }
 
   function h(tag, attrs, kids) {
     var e = D.createElement(tag);
@@ -68,6 +74,7 @@
     view([h("div", { "class": "ls-card" }, [
       h("img", { src: "../images/owl/owl-explaining.webp", alt: "بومة زاد", "class": "ls-owl" }),
       h("h2", { text: "الفصل الفردي" }),
+      R() ? h("p", { text: "من يتعلم؟ (دون أسماء)" }) : null, R() ? R().kidChips() : null,
       h("p", { text: "عمر الطفل أو صفّه" }), chips(LEVELS, "level"),
       h("p", { text: "بماذا نبدأ؟" }), chips([["board", "السبورة"]].concat(acts.map(function (a) { return [a.id, a.name]; })), "act"),
       btn("ls-go", "ابدأ الدرس", function () { start(pick.level, pick.act); }),
@@ -115,7 +122,7 @@
     [].forEach.call(ui.root.querySelectorAll(".ls-tab"), function (b) {
       var on = b.getAttribute("data-act") === id; b.setAttribute("aria-pressed", on); if (on && b.scrollIntoView) b.scrollIntoView({ block: "nearest", inline: "nearest" });
     });
-    a.run(session.level);
+    run_ = null; a.run(session.level);
   }
   function screen(question, body, send) {
     ui.stage.textContent = "";
@@ -131,8 +138,10 @@
     session.done = true; (session.ok = session.ok || {})[session.act] = 1; record();
     ui.stage.textContent = "";
     var id = session.act;
+    if (run_) run_.finish();
+    var fed = run_ && R().summary(run_);
     ui.stage.appendChild(h("div", { "class": "ls-idle" }, [
-      h("p", { "class": "ls-big", text: "⭐ أحسنت ⭐" }), s ? h("p", { text: s }) : null,
+      h("p", { "class": "ls-big", text: "⭐ أحسنت ⭐" }), s ? h("p", { text: s }) : null, fed,
       btn("ls-go", "مرة أخرى", function () { run(id); }),
       btn("ls-link", "إلى السبورة", function () { B.open(); })
     ]));
@@ -141,12 +150,12 @@
   function quiz(n, make) {
     var i = 0;
     (function next() {
-      var it = make(i), answered = false, s;
+      var it = make(i), answered = false, missed = false, s;
       var opts = h("div", { "class": "ls-choices" }, shuffle(it.choices).map(function (c) {
         var b = btn("ls-choice", c.label, function () {
           if (answered) return;
-          if (!c.ok) { b.classList.add("no"); s.fb.textContent = "حاول مرة أخرى"; return; }
-          answered = true; b.classList.add("yes"); s.fb.textContent = "أحسنت ⭐";
+          if (!c.ok) { missed = true; b.classList.add("no"); s.fb.textContent = "حاول مرة أخرى"; return; }
+          answered = true; score(i, !missed, it.q + (it.show && it.show[0] && it.show[0].textContent ? " " + it.show[0].textContent : ""), c.label); b.classList.add("yes"); s.fb.textContent = "أحسنت ⭐";
           s.foot.appendChild(btn("ls-go small", "التالي", function () { i++; if (i >= n) finish(); else next(); }));
         }, c.node ? [c.node] : null);
         if (c.ok) b.setAttribute("data-ok", "1");
@@ -233,14 +242,15 @@
   }
   /* التوصيل: المس كلمة ثم صورتها */
   function match(level) {
-    var n = level === "a" ? 2 : level === "b" ? 3 : 4, set = some(P, n), chosen = null, left = n, s;
+    var n = level === "a" ? 2 : level === "b" ? 3 : 4, set = some(P, n), chosen = null, left = n, s, missed = {};
     function side(cls, list, make) {
       return h("div", { "class": "ls-col " + cls }, list.map(function (p) {
         var b = btn("ls-choice", p[1], function () {
           if (b.disabled) return;
           if (cls === "words") { if (chosen) chosen.b.classList.remove("on"); chosen = { p: p, b: b }; b.classList.add("on"); s.fb.textContent = "الآن المس الصورة"; return; }
           if (!chosen) { s.fb.textContent = "المس الكلمة أولًا"; return; }
-          if (chosen.p !== p) { s.fb.textContent = "حاول مرة أخرى"; return; }
+          if (chosen.p !== p) { missed[chosen.p[0]] = 1; s.fb.textContent = "حاول مرة أخرى"; return; }
+          score(p[0], !missed[p[0]], "صورة الكلمة", p[1]);
           [b, chosen.b].forEach(function (x) { x.disabled = true; x.classList.remove("on"); x.classList.add("yes"); });
           chosen = null; s.fb.textContent = "أحسنت ⭐"; if (!--left) setTimeout(function () { if (session && session.act === "match") finish(); }, 700);
         }, make(p));
@@ -252,7 +262,7 @@
   /* التصنيف: اسحب الصورة إلى سلتها، أو المسها ثم المس السلة */
   function sort(level) {
     var kinds = level === "d" ? ["animal", "fruit", "ride"] : some(["animal", "fruit", "ride"], 2), per = level === "a" ? 1 : level === "b" ? 2 : level === "c" ? 3 : 2;
-    var items = [], chosen = null, left, s;
+    var items = [], chosen = null, left, s, missed = {};
     kinds.forEach(function (k) { items = items.concat(some(P.filter(function (p) { return p[2] === k; }), per)); });
     left = items.length;
     var pool = h("div", { "class": "ls-pool" }), bins = kinds.map(function (k) {
@@ -261,7 +271,8 @@
     });
     function drop(item, bin) {
       item.el.classList.remove("on"); chosen = null;
-      if (item.p[2] !== bin.getAttribute("data-kind")) { s.fb.textContent = "حاول مرة أخرى"; return; }
+      if (item.p[2] !== bin.getAttribute("data-kind")) { missed[item.p[0]] = 1; s.fb.textContent = "حاول مرة أخرى"; return; }
+      score(item.p[0], !missed[item.p[0]], "أين " + item.p[1] + "؟", KINDS[item.p[2]]);
       bin.lastChild.appendChild(img(item.p[0], item.p[1])); item.el.remove(); s.fb.textContent = "أحسنت ⭐";
       if (!--left) setTimeout(function () { if (session && session.act === "sort") finish(); }, 700);
     }

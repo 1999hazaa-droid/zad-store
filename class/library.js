@@ -141,6 +141,7 @@
       })),
       young(les.level) ? h("p", { "class": "lb-note", text: "للصغار: يقرأ الكبير التعليمات، والإجابة بلمس الصور." }) : null,
       hosting() ? h("p", { "class": "lb-note", text: "في الفصل الجماعي: يرى الطلاب السبورة، وتتحول أنشطة التوصيل والتصنيف والترتيب إلى أسئلة يجيبون عنها من أجهزتهم." }) : null]);
+    if (!hosting() && W.ZadReports) { body.appendChild(h("p", { "class": "lb-note", text: "من يتعلم؟ (دون أسماء)" })); body.appendChild(W.ZadReports.kidChips()); }
     var acts = h("div", { "class": "lb-actions" });
     if (les.steps.length) acts.appendChild(btn("ls-chip lb-main", "شغّل الدرس", function () { start(les); }));
     var on = favs().indexOf(les.id) >= 0;
@@ -240,7 +241,7 @@
     var ui = B.ui();
     B.lessonStart();
     if (W.ZadSessions) W.ZadSessions.lessonStart(les, group, steps.length);
-    play = { les: les, steps: steps, group: group, i: 0, pages: [], done: [], bar: h("div", { "class": "lb-bar" }), act: h("div", { "class": "lb-act", hidden: "" }) };
+    play = { run: !group && W.ZadReports ? W.ZadReports.start({ ref: les.id, title: les.title, level: les.level, subject: les.subject, topic: les.topic }) : null, les: les, steps: steps, group: group, i: 0, pages: [], done: [], bar: h("div", { "class": "lb-bar" }), act: h("div", { "class": "lb-act", hidden: "" }) };
     ui.root.insertBefore(play.bar, ui.root.querySelector(".wb-top"));
     ui.stage.appendChild(play.act);
     ui.root.classList.add("wb-lesson"); B.relayout();
@@ -255,7 +256,7 @@
     if (onBoard(s) && W.ZadSessions) W.ZadSessions.step(p.les.id, p.group, i);
     p.prev = i ? btn("lb-nav", "السابق", function () { step(p.i - 1); }) : h("span", { "class": "lb-nav" });
     p.bar.textContent = "";
-    p.bar.appendChild(btn("lb-nav end", "إنهاء", function () { ask("تنهي الدرس؟ يعود عملك السابق على السبورة.", [["أنهِ الدرس", function () { finish(); }, "danger"], ["أكمل"]]); }));
+    p.bar.appendChild(btn("lb-nav end", "إنهاء", function () { endAsk(); }));
     p.bar.appendChild(p.prev);
     p.bar.appendChild(h("span", { "class": "lb-title", role: "status" }, [h("b", { text: p.les.title }), h("small", { text: d(i + 1) + " من " + d(p.steps.length) })]));
     p.bar.appendChild(i + 1 < p.steps.length ? btn("lb-nav go", "التالي", function () { step(p.i + 1); }) : h("span", { "class": "lb-nav" }));
@@ -263,9 +264,17 @@
     B.lessonShow(p.pages[i], onBoard(s) ? slide(s) : s.t === "ask" ? askSlide(s.data) : []);
     if (onBoard(s)) { p.act.hidden = true; p.act.textContent = ""; } else activity(s);
   }
+  function endAsk() {                 // تأكيد الإنهاء، ومعه نتيجة أنشطة الدرس إن وُجدت
+    ask("تنهي الدرس؟ يعود عملك السابق على السبورة.", [["أنهِ الدرس", function () { finish(); }, "danger"], ["أكمل"]]);
+    var fed = play && play.run && W.ZadReports.summary(play.run), box = D.querySelector(".lb-shade .ls-dialog");
+    if (fed && box) box.insertBefore(fed, box.children[1]);
+  }
+  /* سجّل إجابة: المفتاح رقم الخطوة مع العنصر حتى لا تتكرر */
+  function score(item, firstTry, q, right) { if (play && play.run) play.run.answer(play.i + ":" + item, firstTry, q, right); }
   function finish(keep) {
     if (!play) return;
     var p = play; play = null;
+    if (p.run) p.run.finish(p.steps.every(function (s, i) { return onBoard(s) || p.done[i]; }));
     if (W.ZadSessions) W.ZadSessions.lessonEnd(p.group);
     var ui = B.ui();
     p.bar.remove(); p.act.remove(); ui.root.classList.remove("wb-lesson");
@@ -306,13 +315,13 @@
     return h("div", { "class": "lb-show" + (s.n > 3 || s.seq ? " many" : ""), dir: "rtl" }, kids);
   }
   function quiz(a, body, fb, done) {
-    var over = false;
+    var over = false, missed = false;
     body.appendChild(showNode(a.show));
     body.appendChild(h("div", { "class": "ls-choices" }, a.choices.map(function (c, i) {
       var b = btn("ls-choice", c.t, function () {
         if (over) return;
-        if (a.answer >= 0 && i !== a.answer) { b.classList.add("no"); fb.textContent = "حاول مرة أخرى"; return; }
-        over = true; b.classList.add("yes"); done();
+        if (a.answer >= 0 && i !== a.answer) { missed = true; b.classList.add("no"); fb.textContent = "حاول مرة أخرى"; return; }
+        over = true; score("q", !missed, a.q + (a.show && a.show.text ? " " + a.show.text : ""), c.t); b.classList.add("yes"); done();
       }, [faceNode(c)]);
       if (i === a.answer) b.setAttribute("data-ok", "1");
       return b;
@@ -329,14 +338,15 @@
     foot.appendChild(b);
   }
   function match(s, body, fb, done) {
-    var set = Z.some(s.pics, Math.min(4, s.pics.length)), chosen = null, left = set.length;
+    var set = Z.some(s.pics, Math.min(4, s.pics.length)), chosen = null, left = set.length, missed = {};
     function side(cls, list) {
       return h("div", { "class": "ls-col " + cls }, list.map(function (c) {
         var b = btn("ls-choice", N[c], function () {
           if (b.disabled) return;
           if (cls === "words") { if (chosen) chosen.b.classList.remove("on"); chosen = { c: c, b: b }; b.classList.add("on"); fb.textContent = "الآن المس الصورة"; return; }
           if (!chosen) { fb.textContent = "المس من العمود الأيمن أولًا"; return; }
-          if (chosen.c !== c) { fb.textContent = "حاول مرة أخرى"; return; }
+          if (chosen.c !== c) { missed[chosen.c] = 1; fb.textContent = "حاول مرة أخرى"; return; }
+          score(c, !missed[c], s.q, N[c]);
           [b, chosen.b].forEach(function (x) { x.disabled = true; x.classList.remove("on"); x.classList.add("yes"); });
           chosen = null; fb.textContent = "أحسنت ⭐"; if (!--left) done();
         }, [cls === "words" && !s.same ? h("span", { "class": "ls-word", text: N[c] }) : img(c)]);
@@ -348,7 +358,7 @@
   function sort(s, body, fb, done) {
     var items = [], chosen = null, left;
     s.bins.forEach(function (bin, k) { bin.items.forEach(function (c) { items.push([c, k]); }); });
-    left = items.length;
+    left = items.length; var missed = {};
     var pool = h("div", { "class": "ls-pool" }), bins = s.bins.map(function (bin, k) {
       var b = btn("ls-bin", bin.name, function () { if (chosen) drop(chosen, b); else fb.textContent = "المس صورة أولًا"; },
         [bin.icon ? img(bin.icon) : bin.color ? h("span", { "class": "lb-swatch", style: "background:" + bin.color }) : null, h("b", { text: bin.name }), h("div")]);
@@ -356,7 +366,8 @@
     });
     function drop(item, bin) {
       item.el.classList.remove("on"); chosen = null;
-      if (String(item.k) !== bin.getAttribute("data-kind")) { fb.textContent = "حاول مرة أخرى"; return; }
+      if (String(item.k) !== bin.getAttribute("data-kind")) { missed[item.c] = 1; fb.textContent = "حاول مرة أخرى"; return; }
+      score(item.c, !missed[item.c], "أين " + N[item.c] + "؟", s.bins[item.k].name);
       bin.lastChild.appendChild(img(item.c, N[item.c])); item.el.remove(); fb.textContent = "أحسنت ⭐"; if (!--left) done();
     }
     Z.shuffle(items).forEach(function (x) {
@@ -384,13 +395,13 @@
     body.appendChild(pool); body.appendChild(h("div", { "class": "ls-bins" }, bins));
   }
   function order(s, body, fb, done) {
-    var next = 0, line = h("div", { "class": "lb-line", "aria-label": "ترتيبك" }), pool = h("div", { "class": "ls-choices" });
+    var next = 0, missed = false, line = h("div", { "class": "lb-line", "aria-label": "ترتيبك" }), pool = h("div", { "class": "ls-choices" });
     var mixed = Z.shuffle(s.items);
     if (mixed.join("|") === s.items.join("|")) mixed.push(mixed.shift());
     mixed.forEach(function (t) {
       var b = btn("ls-choice lb-order", t, function () {
-        if (t !== s.items[next]) { fb.textContent = "حاول مرة أخرى"; return; }
-        next++; b.remove(); line.appendChild(h("span", { text: t })); fb.textContent = "أحسنت ⭐"; if (next === s.items.length) done();
+        if (t !== s.items[next]) { missed = true; fb.textContent = "حاول مرة أخرى"; return; }
+        score(next, !missed, s.q, t); missed = false; next++; b.remove(); line.appendChild(h("span", { text: t })); fb.textContent = "أحسنت ⭐"; if (next === s.items.length) done();
       });
       pool.appendChild(b);
     });
@@ -505,8 +516,8 @@
     // زر الرجوع أثناء درس فردي: تبقى السبورة ويُطلب التأكيد
     if (play && !play.group && !st.wb && !st.lb) {
       var s2 = {}; for (var k in st) s2[k] = st[k]; s2.wb = 1; history.pushState(s2, "", location.href); W.dispatchEvent(new PopStateEvent("popstate", { state: s2 }));
-      if (!D.querySelector(".lb-shade")) ask("تنهي الدرس؟ يعود عملك السابق على السبورة.", [["أنهِ الدرس", function () { finish(); }, "danger"], ["أكمل"]]);
+      if (!D.querySelector(".lb-shade")) endAsk();
     }
   });
-  W.ZadLibrary = { open: open, replay: function (les) { filter.tab = "all"; open(); preview(les); }, favs: favs, abort: function () { if (play) { var p = play; play = null; p.bar.remove(); p.act.remove(); B.ui().root.classList.remove("wb-lesson"); } if (!root.hidden) close(); } };
+  W.ZadLibrary = { library: function () { open(""); }, open: open, replay: function (les) { filter.tab = "all"; open(); preview(les); }, favs: favs, abort: function () { if (play) { var p = play; play = null; p.bar.remove(); p.act.remove(); B.ui().root.classList.remove("wb-lesson"); } if (!root.hidden) close(); } };
 })();
