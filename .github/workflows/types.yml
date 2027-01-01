@@ -16,6 +16,11 @@ jobs:
         run: |
           set -o pipefail; mkdir -p types-shots; code=0
           python3 -u maint/types_test.py --out types-shots 2>&1 | tee types-shots/types.log || code=1
+          python3 -u maint/live_test.py --out types-shots/live 2>&1 | tee types-shots/live.log || code=1
+          python3 -u maint/mine_test.py --out types-shots/mine 2>&1 | tee types-shots/mine.log || code=1
+          python3 -u maint/bank_test.py --out types-shots/bank 2>&1 | tee types-shots/bank.log || code=1
+          python3 -u maint/z7_test.py --out types-shots/z7 2>&1 | tee types-shots/z7.log || code=1
+          python3 -u maint/teams_test.py --out types-shots/teams 2>&1 | tee types-shots/teams.log || code=1
           exit $code
       - if: always()
         name: حفظ الصور في فرع types-shots
