@@ -12,9 +12,9 @@ JS = """()=>{const r=e=>e.getBoundingClientRect(),b=r(document.getElementById('b
  for(const e of document.querySelectorAll('.obj')){const q=r(e);
   if(q.width&&q.left<b.right-2&&q.right>b.left+2&&q.top<b.bottom-2&&q.bottom>b.top+2)out.push('يحجب السبورة: '+e.className)}
  if(document.documentElement.scrollWidth>innerWidth+1||document.documentElement.scrollHeight>innerHeight+1)out.push('تمرير');
- for(const e of document.querySelectorAll('#board,#flag,.frame.map,#view,.cl-home')){const q=r(e);
+ for(const e of document.querySelectorAll('#board,#flag,.frame.map,#view,.cl-home,#openboard')){const q=r(e);
   if(q.left<-1||q.right>innerWidth+1||q.top<-1||q.bottom>innerHeight+1)out.push('خارج الشاشة: '+(e.id||e.className))}
- for(const e of document.querySelectorAll('#view,.cl-home'))if(r(e).height<43.5)out.push('زر صغير');
+ for(const e of document.querySelectorAll('#view,.cl-home,#openboard'))if(r(e).height<43.5)out.push('زر صغير');
  return {out,board:[Math.round(100*b.width/innerWidth),Math.round(100*b.height/(innerHeight-56))]}}"""
 bad, base = [], serve()
 with sync_playwright() as p:

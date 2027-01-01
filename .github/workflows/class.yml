@@ -17,6 +17,7 @@ jobs:
           set -o pipefail
           mkdir -p class-shots
           python3 -u maint/class_test.py --out class-shots 2>&1 | tee class-shots/run.log
+          python3 -u maint/board_test.py --out class-shots 2>&1 | tee class-shots/board.log
       - if: always()
         name: حفظ الصور في فرع class-shots
         run: |
