@@ -1,0 +1,74 @@
+/* أسفل الرئيسية على الهاتف فقط: بطاقات أصغر بالهوية الرسمية (الأصفر أساسي، البنفسجي داعم، الأبيض للخلفيات) — طلب المالك 31 ديسمبر 2026.
+   معاينة ?zlow=1 وإيقافها ?zlow=0؛ النشر: ZLOW_LIVE=true في index.html. الملف مربوط بالرئيسية فقط. الآيباد والكمبيوتر لا يتأثران. */
+@media (max-width:599px),(orientation:landscape) and (max-height:500px) and (max-width:1199px){
+html[data-zlow][data-zlow]:has(#view .zm-shorts) body{background:#fff!important}
+
+/* اختصارات التعلّم */
+html[data-zlow] #view .zm-shorts{padding:2px 0 4px!important;margin:0!important}
+html[data-zlow] #view .zm-shorts .zm-head{margin:0 0 8px!important}
+html[data-zlow] #view .zm-shorts h2{display:inline-block;font-size:17px!important;line-height:1.4;color:#4B1E91!important;font-weight:800;padding-bottom:3px;background:linear-gradient(#FFC700,#FFC700) bottom/100% 4px no-repeat}
+html[data-zlow] #view .zm-shorts h2 em{color:#4B1E91!important}
+html[data-zlow] #view .zm-short{gap:6px!important}
+html[data-zlow][data-zlow] #view .zm-card{grid-template-columns:30px minmax(0,1fr);grid-template-areas:"ic b" "d d" "go go";align-content:start;column-gap:6px;row-gap:3px;padding:7px 8px!important;min-height:0;border-radius:14px!important;background:#fff!important;border:1.5px solid #FFC700!important;box-shadow:0 2px 0 #E5A800!important}
+html[data-zlow][data-zlow] #view .zm-card:nth-child(1),html[data-zlow][data-zlow] #view .zm-card:nth-child(4){background:#FFF6D6!important}
+html[data-zlow] #view .zm-card .zm-ic{width:30px;height:30px;border-radius:9px;background:#fff;box-shadow:0 0 0 1px #FFC70066}
+html[data-zlow] #view .zm-card .zm-ic img{width:23px;height:23px}
+html[data-zlow] #view .zm-card b{font-size:12.5px!important;line-height:1.35;color:#4B1E91!important}
+html[data-zlow] #view .zm-card small{margin:0!important;font-size:12px!important;line-height:1.4;color:#2A1157!important;-webkit-line-clamp:unset;display:block;overflow:visible}
+html[data-zlow][data-zlow] #view .zm-card .zm-go{display:inline-flex!important;align-items:center;gap:3px;box-sizing:border-box;min-height:22px;height:22px;padding:0 9px!important;border-radius:999px;justify-self:end;align-self:end;font-size:12px!important;line-height:1.3;color:#4B1E91}
+html[data-zlow] #view .zm-card.zm-lk .zm-go,html[data-zlow] #view .zm-card .zm-go[class*="lock"]{color:#fff}
+
+/* رابطا المقترحات ولماذا زاد */
+html[data-zlow] #view .zm-more{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 0!important;font-size:0!important;min-height:0}
+html[data-zlow] #view .zm-more a{position:relative;display:inline-flex;align-items:center;min-height:32px;padding:0 13px;border-radius:999px;border:1.5px solid #FFC700;background:#fff;color:#4B1E91;font-size:12.5px;font-weight:800;text-decoration:none}
+html[data-zlow] #view .zm-more a:after{content:"";position:absolute;inset:-6px -2px}
+
+/* تابع من حيث توقفت */
+html[data-zlow] #view .zrwrap{padding:4px 0 10px!important;margin:0!important;background:#fff}
+html[data-zlow] #view .zrwrap .zr-sec{margin:4px auto;padding:8px;border-radius:14px;background:#FFF6D6}
+html[data-zlow] #view .zrwrap .zr-hd{margin:0 0 4px}
+html[data-zlow] #view .zrwrap .zr-hd h2{font-size:14.5px!important;color:#4B1E91!important}
+html[data-zlow] #view .zrwrap .zr-all{font-size:12px;color:#4B1E91;min-height:28px;position:relative}
+html[data-zlow] #view .zrwrap .zr-all:after{content:"";position:absolute;inset:-8px -4px}
+html[data-zlow] #view .zrwrap .zr-list{gap:8px}
+html[data-zlow] #view .zrwrap .zr-row{padding:4px 6px;gap:8px;border:1.5px solid #FFC700;border-radius:12px;background:#fff}
+html[data-zlow] #view .zrwrap .zr-row img{flex-basis:32px;width:32px;height:32px;background:#FFF6D6}
+html[data-zlow] #view .zrwrap .zr-row h3{font-size:13px;white-space:normal;overflow:visible;color:#2A1157}
+html[data-zlow] #view .zrwrap .zr-btn{min-height:30px;background:#4B1E91;border-color:#4B1E91;color:#fff;box-shadow:0 2px 0 #2A1157}
+html[data-zlow] #view .zrwrap .zr-btn.dis{background:#eee;border-color:#ddd;color:#555;box-shadow:none}
+html[data-zlow] #view .zrwrap .zr-empty{border-color:#FFC700}
+
+/* التذييل */
+html[data-zlow][data-zlow] #footer.footer{background:#FFC700!important;color:#2A1157!important;margin-top:4px!important;border-top:3px solid #4B1E91!important}
+html[data-zlow][data-zlow] #footer .zfo{gap:8px!important;padding-top:10px!important;padding-bottom:8px!important;color:#2A1157}
+html[data-zlow][data-zlow] #footer .zfo-b{flex-direction:row;gap:10px}
+html[data-zlow][data-zlow] #footer .zfo-b img{width:40px;height:40px;border-radius:11px}
+html[data-zlow][data-zlow] #footer .zfo-b span{text-align:start}
+html[data-zlow][data-zlow] #footer .zfo-b b{color:#4B1E91!important;font-size:14.5px}
+html[data-zlow][data-zlow] #footer .zfo-b small{color:#2A1157!important;font-size:12px}
+html[data-zlow][data-zlow] #footer .zfo-n{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%;max-width:400px}
+html[data-zlow][data-zlow] #footer .zfo .zfo-n a{position:relative;grid-column:auto!important;min-height:32px;padding:0 2px;font-size:12px;background:#fff!important;border:0!important;color:#4B1E91!important}
+html[data-zlow][data-zlow] #footer .zfo .zfo-n a:after{content:"";position:absolute;inset:-6px 0}
+html[data-zlow][data-zlow] #footer .zfo .zfo-n a[aria-current]{background:#4B1E91!important;color:#fff!important}
+html[data-zlow][data-zlow] #footer .zfo .zfo-s a{color:#2A1157!important;min-height:32px;font-size:12px;font-weight:700}
+html[data-zlow][data-zlow] #footer .zfo .zfo-s a{position:relative}
+html[data-zlow][data-zlow] #footer .zfo .zfo-s a:after{content:"";position:absolute;inset:-6px 0}
+html[data-zlow][data-zlow] #footer .zfo-x{color:#2A1157!important;border-top-color:#4B1E9140!important;padding-top:6px;font-size:12px;line-height:1.5}
+html[data-zlow][data-zlow] #footer .zfo a:focus-visible{outline-color:#2A1157}
+
+/* الشريط السفلي */
+html[data-zlow][data-zlow] .ztab[data-zn]{background:#fff!important;border:0!important;border-top:3px solid #FFC700!important;border-radius:18px 18px 0 0!important}
+html[data-zlow][data-zlow] .ztab[data-zn] a{color:#4B1E91!important}
+html[data-zlow][data-zlow] .ztab[data-zn] a{font-size:clamp(10.5px,3.2vw,12px)!important}
+html[data-zlow][data-zlow] .ztab[data-zn] a.on{background:#FFC700!important}
+html[data-zlow][data-zlow] .ztab[data-zn] a.on span{color:#2A1157!important}
+html[data-zlow][data-zlow] .ztab[data-zn] a.on b{background:none!important;box-shadow:none!important}
+html[data-zlow][data-zlow] .ztab[data-zn] a.on img{filter:brightness(0) saturate(100%) invert(14%) sepia(62%) saturate(3600%) hue-rotate(254deg) brightness(82%)!important}
+}
+/* الهاتف بالعرض: البطاقات الأربع في صف واحد */
+@media (orientation:landscape) and (max-height:500px) and (max-width:1199px){
+html[data-zlow][data-zlow] #view .zm-short{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+html[data-zlow][data-zlow] #footer .zfo{grid-template-columns:minmax(0,1fr);justify-items:center;padding-inline:16px}
+html[data-zlow][data-zlow] #footer .zfo-b{grid-row:auto;justify-self:center}
+html[data-zlow][data-zlow] #footer .zfo-n,html[data-zlow][data-zlow] #footer .zfo-s{justify-content:center}
+}
