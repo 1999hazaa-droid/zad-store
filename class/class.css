@@ -1,0 +1,42 @@
+/* فصلي مع زاد — المشهد البصري فقط (المرحلة الأولى). ثلاثي الأبعاد بـ CSS دون مكتبات. */
+@font-face{font-family:Cairo;font-weight:400;font-display:swap;src:url(../fonts/cairo-regular.woff) format("woff")}
+@font-face{font-family:Cairo;font-weight:700 900;font-display:swap;src:url(../fonts/cairo-bold.woff) format("woff")}
+html,body{margin:0;height:100%;overflow:hidden;background:#F3E7CC}
+body{font-family:Cairo,system-ui,sans-serif}
+.cl-top{position:fixed;inset:0 0 auto 0;height:56px;z-index:2;display:flex;align-items:center;gap:8px;padding:0 10px;background:#FFC700;border-bottom:3px solid #4B1E91;box-sizing:border-box}
+.cl-home{display:flex;align-items:center;justify-content:center;width:44px;height:44px;background:#fff;border-radius:10px}
+.cl-top h1{flex:1;margin:0;font-size:18px;color:#4B1E91}
+.cl-view{min-height:44px;padding:0 14px;border:0;border-radius:99px;background:#4B1E91;color:#fff;font:700 14px Cairo,system-ui,sans-serif;cursor:pointer}
+.cl-stage{position:fixed;inset:56px 0 0 0;overflow:hidden}
+.cl-world{position:absolute;inset:0;transform-style:preserve-3d}
+.p{position:absolute;left:0;top:0;transform-origin:0 0;box-sizing:border-box}
+.p *{box-sizing:border-box}
+.side{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.floor{background:repeating-linear-gradient(0deg,transparent 0 96px,#fff9 96px 99px),repeating-linear-gradient(90deg,transparent 0 96px,#fff9 96px 99px),#D9C5A4}
+.ceil{background:#FFFAF0}
+.lamp{position:absolute;background:#FFF1A8;border-radius:8px;box-shadow:0 0 24px #FFE97A}
+.wall{background:linear-gradient(#FCF3DF,#F8EAC9)}
+.lwall{background:linear-gradient(90deg,#E9D6AE,#F3E3BF)}
+.rwall{background:linear-gradient(270deg,#E9D6AE,#F3E3BF)}
+.band{position:absolute;left:0;right:0;bottom:0;height:24%;background:#FFE58A;border-top:4px solid #4B1E91}
+.win{position:absolute;border:8px solid #8A6A45;border-radius:4px;background:linear-gradient(#93CDF3,#E9F7FF 70%,#D8B98C 70%,#C9A376);overflow:hidden}
+.win::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:6px;margin-left:-3px;background:#8A6A45}
+.sun{position:absolute;width:40%;height:100%;background:linear-gradient(100deg,#fff0,#FFF4B833,#fff0)}
+.board{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(135deg,#fff,#F4F7FB);border:solid #BCC5D0;border-radius:12px;box-shadow:0 12px 24px #0003;color:#4B1E91;font-weight:900}
+.tray{position:absolute;background:#98A2AE;border-radius:4px}
+.frame{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#fff;border:solid #A97440;border-radius:8px;box-shadow:0 6px 12px #0002;color:#2A1157;font-weight:700;line-height:1.5;overflow:hidden}
+.frame b{display:block;width:100%;color:#fff;background:#4B1E91}
+.frame.map{background:#EAF4FB}
+.flag{position:absolute;background:linear-gradient(#fff 0 33.33%,#C8102E 33.33% 66.66%,#00853E 66.66%);box-shadow:0 6px 12px #0003}
+.flag::before{content:"";position:absolute;left:0;top:0;bottom:0;width:27%;background:#C8102E}
+.clock{position:absolute;border:solid #4B1E91;border-radius:50%;background:#fff}
+.clock::before,.clock::after{content:"";position:absolute;left:50%;top:50%;width:8%;margin-left:-4%;background:#2A1157;border-radius:4px;transform-origin:50% 0}
+.clock::before{height:36%;transform:rotate(180deg)}.clock::after{height:28%;transform:rotate(-60deg)}
+.top{background:linear-gradient(#ECC287,#D29A59);border-radius:4px}
+.front{background:#B9834B;border-radius:3px}
+.leg{background:#565E6B}
+.back{background:linear-gradient(#7A4BD1,#4B1E91);border-radius:18%}
+.seat{background:#5B2FAF;border-radius:10%}
+.shadow{background:#0002;border-radius:50%}
+.owl{filter:drop-shadow(0 6px 6px #0004)}
+@media(orientation:landscape) and (max-height:500px){.cl-top{height:52px}.cl-stage{top:52px}}
