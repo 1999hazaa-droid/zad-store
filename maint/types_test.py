@@ -7,12 +7,13 @@ from playwright.sync_api import sync_playwright
 from layout_test import SIZES, serve, route
 from live_test import CHECK
 
-SB = """
+SB = """(()=>{
 const res=d=>Promise.resolve({data:d,error:null});
 const sb={storage:{from:()=>({upload:()=>res({})})},auth:{getUser:()=>res({user:null})},
  rpc:(n,a)=>window.zc(n,a||{}).then(d=>({data:d,error:null})),
  from:()=>({select:()=>({eq:()=>res([])})}),channel:()=>({on(){return this},subscribe(){return this}}),removeChannel(){}};
 window.athrLoadSupabase=()=>Promise.resolve(sb);window.supabase={createClient:()=>sb};
+})();
 """
 
 
