@@ -1,9 +1,9 @@
--- تحدي زاد، المرحلة ٣: البنك المركزي + نقاط مضاعفة لكل سؤال. لم تُطبَّق على قاعدة المنصة إلا بموافقة المالك.
+-- تحدي زاد، المرحلة ٣: البنك المركزي + نقاط مضاعفة لكل سؤال. طُبِّقت على قاعدة المنصة بموافقة المالك (1 يناير 2027: «طبّق، والمكتبة لكل منشئ»). لا تُشغَّل مرة ثانية.
 -- إضافة فقط: لا حذف ولا تعديل لأي بيانات. التراجع: 2026-12-31_zc_bank_rollback.sql
 -- من يرى أسئلة المكتبة في البنك: bank_open=false للمدير فقط، true لكل من ينشئ مسابقة.
 begin;
 
-insert into private.zc_settings(k, v) values ('bank_open', false) on conflict (k) do nothing;
+insert into private.zc_settings(k, v) values ('bank_open', true) on conflict (k) do nothing;
 
 alter table public.zc_room_questions add column mult smallint not null default 1 check (mult in (1, 2));
 

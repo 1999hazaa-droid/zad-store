@@ -131,7 +131,7 @@ def real(b, url, out, bad):
         if not ok: bad.append(what)
     def join(pg, code, name):
         pg.goto(url + "live/?code=" + code); pg.click("#go"); pg.fill("#nm", name); pg.click("#go"); pg.wait_for_selector("text=أنت في الغرفة", timeout=30000)
-    def play(host, kids, total, label):
+    def play(host, kids, total, label, x2=False):
         host.click("[data-a=start]")
         for n in range(total):
             qs = []
@@ -145,6 +145,9 @@ def real(b, url, out, bad):
                 mine = kids[0].inner_text("#app"); theirs = host.inner_text("#app")
                 check("تجربة 2" not in mine, f"{label}: الطالب لا يرى نتيجة غيره أثناء المنافسة")
                 check("تجربة 1" in theirs and "تجربة 2" in theirs, f"{label}: المضيف يرى الجميع")
+                if x2:
+                    got = int("".join(c for c in kids[0].inner_text(".pts") if c.isdigit()) or 0)
+                    check(got >= 1000, f"{label}: النقاط المضاعفة احتُسبت ({got})")
             host.click("[data-a=next]")
         host.wait_for_selector(".podium", timeout=30000)
         for k in kids:
@@ -157,12 +160,15 @@ def real(b, url, out, bad):
     host.goto(url + "live/host.html?b3=1"); host.wait_for_selector("#bank", timeout=30000)
     host.fill("#ti", "تجربة آلية"); host.click("#bank"); host.wait_for_selector("#bl input", timeout=40000)
     shot(host, "1-bank")
+    host.select_option("#blv", ""); total = int(host.inner_text("#bn").split("·")[0].split(":")[1].strip())
+    check(total >= 1500, f"البنك يضم أسئلة المكتبة ({total})")
     host.locator("#bl input").nth(0).check(); host.locator("#bl input").nth(1).check(); host.click("#badd"); host.wait_for_selector("[data-mv]")
-    host.fill("#qq", "كم عدد أيام الأسبوع؟"); host.fill("[data-c='0']", "سبعة"); host.fill("[data-c='1']", "خمسة"); host.click("#add"); host.wait_for_selector("[data-mv='2:-1']")
+    host.fill("#qq", "كم عدد أيام الأسبوع؟"); host.fill("[data-c='0']", "سبعة"); host.fill("[data-c='1']", "خمسة"); host.click("details:has(#qp) summary"); host.select_option("#qp", "2"); host.click("#add"); host.wait_for_selector("[data-mv='2:-1']")
     host.click("[data-mv='2:-1']"); host.click("[data-mv='1:-1']"); shot(host, "2-list")
     host.click("#go"); host.wait_for_selector("#pgo"); shot(host, "3-preview")
     first = host.locator(".pv .q").first.inner_text()
     check(first == "كم عدد أيام الأسبوع؟", "الترتيب ظاهر في المعاينة")
+    check(host.locator(".pv").first.locator(".x2").count() == 1, "علامة النقاط المضاعفة في المعاينة")
     host.click("#pgo"); host.wait_for_selector(".bigcode", timeout=30000); code = host.inner_text(".bigcode").strip()
     join(k1, code, "تجربة 1"); join(k2, code, "تجربة 2")
     # غرفة ثانية في الوقت نفسه
@@ -173,7 +179,7 @@ def real(b, url, out, bad):
     join(k3, code2, "تجربة 3")
     host.wait_for_selector("text=2 في الغرفة", timeout=30000)
     check("تجربة 3" not in host.inner_text("#app") and "تجربة 1" not in other.inner_text("#app"), "عزل الغرفتين")
-    play(host, [k1, k2], 3, "open")
+    play(host, [k1, k2], 3, "open", x2=True)
 
     # ٢) «مسابقاتي»: حفظ من البنك، ثم تشغيلان، والسجل يحتفظ بالاثنين
     host = owner = new(390, 844)
