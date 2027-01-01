@@ -36,7 +36,7 @@
     /* نافذتان على جانبي الجدار (الصورة المعتمدة بلا نوافذ) */
     [46, 592].forEach(function (l) { box("win", l, 128, 82, 118).style.borderWidth = Math.max(3, 6 * s) + "px"; });
     frame("map", 136, "خريطة<br>سلطنة عُمان");
-    box("flag", 276, 139, 168, 96).id = "flag";
+    box("flag", 274, 143, 172, 87).id = "flag";
     frame("", 456, "<b>حروفي</b>أ ب ت");
     var b = box("board over", 34, 271, 654, 304, "<span>أهلًا بكم في فصلي</span>");
     b.id = "board"; welcome(b); b.style.fontSize = Math.max(16, 40 * s) + "px";
@@ -92,7 +92,7 @@
       var fs = Math.max(12, Math.min(w * 0.14, h * 0.17, 22));
       f.style.fontSize = px(fs) + "px"; f.style.borderWidth = px(4) + "px"; return f;
     }
-    function flag(x, y, w) { at(back, "flag", wx(x), wy(y), px(w), px(w * 0.57)).id = "flag"; }
+    function flag(x, y, w) { at(back, "flag", wx(x), wy(y), px(w), px(w * 0.504)).id = "flag"; }
     function clock(x, y, r) { at(back, "clock", wx(x - r), wy(y - r), px(r * 2), px(r * 2)).style.borderWidth = px(r * 0.16) + "px"; }
     var MAP = "خريطة<br>سلطنة عُمان", LET = "<b>حروفي</b>أ ب ت";
     if (port) {

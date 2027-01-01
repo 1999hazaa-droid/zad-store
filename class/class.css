@@ -27,8 +27,7 @@ body{font-family:Cairo,system-ui,sans-serif}
 .frame{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#fff;border:solid #A97440;border-radius:8px;box-shadow:0 6px 12px #0002;color:#2A1157;font-weight:700;line-height:1.5;overflow:hidden}
 .frame b{display:block;width:100%;color:#fff;background:#4B1E91}
 .frame.map{background:#EAF4FB}
-.flag{position:absolute;background:linear-gradient(#fff 0 33.33%,#C8102E 33.33% 66.66%,#00853E 66.66%);box-shadow:0 6px 12px #0003}
-.flag::before{content:"";position:absolute;left:0;top:0;bottom:0;width:27%;background:#C8102E}
+.flag{position:absolute;background:url("../images/class/oman-flag.webp") center/100% 100% no-repeat;box-shadow:0 6px 12px #0003}
 .clock{position:absolute;border:solid #4B1E91;border-radius:50%;background:#fff}
 .clock::before,.clock::after{content:"";position:absolute;left:50%;top:50%;width:8%;margin-left:-4%;background:#2A1157;border-radius:4px;transform-origin:50% 0}
 .clock::before{height:36%;transform:rotate(180deg)}.clock::after{height:28%;transform:rotate(-60deg)}
