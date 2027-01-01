@@ -49,7 +49,7 @@
 
   /* المسودة تبقى على الجهاز حتى لا تضيع الأسئلة عند تحديث الصفحة */
   function blank() { return { q: "", img: "", c: [{ t: "" }, { t: "" }, { t: "" }, { t: "" }], answer: 0, why: "", sec: "", x2: false }; }
-  function fresh() { return { title: "", mode: "own", list: [], ed: blank(), ei: null, lv: "g1", n: "10", s: "20", teams: "0", df: "", au: "", sp: true }; }
+  function fresh() { return { title: "", mode: "own", list: [], ed: blank(), ei: null, lv: "g1", n: "10", s: "20", teams: "0", t1: "", t2: "", df: "", au: "", sp: true }; }
   var d = fresh(), by = {}, more = false;
   function loadDraft() { try { var v = JSON.parse(localStorage.getItem(DRAFT)); if (v && Array.isArray(v.list) && v.ed && Array.isArray(v.ed.c)) d = Object.assign(fresh(), v); } catch (e) { /* */ } }
   function saveDraft() { try { localStorage.setItem(DRAFT, JSON.stringify(d)); } catch (e) { /* */ } }
@@ -84,6 +84,7 @@
   function read() {
     if (!$("#ti")) return;
     d.title = $("#ti").value; d.s = $("#s").value; d.teams = $("#tm2").value; d.sp = $("#sp").checked;
+    if ($("#tn1")) { d.t1 = $("#tn1").value; d.t2 = $("#tn2").value; }
     if ($("#qq")) {
       d.ed.q = $("#qq").value; d.ed.why = $("#qw").value; d.ed.sec = $("#qt").value;
       app.querySelectorAll("[data-c]").forEach(function (i) { d.ed.c[+i.dataset.c].t = i.value; });
@@ -132,6 +133,7 @@
     h += '<div class="card panel zds-set"><label class="f">وقت الإجابة<select id="s">' + opt(TIMES, d.s) + "</select></label>" +
       '<details id="more"' + (more ? " open" : "") + "><summary>خيارات إضافية</summary>" +
       '<label class="f">طريقة اللعب<select id="tm2">' + opt([["0", "فردي"], ["2", "فريقان"], ["3", "٣ فرق"], ["4", "٤ فرق"]], d.teams) + "</select></label>" +
+      (C.TM && d.teams === "2" ? [1, 2].map(function (k) { return '<label class="f">اسم الفريق ' + (k === 1 ? "الأول" : "الثاني") + ' (اختياري)<input class="note" id="tn' + k + '" maxlength="20" autocomplete="off" placeholder="الفريق ' + C.TEAMS[k - 1] + '" value="' + C.esc(d["t" + k]) + '"></label>'; }).join("") : "") +
       (own ? "" : '<label class="f">الصعوبة<select id="df">' + opt([["", "كل المستويات"], ["easy", "سهل"], ["mid", "متوسط"], ["adv", "متقدم"]], d.df) + '</select></label><label class="f">أسئلة الصوت<select id="au">' + opt([["", "بدون"], ["mix", "ثلث الأسئلة"], ["only", "كل الأسئلة"]], d.au) + "</select></label>") +
       '<label class="f"><input type="checkbox" id="sp"' + (d.sp ? " checked" : "") + "> نقاط إضافية للسرعة</label></details></div>" +
       '<p class="err" id="e" role="alert">' + C.esc(note || "") + '</p>' + (C.P3 && window.ZCSELF.mine().length ? '<p><button type="button" class="btn light" id="selfs">📅 تحدياتي الذاتية</button></p>' : "") + '<button type="button" class="btn gold big" id="go">ابدأ المسابقة</button>' +
@@ -139,6 +141,7 @@
     app.innerHTML = h;
     C.cols(app, ".zds-about, .zds-set", own ? ".card:not(.zds-about):not(.zds-set)" : ".zds-bank");
     app.oninput = app.onchange = read;
+    if (C.TM) $("#tm2").addEventListener("change", function () { read(); form(); });
     app.querySelectorAll("[data-m]").forEach(function (b) { b.onclick = function () { read(); d.mode = b.dataset.m; saveDraft(); form(); }; });
     app.querySelectorAll("[data-pic]").forEach(function (b) { b.onclick = function () { read(); pick(b.dataset.pic); }; });
     app.querySelectorAll("[data-ed]").forEach(function (b) { b.onclick = function () { read(); d.ei = +b.dataset.ed; d.ed = unbuilt(d.list[d.ei]); saveDraft(); form(); }; });
@@ -253,6 +256,10 @@
     room = r.data.token; store(room); sig = ""; party = "";
     var note = "";
     if (+d.teams && (await rpc("zc_setup", { p_teams: +d.teams })).error) note = "أُنشئت المسابقة دون فرق";
+    else if (C.TM && d.teams === "2") {
+      var tn = await rpc("zc_team_names", { p_names: [d.t1, d.t2] });
+      if (tn.error) note = /bad_text/.test(tn.error.message) ? "اسم الفريق فيه كلمة غير مناسبة، فبقيت أسماء الألوان" : "تعذّر حفظ اسمي الفريقين";
+    }
     if (!d.sp) await rpc("speed", { on: false });
     if (!own && d.au) {
       var small = d.lv === "a2" || d.lv === "a3", kinds = small ? ["sound", "color"] : d.lv.charAt(0) === "a" ? ["sound", "color", "letter"] : ["sound", "letter"];
@@ -350,23 +357,30 @@
     var ok = s.players.filter(function (p) { return p.approved; }), h = C.brand;
     var key = s.status + "|" + s.cur, fresh = key !== party;
     party = key;
-    var people = function () {
-      return s.players.length ? '<ul class="people">' + s.players.map(function (p) {
-        return '<li class="in">' + C.face(p) + '<span>' + C.esc(C.name(p)) + "</span>" + (p.team ? '<button type="button" class="swap" data-a="swap" data-p="' + p.id + '"' + (s.status === "lobby" ? "" : " disabled") + ">" + C.team(p.team) + "</button>" : "") +
+    var person = function (p) {
+        return '<li class="in">' + C.face(p) + '<span>' + C.esc(C.name(p)) + "</span>" + (p.team ? '<button type="button" class="swap" data-a="swap" data-p="' + p.id + '"' + (s.status === "lobby" ? "" : " disabled") + ">" + C.team(p.team, s.team_names) + "</button>" : "") +
           '<div><button class="btn mini light" data-a="kick" data-p="' + p.id + '">إخراج</button></div></li>';
-      }).join("") + "</ul>" : '<p class="pulse">بانتظار المشاركين…</p>';
+    };
+    /* مع أسماء الفرق (النموذج): كل فريق وأعضاؤه في عمود، والضغط على اسم الفريق ينقل الطالب */
+    var people = function () {
+      if (!s.players.length) return '<p class="pulse">بانتظار المشاركين…</p>';
+      if (!s.team_names) return '<ul class="people">' + s.players.map(person).join("") + "</ul>";
+      return '<div class="tmcols">' + [1, 2].map(function (k) {
+        var l = s.players.filter(function (p) { return p.team === k; });
+        return '<section class="card"><h2>' + C.team(k, s.team_names) + " <small>" + l.length + '</small></h2><ul class="people">' + l.map(person).join("") + "</ul></section>";
+      }).join("") + "</div>" + (s.status === "lobby" ? "<p><small>لنقل طالب اضغط اسم فريقه</small></p>" : "");
     };
     var url = location.href.replace(/host\.html.*$/, "");
     if (s.status === "lobby") {
       h += "<p>رمز الانضمام</p><div class='bigcode'>" + C.esc(s.code) + "</div><p dir='ltr' class='url'>" + C.esc(url) + "</p><p><button type='button' class='btn gold' id='share'>📤 شارك رابط المسابقة</button></p><p>" + ok.length + " في الغرفة</p>" +
         btn("start", "▶ السؤال الأول", "gold") + (C.P3 ? '<details class="card"><summary>📅 أو اجعلها تحدياً ذاتياً</summary><label class="f">ينتهي بعد<select id="sd"><option value="1">يوم</option><option value="3" selected>٣ أيام</option><option value="7">أسبوع</option><option value="14">أسبوعين</option></select></label><button type="button" class="btn gold" id="selfgo">ابدأ التحدي الذاتي</button><p><small>كل طالب يحل في وقته، والأسماء تبقى حتى يوم بعد الموعد</small></p></details>' : "") + people() + btn(s.locked ? "unlock" : "lock", s.locked ? "🔒 فتح الغرفة" : "قفل الغرفة") + btn("end", "إلغاء المسابقة");
     } else if (s.status === "ended") {
-      h += '<img class="owl" src="../images/owl/owl-success.webp" alt="بومة زاد"><h1>الأبطال 🎉</h1>' + (s.team_scores ? C.teamBoard(s.team_scores) : "") + C.podium(ok) + '<div class="card">' + C.board(ok, 40) + "</div>" + btn("restart", "↻ إعادة بنفس الأسئلة", "gold") + btn("new", "مسابقة جديدة");
+      h += '<img class="owl" src="../images/owl/owl-success.webp" alt="بومة زاد"><h1>الأبطال 🎉</h1>' + (s.team_scores ? C.teamBoard(s.team_scores, s.team_names) : "") + C.podium(ok) + '<div class="card">' + C.board(ok, 40) + "</div>" + btn("restart", "↻ إعادة بنفس الأسئلة", "gold") + btn("new", "مسابقة جديدة");
     } else {
       h += '<div class="top"><span class="chip">سؤال ' + (s.cur + 1) + " / " + s.total + '</span><span class="chip big" id="tm"></span><span class="chip">أجاب ' + s.answered + " من " + ok.length + '</span><span class="chip" dir="ltr">' + C.esc(s.code) + "</span></div>" + C.dots(s.cur, s.total) +
         '<div class="bar"><i style="width:' + (ok.length ? Math.min(100, s.answered / ok.length * 100) : 0) + '%"></i></div>' +
         (s.status === "paused" ? '<img class="owl" src="../images/owl/owl-waiting.webp" alt="بومة زاد"><h2>توقّف مؤقت ⏸</h2>' : '<div class="card qcard' + (fresh ? " enter" : "") + '">' + C.question(s.question) + (s.question.t === "au" ? '<button type="button" class="btn gold" id="play">🔊 استمع</button>' : "") + "</div>" + C.options(s.question, { off: true, answer: s.status === "reveal" ? s.answer : null }));
-      if (s.status === "reveal") h += (s.why ? '<p class="card why">' + C.esc(s.why) + "</p>" : "") + (s.team_scores ? C.teamBoard(s.team_scores) : "") + (C.NEW ? results(s, ok) : '<div class="card">' + C.board(ok, 5) + "</div>") + btn("next", s.cur + 1 >= s.total ? "🏆 النتائج" : "السؤال التالي", "gold");
+      if (s.status === "reveal") h += (s.why ? '<p class="card why">' + C.esc(s.why) + "</p>" : "") + (s.team_scores ? C.teamBoard(s.team_scores, s.team_names) + "<p><small>نقاط الفريق = متوسط نقاط أعضائه</small></p>" : "") + (C.NEW ? results(s, ok) : '<div class="card">' + C.board(ok, 5) + "</div>") + btn("next", s.cur + 1 >= s.total ? "🏆 النتائج" : "السؤال التالي", "gold");
       else h += "<p>" + (s.status === "paused" ? btn("resume", "▶ استئناف", "gold") : btn("pause", "⏸ إيقاف مؤقت") + btn("reveal", "اكشف الإجابة", "gold")) + "</p>";
       h += btn("end", "إنهاء المسابقة") + (s.status === "reveal" ? "<details><summary>المشاركون</summary>" + people() + "</details>" : "");
     }

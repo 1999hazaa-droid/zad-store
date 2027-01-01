@@ -136,15 +136,19 @@
       /* تحدٍّ ذاتي: نترك القناة المباشرة ونكمل في self.js */
       if (s.mode === "self") { var t = me.token; if (ch) sb.removeChannel(ch); ch = null; store(null); me = null; C.countdown(0); return window.ZCSELF.play({ app: app, sb: sb, token: t }); }
       if (s.status === "question" && s.left_ms != null) { deadline = performance.now() + s.left_ms; total = s.seconds * 1000; } else deadline = 0;
-      var k = [s.status, s.approved, s.cur, s.my_choice, s.answer, s.me.score, s.my_team, JSON.stringify(s.top), JSON.stringify(s.team_scores), s.points].join("|");
+      var k = [s.status, s.approved, s.cur, s.my_choice, s.answer, s.me.score, s.my_team, JSON.stringify(s.top), JSON.stringify(s.team_scores), s.points, JSON.stringify(s.team_names), JSON.stringify(s.mates)].join("|");
       if (k !== sig) { sig = k; render(s); }
     } finally { busy = false; }
   }
   function head(s) {
-    return C.brand + '<div class="top"><span class="chip">' + C.face(s.me) + '' + C.esc(C.name(s.me)) + '</span><span class="chip">⭐ ' + s.me.score + "</span></div>" + (s.my_team ? "<p class='mt'>" + C.team(s.my_team) + "</p>" : "") +
+    return C.brand + '<div class="top"><span class="chip">' + C.face(s.me) + '' + C.esc(C.name(s.me)) + '</span><span class="chip">⭐ ' + s.me.score + "</span></div>" + (s.my_team ? "<p class='mt'>" + C.team(s.my_team, s.team_names) + "</p>" : "") +
       (s.cur >= 0 && s.status !== "ended" ? C.dots(s.cur, s.total) + '<p class="count">سؤال ' + (s.cur + 1) + " من " + s.total + "</p>" : "");
   }
-  function meCard(s) { return '<div class="card panel">' + C.face(s.me, "hero") + '<div class="name">' + C.esc(C.name(s.me)) + "</div>" + C.team(s.my_team) + "</div>"; }
+  function meCard(s) { return '<div class="card panel">' + C.face(s.me, "hero") + '<div class="name">' + C.esc(C.name(s.me)) + "</div>" + C.team(s.my_team, s.team_names) + mates(s) + "</div>"; }
+  /* أعضاء فريقي بأسمائهم فقط، دون نقاط (حين يسمّي المضيف الفريقين) */
+  function mates(s) {
+    return s.team_names && s.mates ? '<p class="mates-h">فريقك</p><ul class="mates">' + s.mates.map(function (p) { return '<li dir="auto">' + C.esc(C.name(p)) + "</li>"; }).join("") + "</ul>" : "";
+  }
   function render(s) {
     playView();
     var h = head(s), key = s.status + "|" + s.cur, fresh = key !== party;
@@ -152,7 +156,7 @@
     if (s.status === "ended") {
       var t = s.rank === 1 ? "أنت البطل!" : s.rank && s.rank <= 3 ? "من الأبطال!" : "أحسنتم جميعًا!";
       remember(s);
-      h += owl("success") + "<h1>" + t + "</h1>" + (s.team_scores ? C.teamBoard(s.team_scores) : "") + (s.top ? C.podium(s.top) : "") + (s.rank ? '<p class="rank">مركزك ' + s.rank + "</p>" : "") + (s.top && (C.NEW || s.top.length > 3) ? '<div class="card">' + C.board(s.top, C.NEW ? 40 : 5) + "</div>" : "") + (C.NEW ? '<p class="rank">' + C.esc(C.name(s.me)) + " : ⭐ " + s.me.score + "</p>" : "") + '<button class="btn" id="out">خروج</button>';
+      h += owl("success") + "<h1>" + t + "</h1>" + (s.team_scores ? C.teamBoard(s.team_scores, s.team_names) : "") + (s.top ? C.podium(s.top) : "") + (s.rank ? '<p class="rank">مركزك ' + s.rank + "</p>" : "") + (s.top && (C.NEW || s.top.length > 3) ? '<div class="card">' + C.board(s.top, C.NEW ? 40 : 5) + "</div>" : "") + (C.NEW ? '<p class="rank">' + C.esc(C.name(s.me)) + " : ⭐ " + s.me.score + "</p>" : "") + '<button class="btn" id="out">خروج</button>';
     } else if (!s.approved) h += owl("waiting") + "<h2>انتظر موافقة صاحب المسابقة</h2>" + meCard(s);
     else if (s.status === "lobby") h += owl("welcome") + "<h2>أنت في الغرفة 👋</h2>" + meCard(s) + '<p class="pulse">تبدأ المسابقة بعد قليل</p>';
     else if (s.status === "paused") h += owl("waiting") + "<h2>توقّف مؤقت ⏸</h2><p>ارتح قليلًا، سنكمل بعد لحظات</p>";
