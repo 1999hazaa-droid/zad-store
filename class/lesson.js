@@ -90,6 +90,7 @@
     var tabs = h("nav", { "class": "ls-tabs", "aria-label": "أنشطة الدرس" }, ACTS.filter(function (a) { return a.levels.indexOf(session.level) >= 0; }).map(function (a) {
       var b = btn("ls-tab", a.name, function () { run(a.id); }); b.setAttribute("data-act", a.id); return b;
     }));
+    if (W.ZadLibrary) tabs.appendChild(btn("ls-lib", "المكتبة", function () { W.ZadLibrary.open(session.level); }));
     ui.stage = h("div", { "class": "ls-stage" });
     ui.title = h("b", { text: "الدرس" });
     view([
