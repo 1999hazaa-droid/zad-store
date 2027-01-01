@@ -25,7 +25,7 @@
   var items = [], undo = [], redo = [], doc = { w: 0, h: 0 };
   var tool = "pen", color = "#1b1b1b", size = 6, shape = "rect", sel = -1;
   var open = false, cv, cx, base, bx, view = { s: 1, x: 0, y: 0 }, dirty = true, frameId = 0;
-  var act = null, penSeen = 0, level = "b", western = false, images = {}, ui, saveTimer;
+  var act = null, unsaved = false, penSeen = 0, level = "b", western = false, images = {}, ui, saveTimer;
 
   function h(tag, attrs, kids) {
     var e = D.createElement(tag);
@@ -210,19 +210,19 @@
   }
 
   /* ───── السجل والحفظ ───── */
-  function commit(before) { undo.push(before); if (undo.length > 80) undo.shift(); redo = []; changed(); }
+  function commit(before) { undo.push(before); if (undo.length > 80) undo.shift(); redo = []; unsaved = true; changed(); }
   function changed() {
     dirty = true; paint(); sync();
     clearTimeout(saveTimer); saveTimer = setTimeout(autosave, 400);
   }
-  function snapshot() { return { w: doc.w, h: doc.h, items: items }; }
+  function snapshot() { return { w: doc.w, h: doc.h, items: items, unsaved: unsaved }; }
   function autosave() {
     try { localStorage.setItem(AUTO, JSON.stringify(snapshot())); }
     catch (e) { toast("تعذّر الحفظ التلقائي: مساحة الجهاز ممتلئة"); }
   }
   function read(key, empty) { try { return JSON.parse(localStorage.getItem(key)) || empty; } catch (e) { return empty; } }
   function writeSlots(list) { try { localStorage.setItem(SLOTS, JSON.stringify(list)); return true; } catch (e) { toast("لم يُحفظ: مساحة الجهاز لا تكفي"); return false; } }
-  function step(from, to) { if (!from.length) return; var empty = !items.length; to.push(items); items = from.pop(); sel = -1; changed(); if (empty) resize(); }
+  function step(from, to) { if (!from.length) return; var empty = !items.length; to.push(items); items = from.pop(); sel = -1; unsaved = true; changed(); if (empty) resize(); }
   function add(it) { var before = items; items = items.concat([it]); commit(before); }
   function place(it) {              // عنصر جديد في أقرب مكان فارغ من الوسط، محدَّدًا ليُسحب
     var w = cv.width / view.d, ht = cv.height / view.d, cxp = (w / 2 - view.x) / view.s, cyp = (ht / 2 - view.y) / view.s;
@@ -479,7 +479,7 @@
     var list = read(SLOTS, []);
     if (list.length >= 3) { saved(); return toast("احذف لوحة لتحفظ جديدة (الحد ٣)"); }
     var snap = snapshot(); snap.at = Date.now(); list.unshift(snap);
-    if (writeSlots(list)) { closeSheet(); toast("حُفظت على هذا الجهاز"); }
+    if (writeSlots(list)) { unsaved = false; autosave(); closeSheet(); toast("حُفظت على هذا الجهاز"); return true; }
   }
   function saved() {
     var body = sheet("لوحاتي المحفوظة"), list = read(SLOTS, []);
@@ -488,7 +488,7 @@
       var when = new Date(snap.at).toLocaleString("ar-OM", { day: "numeric", month: "long", hour: "numeric", minute: "2-digit" });
       body.appendChild(h("div", { "class": "wb-slot" }, [h("span", { text: "لوحة " + when }),
         btn("wb-act primary", "استعادة", function () {
-          var before = items; doc.w = snap.w; doc.h = snap.h; items = snap.items; sel = -1; commit(before); closeSheet(); resize(); toast("استُعيدت اللوحة");
+          var before = items; doc.w = snap.w; doc.h = snap.h; items = snap.items; sel = -1; commit(before); unsaved = false; autosave(); closeSheet(); resize(); toast("استُعيدت اللوحة");
         }),
         btn("wb-act danger", "حذف", function () { confirmBox("تحذف هذه اللوحة المحفوظة؟", "احذف", function () { list.splice(i, 1); writeSlots(list); saved(); }); })]));
     });
@@ -511,7 +511,7 @@
     root.appendChild(h("header", { "class": "wb-top" }, [back, h("b", { text: "السبورة" }), un, re, more]));
     root.appendChild(stage); root.appendChild(opts); root.appendChild(bar);
     D.body.appendChild(root);
-    ui = { root: root, stage: stage, sheet: sh, toast: tst, tools: tools, undo: un, redo: re, opts: opts };
+    ui = { root: root, back: back, stage: stage, sheet: sh, toast: tst, tools: tools, undo: un, redo: re, opts: opts };
     cx = cv.getContext("2d"); bx = base.getContext("2d");
     cv.addEventListener("pointerdown", function (e) {
       if (tool === "text") { if (e.button > 0) return; e.preventDefault(); closeSheet(); var p = point(e), i = hit(p[0], p[1]); setTimeout(function () { textDialog(p, items[i] && items[i].t === "text" ? i : -1); }, 60); return; }
@@ -533,7 +533,7 @@
   function openBoard() { if (open) return; history.pushState({ wb: 1 }, "", location.href); show(true); }
 
   var last = read(AUTO, null);
-  if (last && last.items) { items = last.items; doc.w = last.w; doc.h = last.h; }
+  if (last && last.items) { items = last.items; doc.w = last.w; doc.h = last.h; unsaved = !!last.unsaved; }
   buildUI();
   if (history.state && history.state.wb) history.replaceState(null, "", location.href);
   W.addEventListener("popstate", function () { show(!!(history.state && history.state.wb)); });
@@ -547,6 +547,18 @@
     else if ((e.key === "Delete" || e.key === "Backspace") && items[sel]) { var before = items; items = items.filter(function (x, i) { return i !== sel; }); sel = -1; commit(before); }
   });
   var timer; new MutationObserver(function () { clearTimeout(timer); timer = setTimeout(preview, 50); }).observe(D.getElementById("world"), { childList: true });
+  /* ما تستعمله جلسة «الفصل الفردي» */
+  W.ZadBoard = {
+    letters: LETTERS, pics: PICS,
+    open: openBoard,
+    empty: function () { return !items.length; },
+    unsaved: function () { return unsaved && !!items.length; },
+    save: function () { return !!save(); },
+    clear: function () { if (items.length) { var before = items; items = []; sel = -1; commit(before); } },
+    text: function (str) { openBoard(); place({ t: "text", str: str, s: 90 / view.s, c: color }); },
+    picture: function (code) { openBoard(); place(picItem("../images/zad/" + code + ".webp", 1, 130)); },
+    backLabel: function (t, label) { ui.back.querySelector("span").textContent = t; ui.back.setAttribute("aria-label", label); }
+  };
   preview();
   if (D.fonts) D.fonts.ready.then(function () { dirty = true; paint(); preview(); });
 })();
