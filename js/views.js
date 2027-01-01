@@ -276,6 +276,12 @@ return`<section class="zm-hero" aria-labelledby="zm-h1"><div class="wrap zm-hg">
 <div class="zch-v" aria-hidden="true"><img class="zch-a" src="${A("games/chars/poses/girl2-point-160.png")}" alt="" loading="lazy" decoding="async"><img class="zch-b" src="${A("games/chars/poses/boy-joy-160.png")}" alt="" loading="lazy" decoding="async"><img class="zch-o" src="${A("images/owl/owl-success.webp")}" alt="" loading="lazy" decoding="async"></div>
 <a class="zch-go" href="${A("live/")}">${X("ادخل التحدي")}</a>
 </div></div></section>
+<section class="zm-sec zm-live zm-class" aria-labelledby="zm-cl"><div class="wrap"><div class="zch">
+<div class="zch-tx"><span class="zch-tag">${X("سبورة ودروس")}</span><h2 id="zm-cl" class="zch-t">${X("فصلي مع زاد")}</h2>
+<p class="zch-d">${X("ادرس وحدك أو مع معلمك في فصل زاد.")}</p></div>
+<div class="zch-v" aria-hidden="true"><img class="zch-b" src="${A("games/chars/poses/girl1-welcome-320.png")}" alt="" loading="lazy" decoding="async"><img class="zch-o" src="${A("images/owl/owl-explaining.webp")}" alt="" loading="lazy" decoding="async"></div>
+<a class="zch-go" href="${A("class/")}">${X("ادخل الفصل")}</a>
+</div></div></section>
 <section class="zm-sec zm-shorts" aria-labelledby="zm-s"><div class="wrap">
 <div class="zm-head"><h2 id="zm-s">${X("اختصارات")} <em>${X("التعلّم")}</em></h2></div>
 <div class="zm-grid zm-short">
