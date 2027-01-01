@@ -44,6 +44,7 @@
   function picOk(c, x2) { return !c || /^([0-9a-f]{4,6}(-[0-9a-f]{4,6})*|rd_[a-z0-9_]{1,30})$/.test(c) || (x2 && /^(x|i)_[a-z0-9_]{1,30}$/.test(c)); }
   function usable(q, f, own) {
     var ok = function (c) { return picOk(c, f.x2) || (own && /^(my|up)_[0-9a-f]{32}$/.test(c)); };
+    if (q.kind) return q.choices.concat(q.targets || []).every(function (c) { return (c.t || c.i) && ok(c.i); }) && ok(q.img);
     return q.q && q.choices.length > 1 && q.choices.length < 5 && q.answer >= 0 && q.answer < q.choices.length && ok(q.img) && q.choices.every(function (c) { return (c.t || c.i) && ok(c.i) && String(c.t || "").length <= 60; });
   }
   function fromZad(z, q) {
@@ -89,6 +90,11 @@
         got.forEach(function (g) {
           var s = g.data; if (!s || !s.questions) return;
           s.questions.forEach(function (q) {
+            if (q.kind) {
+              var b = window.ZT.built({ kind: q.kind, q: q.q, img: q.img, c: q.c, r: q.r, why: q.why, sec: q.sec, x2: q.x2 });
+              if (typeof b === "object") { b.img = b.img || ""; b.vid = o.ownPics ? q.vid || "" : ""; b.levels = s.level ? [s.level] : []; b.subject = ""; b.topic = s.title || ""; b.difficulty = ""; push(b); }
+              return;
+            }
             var choices = [], answer = -1;
             (q.c || []).forEach(function (c, n) { if (!(c.t || "").trim() && !c.i) return; if (n === q.answer) answer = choices.length; var x = {}; if (c.t) x.t = c.t; if (c.i) x.i = c.i; choices.push(x); });
             push({ q: (q.q || "").trim(), img: q.img || "", choices: choices, answer: answer, why: q.why || "", sec: q.sec || "", x2: !!q.x2, vid: o.ownPics ? q.vid || "" : "", levels: s.level ? [s.level] : [], subject: "", topic: s.title || "", difficulty: "" });
@@ -104,6 +110,11 @@
   }
   /* ترتيب عشوائي للاختيارات حتى لا تكون الصحيحة دائماً الأولى */
   function copy(q) {
+    if (q.kind) {
+      var z = { q: q.q, kind: q.kind, choices: q.choices, answer: 0 };
+      ["targets", "img", "why", "sec", "x2", "vid"].forEach(function (k) { if (q[k]) z[k] = q[k]; });
+      return z;
+    }
     var order = q.choices.map(function (c, k) { return k; });
     if (!(q.choices.length === 2 && q.choices[0].t === "صح")) for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = order[i]; order[i] = order[j]; order[j] = t; }
     var out = { q: q.q, choices: order.map(function (k) { var c = q.choices[k], x = {}; if (c.t) x.t = c.t; if (c.i) x.i = c.i; return x; }), answer: order.indexOf(q.answer) };
@@ -172,6 +183,7 @@
         var alike = !sim && !picked.has(id) && twin(q, chosen) >= 0;
         return "<li><label" + (sim === "same" ? " class='used'" : "") + "><input type='checkbox' data-k='" + k + "'" + (picked.has(id) ? " checked" : "") + (sim === "same" ? " disabled" : "") + ">" +
           "<span class='bq'><span class='bt' dir='auto'>" + thumb(q.img) + C.esc(q.q) + "</span><span class='bc'>" + q.choices.map(function (c, n) {
+            if (q.kind) { var m = q.targets && q.targets[n]; return "<span class='ok' dir='auto'>" + (m ? "" : (n + 1) + ". ") + thumb(c.i) + C.esc(c.t || "") + (m ? " ⇐ " + thumb(m.i) + C.esc(m.t || "") : "") + "</span>"; }
             return "<span" + (n === q.answer ? " class='ok'" : "") + " dir='auto'>" + (n === q.answer ? "✓ " : "") + thumb(c.i) + C.esc(c.t || "") + "</span>";
           }).join("") + "</span><small>" + C.esc([q.levels.map(function (l) { return LV[l]; }).filter(Boolean).slice(0, 3).join("، "), q.topic, DF[q.difficulty]].filter(Boolean).join(" · ")) + "</small>" +
           (sim === "same" ? "<small class='dup'>مضاف في مسابقتك</small>" : sim ? "<small class='dup'>يشبه السؤال " + (in_ + 1) + " في مسابقتك</small>" : alike ? "<small class='dup'>يشبه سؤالاً حدّدته</small>" : "") + "</span></label></li>";
@@ -228,13 +240,18 @@
       '<p class="bankn" dir="auto"><b>' + C.esc(o.title || "مسابقة") + "</b> · " + o.questions.length + " سؤال · " + time(o.secs) + "</p>" +
       '<div class="pvs">' + o.questions.map(function (q, k) {
         return '<div class="card pv"><p class="pvh"><b>' + (k + 1) + '</b> <span>⏱ ' + time(q.sec === undefined || q.sec === "" ? o.secs : q.sec) + "</span>" + (q.x2 ? ' <span class="x2">نقاط مضاعفة ×٢</span>' : "") + "</p>" +
-          C.question({ q: q.q, img: q.img, vid: q.vid }) + C.options({ choices: q.choices }, { off: true, answer: q.answer }) + (q.why ? '<p class="why" dir="auto">' + C.esc(q.why) + "</p>" : "") + "</div>";
+          C.question({ q: q.q, img: q.img, vid: q.vid }) + answerKey(q) + (q.why ? '<p class="why" dir="auto">' + C.esc(q.why) + "</p>" : "") + "</div>";
       }).join("") + "</div>" +
       '<p class="err" id="e" role="alert"></p><div class="bankbar"><button type="button" class="btn gold" id="pgo">▶ ابدأ المنافسة</button></div>';
     app.querySelectorAll("[data-rep]").forEach(function (b) { b.remove(); });
     window.scrollTo(0, 0);
     app.querySelector("#pback").onclick = function () { o.back(); };
     app.querySelector("#pgo").onclick = function () { o.start(this); };
+  }
+
+  function answerKey(q) {
+    if (!q.kind) return C.options({ choices: q.choices }, { off: true, answer: q.answer });
+    var s = window.ZT.sample(q); return C.options(s.q, { off: true, answer: s.answer });
   }
 
   /* أزرار ترتيب السؤال */

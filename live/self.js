@@ -48,13 +48,9 @@ window.ZCSELF = (function () {
       }
       var head = top(s, s.me.score) + C.dots(s.done, s.total) + '<p class="count">سؤال ' + (s.done + 1) + " من " + s.total + "</p>";
       view(head + '<div class="card qcard enter">' + C.question(s.question) + "</div>" + C.options(s.question, {}) + "<p class='err' id='e' role='alert'></p><p><small>ينتهي: " + C.esc(when(s.deadline)) + "</small></p>");
-      app.querySelectorAll(".opt").forEach(function (b) {
-        b.onclick = async function () {
-          var k = +b.dataset.k;
-          app.querySelectorAll(".opt").forEach(function (x) { x.disabled = true; });
-          b.classList.add("mine");
+      async function submit(k, undo) {
           var a = await sb.rpc("zc_self_answer", { p_token: token, p_idx: s.idx, p_choice: k });
-          if (a.error) { app.querySelectorAll(".opt").forEach(function (x) { x.disabled = false; x.classList.remove("mine"); }); $("#e").textContent = "لم تصل الإجابة، اضغط مرة أخرى"; return; }
+          if (a.error) { undo(); $("#e").textContent = "لم تصل الإجابة، اضغط مرة أخرى"; return; }
           var d = a.data;
           if (d.error) return next();
           view(top(s, d.score) + owl(d.correct ? "success" : "encouraging") + "<h2>" + (d.correct ? "أحسنت!" : "حاول في السؤال القادم") + "</h2>" +
@@ -62,6 +58,13 @@ window.ZCSELF = (function () {
             (d.why ? '<p class="card why">' + C.esc(d.why) + "</p>" : "") + '<button class="btn gold big" id="nx">التالي</button>');
           if (d.correct) C.confetti();
           $("#nx").onclick = next;
+      }
+      if (window.ZT.typed(s.question)) window.ZT.bind(app, s.question, s.idx, submit);
+      else app.querySelectorAll(".opt").forEach(function (b) {
+        b.onclick = function () {
+          app.querySelectorAll(".opt").forEach(function (x) { x.disabled = true; });
+          b.classList.add("mine");
+          submit(+b.dataset.k, function () { app.querySelectorAll(".opt").forEach(function (x) { x.disabled = false; x.classList.remove("mine"); }); });
         };
       });
     }

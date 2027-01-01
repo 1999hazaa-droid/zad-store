@@ -102,7 +102,7 @@
   }
   function codes(s) {
     var a = [s.cover];
-    s.questions.forEach(function (q) { a.push(q.img); q.c.forEach(function (c) { a.push(c.i); }); });
+    s.questions.forEach(function (q) { a.push(q.img); q.c.concat(q.r || []).forEach(function (c) { a.push(c.i); }); });
     return a.filter(isMine);
   }
   function picNote(s) {
@@ -139,9 +139,9 @@
   function opt(list, v) { return list.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === v ? " selected" : "") + ">" + x[1] + "</option>"; }).join(""); }
   function levels(v) { return opt(Object.keys(LV).map(function (k) { return [k, LV[k]]; }), v); }
   function day(t) { return t ? new Date(t).toLocaleDateString("ar-OM", { day: "numeric", month: "long" }) : ""; }
-  function blankQ() { return { q: "", img: "", vid: "", c: [{ t: "" }, { t: "" }, { t: "" }, { t: "" }], answer: 0, why: "", sec: "", x2: false }; }
-  function emptyQ(q) { return !q.q.trim() && !q.img && !q.vid && !q.why && !q.c.some(function (c) { return (c.t || "").trim() || c.i; }); }
-  function doneQ(q) { var a = q.c[q.answer]; return q.q.trim().length > 1 && q.c.filter(function (c) { return (c.t || "").trim() || c.i; }).length > 1 && !!a && !!((a.t || "").trim() || a.i); }
+  function blankQ() { return { q: "", img: "", vid: "", c: [{ t: "" }, { t: "" }, { t: "" }, { t: "" }], answer: 0, why: "", sec: "", x2: false, kind: "", r: [] }; }
+  function emptyQ(q) { return !q.q.trim() && !q.img && !q.vid && !q.why && !q.c.concat(q.r || []).some(function (c) { return (c.t || "").trim() || c.i; }); }
+  function doneQ(q) { if (q.kind) return typeof window.ZT.built(q) === "object"; var a = q.c[q.answer]; return q.q.trim().length > 1 && q.c.filter(function (c) { return (c.t || "").trim() || c.i; }).length > 1 && !!a && !!((a.t || "").trim() || a.i); }
   function filled(s) { return s.questions.filter(function (q) { return !emptyQ(q); }); }
   function isReady(s) { var q = filled(s); return !!s.title.trim() && q.length > 0 && q.every(doneQ); }
   function worth(s) { return !!(s.base || s.title.trim() || filled(s).length); }
@@ -293,7 +293,7 @@
       if (r.data) {
         var d = r.data;
         s = sets[id] = { title: d.title, cover: d.cover || "", level: d.level, base: d.updated_at, dirty: false, v: 0, updated_at: d.updated_at, created_at: (server.filter(function (x) { return x.id === id; })[0] || {}).created_at,
-          questions: d.questions.map(function (q) { var x = blankQ(); x.q = q.q; x.img = q.img; x.vid = q.vid || ""; x.answer = q.answer; x.why = q.why; x.sec = q.sec; x.x2 = !!q.x2; q.c.forEach(function (c, k) { x.c[k] = { t: c.t || "", i: c.i }; }); return x; }) };
+          questions: d.questions.map(function (q) { var x = blankQ(); x.q = q.q; x.img = q.img; x.vid = q.vid || ""; x.answer = q.answer; x.why = q.why; x.sec = q.sec; x.x2 = !!q.x2; q.c.forEach(function (c, k) { x.c[k] = { t: c.t || "", i: c.i }; }); if (q.kind) { x.kind = q.kind; x.r = window.ZT.pad(q.r, 3); } return x; }) };
         persist();
       } else if (!s) return msg(ERR[r.error] || "فتح المسابقة يحتاج اتصالاً");
     }
@@ -303,6 +303,7 @@
   /* ---------- المرحلة ٣ (?b3=1) ---------- */
   var feats = null;
   function asked(q) {
+    if (q.kind) { var b = window.ZT.built(q); if (typeof b === "object") { b.vid = q.vid; return b; } }
     var ch = [], ans = -1;
     q.c.forEach(function (c, k) { if (!(c.t || "").trim() && !c.i) return; if (k === q.answer) ans = ch.length; var x = {}; if ((c.t || "").trim()) x.t = c.t.trim(); if (c.i) x.i = c.i; ch.push(x); });
     return { q: q.q.trim(), img: q.img, vid: q.vid, choices: ch, answer: ans, why: q.why, sec: q.sec, x2: q.x2 };
@@ -319,13 +320,14 @@
         cur = id;
         s.questions = filled(s).concat(got.map(function (q) {
           var x = blankQ(); x.q = q.q; x.img = q.img || ""; x.vid = q.vid || ""; x.answer = q.answer; x.why = q.why || ""; x.sec = q.sec || ""; x.x2 = !!q.x2;
-          q.choices.forEach(function (c, k) { x.c[k] = { t: c.t || "", i: c.i }; }); return x;
+          q.choices.forEach(function (c, k) { x.c[k] = { t: c.t || "", i: c.i }; }); if (q.kind) { x.kind = q.kind; x.r = window.ZT.pad(q.targets, 3); } return x;
         })).slice(0, 30);
         qi = 0; touch(); editor("أُضيفت الأسئلة من البنك");
       } });
   }
 
   /* ---------- المحرر ---------- */
+  var types = null;
   function editor(note) {
     view = "edit";
     var s = sets[cur]; if (!s) return list();
@@ -335,18 +337,26 @@
       feats = { x2: false };
       (async function () { try { if (!sb) sb = await window.athrLoadSupabase(); feats = await window.ZCB.features(sb); if (feats.x2 && view === "edit" && cur) editor(note); } catch (er) { /* */ } })();
     }
+    /* المرحلة ٤: نوعا «رتّب» و«وصّل»، ويظهران إن قبلتهما القاعدة (أو كان السؤال منهما) */
+    if (C.T4 && types === null) {
+      types = false;
+      (async function () { try { if (!sb) sb = await window.athrLoadSupabase(); types = await window.ZT.supported(sb); if (types && view === "edit" && cur) editor(note); } catch (er) { /* */ } })();
+    }
+    var typedOn = !!e.kind || !!(C.T4 && types);
     app.innerHTML = C.brand + "<h1>تعديل المسابقة</h1><p class='chip' id='st' role='status'></p>" +
       "<div class='card panel'><label class='f'>عنوان المسابقة<input class='note' id='ti' maxlength='80' placeholder='مثلاً: مسابقة العائلة' value='" + C.esc(s.title) + "'></label>" +
       "<label class='f'>الصف أو العمر<select id='lv'>" + levels(s.level) + "</select></label>" +
       "<div class='row'><span class='grow'>صورة الغلاف (اختيارية)</span>" + picBtn("cover", s.cover, "صورة الغلاف") + "</div></div>" +
       "<div class='card'><p>الأسئلة: " + s.questions.length + "</p><ul class='list'>" + s.questions.map(function (q, k) {
-        return "<li" + (k === qi ? " class='on'" : "") + "><span class='grow' dir='auto'>" + (k + 1) + ". " + C.esc(q.q || "(سؤال جديد)") + (emptyQ(q) || doneQ(q) ? "" : " <small>ناقص</small>") + (C.B3 ? (q.x2 ? " <span class='x2'>×٢</span>" : "") + likeNote(s, k) : "") + "</span>" + (C.B3 ? window.ZCB.moves(k, s.questions.length) : "") + "<button type='button' class='btn mini' data-q='" + k + "'>تعديل</button><button type='button' class='btn mini light2' data-qdel='" + k + "'>حذف</button></li>";
+        return "<li" + (k === qi ? " class='on'" : "") + "><span class='grow' dir='auto'>" + (k + 1) + ". " + C.esc(q.q || "(سؤال جديد)") + (emptyQ(q) || doneQ(q) ? "" : " <small>ناقص</small>") + (q.kind ? " <small>" + window.ZT.NAMES[q.kind] + "</small>" : "") + (C.B3 ? (q.x2 ? " <span class='x2'>×٢</span>" : "") + likeNote(s, k) : "") + "</span>" + (C.B3 ? window.ZCB.moves(k, s.questions.length) : "") + "<button type='button' class='btn mini' data-q='" + k + "'>تعديل</button><button type='button' class='btn mini light2' data-qdel='" + k + "'>حذف</button></li>";
       }).join("") + "</ul></div>" +
-      "<div class='card panel qform'>" + (C.B3 ? "<button type='button' class='btn light bankbtn' id='bank'>🗂 اختر من بنك الأسئلة</button>" : "") + "<h2>السؤال " + (qi + 1) + "</h2><label class='f'>السؤال<textarea class='note' id='qq' maxlength='200' rows='2'>" + C.esc(e.q) + "</textarea></label>" +
-      "<div class='row'><span class='grow'>صورة للسؤال (اختيارية)</span>" + picBtn("q", e.img, "صورة السؤال") + "</div>" + vidRow(e) + "<p><small>اضغط الدائرة بجانب الإجابة الصحيحة</small></p>" +
+      "<div class='card panel qform'>" + (C.B3 ? "<button type='button' class='btn light bankbtn' id='bank'>🗂 اختر من بنك الأسئلة</button>" : "") + "<h2>السؤال " + (qi + 1) + "</h2>" + (typedOn ? window.ZT.kinds(e) : "") + "<label class='f'>السؤال<textarea class='note' id='qq' maxlength='200' rows='2'>" + C.esc(e.q) + "</textarea></label>" +
+      "<div class='row'><span class='grow'>صورة للسؤال (اختيارية)</span>" + picBtn("q", e.img, "صورة السؤال") + "</div>" + vidRow(e) + 
+      (e.kind ? window.ZT.fields(e, picBtn) + "<button type='button' class='btn light' id='try'>👁 جرّب السؤال</button>" :
+      "<p><small>اضغط الدائرة بجانب الإجابة الصحيحة</small></p>" +
       e.c.map(function (c, k) {
         return "<div class='row'><input type='radio' name='ok' value='" + k + "'" + (e.answer === k ? " checked" : "") + " aria-label='الإجابة الصحيحة " + (k + 1) + "'><input class='note grow' data-c='" + k + "' maxlength='60' placeholder='اختيار " + (k + 1) + (k > 1 ? " (اختياري)" : "") + "' value='" + C.esc(c.t || "") + "'>" + picBtn(k, c.i, "صورة الاختيار " + (k + 1)) + "</div>";
-      }).join("") +
+      }).join("")) +
       "<details><summary>إضافات لهذا السؤال</summary><label class='f'>شرح يظهر بعد الإجابة<input class='note' id='qw' maxlength='200' value='" + C.esc(e.why) + "'></label><label class='f'>وقت هذا السؤال<select id='qt'>" + opt([["", "مثل وقت المسابقة"]].concat(TIMES), e.sec) + "</select></label>" + (C.B3 && feats && feats.x2 ? "<label class='f'>نقاط السؤال<select id='qp'>" + opt([["1", "عادية"], ["2", "مضاعفة ×٢"]], e.x2 ? "2" : "1") + "</select></label>" : "") + "</details>" +
       "<button type='button' class='btn' id='add'>➕ سؤال آخر</button></div>" +
       "<p class='pend' id='pn'>" + C.esc(picNote(s)) + "</p><p class='err' id='e' role='alert'>" + C.esc(note || "") + "</p><button type='button' class='btn gold' id='save'>حفظ</button> " + (C.B3 ? "<button type='button' class='btn light' id='pvw'>👁 معاينة</button> " : "") + "<button type='button' class='btn light' id='back'>رجوع إلى مسابقاتي</button>" +
@@ -362,9 +372,22 @@
       else if (t.id === "qt") e.sec = t.value;
       else if (t.id === "qp") e.x2 = t.value === "2";
       else if (t.name === "ok") e.answer = +t.value;
-      else if (t.dataset.c != null) e.c[+t.dataset.c].t = t.value;
+      else if (t.dataset.c != null) (e.c[+t.dataset.c] || (e.c[+t.dataset.c] = {})).t = t.value;
+      else if (t.dataset.r != null && t.tagName === "INPUT") { e.r = window.ZT.pad(e.r, 3); e.r[+t.dataset.r].t = t.value; }
       else return;
       touch();
+    };
+    all("[data-kind]", function (b) {
+      b.onclick = function () { e.kind = b.dataset.kind; if (e.kind) e.r = window.ZT.pad(e.r, 3); touch(); editor(); };
+    });
+    if ($("#try")) $("#try").onclick = function () {
+      var b = window.ZT.built(e);
+      if (typeof b === "string") return msg(b);
+      window.ZT.tryIt(b);
+      /* صور المنشئ الخاصة تُجلب بمفتاحه */
+      document.querySelectorAll(".zt-over img.photo").forEach(function (i) {
+        codes(s).forEach(function (c) { if (pics[c] && i.getAttribute("src") === icon(c)) i.src = pics[c].src; });
+      });
     };
     if ($("#vadd")) $("#vadd").onclick = pickVideo;
     if ($("#bank")) $("#bank").onclick = fromBank;
@@ -417,7 +440,7 @@
   function pick(where) {
     var s = sets[cur], id = cur; app.oninput = app.onchange = null;
     function use(c) {
-      if (where === "cover") s.cover = c; else if (where === "q") s.questions[qi].img = c; else s.questions[qi].c[+where].i = c || undefined;
+      if (where === "cover") s.cover = c; else if (where === "q") s.questions[qi].img = c; else if (where.charAt(0) === "r") { var z = s.questions[qi]; z.r = window.ZT.pad(z.r, 3); z.r[+where.slice(1)].i = c || undefined; } else s.questions[qi].c[+where].i = c || undefined;
       cur = id; touch(); editor();
     }
     app.innerHTML = C.brand + "<div class='card panel'><h2>اختر صورة</h2>" + (UP ? "<label class='btn gold'>📷 أضف صورة من جهازك<input type='file' id='up' accept='image/*' hidden></label><p><small>لا ترفع صور أطفال أو وجوه أشخاص. الصورة تبقى خاصة بك، ولا يشوفها المشاركون إلا بعد المراجعة.</small></p><p class='err' id='e' role='alert'></p><p>أو من رسومات زاد:</p>" : "") + "<div class='pics'>" + window.ZCPICS.map(function (p) {
@@ -501,7 +524,7 @@
     var r = await rpc("zc_set_get", { p_key: key, p_id: id });
     if (!r.data) return;
     var a = [r.data.cover];
-    r.data.questions.forEach(function (q) { a.push(q.img); q.c.forEach(function (c) { a.push(c.i); }); });
+    r.data.questions.forEach(function (q) { a.push(q.img); q.c.concat(q.r || []).forEach(function (c) { a.push(c.i); }); });
     a = a.slice(1).filter(isMine);
     await Promise.all(a.map(fetchPic));
     var n = a.filter(function (c) { return !pics[c] || pics[c].status !== "approved"; }).length;

@@ -169,7 +169,13 @@
     C.keep(app, h);
     if (window.ZFX) window.ZFX.render(app, s);
     var out = $("#out"); if (out) out.onclick = function () { leave(); };
-    if (s.status === "question" && s.my_choice == null) app.querySelectorAll(".opt").forEach(function (b) {
+    if (s.status === "question" && s.my_choice == null && window.ZT.typed(s.question)) window.ZT.bind(app, s.question, s.cur, async function (choice, again) {
+      var r = await sb.rpc("zc_answer", { p_token: me.token, p_idx: s.cur, p_choice: choice });
+      sig = "";
+      if (r.error) { again(); if ($("#e")) $("#e").textContent = "لم تصل الإجابة، اضغط مرة أخرى"; return; }
+      refresh();
+    });
+    else if (s.status === "question" && s.my_choice == null) app.querySelectorAll(".opt").forEach(function (b) {
       b.onclick = async function () {
         app.querySelectorAll(".opt").forEach(function (x) { x.disabled = true; });
         b.classList.add("mine");

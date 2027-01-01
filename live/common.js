@@ -16,7 +16,7 @@ window.ZC = (function () {
     var old = app.querySelector("video.qvid"); app.innerHTML = h;
     var now = app.querySelector("video.qvid"); if (old && now && old.getAttribute("src") === now.getAttribute("src")) now.replaceWith(old);
   }
-  function mine(q) { return [q.img].concat((q.choices || []).map(function (c) { return c.i; })).filter(function (c) { return /^my_[0-9a-f]{32}$/.test(c); }).map(function (c) { return c.slice(3); }); }
+  function mine(q) { return [q.img].concat((q.choices || []).concat(q.targets || []).map(function (c) { return c.i; })).filter(function (c) { return /^my_[0-9a-f]{32}$/.test(c); }).map(function (c) { return c.slice(3); }); }
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-rep]"); if (!b) return;
     var was = b.textContent; b.disabled = true; b.textContent = "وصل بلاغك، شكراً";
@@ -52,6 +52,13 @@ window.ZC = (function () {
     if (/[?&]b3=0(&|$)/.test(location.search)) sessionStorage.removeItem("zc-b3");
     B3 = B3 || sessionStorage.getItem("zc-b3") === "1";
   } catch (e) { B3 = B3 || /[?&]b3=1(&|$)/.test(location.search); }
+  /* المرحلة ٤: «رتّب» و«وصّل». إنشاؤهما معاينة فقط (?t4=1، و?t4=0 يوقفها). النشر: true */
+  var T4 = false;
+  try {
+    if (/[?&]t4=1(&|$)/.test(location.search)) sessionStorage.setItem("zc-t4", "1");
+    if (/[?&]t4=0(&|$)/.test(location.search)) sessionStorage.removeItem("zc-t4");
+    T4 = T4 || sessionStorage.getItem("zc-t4") === "1";
+  } catch (e) { T4 = T4 || /[?&]t4=1(&|$)/.test(location.search); }
   function question(q) {
     var h = q.ps ? '<p dir="auto">' + esc(q.ps) + "</p>" : "";
     h += '<div class="q' + (q.q.length > 150 ? " long" : "") + '" dir="auto">' + esc(q.q) + "</div>";
@@ -66,6 +73,7 @@ window.ZC = (function () {
   }
   function options(q, o) {
     o = o || {};
+    if (window.ZT && window.ZT.typed(q)) return window.ZT.html(q, o);
     return '<div class="opts n' + q.choices.length + '">' + q.choices.map(function (c, k) {
       var cls = "opt s" + k + (o.mine === k ? " mine" : "") + (o.answer != null ? (o.answer === k ? " right" : " dim") : "");
       return '<button type="button" class="' + cls + '" data-k="' + k + '"' + (o.off ? " disabled" : "") + '><i class="shp" aria-hidden="true">' + ["▲", "●", "■", "★"][k % 4] + "</i>" + (o.answer === k ? '<i class="tick" aria-hidden="true">✓</i>' : "") + (c.i ? img(c.i) : "") + (c.t != null ? '<span dir="auto">' + esc(c.t) + "</span>" : "") + (c.nm ? "<span>" + esc(c.nm) + "</span>" : "") + "</button>";
@@ -125,5 +133,5 @@ window.ZC = (function () {
     first.parentNode.insertBefore(box, first);
     [a, b].forEach(function (sel) { var col = document.createElement("div"); root.querySelectorAll(sel).forEach(function (n) { col.appendChild(n); }); box.appendChild(col); });
   }
-  return { cols: cols, countdown: countdown, team: team, teamBoard: teamBoard, TEAMS: TEAMS, podium: podium, dots: dots, confetti: confetti, brand: brand, W1: W1, W2: W2, AV: AV, esc: esc, avatar: avatar, face: face, NEW: NEW, P2: P2, P3: P3, P4: P4, B3: B3, keep: keep, name: name, question: question, options: options, board: board };
+  return { cols: cols, countdown: countdown, team: team, teamBoard: teamBoard, TEAMS: TEAMS, podium: podium, dots: dots, confetti: confetti, brand: brand, W1: W1, W2: W2, AV: AV, esc: esc, avatar: avatar, face: face, NEW: NEW, P2: P2, P3: P3, P4: P4, B3: B3, T4: T4, img: img, icon: icon, keep: keep, name: name, question: question, options: options, board: board };
 })();
