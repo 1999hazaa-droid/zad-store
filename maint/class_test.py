@@ -14,6 +14,9 @@ JS = """()=>{const r=e=>e.getBoundingClientRect(),b=r(document.getElementById('b
  if(document.documentElement.scrollWidth>innerWidth+1||document.documentElement.scrollHeight>innerHeight+1)out.push('تمرير');
  for(const e of document.querySelectorAll('#board,#flag,.frame.map,#view,.cl-home,#openboard')){const q=r(e);
   if(q.left<-1||q.right>innerWidth+1||q.top<-1||q.bottom>innerHeight+1)out.push('خارج الشاشة: '+(e.id||e.className))}
+ const seen=e=>{const q=r(e);return Math.min(q.right,innerWidth)-Math.max(q.left,0)>8&&q.height>8};
+ if([...document.querySelectorAll('.win')].filter(seen).length<1)out.push('لا نافذة ظاهرة');
+ if(![...document.querySelectorAll('.tdesk,.teacher .top')].some(seen))out.push('مكتب المعلم غير ظاهر');
  for(const e of document.querySelectorAll('#view,.cl-home,#openboard'))if(r(e).height<43.5)out.push('زر صغير');
  return {out,board:[Math.round(100*b.width/innerWidth),Math.round(100*b.height/(innerHeight-56))]}}"""
 bad, base = [], serve()

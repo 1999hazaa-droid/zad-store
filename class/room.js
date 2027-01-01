@@ -30,16 +30,19 @@
     im.style.left = x + "px"; im.style.width = 720 * s + "px"; im.style.height = 1280 * s + "px"; world.appendChild(im);
     function box(cls, l, t, w, h, html) { return at(world, cls, x + l * s, t * s, w * s, h * s, html); }
     function frame(cls, l, html) {
-      var f = box("frame " + cls, l, 128, 176, 118, html);
-      f.style.fontSize = Math.max(12, 25 * s) + "px"; f.style.borderWidth = Math.max(3, 6 * s) + "px";
+      var f = box("frame " + cls, l, 128, 128, 118, html);
+      f.style.fontSize = Math.max(11, 21 * s) + "px"; f.style.borderWidth = Math.max(3, 6 * s) + "px";
     }
-    frame("map", 40, "خريطة<br>سلطنة عُمان");
-    box("flag", 266, 135, 188, 107).id = "flag";
-    frame("", 504, "<b>حروفي</b>أ ب ت");
+    /* نافذتان على جانبي الجدار (الصورة المعتمدة بلا نوافذ) */
+    [46, 592].forEach(function (l) { box("win", l, 128, 82, 118).style.borderWidth = Math.max(3, 6 * s) + "px"; });
+    frame("map", 136, "خريطة<br>سلطنة عُمان");
+    box("flag", 276, 139, 168, 96).id = "flag";
+    frame("", 456, "<b>حروفي</b>أ ب ت");
     var b = box("board over", 34, 271, 654, 304, "<span>أهلًا بكم في فصلي</span>");
     b.id = "board"; welcome(b); b.style.fontSize = Math.max(16, 40 * s) + "px";
+    var td = box("tdesk obj", 326, 612, 108, 78, "<i></i><b></b>"); td.setAttribute("aria-label", "مكتب المعلم");
     var o = D.createElement("img"); o.src = "../images/owl/owl-explaining.webp"; o.alt = "بومة زاد"; o.className = "p owl obj";
-    o.style.left = x + 296 * s + "px"; o.style.top = 592 * s + "px"; o.style.width = o.style.height = 128 * s + "px"; world.appendChild(o);
+    o.style.left = x + 244 * s + "px"; o.style.top = 598 * s + "px"; o.style.width = o.style.height = 92 * s + "px"; world.appendChild(o);
     D.documentElement.setAttribute("data-room", "photo");
   }
 
@@ -71,13 +74,15 @@
     var ceil = el(world, "p ceil side", rw, len, t3(x0, y0, near, "rotateX(-90deg)"));
     [0.22, 0.62].forEach(function (f) { at(ceil, "lamp", rw * f, len * 0.6, rw * 0.16, len * 0.06); });
     var back = el(world, "p wall", rw, rh, t3(x0, y0, -depth));
-    var lw = el(world, "p lwall side", len, rh, t3(x0, y0, near, "rotateY(90deg)"));
+    /* الجدار الأيسر يبدأ خارج حافة الشاشة بقليل: إن امتد أكثر لا يرسمه المتصفح فتختفي نوافذه */
+    var M = W * 0.02, ln = port ? near : Math.max(0, Math.min(near, P * (1 - (ox - x0) / (ox + M)))), llen = depth + ln;
+    var lw = el(world, "p lwall side", llen, rh, t3(x0, y0, ln, "rotateY(90deg)"));
     var rwl = el(world, "p rwall side", len, rh, t3(x1, y0, -depth, "rotateY(-90deg)"));
     [back, lw, rwl].forEach(function (w) { el(w, "band", 0, 0).removeAttribute("style"); });
 
     /* نوافذ على الجدار الأيسر (x يبدأ من جهة المشاهد) */
-    [[0.46, 0.24], [0.74, 0.2]].forEach(function (f) { at(lw, "win", len * f[0], rh * 0.18, len * f[1], rh * 0.46); });
-    at(lw, "sun", len * 0.45, 0, len * 0.4, rh);
+    [[0.3, 0.28], [0.68, 0.24]].forEach(function (f) { at(lw, "win", llen * f[0], rh * 0.18, llen * f[1], rh * 0.46); });
+    at(lw, "sun", llen * 0.3, 0, llen * 0.5, rh);
 
     /* الجدار الخلفي: السبورة والعلم والخريطة واللوحات */
     function wx(x) { return ux(x) - x0; } function wy(y) { return uy(y) - y0; }

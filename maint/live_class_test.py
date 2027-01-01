@@ -70,7 +70,9 @@ class Device:
         bad.extend(f"{self.tag} {where}: {x}" for x in res["o"]); return res["board"]
 
 def enter(s, code, name):
-    s.click("#group"); s.click("#lv >> text=أنا طالب"); s.pg.fill("#lv-code", code); s.pg.fill("#lv-name", name); s.click("#lv >> text=ادخل")
+    s.pg.evaluate("localStorage.setItem('hg_cur','اسم من الألعاب')"); s.click("#group"); s.click("#lv >> text=أنا طالب")
+    assert s.pg.input_value("#lv-name") == "", "حقل اسم الطالب يجب أن يبقى فارغًا"
+    s.pg.fill("#lv-code", code); s.pg.fill("#lv-name", name); s.click("#lv >> text=ادخل")
 
 def scenario(br, engine, tw, th, sw, sh, full):
     tag = f"{engine} معلم{tw}x{th} طالب{sw}x{sh}"

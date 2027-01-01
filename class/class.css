@@ -39,6 +39,9 @@ body{font-family:Cairo,system-ui,sans-serif}
 .seat{background:#5B2FAF;border-radius:10%}
 .shadow{background:#0002;border-radius:50%}
 .photo{max-width:none}
+.tdesk{position:absolute}
+.tdesk i{position:absolute;left:0;right:0;top:0;height:20%;background:linear-gradient(#E2AC70,#D09A5C);border-radius:6px 6px 2px 2px;box-shadow:0 3px 5px rgba(60,35,10,.28)}
+.tdesk b{position:absolute;left:6%;right:6%;top:20%;bottom:0;background:linear-gradient(#B9844A,#A97539);border-radius:0 0 4px 4px;box-shadow:0 5px 8px rgba(60,35,10,.22)}
 .board.over{background:transparent;border:0;box-shadow:none}
 .cl-stage{background:#EBDCC6}
 .owl{filter:drop-shadow(0 6px 6px #0004)}

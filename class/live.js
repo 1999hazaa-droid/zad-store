@@ -65,10 +65,9 @@
     });
   }
   function join(msg, code) {
-    var kid = ""; try { kid = (localStorage.getItem("hg_cur") || "").slice(0, 20); } catch (e) { /* */ }
     var c = h("input", { id: "lv-code", inputmode: "numeric", maxlength: "6", autocomplete: "off", "aria-label": "رمز الفصل", placeholder: "رمز الفصل" });
     var n = h("input", { id: "lv-name", maxlength: "20", autocomplete: "off", "aria-label": "اسمك الأول", placeholder: "اسمك الأول" });
-    c.value = code || ""; n.value = kid;
+    c.value = code || "";   // الاسم يكتبه المستخدم بنفسه، ولا يُؤخذ من ملف الألعاب
     var go = btn("ls-go", "ادخل", function () {
       var cv = c.value.replace(/[٠-٩]/g, function (x) { return "٠١٢٣٤٥٦٧٨٩".indexOf(x); }).replace(/\D/g, "");
       if (cv.length !== 6) return join("الرمز ٦ أرقام.", cv);
@@ -80,7 +79,7 @@
       });
     });
     view([h("h2", { text: "انضم إلى الفصل" }), msg ? h("p", { "class": "lv-err", role: "alert", text: msg }) : null, c, n,
-      h("p", { "class": "ls-note", text: "اكتب اسمك الأول فقط. يظهر للمعلم أثناء الدرس ويُحذف عند انتهائه." }), go, btn("ls-link", "رجوع", function () { home(); })]);
+      h("p", { "class": "ls-note", text: "اكتب اسمك الأول فقط. يظهر للمعلم أثناء الدرس ويُحذف عندما ينهي المعلم الفصل." }), go, btn("ls-link", "رجوع", function () { home(); })]);
   }
 
   /* ───── داخل الفصل ───── */
