@@ -4,7 +4,7 @@
   python3 maint/bank_test.py --real --out bank-shots   أجهزة متعددة على القاعدة الحقيقية بواجهة هذا الفرع (بيانات تجريبية)"""
 import argparse, json, os, sys
 from playwright.sync_api import sync_playwright
-from layout_test import SIZES, serve, route
+from layout_test import SIZES, serve, route, switch_off
 from live_test import FAKE, CHECK, HOST
 
 QZ = [
@@ -53,6 +53,7 @@ def mock(b, url, out, bad):
             pg.wait_for_timeout(350); errs.extend(f"{n}: {p}" for p in pg.evaluate(CHECK)); pg.screenshot(path=f"{out}/{n}-{w}x{h}.png", full_page=full)
         # قبل: بلا معاينة لا يتغير شيء على الزائر
         cx, pg = page(b, w, h, {"x2": True, "bank": True}, errs)
+        switch_off(pg, "common.js", "B3")
         pg.goto(url + "live/host.html"); pg.wait_for_selector("#qq")
         if pg.locator("#bank").count() or pg.locator("#qp").count(): errs.append("ظهرت المعاينة دون ?b3=1")
         shot(pg, "before-create")
@@ -62,7 +63,7 @@ def mock(b, url, out, bad):
         cx.close()
         # بعد: أنشئ مسابقة من البنك، ثم سؤال مكتوب مكرر، ثم ترتيب ومعاينة وبدء
         cx, pg = page(b, w, h, {"x2": True, "bank": True}, errs)
-        pg.goto(url + "live/host.html?b3=1"); pg.wait_for_selector("#bank"); shot(pg, "after-create")
+        pg.goto(url + "live/host.html"); pg.wait_for_selector("#bank"); shot(pg, "after-create")
         pg.fill("#ti", "مسابقة العائلة")
         pg.click("#bank"); pg.wait_for_selector("#bl li"); shot(pg, "after-bank")
         n = pg.locator("#bl li").count()

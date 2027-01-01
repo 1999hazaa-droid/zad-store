@@ -42,7 +42,7 @@ def main():
                         else:
                             pg.route("**/js/supabase-config.js", lambda r: r.fulfill(content_type="application/javascript", body=fake + "window.athrLoadSupabase=()=>Promise.resolve(sb);"))
                             cx.add_init_script("localStorage.setItem('zc-own', JSON.stringify({token:'r',at:Date.now()}));sessionStorage.setItem('zc-own-tab','1')")
-                        pg.goto(base + "live/" + ("" if who == "child" else "host.html") + ("?tm=1" if named else ""))
+                        pg.goto(base + "live/" + ("" if who == "child" else "host.html") + "")
                         pg.wait_for_timeout(5200 if name == "ended" else 900)
                         text = pg.inner_text("#app")
                         if named and not (who == "child" and name == "question") and "الصقور" not in text: errs.append("لم يظهر اسم الفريق")
@@ -56,13 +56,12 @@ def main():
             pg.on("pageerror", lambda e: errs.append(str(e))); pg.route("**/*", route)
             fake = FAKE % json.dumps(states(True)[1]["lobby"]) + "sb.auth.getUser=()=>res({user:null});window.calls=[];const o=sb.rpc;sb.rpc=(n,a)=>{calls.push([n,a]);return o(n,a)};"
             pg.route("**/js/supabase-config.js", lambda r: r.fulfill(content_type="application/javascript", body=fake + "window.athrLoadSupabase=()=>Promise.resolve(sb);"))
-            pg.goto(base + "live/host.html?tm=1"); pg.wait_for_selector("#qq")
+            pg.goto(base + "live/host.html"); pg.wait_for_selector("#qq")
             pg.fill("#qq", "أي فاكهة لونها أصفر؟"); pg.fill("[data-c='0']", "التفاح"); pg.fill("[data-c='1']", "الموز")
             pg.click("#more summary"); pg.select_option("#tm2", "2"); pg.fill("#tn1", "الصقور"); pg.fill("#tn2", "النجوم")
             bad += [f"form {w}x{h}: {x}" for x in pg.evaluate(CHECK)]
             pg.screenshot(path=f"{a.out}/after-host-form-{w}x{h}.png", full_page=True)
-            pg.click("#go")
-            if pg.locator("text=ابدأ المسابقة").count() and pg.locator(".bigcode").count() == 0: pg.wait_for_timeout(500)
+            pg.click("#go"); pg.click("#pgo")
             pg.wait_for_selector(".bigcode")
             sent = [x[1]["p_args"]["p_names"] for x in pg.evaluate("calls") if x[0] == "zc_h" and x[1]["p_op"] == "zc_team_names"]
             if sent != [NAMES]: errs.append("لم يُرسل الاسمان: " + str(sent))

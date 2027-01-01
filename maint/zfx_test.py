@@ -4,7 +4,7 @@
   python3 maint/zfx_test.py [--out zfx-shots]"""
 import argparse, json, os, sys
 from playwright.sync_api import sync_playwright
-from layout_test import SIZES, serve, route
+from layout_test import SIZES, serve, route, switch_off
 # لا نستورد live_test: استيراده يشغّل اختباره هو
 Q = {"t": "mc", "q": "ما لون الموزة؟", "img": "1f34c", "choices": [{"t": "أخضر", "i": "rd_circle_green"}, {"t": "أصفر", "i": "rd_circle_yellow"}, {"t": "أحمر", "i": "rd_circle_red"}]}
 ME = {"w1": 0, "w2": 0, "num": 1, "avatar": 0, "score": 990}
@@ -39,11 +39,12 @@ def main():
     with sync_playwright() as p:
         b = p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"])
         for w, h in SIZES:
-            def open_(q):
+            def open_(q, off=False):
                 cx = b.new_context(viewport={"width": w, "height": h}, locale="ar"); pg = cx.new_page()
                 pg.errs = []; pg.on("pageerror", lambda e: pg.errs.append(str(e)))
                 pg.route("**/*", route); cx.add_init_script(SPY)
                 pg.route("**/js/vendor/supabase.js", lambda r: r.fulfill(content_type="application/javascript", body=FAKE))
+                if off: switch_off(pg, "zfx.js", "LIVE")
                 pg.goto(url + "live/" + q); pg.wait_for_timeout(900); pg.mouse.click(2, 2); return cx, pg
             def go(pg, s, wait=600):
                 pg.evaluate("s=>{window.S=s;window.ping()}", s); pg.wait_for_timeout(wait)
@@ -54,7 +55,7 @@ def main():
             for flag in ("0", "1"):
                 for ok in (True, False):
                     tag = ("after" if flag == "1" else "before") + ("-right" if ok else "-wrong")
-                    cx, pg = open_("?zfx=" + flag)
+                    cx, pg = open_("", off=flag == "0")
                     pg.click(f".opt[data-k='{1 if ok else 0}']"); pg.wait_for_timeout(500)
                     x = pg.evaluate(SEEN); need(not x["pop"] and not x["hala"] and not x["hit"] and not x["osc"], f"{tag}: مؤثرات قبل النتيجة {x}")
                     rev = st("reveal", my_choice=1 if ok else 0, answer=1, points=990 if ok else 0, rank=1, why="الموزة صفراء.")
@@ -75,7 +76,7 @@ def main():
             need(calls[("0", True)] == calls[("1", True)], f"طلبات الخادم اختلفت {calls}")
             rev = st("reveal", my_choice=1, answer=1, points=990)
             # إعدادات: كتم + إيقاف الحركات، وتبقى بعد التحديث
-            cx, pg = open_("?zfx=1")
+            cx, pg = open_("")
             pg.click(".zfx-set"); shot(pg, "settings"); pg.click("[data-z=s]"); pg.click("[data-z=v]")
             need(not pg.evaluate(CHECK), "لوحة الإعدادات")
             before = pg.evaluate(SEEN)["osc"]; go(pg, rev, 1500); x = pg.evaluate(SEEN)
@@ -83,7 +84,7 @@ def main():
             pg.reload(); pg.wait_for_timeout(900); need(pg.inner_text(".zfx-set") == "🔇", "الكتم لم يبق بعد التحديث")
             cx.close()
             # انتهاء الوقت، ونهاية المسابقة، وعدم التكرار بعد تحديث الصفحة
-            cx, pg = open_("?zfx=1")
+            cx, pg = open_("")
             go(pg, st("reveal", answer=1, points=0), 800); x = pg.evaluate(SEEN); shot(pg, "after-timeup")
             need(x["h2"] == "انتهى الوقت" and not x["pop"] and x["osc"] >= 3, f"انتهاء الوقت {x}")
             end = st("ended", rank=1, top=[ME], cur=9)
@@ -93,12 +94,12 @@ def main():
             pg.reload(); pg.wait_for_timeout(1200); x = pg.evaluate(SEEN); need(not x["osc"], f"تكرر الاحتفال بعد التحديث {x}")
             cx.close()
             # طالبان معًا: كلٌّ يرى تفاعله فقط
-            c1, p1 = open_("?zfx=1"); c2, p2 = open_("?zfx=1")
+            c1, p1 = open_(""); c2, p2 = open_("")
             go(p1, rev, 700); go(p2, st("reveal", my_choice=0, answer=1, points=0), 700)
             need(p1.evaluate(SEEN)["cheer"] and not p2.evaluate(SEEN)["cheer"], "تفاعل طالب ظهر عند الآخر")
             c1.close(); c2.close()
             # سلسلة الإجابات: تظهر من ٢، وتصفر عند الخطأ وعند فوات سؤال، ولا تغيّر النقاط
-            cx, pg = open_("?zfx=1")
+            cx, pg = open_("")
             for cur, mine, want in ((0, 1, ""), (1, 1, "إجابتان"), (2, 1, "٣ إجابات"), (3, 0, ""), (4, 1, ""), (5, 1, "إجابتان"), (7, 1, "")):
                 go(pg, st("question", cur=cur), 200)
                 go(pg, st("reveal", cur=cur, my_choice=mine, answer=1, points=990), 500)
