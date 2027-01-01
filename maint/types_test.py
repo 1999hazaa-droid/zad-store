@@ -198,7 +198,7 @@ def run(b, url, out, bad, w, h):
     shot(k1, "10-student-match")
     match_tap(k1, PAIRS); shot(k1, "11-student-match-picked")
     # تحديث الصفحة في منتصف السؤال ثم المتابعة
-    k2.reload(); k2.wait_for_selector("#resume"); k2.click("#resume"); k2.wait_for_selector(".zt-cols")
+    k2.reload(); k2.wait_for_selector(".zt-cols [data-l]:not([disabled])")
     match_tap(k2, [(PAIRS[0][0], PAIRS[1][1]), (PAIRS[1][0], PAIRS[0][1]), PAIRS[2]])
     k1.click(".zt-send"); k2.click(".zt-send")
     host.wait_for_selector("[data-a=next]"); k1.wait_for_selector(".zt-pairs"); k2.wait_for_selector(".zt-pairs")
@@ -206,7 +206,7 @@ def run(b, url, out, bad, w, h):
     sc = sorted(p["score"] for p in srv.players.values())
     if sc != [0, 1000]: errs.append("النقاط النهائية %s" % sc)
     # إعادة تحميل بعد الإجابة لا تكرر الاحتساب
-    k1.reload(); k1.wait_for_selector("#resume"); k1.click("#resume"); k1.wait_for_selector(".zt-pairs")
+    k1.reload(); k1.wait_for_selector(".zt-pairs")
     if sorted(p["score"] for p in srv.players.values()) != [0, 1000]: errs.append("تكرر الاحتساب")
     host.click("[data-a=next]"); host.wait_for_selector(".podium"); k1.wait_for_selector(".podium")
     for pg in (host, k1, k2):
