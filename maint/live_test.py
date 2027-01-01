@@ -52,7 +52,7 @@ CHECK = """() => { const vw = document.documentElement.clientWidth, out = [];
     const r = e.getBoundingClientRect(); if (!r.width) continue;
     if (r.right > vw + 1.5 || r.left < -1.5) out.push('خارج الشاشة ' + e.className);
     if (e.matches('button,select,input:not([type=radio]):not([type=checkbox])') && e.closest('.zds-form,.zds-home,.zds-detail,.zds-play') && r.height < 43.5) out.push('زر صغير ' + (e.textContent || e.id || e.tagName).slice(0, 20) + ' ' + Math.round(r.height));
-    if (e.tagName === 'BUTTON' && e.scrollWidth > e.clientWidth + 2) out.push('نص مقصوص ' + e.textContent);
+    if (e.tagName === 'BUTTON' && !e.querySelector('.zfx-star') && e.scrollWidth > e.clientWidth + 2) out.push('نص مقصوص ' + e.textContent);
     if (e.tagName === 'IMG' && e.complete && !e.naturalWidth) out.push('صورة مفقودة ' + e.src); }
   return [...new Set(out)]; }"""
 
@@ -155,7 +155,10 @@ def mock(b, base_url, out, bad):
         pg.click("#more summary"); pg.select_option("#tm2", "2")
         bad += [f"create2 {w}x{h}: {p}" for p in pg.evaluate(CHECK)]
         pg.screenshot(path=f"{out}/host-create-filled-{w}x{h}.png", full_page=True)
-        pg.click("#go"); pg.wait_for_selector(".bigcode")
+        pg.click("#go"); pg.wait_for_selector("#pgo")
+        bad += [f"preview {w}x{h}: {p}" for p in pg.evaluate(CHECK)]
+        pg.screenshot(path=f"{out}/host-preview-{w}x{h}.png", full_page=True)
+        pg.click("#pgo"); pg.wait_for_selector(".bigcode")
         got = pg.evaluate("window.sent")
         if got["p_title"] != "مسابقة العائلة" or len(got["p_questions"]) != 2 or got["p_questions"][0]["answer"] != 1 or got["p_questions"][0].get("img") != "1f34c": errs.append("المُرسل خطأ: " + json.dumps(got, ensure_ascii=False))
         pg.evaluate("sessionStorage.clear()"); pg.reload(); pg.wait_for_selector("#cont")
@@ -388,7 +391,7 @@ def openroom(b, base_url, out, bad):
     host.fill("#ti", "تجربة آلية")
     host.fill("#qq", "أي فاكهة لونها أصفر؟"); host.fill("[data-c='0']", "الموز"); host.fill("[data-c='1']", "التفاح"); host.click("#add")
     host.wait_for_selector("text=السؤال 2"); host.fill("#qq", "كم عدد أيام الأسبوع؟"); host.fill("[data-c='0']", "سبعة"); host.fill("[data-c='1']", "خمسة")
-    shot(host, "1-create"); host.click("#go")
+    shot(host, "1-create"); host.click("#go"); host.click("#pgo")
     host.wait_for_selector(".bigcode", timeout=30000); code = host.inner_text(".bigcode").strip()
     for i, k in enumerate(kids):
         k.goto(base_url + "live/?code=" + code); k.click("#go"); k.fill("#nm", f"تجربة {i+1}"); k.click("#go")

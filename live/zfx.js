@@ -1,8 +1,8 @@
-/* احتفال الإجابة في تحدي زاد المباشر — نموذج تجربة، لا يعمل إلا بالرابط ?zfx=1 (أو ?zfx=demo).
+/* احتفال الإجابة في تحدي زاد المباشر (منشور للزوار، وتجربة الجهاز الواحد ?zfx=demo). للتراجع: LIVE = false.
    للطالب وحده، وبعد أن يرسل الخادم النتيجة (reveal). لا يغيّر النقاط ولا الترتيب ولا التزامن. */
 (function () {
   "use strict";
-  var LIVE = false, flag = "";
+  var LIVE = true, flag = "";
   try {
     var m = /[?&]zfx=(0|1|demo)(?![a-z0-9])/.exec(location.search);
     if (m) sessionStorage.setItem("zfx", m[1]);
