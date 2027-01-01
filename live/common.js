@@ -118,10 +118,13 @@ window.ZC = (function () {
     if (b.textContent !== n) b.textContent = n;
   }
   var TEAMS = ["الأحمر", "الأزرق", "الأخضر", "الأصفر"];
-  function team(k) { return k ? '<span class="tm t' + k + '">الفريق ' + TEAMS[k - 1] + "</span>" : ""; }
-  function teamBoard(list) {
+  /* نموذج الفريقين (معاينة ?tm=1): اسم يكتبه المضيف، وإلا لون الفريق */
+  var TM = (function () { try { if (/[?&]tm=1(&|$)/.test(location.search)) sessionStorage.setItem("zc-tm", "1"); return sessionStorage.getItem("zc-tm") === "1"; } catch (e) { return false; } })();
+  function teamName(k, names) { return (names && names[k - 1]) ? esc(names[k - 1]) : "الفريق " + TEAMS[k - 1]; }
+  function team(k, names) { return k ? '<span class="tm t' + k + '" dir="auto">' + teamName(k, names) + "</span>" : ""; }
+  function teamBoard(list, names) {
     return '<ol class="teams">' + list.map(function (t, i) {
-      return '<li class="t' + t.team + '"><b>' + (["🥇", "🥈", "🥉"][i] || i + 1) + '</b><span class="grow">الفريق ' + TEAMS[t.team - 1] + "</span><b>" + t.score + "</b></li>";
+      return '<li class="t' + t.team + '"><b>' + (["🥇", "🥈", "🥉"][i] || i + 1) + '</b><span class="grow" dir="auto">' + teamName(t.team, names) + "</span><b>" + t.score + "</b></li>";
     }).join("") + "</ol>";
   }
   var brand = '<div class="brand"><img src="../images/owl/owl-face.webp" alt=""><b>تحدي زاد المباشر</b></div>';
@@ -133,5 +136,5 @@ window.ZC = (function () {
     first.parentNode.insertBefore(box, first);
     [a, b].forEach(function (sel) { var col = document.createElement("div"); root.querySelectorAll(sel).forEach(function (n) { col.appendChild(n); }); box.appendChild(col); });
   }
-  return { cols: cols, countdown: countdown, team: team, teamBoard: teamBoard, TEAMS: TEAMS, podium: podium, dots: dots, confetti: confetti, brand: brand, W1: W1, W2: W2, AV: AV, esc: esc, avatar: avatar, face: face, NEW: NEW, P2: P2, P3: P3, P4: P4, B3: B3, T4: T4, img: img, icon: icon, keep: keep, name: name, question: question, options: options, board: board };
+  return { cols: cols, countdown: countdown, team: team, teamBoard: teamBoard, teamName: teamName, TM: TM, TEAMS: TEAMS, podium: podium, dots: dots, confetti: confetti, brand: brand, W1: W1, W2: W2, AV: AV, esc: esc, avatar: avatar, face: face, NEW: NEW, P2: P2, P3: P3, P4: P4, B3: B3, T4: T4, img: img, icon: icon, keep: keep, name: name, question: question, options: options, board: board };
 })();
