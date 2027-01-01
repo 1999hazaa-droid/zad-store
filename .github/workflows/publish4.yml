@@ -1,0 +1,30 @@
+name: اختبار نشر المزايا الأربع (فرع تجريبي فقط)
+on:
+  push:
+    branches: ['layout/publish4']
+permissions:
+  contents: write
+jobs:
+  together:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji fonts-noto-core
+      - run: pip install playwright && playwright install --with-deps chromium
+      - shell: bash
+        run: |
+          set -o pipefail; mkdir -p publish4-shots; code=0
+          python3 -u maint/live_test.py --out publish4-shots/live 2>&1 | tee publish4-shots/live.log || { echo "FAILED live"; code=1; }
+          python3 -u maint/teams_test.py --out publish4-shots/teams 2>&1 | tee publish4-shots/teams.log || { echo "FAILED teams"; code=1; }
+          git fetch -q --depth 1 origin main && git worktree add -q /tmp/mainsite FETCH_HEAD
+          (cd /tmp/mainsite && python3 -u maint/ds_test.py --out /tmp/ds-main) 2>&1 | tee publish4-shots/ds-on-main.log || echo "ds on main: failed"
+          exit $code
+      - if: always()
+        name: حفظ الصور والسجلات
+        run: |
+          cd publish4-shots
+          git init -q -b publish4-shots
+          git config user.name "publish4-test" && git config user.email "publish4-test@users.noreply.github.com"
+          git add . && git commit -qm "صور ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" publish4-shots
