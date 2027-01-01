@@ -97,6 +97,7 @@
     timer = setInterval(function () { flush(); poll(); }, 2000);
   }
   function stop() {
+    if (W.ZadLibrary) W.ZadLibrary.abort();
     clearInterval(timer); if (ch && sb) sb.removeChannel(ch); ch = null; S = null;
     var s = D.querySelector(".lv-shade"); if (s) s.remove();
     B.liveEnd();
@@ -193,6 +194,7 @@
         r && r.status === "ready" ? btn("lv-btn go", "ابدأ الدرس", function () { host("start"); }) : null,
         btn("lv-btn" + (hands ? " hot" : ""), "الطلاب " + d(r ? r.players.length : 0) + (hands ? " ✋" + d(hands) : ""), people),
         btn("lv-btn", "سؤال", askSheet),
+        W.ZadLibrary ? btn("lv-btn", "الدروس", function () { W.ZadLibrary.open(); }) : null,
         btn("lv-btn danger", "إنهاء", function () { confirmBox("تنهي الفصل للجميع؟ تُحذف أسماء الطلاب وإجاباتهم وسبورة الفصل.", "أنهِ الفصل", function () { host("end"); }); })]));
     } else {
       var up = r && r.me.hand;
@@ -208,8 +210,14 @@
   function body(a) {
     var s = a.show || {}, kids = [];
     if (s.img) for (var i = 0; i < (s.n || 1); i++) kids.push(img(s.img));
+    (s.seq || []).forEach(function (c) { kids.push(img(c)); });
+    if (s.seq) kids.push(h("b", { text: "؟" }));
     if (s.text) kids.push(h("b", { text: s.text }));
-    return h("div", { "class": "lv-show" + (s.n > 5 ? " many" : "") }, kids);
+    return h("div", { "class": "lv-show" + (s.n > 5 || s.seq ? " many" : "") }, kids);
+  }
+  function face(c) {
+    if (c.img) { if (!c.n) return img(c.img, c.t); var g = []; for (var i = 0; i < c.n; i++) g.push(img(c.img)); return h("span", { "class": "lv-many", "aria-label": c.t }, g); }
+    return c.color ? h("span", { "class": "lv-swatch", "aria-label": c.t, style: "background:" + c.color }) : h("span", { text: c.t });
   }
   function activity() {
     var r = S.data, a = r && r.act, was = panel.hidden;
@@ -219,13 +227,12 @@
       var counts = a.choices.map(function () { return []; });
       if (S.host) r.players.forEach(function (p) { if (p.choice !== null && counts[p.choice]) counts[p.choice].push(p.name); });
       panel.appendChild(h("div", { "class": "lv-choices" }, a.choices.map(function (c, i) {
-        var face = c.img ? img(c.img, c.t) : h("span", { text: c.t });
         var mine = !S.host && r.me.choice === i, right = r.revealed && a.answer === i;
         var b = btn("lv-choice" + (mine ? " mine" : "") + (right ? " yes" : ""), c.t, function () {
           if (S.host || r.me.choice !== null || !r.act_open) return;
           b.disabled = true;
           rpc("zcl_answer", { p_token: S.x.token, p_act: r.act_id, p_choice: i }).then(function (x) { if (x.error) { toast(x.error === "closed" ? "انتهى وقت السؤال" : ERR[x.error] || ERR.net); b.disabled = false; } poll(); });
-        }, [face, S.host ? h("em", { text: d(counts[i].length) }) : null]);
+        }, [face(c), S.host ? h("em", { text: d(counts[i].length) }) : null]);
         b.setAttribute("data-i", i);
         if (S.host) b.title = counts[i].join("، ");
         else b.disabled = r.me.choice !== null || !r.act_open;
@@ -295,7 +302,7 @@
     function send(a) { host("ask", null, a).then(function (r) { if (!r.error) sheet.remove(); }); }
     if (q) {
       kids.push(chips(L.levels, level, function (v) { S.level = v; }));
-      kids.push(h("div", { "class": "lv-preview" }, [h("h3", { text: q.q }), body(q), h("div", { "class": "lv-choices" }, q.choices.map(function (c, i) { return h("span", { "class": "lv-choice" + (i === q.answer ? " yes" : "") }, [c.img ? img(c.img, c.t) : h("span", { text: c.t })]); }))]));
+      kids.push(h("div", { "class": "lv-preview" }, [h("h3", { text: q.q }), body(q), h("div", { "class": "lv-choices" }, q.choices.map(function (c, i) { return h("span", { "class": "lv-choice" + (i === q.answer ? " yes" : "") }, [face(c)]); }))]));
       kids.push(h("div", { "class": "ls-chips" }, [btn("ls-chip lv-go", "أرسل للطلاب", function () { send(q); }), btn("ls-chip", "سؤال آخر", askSheet)]));
     } else {
       var text = h("input", { maxlength: "120", placeholder: "اكتب سؤالك", "aria-label": "السؤال" });
@@ -310,6 +317,13 @@
     }
     sheet = dialog("سؤال للطلاب", kids);
   }
+
+  /* ما تستعمله الدروس الجاهزة: المعلم فقط يرسل السؤال أو يغلقه، والخادم يتحقق من ذلك */
+  W.ZadLive = {
+    hosting: function () { return !!(S && S.host); },
+    ask: function (a) { return host("ask", null, a); },
+    close: function () { if (S && S.data && S.data.act) return host("close"); return Promise.resolve({}); }
+  };
 
   root = h("section", { id: "lv", "aria-label": "الفصل الجماعي", hidden: "" });
   D.body.appendChild(root);

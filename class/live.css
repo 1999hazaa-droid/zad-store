@@ -56,3 +56,6 @@
   #wb.wb-live .lv-panel{position:absolute;left:0;bottom:0;width:min(46%,420px);max-height:76%;border:3px solid #4B1E91;border-radius:0 14px 0 0;z-index:3}
   #wb.wb-live[data-role=view]{grid-template-areas:"live live live" "stage stage stage" "stage stage stage"}
 }
+.lv-many{display:flex;flex-wrap:wrap;justify-content:center;max-width:110px}
+.lv-choice .lv-many img{width:30px;height:30px}
+.lv-swatch{display:block;width:44px;height:44px;border-radius:50%;border:2px solid #0003}

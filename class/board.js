@@ -25,7 +25,7 @@
   var items = [], undo = [], redo = [], doc = { w: 0, h: 0 };
   var tool = "pen", color = "#1b1b1b", size = 6, shape = "rect", sel = -1;
   var open = false, cv, cx, base, bx, view = { s: 1, x: 0, y: 0 }, dirty = true, frameId = 0;
-  var act = null, unsaved = false, live = null, stash = null, penSeen = 0, level = "b", western = false, images = {}, ui, saveTimer;
+  var act = null, unsaved = false, live = null, stash = null, lesson = null, penSeen = 0, level = "b", western = false, images = {}, ui, saveTimer;
 
   function h(tag, attrs, kids) {
     var e = D.createElement(tag);
@@ -224,7 +224,7 @@
   function notify() { if (live) { items.forEach(stamp); live.onchange(items, doc); } }
   function snapshot() { return { w: doc.w, h: doc.h, items: items, unsaved: unsaved }; }
   function autosave() {
-    if (live) return;                // سبورة الفصل الجماعي لا تمسّ سبورتك المحفوظة
+    if (live || lesson) return;      // سبورة الفصل الجماعي أو الدرس الجاهز لا تمسّ سبورتك المحفوظة
     try { localStorage.setItem(AUTO, JSON.stringify(snapshot())); }
     catch (e) { toast("تعذّر الحفظ التلقائي: مساحة الجهاز ممتلئة"); }
   }
@@ -594,10 +594,43 @@
       if (size) { var box = ui.stage.getBoundingClientRect(); view = fit(box.width, box.height, bounds()); view.d = Math.min(W.devicePixelRatio || 1, 2); }
       if (list.length || size) { dirty = true; paint(); sync(); }
     },
+    /* الدروس الجاهزة: صفحة لكل خطوة، وعملك السابق يعود كما كان عند إنهاء الدرس */
+    lessonStart: function () {
+      if (lesson) return;
+      autosave(); lesson = { items: items, undo: undo, redo: redo, w: doc.w, h: doc.h, unsaved: unsaved, closed: !open };
+      openBoard(); items = []; undo = []; redo = []; sel = -1; tool = "pen"; act = null; changed(); resize();
+    },
+    lessonPage: function () { return items; },
+    lessonShow: function (page, specs) {
+      undo = []; redo = []; sel = -1; tool = "pen"; act = null;
+      items = []; resize();
+      if (page) items = page;
+      else {
+        var w = cv.width / view.d, ht = cv.height / view.d, unit = Math.min(w, ht);
+        items = (specs || []).map(function (o) {
+          var x = (o.fx * w - view.x) / view.s, y = (o.fy * ht - view.y) / view.s, px = o.fs * unit / view.s;
+          if (o.img) return { t: "img", src: "../images/zad/" + o.img + ".webp", r: 1, s: px, x: x, y: y };
+          var it = { t: "text", str: o.str, s: px, c: o.c || "#2A1157", x: x, y: y }, wide = textBox(it)[0] * view.s, room = w * (o.fw || 0.94);
+          if (wide > room) it.s *= room / wide;
+          return it;
+        });
+      }
+      unsaved = false; changed();
+    },
+    lessonEnd: function () {
+      if (!lesson) return false;
+      var l = lesson; lesson = null;
+      items = l.items; undo = l.undo; redo = l.redo; unsaved = l.unsaved; sel = -1; tool = "pen"; act = null;
+      if (!live) { doc.w = l.w; doc.h = l.h; }
+      changed(); resize(); preview(); return l.closed;
+    },
+    ui: function () { return ui; },
+    liveRole_: function () { return live ? (live.host ? "host" : "student") : ""; },
     relayout: function () { resize(); },
     activeId: function () { return act && act.item && act.item.id; },
     liveEnd: function () {
       if (!live) return;
+      lesson = null;
       live.bar.remove(); live.panel.remove(); live = null; ui.root.classList.remove("wb-live"); ui.root.removeAttribute("data-role");
       items = stash.items; undo = stash.undo; redo = stash.redo; doc.w = stash.w; doc.h = stash.h; unsaved = stash.unsaved; stash = null; sel = -1; tool = "pen"; act = null; dirty = true;
       show(!!(history.state && history.state.wb)); preview();
