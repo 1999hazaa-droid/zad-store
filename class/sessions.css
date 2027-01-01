@@ -1,0 +1,31 @@
+/* «جلساتي»: هوية زاد نفسها، بطاقات صغيرة. */
+html.wb-open .cl-lesson#records,html.zs-open .cl-lesson,html.zs-open .cl-top,html.zs-open .cl-stage{visibility:hidden}
+#zs{position:fixed;inset:0;z-index:10;overflow:auto;-webkit-overflow-scrolling:touch;background:#FFF1C2;font-family:Cairo,system-ui,sans-serif;color:#2A1157;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box}
+#zs[hidden]{display:none}
+#zs *{box-sizing:border-box}
+#zs button{font-family:inherit;color:#2A1157;cursor:pointer;touch-action:manipulation}
+#zs button:focus-visible,#zs input:focus-visible,#zs textarea:focus-visible{outline:3px solid #1565C0;outline-offset:1px}
+#zs .ls-chip[aria-pressed=true]{background:#FFC700}
+#zs .ls-chip.lb-main{background:#4B1E91;color:#fff}
+#zs .ls-chip.danger{border-color:#C8102E;color:#C8102E}
+#zs input,#zs textarea,.zs-gate{min-height:44px;width:100%;border:2px solid #4B1E91;border-radius:12px;background:#fff;color:#2A1157;font:700 16px Cairo,system-ui,sans-serif;padding:4px 10px}
+#zs h3{margin:10px 0 4px;font-size:15px;color:#4B1E91}
+.zs-list{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;max-width:1000px;margin:0 auto}
+.zs-card{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border:2px solid #FFC700;border-radius:14px;background:#fff;text-align:right;max-width:1000px;margin:4px auto;width:100%}
+.zs-list .zs-card{margin:0}
+.zs-card>div{display:flex;flex-direction:column;min-width:0}
+.zs-card b{font-size:14px;color:#4B1E91}
+.zs-card small{font-size:12px;font-weight:700}
+.zs-card .ls-chip{flex:0 0 auto;white-space:nowrap}
+.zs-tags{display:flex;gap:4px;flex-wrap:wrap}
+.zs-tags i{font-style:normal;font-size:12px;font-weight:700;padding:0 8px;border-radius:99px;background:#F4F0FB}
+.zs-tags i.on{background:#E3F5EA;color:#00853E}
+.zs-log,.zs-res{flex-direction:column;align-items:stretch}
+.zs-acts{display:flex;gap:8px;align-items:center}
+.zs-res small.yes{color:#00853E}
+.zs-meta{font-weight:700;font-size:13px}
+.zs-board{display:block;width:100%;max-width:700px;height:min(45vh,420px);margin:0 auto;background:#fff;border:3px solid #BCC5D0;border-radius:12px}
+.zs-gate{max-width:160px;margin:0 auto;text-align:center}
+.zs-err{color:#C8102E;min-height:20px}
+@media(min-width:600px){.zs-list{grid-template-columns:repeat(2,minmax(0,1fr))}.zs-card b{font-size:16px}}
+@media(max-width:599px){.cl-lesson{flex:1 1 40%}}

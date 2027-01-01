@@ -61,3 +61,7 @@ html.wb-open .cl-top,html.wb-open .cl-stage{visibility:hidden}
   .wb-stage{margin:4px 4px 2px}
 }
 @media(max-width:599px){.cl-top h1{font-size:15px}.cl-view,.cl-open{padding:0 9px;font-size:13px}.wb-color,.wb-size{width:42px}}
+.wb-name{display:block;width:100%;min-height:44px;margin:4px 0;padding:0 10px;border:2px solid #4B1E91;border-radius:12px;font:700 16px Cairo,system-ui,sans-serif;color:#2A1157;-webkit-user-select:text;user-select:text}
+#wb .wb-slot{flex-wrap:wrap}
+#wb .wb-slot span{display:flex;flex-direction:column;flex:1 1 100%;text-align:right}
+#wb .wb-slot small{font-size:12px}

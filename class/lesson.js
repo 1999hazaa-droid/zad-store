@@ -48,6 +48,7 @@
     var l = read().filter(function (x) { return x.at !== session.at; });
     l.unshift({ at: session.at, level: session.level, first: session.first, acts: session.used, done: session.done });
     write(l);
+    if (W.ZadSessions) W.ZadSessions.solo(session.at, session.level, session.used.map(function (id) { return { id: id, name: actName(id), done: !!(session.ok && session.ok[id]) }; }));
   }
   function actName(id) { var a = ACTS.filter(function (x) { return x.id === id; })[0]; return a ? a.name : id; }
   function levelName(id) { var a = LEVELS.filter(function (x) { return x[0] === id; })[0]; return a ? a[1] : ""; }
@@ -127,7 +128,7 @@
     return { fb: fb, foot: foot };
   }
   function finish(s) {               // انتهت جولة من النشاط
-    session.done = true; record();
+    session.done = true; (session.ok = session.ok || {})[session.act] = 1; record();
     ui.stage.textContent = "";
     var id = session.act;
     ui.stage.appendChild(h("div", { "class": "ls-idle" }, [
@@ -304,7 +305,7 @@
     choices.forEach(function (c) { box.appendChild(btn("ls-chip " + (c[2] || ""), c[0], function () { wrap.remove(); if (c[1]) c[1](); })); });
     D.body.appendChild(wrap);
   }
-  function close() { record(); session = null; B.backLabel("الفصل", "رجوع للفصل"); setup(); }
+  function close() { record(); if (W.ZadSessions) W.ZadSessions.endSolo(session.at); session = null; B.backLabel("الفصل", "رجوع للفصل"); setup(); }
   function end() {
     if (D.querySelector(".ls-shade")) return;
     if (!B.unsaved()) return ask("تنهي الدرس؟", [["أنهِ الدرس", close, "danger"], ["أكمل الدرس"]]);

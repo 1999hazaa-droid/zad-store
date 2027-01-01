@@ -102,7 +102,7 @@
     var s = D.querySelector(".lv-shade"); if (s) s.remove();
     B.liveEnd();
   }
-  function over(msg) { keep(null); stop(); view([h("h2", { text: "الفصل منتهٍ" }), h("p", { text: msg }), btn("ls-go", "حسنًا", closeEntry)]); }
+  function over(msg) { if (S && S.host && W.ZadSessions) W.ZadSessions.groupEnd(S.x.token); keep(null); stop(); view([h("h2", { text: "الفصل منتهٍ" }), h("p", { text: msg }), btn("ls-go", "حسنًا", closeEntry)]); }
   var polling = false;
   function poll() {
     var me = S; if (!me || polling) return;
@@ -121,6 +121,7 @@
         list.push({ id: i.id, d: it, isNew: !!it, mine: i.mine }); if (it) me.known[i.id] = it; else delete me.known[i.id];
       });
       me.since = r.seq;
+      if (me.host && W.ZadSessions) W.ZadSessions.group(me.x, r, B.copyItems());
       if (!me.host) { var role = r.me.allowed ? "draw" : "view"; if (role !== me.role) { me.role = role; B.liveRole(role); } }
       B.remote(list, r.w, r.h);
       draw();
@@ -189,13 +190,14 @@
     bar.textContent = "";
     var chip = h("span", { "class": "lv-status " + st[0], role: "status", text: st[1] + (!S.ok && pending ? " (لم يُرسل: " + d(pending) + ")" : "") });
     if (S.host) {
+      if (W.ZadSessions) W.ZadSessions.group(S.x, r || {}, null);
       bar.appendChild(h("div", { "class": "lv-row" }, [chip, h("span", { "class": "lv-code" }, [h("small", { text: "رمز الدخول " }), h("b", { dir: "ltr", text: S.x.code })])]));
       bar.appendChild(h("div", { "class": "lv-row" }, [
         r && r.status === "ready" ? btn("lv-btn go", "ابدأ الدرس", function () { host("start"); }) : null,
         btn("lv-btn" + (hands ? " hot" : ""), "الطلاب " + d(r ? r.players.length : 0) + (hands ? " ✋" + d(hands) : ""), people),
         btn("lv-btn", "سؤال", askSheet),
         W.ZadLibrary ? btn("lv-btn", "الدروس", function () { W.ZadLibrary.open(); }) : null,
-        btn("lv-btn danger", "إنهاء", function () { confirmBox("تنهي الفصل للجميع؟ تُحذف أسماء الطلاب وإجاباتهم وسبورة الفصل.", "أنهِ الفصل", function () { host("end"); }); })]));
+        btn("lv-btn danger", "إنهاء", function () { confirmBox("تنهي الفصل للجميع؟ تُحذف أسماء الطلاب وإجاباتهم وسبورة الفصل.", "أنهِ الفصل", function () { if (W.ZadSessions) W.ZadSessions.group(S.x, S.data || {}, B.copyItems()); host("end"); }); })]));
     } else {
       var up = r && r.me.hand;
       bar.appendChild(h("div", { "class": "lv-row" }, [chip, h("span", { "class": "lv-code" }, [h("b", { text: S.x.name })])]));
