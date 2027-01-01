@@ -4,7 +4,9 @@
 (function () {
   "use strict";
   var D = document, stage = D.getElementById("stage"), world = D.getElementById("world");
-  var side = /[?&]view=side\b/.test(location.search);
+  var cfg = window.ZadCfg ? window.ZadCfg.get() : null;
+  var side = /[?&]view=side\b/.test(location.search) || !!(cfg && cfg.side);
+  function welcome(b) { if (cfg && cfg.welcome.trim()) b.firstChild.textContent = cfg.welcome; }
 
   function el(parent, cls, w, h, tf, html) {
     var e = D.createElement("div"); e.className = cls;
@@ -35,7 +37,7 @@
     box("flag", 266, 135, 188, 107).id = "flag";
     frame("", 504, "<b>حروفي</b>أ ب ت");
     var b = box("board over", 34, 271, 654, 304, "<span>أهلًا بكم في فصلي</span>");
-    b.id = "board"; b.style.fontSize = Math.max(16, 40 * s) + "px";
+    b.id = "board"; welcome(b); b.style.fontSize = Math.max(16, 40 * s) + "px";
     var o = D.createElement("img"); o.src = "../images/owl/owl-explaining.webp"; o.alt = "بومة زاد"; o.className = "p owl obj";
     o.style.left = x + 296 * s + "px"; o.style.top = 592 * s + "px"; o.style.width = o.style.height = 128 * s + "px"; world.appendChild(o);
     D.documentElement.setAttribute("data-room", "photo");
@@ -105,7 +107,7 @@
       }
     }
     var b = at(back, "board", wx(bx), wy(by), px(bw), px(bh), "<span>أهلًا بكم في فصلي</span>");
-    b.id = "board"; b.style.borderWidth = px(Math.max(5, bw * 0.01)) + "px"; b.style.fontSize = px(Math.max(16, bw * 0.055)) + "px";
+    b.id = "board"; welcome(b); b.style.borderWidth = px(Math.max(5, bw * 0.01)) + "px"; b.style.fontSize = px(Math.max(16, bw * 0.055)) + "px";
     at(back, "tray", wx(bx + bw * 0.25), wy(by + bh - 2), px(bw * 0.5), px(8));
 
     /* لوحتان على الجدار الأيمن (x يبدأ من الجدار الخلفي) */

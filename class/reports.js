@@ -97,7 +97,7 @@
   function stat(n, label) { return h("div", { "class": "zr-stat" }, [h("b", { text: d(n) }), h("small", { text: label })]); }
   function card(title, kids) { return h("section", { "class": "zr-card" }, [h("h3", { text: title })].concat(kids)); }
   function note(t) { return h("p", { "class": "lb-note", text: t }); }
-  function library() { return W.ZadLessons.list; }
+  function library() { var off = W.ZadCfg ? W.ZadCfg.get().hide.lessons : []; return W.ZadLessons.list.filter(function (l) { return off.indexOf(l.id) < 0; }); }
 
   /* توصيات من مكتبة الدروس، مع سبب كل منها، ويمكن تجاهلها */
   function recommend(sk, runs, lessonsDone, level) {
