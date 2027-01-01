@@ -38,6 +38,8 @@ class Server:
         return body, code([perm.index(p) for p in range(n)])
 
     def call(self, n, a):
+        if n == "zc_h":
+            n, a = a["p_op"], a.get("p_args") or {}
         if n == "zc_features":
             return {"x2": True, "bank": True, "types": self.types}
         if n == "zc_bank":
@@ -73,7 +75,7 @@ class Server:
                 top = sorted(self.players.values(), key=lambda x: -x["score"])
                 o.update(rank=1 + sum(x["score"] > p["score"] for x in top), top=[{"nick": x["nick"], "score": x["score"], "num": x["num"]} for x in top])
             return o
-        if n in ("zc_host", "zc_k", "zc_h", "zc_host_state"):
+        if n in ("zc_host", "zc_host_state"):
             act = a.get("p_action")
             if act == "start":
                 self.status, self.cur = "question", 0
