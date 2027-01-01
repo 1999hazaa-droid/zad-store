@@ -18,9 +18,33 @@
   }
   function t3(x, y, z, r) { return "translate3d(" + x + "px," + y + "px," + z + "px)" + (r ? " " + r : ""); }
 
+  /* الوضع الطولي (المنظر الأمامي): صورة الفصل المعتمدة، وفوقها السبورة والعلم والخريطة واللوحة والبومة.
+     المقاسات بإحداثيات الصورة 720×1280، والسبورة تبقى كاملة العرض على كل شاشة. */
+  function photo(W, H) {
+    var s = Math.min(Math.max(W / 720, H / 1280), W / 680), x = (W - 720 * s) / 2;
+    stage.style.perspective = stage.style.webkitPerspective = "none";
+    world.style.transform = "none"; world.innerHTML = "";
+    var im = D.createElement("img"); im.src = "../images/class/room-portrait.webp"; im.alt = ""; im.className = "p photo";
+    im.style.left = x + "px"; im.style.width = 720 * s + "px"; im.style.height = 1280 * s + "px"; world.appendChild(im);
+    function box(cls, l, t, w, h, html) { return at(world, cls, x + l * s, t * s, w * s, h * s, html); }
+    function frame(cls, l, html) {
+      var f = box("frame " + cls, l, 128, 176, 118, html);
+      f.style.fontSize = Math.max(12, 25 * s) + "px"; f.style.borderWidth = Math.max(3, 6 * s) + "px";
+    }
+    frame("map", 40, "خريطة<br>سلطنة عُمان");
+    box("flag", 266, 135, 188, 107).id = "flag";
+    frame("", 504, "<b>حروفي</b>أ ب ت");
+    var b = box("board over", 34, 271, 654, 304, "<span>أهلًا بكم في فصلي</span>");
+    b.id = "board"; b.style.fontSize = Math.max(16, 40 * s) + "px";
+    var o = D.createElement("img"); o.src = "../images/owl/owl-explaining.webp"; o.alt = "بومة زاد"; o.className = "p owl obj";
+    o.style.left = x + 296 * s + "px"; o.style.top = 592 * s + "px"; o.style.width = o.style.height = 128 * s + "px"; world.appendChild(o);
+    D.documentElement.setAttribute("data-room", "photo");
+  }
+
   function build() {
     var W = stage.clientWidth, H = stage.clientHeight; if (!W || !H) return;
     var port = H > W, low = !port && H < 450;
+    if (port && !side) { photo(W, H); return; }
     var P = Math.max(W, H) * 1.1;               // بُعد الكاميرا
     var k = port ? 0.88 : 0.76;                  // تصغير الجدار الخلفي
     var depth = P / k - P, near = P * 0.52;

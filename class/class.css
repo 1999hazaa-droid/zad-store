@@ -38,5 +38,8 @@ body{font-family:Cairo,system-ui,sans-serif}
 .back{background:linear-gradient(#7A4BD1,#4B1E91);border-radius:18%}
 .seat{background:#5B2FAF;border-radius:10%}
 .shadow{background:#0002;border-radius:50%}
+.photo{max-width:none}
+.board.over{background:transparent;border:0;box-shadow:none}
+.cl-stage{background:#EBDCC6}
 .owl{filter:drop-shadow(0 6px 6px #0004)}
 @media(orientation:landscape) and (max-height:500px){.cl-top{height:52px}.cl-stage{top:52px}}
