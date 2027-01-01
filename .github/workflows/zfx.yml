@@ -1,0 +1,28 @@
+name: اختبار احتفال تحدي زاد
+on:
+  push:
+    branches: ['layout/celebration']
+permissions:
+  contents: write
+jobs:
+  zfx:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji fonts-noto-core
+      - run: pip install playwright && playwright install --with-deps chromium
+      - shell: bash
+        run: |
+          set -o pipefail; mkdir -p zfx-shots; code=0
+          python3 -u maint/zfx_test.py --out zfx-shots 2>&1 | tee zfx-shots/run.log || code=1
+          python3 -u maint/live_test.py --out zfx-shots/live 2>&1 | tee zfx-shots/live.log || code=1
+          exit $code
+      - if: always()
+        name: حفظ الصور في فرع zfx-shots
+        run: |
+          cd zfx-shots
+          git init -q -b zfx-shots
+          git config user.name "zfx-test" && git config user.email "zfx-test@users.noreply.github.com"
+          git add . && git commit -qm "صور ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" zfx-shots

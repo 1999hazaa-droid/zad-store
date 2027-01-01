@@ -371,6 +371,7 @@
       h += btn("end", "إنهاء المسابقة") + (s.status === "reveal" ? "<details><summary>المشاركون</summary>" + people() + "</details>" : "");
     }
     if (fresh && s.status === "ended" && ok.length) C.confetti();
+    if (window.ZFX) window.ZFX.host(app, s);
     var was = !!app.querySelector("details[open]");
     C.keep(app, h + '<p class="err" id="e" role="alert"></p>');
     if ($("#share")) $("#share").onclick = async function () {

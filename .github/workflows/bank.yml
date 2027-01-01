@@ -7,7 +7,7 @@ permissions:
 jobs:
   bank:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji fonts-noto-core
@@ -20,6 +20,7 @@ jobs:
           python3 -u maint/live_test.py --out bank-shots/live 2>&1 | tee bank-shots/live.log || code=1
           python3 -u maint/mine_test.py --out bank-shots/mine 2>&1 | tee bank-shots/mine.log || code=1
           python3 -u maint/z7_test.py --out bank-shots/z7 2>&1 | tee bank-shots/z7.log || code=1
+          python3 -u maint/zfx_test.py --out bank-shots/zfx 2>&1 | tee bank-shots/zfx.log || code=1
           exit $code
       - if: always()
         name: حفظ الصور في فرع bank-shots

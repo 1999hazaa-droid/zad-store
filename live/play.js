@@ -167,6 +167,7 @@
     }
     if (fresh && ((s.status === "ended") || (s.status === "reveal" && s.my_choice === s.answer))) C.confetti();
     C.keep(app, h);
+    if (window.ZFX) window.ZFX.render(app, s);
     var out = $("#out"); if (out) out.onclick = function () { leave(); };
     if (s.status === "question" && s.my_choice == null) app.querySelectorAll(".opt").forEach(function (b) {
       b.onclick = async function () {
@@ -204,5 +205,5 @@
   document.addEventListener("visibilitychange", function () { if (!document.hidden) refresh(); });
   try { me = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) { me = null; }
   var k = linked && window.ZCSELF.kid(linked);
-  if (k) window.ZCSELF.play({ app: app, sb: sb, token: k.token }); else if (me && me.token) start(); else if (linked && !saved()) { code = linked; codeView(); } else offer();
+  if (window.ZFX && window.ZFX.demo) { me = null; window.ZFX.demo(app, playView); } else if (k) window.ZCSELF.play({ app: app, sb: sb, token: k.token }); else if (me && me.token) start(); else if (linked && !saved()) { code = linked; codeView(); } else offer();
 })();
