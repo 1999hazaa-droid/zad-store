@@ -23,11 +23,11 @@
     var port = H > W, low = !port && H < 450;
     var P = Math.max(W, H) * 1.1;               // بُعد الكاميرا
     var k = port ? 0.88 : 0.76;                  // تصغير الجدار الخلفي
-    var depth = P / k - P, near = P * 0.4;
+    var depth = P / k - P, near = P * 0.52;
     /* مستطيلات على الشاشة */
     var L = port ? W * 0.05 : W * (1 - k) / 2, R = W - L, T = H * 0.02;
     var B = port ? H * 0.64 : H * (low ? 0.74 : 0.72);          // خط التقاء الجدار بالأرض
-    var bw = port ? W * 0.9 : Math.min((R - L) * 0.72, H * 0.58 * 1.65);
+    var bw = port ? W * 0.9 : low ? W * 0.47 : Math.min((R - L) * 0.72, H * 0.58 * 1.65);
     var bh = port ? Math.min(bw * 0.78, H * 0.38) : H * (low ? 0.62 : 0.56);
     var by = port ? H * 0.17 : H * (low ? 0.04 : 0.08), bx = (W - bw) / 2;
     var ox = W / 2, oy = by + bh * 0.4;
@@ -38,7 +38,7 @@
     stage.style.perspective = P + "px"; stage.style.webkitPerspective = P + "px";
     stage.style.perspectiveOrigin = ox + "px " + oy + "px"; stage.style.webkitPerspectiveOrigin = ox + "px " + oy + "px";
     world.style.transformOrigin = ox + "px " + oy + "px " + (-depth / 2) + "px";
-    world.style.transform = side ? t3(0, 0, -P * (port ? 0.42 : 0.28)) + " rotateY(" + (port ? 24 : 30) + "deg)" : "none";
+    world.style.transform = side ? t3(0, 0, -P * (port ? 0.22 : 0.1)) + " rotateY(" + (port ? 18 : 22) + "deg)" : "none";
     world.innerHTML = "";
 
     var floor = el(world, "p floor side", rw, len, t3(x0, yf, -depth, "rotateX(90deg)"));
@@ -85,8 +85,8 @@
     at(back, "tray", wx(bx + bw * 0.25), wy(by + bh - 2), px(bw * 0.5), px(8));
 
     /* لوحتان على الجدار الأيمن (x يبدأ من الجدار الخلفي) */
-    if (!port) [["أرقامي", "١ ٢ ٣", 0.1], ["قيمنا", "احترام", 0.36]].forEach(function (p) {
-      var f = at(rwl, "frame", len * p[2], rh * 0.24, len * 0.2, rh * 0.3, "<b>" + p[0] + "</b>" + p[1]);
+    if (!port) [["أرقامي", "١ ٢ ٣", 0.06], ["قيمنا", "احترام", 0.52]].forEach(function (p) {
+      var f = at(rwl, "frame", depth * p[2], rh * 0.24, depth * 0.38, rh * 0.3, "<b>" + p[0] + "</b>" + p[1]);
       f.style.fontSize = Math.max(16, rh * 0.06) + "px"; f.style.borderWidth = "6px";
     });
 
@@ -117,9 +117,9 @@
     }
     /* صفوف الطاولات: [العمق على الشاشة z، مواضع الأعمدة، عرض الطاولة على الشاشة] */
     var rows = port
-      ? [[-depth * 0.1, [0.2, 0.5, 0.8], W * 0.2], [near * 0.35, [0.2, 0.8], W * 0.3]]
-      : low ? [[-depth * 0.2, [0.24, 0.5, 0.76], W * 0.13]]
-            : [[-depth * 0.4, [0.27, 0.5, 0.73], W * 0.12], [near * 0.15, [0.22, 0.5, 0.78], W * 0.15]];
+      ? [[-depth * 0.1, [0.39, 0.6], W * 0.17], [near * 0.3, W > 600 ? [0.36, 0.78] : [0.24, 0.76], W * (W > 600 ? 0.24 : 0.28)]]
+      : low ? [[-depth * 0.2, [0.28, 0.48, 0.68], W * 0.13]]
+            : [[-depth * 0.4, [0.28, 0.47, 0.66], W * 0.12], [near * 0.15, [0.25, 0.47, 0.69], W * 0.15]];
     rows.forEach(function (r) {
       var z = r[0], s = P / (P - z), w = r[2] / s;
       r[1].forEach(function (c) {
@@ -131,11 +131,11 @@
     /* مكتب المعلم في المقدمة قرب السبورة، والبومة بجانبه */
     var tz = -depth * (port ? 0.72 : 0.68), ts = P / (P - tz);
     var tw = (port ? W * 0.28 : Math.max(W * 0.13, 110)) / ts;
-    desk(sx(port ? W * 0.76 : R - (low ? 40 : W * 0.05), tz), tz, tw, tw * 0.6, "teacher");
-    var oz = tz, ow = (port ? W * 0.24 : low ? H * 0.28 : Math.min(W * 0.13, H * 0.26)) / ts;
+    desk(sx(port ? W * 0.82 : W * 0.85, tz), tz, tw, tw * 0.6, "teacher");
+    var wide = port && W > 600, oz = wide ? near * 0.3 : port ? tz : -depth * 0.15, ow = (wide ? W * 0.22 : port ? W * 0.24 : low ? H * 0.3 : Math.min(W * 0.14, H * 0.3)) / (P / (P - oz));
     ow = Math.min(ow, maxH(oz));
     if (ow > 30) {
-      var ox2 = sx(port ? W * 0.18 : L + (low ? 0 : W * 0.04), oz);
+      var ox2 = sx(port ? W * 0.14 : W * 0.1, oz);
       var im = D.createElement("img"); im.src = "../images/owl/owl-explaining.webp"; im.alt = "بومة زاد";
       im.className = "p owl obj"; im.style.width = im.style.height = ow + "px";
       im.style.transform = t3(ox2 - ow / 2, yf - ow * 0.96, oz); world.appendChild(im);
