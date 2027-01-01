@@ -127,12 +127,12 @@ def run(br, engine, w, h):
     ok(items()[-1]["src"].startswith("data:image/jpeg"), "صورة من الجهاز")
     # حفظ ثم إعادة تحميل واستعادة
     clear(); tool("pen"); drag((.2, .3), (.8, .6)); tool("cards"); label("حروف"); label("ب"); n = len(items())
-    label("خيارات الحفظ والمسح"); label("حفظ السبورة"); ok(pg.evaluate("JSON.parse(localStorage.getItem('zad_class_wb_slots')).length") == 1, "الحفظ")
+    label("خيارات الحفظ والمسح"); label("حفظ السبورة"); pg.click("#wb .wb-dialog button >> text=احفظ"); ok(pg.evaluate("JSON.parse(localStorage.getItem('zad_class_wb_slots')).length") == 1, "الحفظ")
     pg.reload(wait_until="load"); pg.wait_for_timeout(500)
     ok(pg.locator("#board canvas.cl-preview").count() == 1, "محتوى السبورة لا يظهر داخل الفصل")
     pg.click("#board"); pg.wait_for_timeout(300); ok(pg.locator("#wb").is_visible(), "لمس سبورة الفصل لا يفتحها")
     ok(len(items()) == n, "المحتوى لم يبق بعد إعادة التحميل")
-    clear(); label("خيارات الحفظ والمسح"); label("لوحاتي المحفوظة"); label("استعادة"); ok(len(items()) == n, "الاستعادة")
+    clear(); label("خيارات الحفظ والمسح"); label("أعمالي المحفوظة"); label("فتح"); ok(len(items()) == n, "الاستعادة")
     # صورة لسبورة مستعملة، ثم الرجوع
     clear(); tool("cards"); label("كلمات"); label("الصف ١–٢"); label("مدرسة"); tool("pics"); label("نخلة")
     tool("pen"); label("لون أزرق"); drag((.15, .75), (.85, .75)); tool("shape"); label("نجمة"); label("لون أصفر"); drag((.1, .08), (.3, .25)); tool("pen")

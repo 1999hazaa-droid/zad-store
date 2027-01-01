@@ -73,6 +73,7 @@
   }
   function visible() {
     var list = filter.tab === "mine" ? mine() : DATA.list.concat(mine().filter(function (x) { return x.status === "ready"; }));
+    if (filter.tab === "fav") { var f = favs(); list = list.filter(function (x) { return f.indexOf(x.id) >= 0; }); }
     var q = filter.q.trim().replace(/[أإآ]/g, "ا");
     return list.filter(function (x) {
       if (filter.level && x.level !== filter.level) return false;
@@ -80,6 +81,12 @@
       if (filter.topic && x.topic !== filter.topic) return false;
       return !q || (x.title + " " + x.desc + " " + x.topic).replace(/[أإآ]/g, "ا").indexOf(q) >= 0;
     });
+  }
+  var FAV = "zad_class_fav";
+  function favs() { try { var l = JSON.parse(localStorage.getItem(FAV)); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
+  function fav(id) {
+    var l = favs(), i = l.indexOf(id); if (i < 0) l.unshift(id); else l.splice(i, 1);
+    try { localStorage.setItem(FAV, JSON.stringify(l)); return true; } catch (e) { toast("لم يُحفظ: مساحة الجهاز لا تكفي"); return false; }
   }
   function tag(les) { return les.own ? (filter.tab === "mine" ? STATUS[les.status] : "من إعدادك") : "تجريبي"; }
   function browse() {
@@ -90,7 +97,7 @@
         grid.appendChild(btn("lb-card", x.title, function () { preview(x); }, [img(x.cover), h("b", { text: x.title || "درس بلا عنوان" }), h("small", { text: x.desc }),
           h("span", { "class": "lb-tags" }, [h("i", { text: name(Z.levels, x.level) }), h("i", { "class": x.own ? "own" : "trial", text: tag(x) })])]));
       });
-      count.textContent = list.length ? "عدد الدروس: " + d(list.length) : filter.tab === "mine" ? "لا دروس لك بعد. أنشئ درسًا، أو انسخ درسًا جاهزًا وعدّله." : "لا يوجد درس بهذه الاختيارات.";
+      count.textContent = list.length ? "عدد الدروس: " + d(list.length) : filter.tab === "fav" ? "لا دروس مفضلة بعد. افتح درسًا واضغط «أضف إلى المفضلة»." : filter.tab === "mine" ? "لا دروس لك بعد. أنشئ درسًا، أو انسخ درسًا جاهزًا وعدّله." : "لا يوجد درس بهذه الاختيارات.";
     }
     var search = h("input", { type: "search", "class": "lb-search", placeholder: "ابحث عن درس", "aria-label": "ابحث عن درس" });
     search.value = filter.q; search.addEventListener("input", function () { filter.q = search.value; fill(); });
@@ -106,7 +113,7 @@
     }
     sel.className = "";
     page("مكتبة الدروس", function () { close(); }, [
-      chips([["all", "كل الدروس"], ["mine", "دروسي"]], filter.tab, set("tab"), "القسم"),
+      chips([["all", "كل الدروس"], ["fav", "المفضلة"], ["mine", "دروسي"]], filter.tab, set("tab"), "القسم"),
       h("div", { "class": "lb-find" }, [search]),
       h("div", { "class": "lb-find" }, [drop("level", "العمر أو الصف", "كل الأعمار", Z.levels), drop("subject", "المادة", "كل المواد", SUBJECTS), sel]),
       filter.tab === "mine" ? h("div", { "class": "lb-chips" }, [btn("ls-chip lb-main", "درس جديد", function () { edit(fresh()); })]) : null,
@@ -136,6 +143,8 @@
       hosting() ? h("p", { "class": "lb-note", text: "في الفصل الجماعي: يرى الطلاب السبورة، وتتحول أنشطة التوصيل والتصنيف والترتيب إلى أسئلة يجيبون عنها من أجهزتهم." }) : null]);
     var acts = h("div", { "class": "lb-actions" });
     if (les.steps.length) acts.appendChild(btn("ls-chip lb-main", "شغّل الدرس", function () { start(les); }));
+    var on = favs().indexOf(les.id) >= 0;
+    var star = btn("ls-chip", on ? "★ في المفضلة" : "☆ أضف إلى المفضلة", function () { if (fav(les.id)) preview(les); }); star.setAttribute("aria-pressed", on); acts.appendChild(star);
     acts.appendChild(btn("ls-chip", "انسخ لتعديله", function () { edit(fresh(les)); }));
     if (les.own) {
       acts.appendChild(btn("ls-chip", "عدّل", function () { edit(clone(les)); }));
@@ -230,6 +239,7 @@
   function begin(les, steps, group) {
     var ui = B.ui();
     B.lessonStart();
+    if (W.ZadSessions) W.ZadSessions.lessonStart(les, group, steps.length);
     play = { les: les, steps: steps, group: group, i: 0, pages: [], done: [], bar: h("div", { "class": "lb-bar" }), act: h("div", { "class": "lb-act", hidden: "" }) };
     ui.root.insertBefore(play.bar, ui.root.querySelector(".wb-top"));
     ui.stage.appendChild(play.act);
@@ -242,6 +252,7 @@
     if (p.shown !== undefined) p.pages[p.shown] = B.lessonPage();
     p.i = p.shown = i;
     var s = p.steps[i];
+    if (onBoard(s) && W.ZadSessions) W.ZadSessions.step(p.les.id, p.group, i);
     p.prev = i ? btn("lb-nav", "السابق", function () { step(p.i - 1); }) : h("span", { "class": "lb-nav" });
     p.bar.textContent = "";
     p.bar.appendChild(btn("lb-nav end", "إنهاء", function () { ask("تنهي الدرس؟ يعود عملك السابق على السبورة.", [["أنهِ الدرس", function () { finish(); }, "danger"], ["أكمل"]]); }));
@@ -255,6 +266,7 @@
   function finish(keep) {
     if (!play) return;
     var p = play; play = null;
+    if (W.ZadSessions) W.ZadSessions.lessonEnd(p.group);
     var ui = B.ui();
     p.bar.remove(); p.act.remove(); ui.root.classList.remove("wb-lesson");
     if (p.group && hosting()) W.ZadLive.close();
@@ -271,7 +283,7 @@
     var old = B.ui().stage.querySelector(".lb-reopen"); if (old) old.remove();
     box.appendChild(h("h3", { "class": "ls-q", text: q })); box.appendChild(body); box.appendChild(fb); box.appendChild(foot);
     function done() {
-      fb.textContent = "أحسنت ⭐"; p.done[p.i] = true;
+      fb.textContent = "أحسنت ⭐"; p.done[p.i] = true; if (W.ZadSessions) W.ZadSessions.step(p.les.id, p.group, p.i);
       if (p.i + 1 < p.steps.length) foot.appendChild(btn("ls-go small", "التالي", function () { step(p.i + 1); }));
       else foot.appendChild(btn("ls-go small", "أنهِ الدرس", function () { finish(); }));
     }
@@ -312,7 +324,7 @@
     body.appendChild(h("div", { "class": "ls-choices" }, a.choices.map(function (c, i) { return h("span", { "class": "ls-choice" + (i === a.answer ? " yes" : "") }, [faceNode(c)]); })));
     var b = btn("ls-go small lb-send", "أرسل السؤال للطلاب", function () {
       b.disabled = true;
-      W.ZadLive.ask(a).then(function (r) { if (r.error) { b.disabled = false; return; } box.hidden = true; });
+      W.ZadLive.ask(a).then(function (r) { if (r.error) { b.disabled = false; return; } box.hidden = true; if (W.ZadSessions && play) W.ZadSessions.step(play.les.id, true, play.i); });
     });
     foot.appendChild(b);
   }
@@ -496,5 +508,5 @@
       if (!D.querySelector(".lb-shade")) ask("تنهي الدرس؟ يعود عملك السابق على السبورة.", [["أنهِ الدرس", function () { finish(); }, "danger"], ["أكمل"]]);
     }
   });
-  W.ZadLibrary = { open: open, abort: function () { if (play) { var p = play; play = null; p.bar.remove(); p.act.remove(); B.ui().root.classList.remove("wb-lesson"); } if (!root.hidden) close(); } };
+  W.ZadLibrary = { open: open, replay: function (les) { filter.tab = "all"; open(); preview(les); }, favs: favs, abort: function () { if (play) { var p = play; play = null; p.bar.remove(); p.act.remove(); B.ui().root.classList.remove("wb-lesson"); } if (!root.hidden) close(); } };
 })();

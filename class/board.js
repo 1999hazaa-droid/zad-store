@@ -477,31 +477,75 @@
   function menu() {
     var body = sheet("خيارات");
     body.appendChild(h("div", { "class": "wb-chips" }, [
-      btn("wb-act primary", "حفظ السبورة", save), btn("wb-act", "لوحاتي المحفوظة", saved),
+      btn("wb-act primary", "حفظ السبورة", save), btn("wb-act", "أعمالي المحفوظة", function () { saved(); }),
       btn("wb-act danger", "مسح السبورة", function () {
         if (!items.length) return toast("السبورة فارغة");
-        closeSheet(); confirmBox("تمسح كل ما على السبورة؟", "امسح الكل", function () { var before = items; items = []; sel = -1; commit(before); resize(); });
+        closeSheet(); confirmBox("تمسح كل ما على السبورة؟", "امسح الكل", function () { var before = items; items = []; sel = -1; workId = ""; commit(before); resize(); });
       })]));
     body.appendChild(h("p", { "class": "wb-note", text: "الحفظ على هذا الجهاز فقط، ولا يوجد حفظ سحابي. قد يضيع إذا مسحت بيانات المتصفح." }));
   }
+  /* أعمالي المحفوظة على هذا الجهاز: اسم، وتاريخ آخر تعديل، ونسخ دون الكتابة فوق الأصل */
+  var MAX = 30, workId = "";
+  function works() {
+    var l = read(SLOTS, []); if (!Array.isArray(l)) return [];
+    l.forEach(function (w, i) { if (!w.id) w.id = "w" + (w.at || i); if (!w.name) w.name = "لوحة " + when(w.at); });   // لوحات المرحلة الثانية
+    return l;
+  }
+  function when(t) { return new Date(t).toLocaleString("ar-OM", { day: "numeric", month: "long", hour: "numeric", minute: "2-digit" }); }
+  /* يحفظ عملًا جديدًا (id فارغ) أو يستبدل المحفوظ؛ لا يقول «حُفظت» إلا إذا كُتبت فعلًا */
+  function keepWork(id, name) {
+    var list = works(), old = list.filter(function (w) { return w.id === id; })[0];
+    if (!old && list.length >= MAX) { toast("وصلت إلى " + MAX + " عملًا. احذف عملًا أولًا."); return false; }
+    var snap = snapshot(), now = Date.now();
+    snap.id = old ? old.id : uid(); snap.name = (name || "").trim().slice(0, 40) || (old ? old.name : "لوحة " + when(now));
+    snap.at = old ? old.at : now; snap.updated = now; delete snap.unsaved;
+    if (old) list.splice(list.indexOf(old), 1);
+    list.unshift(snap);
+    if (!writeSlots(list)) return false;
+    workId = snap.id; unsaved = false; autosave(); closeSheet(); toast("حُفظت «" + snap.name + "» على هذا الجهاز"); return true;
+  }
+  function nameBox(title, value, buttons) {
+    var input = h("input", { "class": "wb-name", maxlength: "40", "aria-label": "اسم العمل", placeholder: "اسم العمل" }); input.value = value;
+    var close = dialog([h("p", { text: title }), input, h("div", { "class": "wb-chips" }, buttons.map(function (x) {
+      return btn("wb-act " + (x[2] || ""), x[0], function () { close(); if (x[1]) x[1](input.value); });
+    }).concat([btn("wb-act", "إلغاء", function () { close(); })]))]);
+  }
   function save() {
     if (!items.length) return toast("السبورة فارغة");
-    var list = read(SLOTS, []);
-    if (list.length >= 3) { saved(); return toast("احذف لوحة لتحفظ جديدة (الحد ٣)"); }
-    var snap = snapshot(); snap.at = Date.now(); list.unshift(snap);
-    if (writeSlots(list)) { unsaved = false; autosave(); closeSheet(); toast("حُفظت على هذا الجهاز"); return true; }
+    var cur = works().filter(function (w) { return w.id === workId; })[0];
+    if (!cur) return nameBox("احفظ العمل باسم", "لوحة " + when(Date.now()), [["احفظ", function (n) { keepWork("", n); }, "primary"]]);
+    nameBox("هذا العمل محفوظ من قبل", cur.name, [
+      ["احفظ التعديلات", function (n) { confirmBox("تستبدل «" + cur.name + "» المحفوظة بما على السبورة الآن؟", "استبدل", function () { keepWork(cur.id, n); }); }, "primary"],
+      ["احفظ نسخة جديدة", function (n) { keepWork("", n === cur.name ? n + " (نسخة)" : n); }]]);
   }
-  function saved() {
-    var body = sheet("لوحاتي المحفوظة"), list = read(SLOTS, []);
-    if (!list.length) body.appendChild(h("p", { "class": "wb-note", text: "لا توجد لوحات محفوظة." }));
-    list.forEach(function (snap, i) {
-      var when = new Date(snap.at).toLocaleString("ar-OM", { day: "numeric", month: "long", hour: "numeric", minute: "2-digit" });
-      body.appendChild(h("div", { "class": "wb-slot" }, [h("span", { text: "لوحة " + when }),
-        btn("wb-act primary", "استعادة", function () {
-          var before = items; doc.w = snap.w; doc.h = snap.h; items = snap.items; sel = -1; commit(before); unsaved = false; autosave(); closeSheet(); resize(); toast("استُعيدت اللوحة");
-        }),
-        btn("wb-act danger", "حذف", function () { confirmBox("تحذف هذه اللوحة المحفوظة؟", "احذف", function () { list.splice(i, 1); writeSlots(list); saved(); }); })]));
-    });
+  function openWork(snap) {
+    function go() {
+      var before = items; doc.w = snap.w; doc.h = snap.h; items = snap.items.slice(); sel = -1; commit(before); workId = snap.id; unsaved = false; autosave(); closeSheet(); resize(); toast("فُتحت «" + snap.name + "»");
+    }
+    if (unsaved && items.length) return confirmBox("على السبورة عمل لم يُحفظ. تفتح «" + snap.name + "» مكانه؟ (يمكنك التراجع)", "افتح", go);
+    go();
+  }
+  function saved(find) {
+    var body = sheet("أعمالي المحفوظة"), list = works();
+    var q = h("input", { type: "search", "class": "wb-name", placeholder: "ابحث في أعمالك", "aria-label": "ابحث في أعمالك" }); q.value = typeof find === "string" ? find : "";
+    var rows = h("div", { "class": "wb-rows" }); body.appendChild(q); body.appendChild(rows);
+    function draw() {
+      rows.textContent = "";
+      var show = list.filter(function (w) { return w.name.indexOf(q.value.trim()) >= 0; });
+      if (!show.length) rows.appendChild(h("p", { "class": "wb-note", text: list.length ? "لا يوجد عمل بهذا الاسم." : "لا توجد أعمال محفوظة." }));
+      show.forEach(function (snap) {
+        function change(fn) { fn(); if (writeSlots(list)) saved(q.value); else list = works(); }
+        rows.appendChild(h("div", { "class": "wb-slot" }, [h("span", {}, [h("b", { text: snap.name }), h("small", { text: "آخر تعديل: " + when(snap.updated || snap.at) })]),
+          btn("wb-act primary", "فتح", function () { openWork(snap); }),
+          btn("wb-act", "نسخة", function () {
+            if (list.length >= MAX) return toast("وصلت إلى " + MAX + " عملًا. احذف عملًا أولًا.");
+            change(function () { var c = JSON.parse(JSON.stringify(snap)); c.id = uid(); c.name = (snap.name + " (نسخة)").slice(0, 40); c.at = c.updated = Date.now(); list.unshift(c); });
+          }),
+          btn("wb-act", "الاسم", function () { nameBox("اسم جديد", snap.name, [["غيّر الاسم", function (n) { if (n.trim()) change(function () { snap.name = n.trim().slice(0, 40); snap.updated = Date.now(); }); }, "primary"]]); }),
+          btn("wb-act danger", "حذف", function () { confirmBox("تحذف «" + snap.name + "» من هذا الجهاز؟", "احذف", function () { change(function () { list.splice(list.indexOf(snap), 1); }); if (workId === snap.id) workId = ""; }); })]));
+      });
+    }
+    q.addEventListener("input", draw); draw();
   }
 
   function buildUI() {
@@ -638,7 +682,15 @@
     open: openBoard,
     empty: function () { return !items.length; },
     unsaved: function () { return unsaved && !!items.length; },
-    save: function () { return !!save(); },
+    save: function () { return !!items.length && keepWork("", ""); },
+    works: works, openWork: function (id) { var w = works().filter(function (x) { return x.id === id; })[0]; if (w) { openBoard(); openWork(w); } },
+    copyItems: function () { return { w: doc.w, h: doc.h, items: items }; },
+    render: function (canvas, snap) {            // عرض محتوى محفوظ للقراءة فقط
+      var w = canvas.clientWidth, ht = canvas.clientHeight, d = Math.min(W.devicePixelRatio || 1, 2), g = canvas.getContext("2d"), r = [0, 0, snap.w || 1, snap.h || 1];
+      (snap.items || []).forEach(function (it) { var b = bbox(it); r = [Math.min(r[0], b[0]), Math.min(r[1], b[1]), Math.max(r[2], b[2]), Math.max(r[3], b[3])]; });
+      var v = fit(w, ht, r); canvas.width = w * d; canvas.height = ht * d; g.setTransform(v.s * d, 0, 0, v.s * d, v.x * d, v.y * d);
+      (snap.items || []).forEach(function (it) { drawItem(g, it); });
+    },
     clear: function () { if (items.length) { var before = items; items = []; sel = -1; commit(before); } },
     text: function (str) { openBoard(); place({ t: "text", str: str, s: 90 / view.s, c: color }); },
     picture: function (code) { openBoard(); place(picItem("../images/zad/" + code + ".webp", 1, 130)); },

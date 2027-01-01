@@ -7,7 +7,7 @@ permissions:
 jobs:
   class:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji fonts-noto-core
@@ -23,6 +23,7 @@ jobs:
           python3 -u maint/tests/zcl_test.py 2>&1 | tee -a class-shots/db.log
           python3 -u maint/live_class_test.py --out class-shots 2>&1 | tee class-shots/live.log
           python3 -u maint/library_test.py --out class-shots 2>&1 | tee class-shots/library.log
+          python3 -u maint/sessions_test.py --out class-shots 2>&1 | tee class-shots/sessions.log
       - if: always()
         name: حفظ الصور في فرع class-shots
         run: |
