@@ -332,6 +332,7 @@
     ])]))], "ls-setup");
   }
 
+  W.ZadLesson = { P: P, digits: digits, rnd: rnd, shuffle: shuffle, some: some, levels: LEVELS };
   ui = { root: h("section", { id: "ls", "aria-label": "الفصل الفردي", hidden: "" }) };
   D.body.appendChild(ui.root);
   D.getElementById("lesson").addEventListener("click", open);
