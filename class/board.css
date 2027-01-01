@@ -1,0 +1,63 @@
+/* السبورة التفاعلية: أصفر زاد أساسي، بنفسجي مساند، سبورة بيضاء. */
+.cl-world{pointer-events:none}
+.cl-world #board{pointer-events:auto;cursor:pointer}
+.cl-preview{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:8px}
+.cl-open{min-height:44px;padding:0 14px;border:2px solid #4B1E91;border-radius:99px;background:#fff;color:#4B1E91;font:700 14px Cairo,system-ui,sans-serif;cursor:pointer}
+html.wb-open .cl-top,html.wb-open .cl-stage{visibility:hidden}
+#wb{position:fixed;inset:0;z-index:10;display:grid;grid-template-rows:auto 1fr auto auto;grid-template-columns:1fr;grid-template-areas:"top" "stage" "opts" "tools";background:#FFF8E1;font-family:Cairo,system-ui,sans-serif;color:#2A1157;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box}
+#wb[hidden],#wb [hidden]{display:none!important}
+#wb *{box-sizing:border-box}
+#wb button{font-family:inherit;color:#2A1157;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#wb button:disabled{opacity:.35;cursor:default}
+#wb button:focus-visible,#wb textarea:focus-visible{outline:3px solid #1565C0;outline-offset:1px}
+#wb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wb-top{grid-area:top;display:flex;align-items:center;gap:4px;padding:4px 6px;background:#FFC700;border-bottom:3px solid #4B1E91}
+.wb-top b{flex:1;font-size:16px;color:#4B1E91;text-align:center}
+.wb-top-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:48px;height:46px;border:0;border-radius:10px;background:#fff;font-size:12px;font-weight:700;line-height:1.2;padding:0 6px}
+.wb-stage{grid-area:stage;position:relative;min-width:0;min-height:0;margin:6px;border:3px solid #BCC5D0;border-radius:12px;background:#fff;box-shadow:0 4px 12px #0002;overflow:hidden}
+#wbc{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.wb-opts{grid-area:opts;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;align-items:center;gap:2px 10px;height:96px;overflow:hidden;padding:0 4px}
+.wb-group{display:flex;gap:2px;max-width:100%;overflow-x:auto}
+.wb-color,.wb-size,.wb-shape{flex:0 0 auto;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:2px solid transparent;border-radius:12px;background:none;padding:0}
+.wb-color i,.wb-size i{display:block;border-radius:50%}
+.wb-color i{width:28px;height:28px;border:2px solid #fff;box-shadow:0 0 0 1px #0003}
+.wb-size i{background:#2A1157}
+.wb-shape{background:#fff}
+#wb .wb-color[aria-pressed=true],#wb .wb-size[aria-pressed=true],#wb .wb-shape[aria-pressed=true]{border-color:#4B1E91;background:#FFE58A}
+.wb-hint{font-size:13px;font-weight:700;padding:0 6px}
+.wb-tools{grid-area:tools;display:flex;justify-content:center;gap:3px;padding:4px 3px;background:#fff;border-top:3px solid #FFC700}
+.wb-tool{flex:1 1 0;max-width:72px;min-width:44px;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:0;border-radius:12px;background:#F4F0FB;font-size:12px;font-weight:700;line-height:1.2;padding:0}
+#wb .wb-tool[aria-pressed=true]{background:#4B1E91;color:#fff}
+.wb-sheet{position:absolute;left:0;right:0;bottom:0;max-height:78%;display:flex;flex-direction:column;background:#fff;border-top:3px solid #4B1E91;border-radius:14px 14px 0 0;box-shadow:0 -6px 18px #0003}
+.wb-sheet-top{display:flex;align-items:center;justify-content:space-between;padding:4px 10px}
+.wb-sheet-body{overflow:auto;-webkit-overflow-scrolling:touch;padding:0 8px 8px}
+.wb-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px 0}
+.wb-chip,.wb-act{min-height:44px;min-width:56px;padding:0 12px;border:2px solid #4B1E91;border-radius:99px;background:#fff;font-size:14px;font-weight:700}
+#wb .wb-chip[aria-pressed=true],#wb .wb-act.primary{background:#FFC700}
+#wb .wb-act.danger{border-color:#C8102E;color:#C8102E}
+.wb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:6px;margin-top:6px}
+.wb-card{min-height:56px;border:0;border-radius:12px;background:#F4F0FB;font-size:24px;font-weight:900;padding:2px}
+.wb-card.wide{grid-column:span 2;font-size:18px}
+.wb-card.pic{display:flex;flex-direction:column;align-items:center;font-size:12px}
+.wb-card.pic img{width:44px;height:44px;object-fit:contain;pointer-events:none}
+.wb-card.pic small{font-size:12px;font-weight:700;line-height:1.3}
+.wb-note{margin:4px 0;font-size:12px;text-align:center}
+.wb-slot{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;padding:6px 0;border-bottom:1px solid #0002;font-size:14px;font-weight:700}
+.wb-toast{position:absolute;top:8px;left:50%;transform:translateX(-50%);max-width:92%;padding:6px 14px;border-radius:99px;background:#2A1157;color:#fff;font-size:14px;font-weight:700;text-align:center;pointer-events:none}
+.wb-shade{position:fixed;inset:0;z-index:2;background:#0006;display:flex;align-items:flex-start;justify-content:center;padding:calc(12px + env(safe-area-inset-top)) 12px 12px}
+.wb-dialog{width:100%;max-width:420px;max-height:100%;overflow:auto;background:#fff;border-radius:16px;border-top:6px solid #FFC700;padding:10px}
+.wb-dialog p{margin:6px 0;text-align:center;font-weight:700}
+#wb textarea{width:100%;font:700 20px Cairo,system-ui,sans-serif;direction:rtl;text-align:right;border:2px solid #4B1E91;border-radius:10px;padding:6px 10px;color:#2A1157;-webkit-user-select:text;user-select:text;resize:none}
+@media(orientation:landscape){
+  #wb{grid-template-rows:1fr auto;grid-template-columns:auto 1fr auto;grid-template-areas:"tools stage top" "tools opts top"}
+  .wb-top{flex-direction:column;justify-content:flex-start;border-bottom:0;padding:4px}
+  .wb-top b{display:none}
+  .wb-top-btn{width:52px}
+  .wb-tools{flex-direction:column;justify-content:flex-start;border-top:0;padding:3px 4px;min-height:0;overflow-y:auto}
+  .wb-tool{flex:1 1 0;width:56px;max-width:none;max-height:60px;min-height:44px;height:auto}
+  .wb-opts{height:auto;min-height:48px;flex-wrap:nowrap;justify-content:safe center;overflow-x:auto}
+  .wb-group{overflow:visible;max-width:none}
+  .wb-stage{margin:4px 4px 2px}
+}
+@media(max-width:599px){.cl-top h1{font-size:15px}.cl-view,.cl-open{padding:0 9px;font-size:13px}.wb-color,.wb-size{width:42px}}
