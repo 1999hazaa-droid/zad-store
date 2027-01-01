@@ -37,7 +37,8 @@ def run(br, engine, w, h):
     pg = cx.new_page(); errs = []
     pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.on("response", lambda r: errs.append("404 " + r.url) if r.status >= 400 else None)
-    pg.route("**/*", route); pg.add_init_script(SPY)
+    # مسار الفحص المشترك يحجب blob: المحلي الذي تُقرأ منه صورة الجهاز، فنسمح به
+    pg.route("**/*", lambda r: r.continue_() if r.request.url.startswith("blob:") else route(r)); pg.add_init_script(SPY)
     tag = f"{engine} {w}x{h}"
     def ok(c, msg):
         if not c: bad.append(f"{tag}: {msg}")
