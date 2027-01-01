@@ -43,3 +43,5 @@ body{font-family:Cairo,system-ui,sans-serif}
 .cl-stage{background:#EBDCC6}
 .owl{filter:drop-shadow(0 6px 6px #0004)}
 @media(orientation:landscape) and (max-height:500px){.cl-top{height:52px}.cl-stage{top:52px}}
+/* إعدادات صاحب المنصة (settings.js) */
+.cfg-no-posters .frame:not(.map),.cfg-no-clock .clock,.cfg-no-owl .cl-stage .owl,.cfg-no-lesson #lesson,.cfg-no-group #group,.cfg-no-library #library,.cfg-no-records #records,.cfg-preview #group,.cfg-preview #records{display:none!important}

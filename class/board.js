@@ -23,7 +23,8 @@
   var LETTERS = "أ ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي".split(" ");
 
   var items = [], undo = [], redo = [], doc = { w: 0, h: 0 };
-  var tool = "pen", color = "#1b1b1b", size = 6, shape = "rect", sel = -1;
+  var CFG = W.ZadCfg ? W.ZadCfg.get().board : null;   // بداية القلم والأدوات الظاهرة من إعدادات صاحب المنصة
+  var tool = "pen", color = CFG ? CFG.color : "#1b1b1b", size = CFG ? CFG.size : 6, shape = "rect", sel = -1;
   var open = false, cv, cx, base, bx, view = { s: 1, x: 0, y: 0 }, dirty = true, frameId = 0;
   var act = null, unsaved = false, live = null, stash = null, lesson = null, penSeen = 0, level = "b", western = false, images = {}, ui, saveTimer;
 
@@ -560,7 +561,7 @@
     var re = btn("wb-top-btn", "إعادة", function () { step(redo, undo); }, svg("redo") + "<span>إعادة</span>");
     var more = btn("wb-top-btn", "خيارات الحفظ والمسح", menu, svg("more") + "<span>خيارات</span>");
     var tools = {}, bar = h("nav", { "class": "wb-tools", "aria-label": "أدوات السبورة" });
-    TOOLS.forEach(function (t) { tools[t[0]] = bar.appendChild(btn("wb-tool", t[1], function () { setTool(t[0]); }, svg(t[0]) + "<span>" + t[1] + "</span>")); tools[t[0]].dataset.tool = t[0]; });
+    TOOLS.forEach(function (t) { tools[t[0]] = bar.appendChild(btn("wb-tool", t[1], function () { setTool(t[0]); }, svg(t[0]) + "<span>" + t[1] + "</span>")); tools[t[0]].dataset.tool = t[0]; if (CFG && CFG.tools[t[0]] === false) tools[t[0]].hidden = true; });
     var opts = h("div", { "class": "wb-opts" });
     root.appendChild(h("header", { "class": "wb-top" }, [back, h("b", { text: "السبورة" }), un, re, more]));
     root.appendChild(stage); root.appendChild(opts); root.appendChild(bar);

@@ -20,6 +20,9 @@
     { id: "sort", name: "التصنيف", levels: "abcd", run: sort },
     { id: "pics", name: "الصور", levels: "abcd", run: gallery }
   ];
+  /* الأنشطة التي أخفاها صاحب المنصة لا تظهر (لا تُحذف) */
+  var ALL = ACTS.slice();
+  if (W.ZadCfg) { var off = W.ZadCfg.get().hide.acts; ACTS = ACTS.filter(function (a) { return off.indexOf(a.id) < 0; }); if (!ACTS.length) ACTS = ALL; }
   var ui, session = null, ROUNDS = 5, run_ = null;
   function R() { return W.ZadReports; }
   function score(key, firstTry, q, right) {   // تسجيل إجابة من النشاط الجاري
@@ -345,6 +348,11 @@
     ])]))], "ls-setup");
   }
 
+  /* للمعاينة من «إدارة فصلي»: يفتح نشاطًا واحدًا مباشرة */
+  W.ZadLessonUI = { preview: function (id) {
+    var a = ALL.filter(function (x) { return x.id === id; })[0]; if (!a) return;
+    ACTS = ALL; var lv = a.levels.indexOf("b") >= 0 ? "b" : a.levels[0]; open(); start(lv, id);
+  } };
   W.ZadLesson = { P: P, digits: digits, rnd: rnd, shuffle: shuffle, some: some, levels: LEVELS };
   ui = { root: h("section", { id: "ls", "aria-label": "الفصل الفردي", hidden: "" }) };
   D.body.appendChild(ui.root);

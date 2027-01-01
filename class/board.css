@@ -65,3 +65,4 @@ html.wb-open .cl-top,html.wb-open .cl-stage{visibility:hidden}
 #wb .wb-slot{flex-wrap:wrap}
 #wb .wb-slot span{display:flex;flex-direction:column;flex:1 1 100%;text-align:right}
 #wb .wb-slot small{font-size:12px}
+.wb-tool[hidden]{display:none!important}
