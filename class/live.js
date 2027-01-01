@@ -44,8 +44,11 @@
   }
 
   /* ───── شاشات الدخول ───── */
-  function view(card) { root.textContent = ""; root.appendChild(h("div", { "class": "ls-card" }, card)); root.hidden = false; D.documentElement.classList.add("lv-open"); }
-  function closeEntry() { root.hidden = true; D.documentElement.classList.remove("lv-open"); }
+  /* زر الرجوع في الهاتف: يغلق شاشة الدخول، ولا يخرج من الفصل الجاري */
+  function guard() { if (!(history.state && history.state.lv)) history.pushState({ lv: 1 }, "", location.href); }
+  function view(card) { guard(); root.textContent = ""; root.appendChild(h("div", { "class": "ls-card" }, card)); root.hidden = false; D.documentElement.classList.add("lv-open"); }
+  function hideEntry() { root.hidden = true; D.documentElement.classList.remove("lv-open"); }
+  function closeEntry() { hideEntry(); if (!S && history.state && history.state.lv) history.back(); }
   function home(msg) {
     var x = saved();
     view([h("img", { src: "../images/owl/owl-explaining.webp", alt: "بومة زاد", "class": "ls-owl" }), h("h2", { text: "الفصل الجماعي" }),
@@ -82,7 +85,7 @@
 
   /* ───── داخل الفصل ───── */
   function begin(x) {
-    keep(x); closeEntry();
+    keep(x); guard(); hideEntry();
     S = { x: x, host: x.role === "host", since: 0, known: {}, out: {}, flying: false, last: Date.now(), ok: true, data: null, askKind: "letters", level: "b", key: "" };
     bar = h("div", { "class": "lv-bar" }); panel = h("div", { "class": "lv-panel", hidden: "" });
     B.liveStart({ host: S.host, bar: bar, panel: panel, onchange: changed, onprogress: progress, oncancel: function (id) { if (S) { S.out[id] = null; flush(); } } });
@@ -330,5 +333,11 @@
   root = h("section", { id: "lv", "aria-label": "الفصل الجماعي", hidden: "" });
   D.body.appendChild(root);
   D.getElementById("group").addEventListener("click", function () { home(); });
+  if (history.state && history.state.lv) history.replaceState(null, "", location.href);
+  W.addEventListener("popstate", function () {
+    var st = history.state || {};
+    if (st.lv || st.lb || st.wb || st.zs) return;
+    if (S) guard(); else if (!root.hidden) hideEntry();
+  });
   W.addEventListener("online", function () { flush(); poll(); });
 })();

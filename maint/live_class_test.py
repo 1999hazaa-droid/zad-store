@@ -128,6 +128,10 @@ def scenario(br, engine, tw, th, sw, sh, full):
     S1.pg.reload(wait_until="load"); S1.pg.wait_for_timeout(400); S1.click("#group"); S1.click("#lv >> text=ارجع إلى الفصل")
     S1.wait("()=>document.querySelector('.lv-panel .lv-choice.mine')", "إجابتي لم تعد بعد إعادة التحميل")
     S1.pg.wait_for_timeout(1500); ok(S1.items() > 100, tag + ": السبورة لم تعد بعد إعادة التحميل")
+    # زر الرجوع في الهاتف أثناء الفصل لا يخرج منه
+    for d_ in (T, S1):
+        for _ in range(3): d_.pg.go_back(); d_.pg.wait_for_timeout(300)
+        ok(d_.pg.locator(".lv-bar").is_visible() and d_.pg.url.endswith("class/"), d_.tag + ": زر الرجوع أخرج من الفصل")
     # سبورة المعلم الشخصية لا تتأثر، ثم الإنهاء
     T.click("#wb >> text=أغلق السؤال")
     T.click("#wb .lv-bar >> text=الطلاب"); T.click(".lv-shade >> text=أخرج >> nth=1"); T.click(".lv-shade .ls-chip.danger")
@@ -138,6 +142,8 @@ def scenario(br, engine, tw, th, sw, sh, full):
     S1.click("#lv >> text=حسنًا"); enter(S1, code, "سالم")
     S1.wait("()=>document.querySelector('.lv-err')&&document.querySelector('.lv-err').textContent.includes('انتهى')", "الدخول بعد الإغلاق")
     ok(T.pg.evaluate("localStorage.getItem('zad_class_wb_auto')") in (None,) or "items\":[]" in T.pg.evaluate("localStorage.getItem('zad_class_wb_auto')"), tag + ": سبورة الفصل حُفظت فوق الشخصية")
+    S1.click("#lv .ls-link"); S1.click("#lv >> text=رجوع للفصل"); S1.pg.wait_for_timeout(500); ok(S1.pg.locator("#lv").is_hidden() and S1.pg.url.endswith("class/"), tag + ": رجوع للفصل"); S1.click("#group"); S1.pg.go_back(); S1.pg.wait_for_timeout(400)
+    ok(S1.pg.locator("#lv").is_hidden() and S1.pg.url.endswith("class/"), tag + ": زر الرجوع لا يغلق شاشة الفصل الجماعي")
     for d_ in (T, S1, S2): bad.extend(f"{d_.tag}: {e}" for e in d_.errs); d_.cx.close()
 
 with sync_playwright() as p:
