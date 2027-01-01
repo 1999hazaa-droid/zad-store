@@ -44,4 +44,4 @@ body.host .lib h2,body.host .lib .lcount,body.host .lib .lempty p{color:#fff!imp
 .pv .opt{min-height:56px}.pv .opt img{width:48px;height:48px}.pv .q{font-size:1.1rem}
 .pv .vis img{max-height:72px}
 .list .btn.move{min-width:44px;min-height:44px;padding:0;margin:2px}
-.list li{flex-wrap:wrap}
+.list li:has(.move){flex-wrap:wrap}
