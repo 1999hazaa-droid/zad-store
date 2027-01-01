@@ -37,7 +37,7 @@
     if (!fresh && JSON.stringify(s) === before) return true;
     s.updated = Date.now(); return store(list);
   }
-  function blank(type, level) { return { type: type, start: Date.now(), end: 0, level: level || "", lessons: [], acts: [], results: [], note: "", board: null }; }
+  function blank(type, level) { return { kid: type === "solo" && W.ZadReports ? W.ZadReports.kid() : 0, type: type, start: Date.now(), end: 0, level: level || "", lessons: [], acts: [], results: [], note: "", board: null }; }
 
   /* ───── ما تسجله الفصول ───── */
   var solo = "", gid = "";            // الجلسة الفردية أو الجماعية الجارية
@@ -57,6 +57,7 @@
         var x = s.lessons.filter(function (l) { return l.id === les.id; })[0];
         if (!x) { x = { id: les.id, done: [] }; s.lessons.push(x); }           // الدرس نفسه لا يتكرر في الجلسة
         x.title = les.title; x.steps = steps; x.at = Date.now();
+        s.lessons.forEach(function (l) { l.running = l === x; });
         x.les = JSON.parse(JSON.stringify(les));                             // نسخة تحفظ ترتيب الأنشطة ومحتواها
       });
     },
@@ -66,7 +67,7 @@
       });
     },
     lessonEnd: function (group) {
-      if (group) return;
+      if (group) { change(gid, null, function (s) { s.lessons.forEach(function (l) { l.running = false; }); }); return; }
       change(solo, null, function (s) { if (s.own) { s.end = Date.now(); solo = ""; } });
     },
     group: function (x, r, board) {
@@ -78,8 +79,10 @@
         var a = r.act;
         if (a && r.players) {
           var counts = a.choices.map(function (c, i) { return r.players.filter(function (p) { return p.choice === i; }).length; });
-          var res = { n: r.act_id, q: a.q, choices: a.choices.map(function (c) { return c.t || ""; }), counts: counts, answer: a.answer };
+          var last = s.lessons.filter(function (l) { return l.running; })[0];
+          var res = { topic: last ? last.les.topic : "", lesson: last ? last.id : "", n: r.act_id, q: a.q, choices: a.choices.map(function (c) { return c.t || ""; }), counts: counts, answer: a.answer };
           var k = -1; s.results.forEach(function (o, i) { if (o.n === res.n) k = i; });
+          if (k >= 0) { res.topic = s.results[k].topic; res.lesson = s.results[k].lesson; }
           if (k < 0) s.results.push(res); else s.results[k] = res;
         }
       });
@@ -190,14 +193,21 @@
       });
       if (!rows.children.length) rows.appendChild(h("p", { "class": "lb-note", text: find.trim() ? "لا نتيجة لهذا البحث." : "لا يوجد شيء هنا بعد." }));
     }
-    var tabs = [["sessions", "الجلسات"], ["lessons", "الدروس المستعملة"], ["works", "أعمال السبورة"], ["log", "سجل التعلم"]];
+    var tabs = [["sessions", "الجلسات"], ["lessons", "الدروس المستعملة"], ["works", "أعمال السبورة"], ["log", "سجل التعلم"], ["child", "تقدم الطفل"], ["teacher", "تقرير المعلم"]];
+    if (tab === "child" || tab === "teacher") {
+      var box = h("div"), ctx = { replay: replay, library: function () { close(function () { W.ZadLibrary.library(); }); }, confirm: ask };
+      page("جلساتي", function () { close(); }, [tabRow(tabs), note(), box]);
+      return W.ZadReports[tab](box, ctx);
+    }
     page("جلساتي", function () { close(); }, [
-      h("div", { "class": "lb-chips", role: "group", "aria-label": "القسم" }, tabs.map(function (t) { var b = btn("ls-chip", t[1], function () { tab = t[0]; list(); }); b.setAttribute("aria-pressed", tab === t[0]); return b; })),
+      tabRow(tabs),
       h("div", { "class": "lb-find" }, [search]),
-      h("p", { "class": "lb-note", text: "محفوظة على هذا الجهاز فقط، دون أسماء أطفال. قد تضيع إذا مُسحت بيانات المتصفح." }),
+      note(),
       rows]);
     fill();
   }
+  function tabRow(tabs) { return h("div", { "class": "lb-chips", role: "group", "aria-label": "القسم" }, tabs.map(function (t) { var b = btn("ls-chip", t[1], function () { tab = t[0]; list(); }); b.setAttribute("aria-pressed", tab === t[0]); return b; })); }
+  function note() { return h("p", { "class": "lb-note", text: "محفوظة على هذا الجهاز فقط، دون أسماء أطفال. قد تضيع إذا مُسحت بيانات المتصفح." }); }
   function replay(les) { close(function () { W.ZadLibrary.replay(les); }); }
   function detail(id) {
     var s = all().filter(function (x) { return x.id === id; })[0]; if (!s) return list();
