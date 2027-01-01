@@ -107,9 +107,9 @@
     var w = canvas.clientWidth || window.innerWidth, h = canvas.clientHeight || window.innerHeight, a = w / h;
     renderer.setPixelRatio(maxDpr); renderer.setSize(w, h, false);
     camera.aspect = a;
-    var dist = 8.2, half = 4.4, need = 2 * Math.atan(half / dist / a) * 180 / Math.PI;
+    var dist = a < 1 ? 9.6 : 8.2, half = a < 1 ? 4.6 : 4.4, need = 2 * Math.atan(half / dist / a) * 180 / Math.PI;
     camera.fov = Math.max(46, Math.min(82, need));
-    camera.position.set(0, a < 1 ? 5.4 : 4.6, dist);
+    camera.position.set(0, a < 1 ? 6.2 : 4.6, dist);
     /* في الطولي ننظر أبعد قليلًا لتبقى السيارة فوق أزرار التحكم */
     camera.lookAt(0, a < 1 ? 0.2 : 0.6, a < 1 ? -3.5 : -4);
     camera.updateProjectionMatrix();
