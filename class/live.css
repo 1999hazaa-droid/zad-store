@@ -1,0 +1,58 @@
+/* الفصل الجماعي: هوية زاد نفسها، والسبورة هي العنصر الأكبر. */
+#lv{position:fixed;inset:0;z-index:9;overflow:auto;background:#FFF1C2;font-family:Cairo,system-ui,sans-serif;color:#2A1157;padding:env(safe-area-inset-top) 6px env(safe-area-inset-bottom);box-sizing:border-box}
+#lv[hidden]{display:none}
+#lv *{box-sizing:border-box}
+#lv button{font-family:inherit;cursor:pointer}
+#lv .ls-go{color:#fff;width:100%;max-width:320px}
+#lv .ls-go.lv-alt{background:#FFC700;color:#2A1157}
+#lv input,.lv-sheet input,.lv-sheet select{display:block;width:100%;max-width:320px;margin:6px auto;min-height:48px;padding:0 10px;border:2px solid #4B1E91;border-radius:12px;background:#fff;color:#2A1157;font:700 18px Cairo,system-ui,sans-serif;text-align:center}
+.lv-err{color:#C8102E}
+#wb.wb-live{grid-template-rows:auto auto 1fr auto auto auto;grid-template-areas:"live" "top" "stage" "act" "opts" "tools"}
+#wb.wb-live .wb-top{padding:2px 6px}
+#wb.wb-live .wb-top .back,#wb.wb-live .wb-top b,#wb.wb-live[data-role=draw] .wb-top-btn:last-child{display:none}
+#wb.wb-live[data-role=view] .wb-top{display:none}
+#wb.wb-live .wb-top{justify-content:center}
+#wb[data-role=view] .wb-tools,#wb[data-role=view] .wb-opts{display:none}
+#wb[data-role=view] #wbc{pointer-events:none}
+#wb[data-role=draw] .wb-tool:not([data-tool=pen]):not([data-tool=shape]){display:none}
+.lv-bar{grid-area:live;background:#FFC700;border-bottom:3px solid #4B1E91;padding:3px 6px;display:flex;flex-direction:column;gap:3px}
+.lv-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
+.lv-status{padding:2px 10px;border-radius:99px;background:#fff;font-size:13px;font-weight:700}
+.lv-status.on{background:#E3F5EA;color:#00853E}
+.lv-status.bad{background:#C8102E;color:#fff}
+.lv-code b{font-size:20px;font-weight:900;color:#4B1E91;letter-spacing:2px}
+.lv-code small{font-size:12px;font-weight:700}
+#wb .lv-btn{min-height:44px;min-width:56px;padding:0 12px;border:2px solid #4B1E91;border-radius:99px;background:#fff;font-size:14px;font-weight:700}
+#wb .lv-btn.go{background:#4B1E91;color:#fff}
+#wb .lv-btn.hot{background:#FFE58A}
+#wb .lv-btn.danger{border-color:#C8102E;color:#C8102E}
+.lv-allow{font-size:13px;font-weight:700}
+.lv-panel{grid-area:act;max-height:44vh;overflow:auto;background:#fff;border-top:3px solid #4B1E91;padding:4px 6px;text-align:center}
+.lv-panel h3,.lv-preview h3{margin:0;font-size:16px;color:#4B1E91}
+.lv-panel p{margin:2px 0;font-weight:700}
+.lv-show{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:3px}
+.lv-show img{width:52px;height:52px;object-fit:contain}
+.lv-show.many img{width:30px;height:30px}
+.lv-show b{font-size:30px;font-weight:900}
+.lv-choices{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px 0}
+.lv-choice{min-width:76px;min-height:52px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;border:3px solid #4B1E91;border-radius:14px;background:#fff;font-size:22px;font-weight:900;padding:2px 10px}
+.lv-choice img{width:46px;height:46px;object-fit:contain;pointer-events:none}
+.lv-choice em{font-style:normal;font-size:13px;background:#FFE58A;border-radius:99px;padding:0 8px}
+#wb .lv-choice:disabled{opacity:1}
+#wb .lv-choice.mine{background:#FFE58A}
+#wb .lv-choice.yes,.lv-sheet .lv-choice.yes{border-color:#00853E;background:#E3F5EA}
+.lv-note{min-height:20px}
+.lv-sheet{max-height:100%;overflow:auto}
+.lv-sheet .lv-go{background:#4B1E91!important;color:#fff!important}
+.lv-person{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px;border-bottom:1px solid #0002;padding:4px 0}
+.lv-person span{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.lv-person i{width:10px;height:10px;border-radius:50%;background:#aaa}
+.lv-person i.on{background:#00853E}
+.lv-person small{font-size:12px}
+.lv-toast{position:fixed;z-index:12;left:50%;transform:translateX(-50%);bottom:90px;max-width:92%;padding:6px 14px;border-radius:99px;background:#2A1157;color:#fff;font:700 14px Cairo,system-ui,sans-serif;text-align:center}
+@media(orientation:landscape){
+  #wb.wb-live{grid-template-rows:auto 1fr auto;grid-template-columns:auto 1fr auto;grid-template-areas:"live live live" "tools stage top" "tools opts top"}
+  .lv-bar{flex-direction:row;justify-content:center;flex-wrap:wrap;gap:4px 14px}
+  #wb.wb-live .lv-panel{position:absolute;left:0;bottom:0;width:min(46%,420px);max-height:76%;border:3px solid #4B1E91;border-radius:0 14px 0 0;z-index:3}
+  #wb.wb-live[data-role=view]{grid-template-areas:"live live live" "stage stage stage" "stage stage stage"}
+}
