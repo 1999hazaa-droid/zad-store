@@ -119,3 +119,7 @@ html.lb-open .cl-lesson,html.lb-open .cl-top,html.lb-open .cl-stage{visibility:h
 @media(max-width:599px){#wb.wb-live .lv-btn{min-width:48px;padding:0 8px;font-size:13px}#wb.wb-live .lv-row{gap:4px}}
 #ls .ls-lib{flex:1 0 auto;min-height:48px;min-width:64px;padding:0 10px;border:2px solid #4B1E91;border-radius:12px;background:#FFC700;font-size:13px;font-weight:700}
 @media(max-width:599px){#ls .ls-lib{flex:1 0 22%;min-height:44px;padding:0 4px}}
+.lb-more summary{min-height:44px;display:flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer}
+.lb-more>*{width:100%;box-sizing:border-box;margin-bottom:8px}
+.lb-try{position:fixed;inset:0;z-index:70;background:#fff;display:flex;flex-direction:column;padding:6px;gap:6px}
+.lb-try iframe{flex:1;border:0;width:100%}

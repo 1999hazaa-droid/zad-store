@@ -1,0 +1,48 @@
+/* «إدارة فصلي»: الهاتف أولًا، ألوان زاد: أصفر وبنفسجي وأبيض. */
+#ad{position:fixed;inset:0;z-index:25;overflow:auto;background:#FFF1BF;color:#2A1157;font-family:Cairo,system-ui,sans-serif;-webkit-overflow-scrolling:touch}
+.ad-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:8px 10px;background:#FFC700;border-bottom:3px solid #4B1E91}
+.ad-top h1{margin:0;font-size:18px;color:#4B1E91}
+.ad-body{max-width:640px;margin:0 auto;padding:10px 12px 40px}
+.ad-body h2{font-size:15px;color:#4B1E91;margin:12px 0 6px}
+#ad button,#ad a.ad-btn,#ad a.ad-back,#ad a.ad-link,.ad-dialog button{font:700 14px Cairo,system-ui,sans-serif;min-height:44px;cursor:pointer;text-decoration:none;box-sizing:border-box}
+#ad a.ad-btn,#ad a.ad-back,#ad a.ad-link{display:inline-flex;align-items:center;justify-content:center}
+.ad-back,.ad-btn,.ad-chip{padding:0 16px;border:2px solid #4B1E91;border-radius:99px;background:#fff;color:#4B1E91}
+.ad-btn.main{background:#4B1E91;color:#fff}
+.ad-btn.danger{border-color:#C8102E;color:#C8102E}
+.ad-chip[aria-pressed=true]{background:#FFC700}
+.ad-link{border:0;background:none;color:#4B1E91;text-decoration:underline!important;padding:0 8px}
+.ad-big{display:flex;align-items:center;gap:14px;width:100%;margin:10px 0;padding:14px;border:3px solid #4B1E91;border-radius:18px;background:#fff;color:#2A1157;text-align:right}
+.ad-big b{display:block;font-size:19px;color:#4B1E91}
+.ad-big small{font-size:13px}
+.ad-ico{flex:none;width:52px;height:52px;border-radius:14px;background:#FFC700;display:grid;place-items:center}
+.ad-ico svg{width:30px;height:30px;fill:none;stroke:#4B1E91;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ad-note{font-size:13px;font-weight:700;text-align:center;margin:8px 0}
+.ad-find,.ad-row,.ad-save{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:8px 0}
+.ad-find>*{flex:1 1 130px}
+#ad input[type=search],#ad input[type=text],#ad select{min-height:44px;box-sizing:border-box;border:2px solid #4B1E91;border-radius:12px;padding:0 10px;background:#fff;font:700 16px Cairo,system-ui,sans-serif;color:#2A1157;max-width:100%}
+.ad-item{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff;border-radius:16px;padding:10px;margin:8px 0}
+.ad-item img{width:48px;height:48px;object-fit:contain}
+.ad-tx{flex:1;min-width:150px}
+.ad-tx b{display:block}.ad-tx small{display:block;font-size:12px}
+.ad-tag{font-style:normal;font-size:12px;font-weight:700;background:#eee;border-radius:99px;padding:0 10px}
+.ad-tag.on{background:#d8f5e6;color:#00662f}
+.ad-acts{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+.ad-acts .ad-btn{flex:1 1 auto;padding:0 10px}
+.ad-card{background:#fff;border-radius:16px;padding:6px 12px 10px;margin:10px 0}
+.ad-sw{display:flex;align-items:center;justify-content:space-between;min-height:44px;border-bottom:1px solid #0001;font-weight:700;gap:10px}
+.ad-sw input{width:28px;height:28px;accent-color:#4B1E91;flex:none}
+.ad-f{display:flex;flex-direction:column;gap:4px;margin:8px 0;font-weight:700;font-size:13px}
+.ad-save{position:sticky;bottom:0;background:#FFF1BF;padding:8px 0}
+.ad-save .ad-btn{flex:1}
+.ad-frame{margin:0 auto;overflow:hidden;border:3px solid #4B1E91;border-radius:14px;background:#fff;box-sizing:content-box}
+.ad-frame iframe{border:0;transform-origin:0 0;display:block}
+[dir=rtl] .ad-frame iframe{transform-origin:100% 0}
+.ad-gate{max-width:340px;margin:8vh auto 0;display:flex;flex-direction:column;gap:10px;text-align:center;padding:16px}
+.ad-gate img{width:110px;margin:0 auto}
+.ad-shade{position:fixed;inset:0;z-index:80;background:#2A1157aa;display:grid;place-items:center;padding:16px}
+.ad-dialog{background:#fff;border-radius:16px;padding:16px;max-width:360px;text-align:center;font-family:Cairo,system-ui,sans-serif;color:#2A1157}
+.ad-toast{position:fixed;inset:auto 16px 20px;z-index:90;background:#2A1157;color:#fff;border-radius:14px;padding:10px;text-align:center;font:700 14px Cairo,system-ui,sans-serif}
+html.ad-on #lb{z-index:40}
+html.ad-on .ls-shade{z-index:60}
+html.ad-on .lb-toast{z-index:90}
+.ad-body.wide{max-width:1100px}

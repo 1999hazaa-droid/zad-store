@@ -7,6 +7,7 @@
   var SUBJECTS = [["arabic", "العربية"], ["math", "الرياضيات"], ["science", "العلوم"], ["skills", "المهارات"]];
   var TYPES = [["explain", "شرح"], ["vocab", "صور ومفردات"], ["trace", "كتابة وتتبع"], ["match", "توصيل"], ["sort", "سحب وتصنيف"], ["order", "ترتيب"], ["choice", "اختيار من متعدد"], ["tf", "صح أو خطأ"], ["pattern", "أكمل النمط"], ["sheet", "ورقة عمل"]];
   var STATUS = { draft: "مسودة", ready: "ظاهر", hidden: "مخفي" };
+  var exit = null;   // يعود إلى «إدارة فصلي» بعد التحرير
   var root, panel, filter = { tab: "all", q: "", level: "", subject: "", topic: "" }, play = null, draft = null;
 
   function h(tag, attrs, kids) {
@@ -71,8 +72,9 @@
   function chips(list, on, pick, label) {
     return h("div", { "class": "lb-chips", role: "group", "aria-label": label || "" }, list.map(function (x) { var b = btn("ls-chip", x[1], function () { pick(x[0]); }); b.setAttribute("aria-pressed", x[0] === on); return b; }));
   }
+  function shared() { var off = W.ZadCfg ? W.ZadCfg.get().hide.lessons : []; return DATA.list.filter(function (x) { return off.indexOf(x.id) < 0; }); }
   function visible() {
-    var list = filter.tab === "mine" ? mine() : DATA.list.concat(mine().filter(function (x) { return x.status === "ready"; }));
+    var list = filter.tab === "mine" ? mine() : shared().concat(mine().filter(function (x) { return x.status === "ready"; }));
     if (filter.tab === "fav") { var f = favs(); list = list.filter(function (x) { return f.indexOf(x.id) >= 0; }); }
     var q = filter.q.trim().replace(/[أإآ]/g, "ا");
     return list.filter(function (x) {
@@ -101,7 +103,7 @@
     }
     var search = h("input", { type: "search", "class": "lb-search", placeholder: "ابحث عن درس", "aria-label": "ابحث عن درس" });
     search.value = filter.q; search.addEventListener("input", function () { filter.q = search.value; fill(); });
-    var pool = filter.tab === "mine" ? mine() : DATA.list.concat(mine().filter(function (x) { return x.status === "ready"; }));
+    var pool = filter.tab === "mine" ? mine() : shared().concat(mine().filter(function (x) { return x.status === "ready"; }));
     var topics = []; pool.forEach(function (x) { if (x.topic && (!filter.subject || x.subject === filter.subject) && (!filter.level || x.level === filter.level) && topics.indexOf(x.topic) < 0) topics.push(x.topic); });
     if (topics.indexOf(filter.topic) < 0) filter.topic = "";
     var sel = h("select", { "class": "lb-topic", "aria-label": "الموضوع" }, [h("option", { value: "", text: "كل الموضوعات" })].concat(topics.map(function (t) { return h("option", { value: t, text: t }); })));
@@ -482,7 +484,7 @@
     function save(status) {
       if (status === "ready" && problem(x)) return toast(problem(x));
       var y = clone(x); y.status = status; y.title = y.title.trim() || "درس بلا عنوان";
-      if (put(y)) { toast(status === "ready" ? "حُفظ، ويظهر في «كل الدروس» على هذا الجهاز" : "حُفظت المسودة على هذا الجهاز"); filter.tab = "mine"; preview(y); }
+      if (put(y)) { toast(status === "ready" ? "حُفظ، ويظهر في «كل الدروس» على هذا الجهاز" : "حُفظت المسودة على هذا الجهاز"); if (exit) return leave(); filter.tab = "mine"; preview(y); }
     }
     var steps = x.steps.map(function (s, i) {
       return h("fieldset", { "class": "lb-step" }, [h("legend", { text: d(i + 1) + ". " + name(TYPES, s.t) })].concat(stepEditor(s, redraw)).concat([h("div", { "class": "lb-chips" }, [
@@ -490,34 +492,52 @@
         btn("ls-chip danger", "احذف الخطوة", function () { ask("تحذف هذه الخطوة؟", [["احذف", function () { x.steps.splice(i, 1); redraw(); }, "danger"], ["إلغاء"]]); })])]));
     });
     var type = "explain";
-    page("تحرير الدرس", function () { ask("تخرج دون حفظ التعديلات؟", [["اخرج", browse, "danger"], ["أكمل التعديل"]]); }, [
+    page(x.activity ? "تحرير النشاط" : "تحرير الدرس", function () { ask("تخرج دون حفظ التعديلات؟", [["اخرج", exit ? leave : browse, "danger"], ["أكمل التعديل"]]); }, [
       h("div", { "class": "lb-form" }, [
-        field("عنوان الدرس", x.title, function (v) { x.title = v; }, { max: 60 }),
-        field("وصف قصير", x.desc, function (v) { x.desc = v; }, { max: 100 }),
+        field(x.activity ? "عنوان النشاط" : "عنوان الدرس", x.title, function (v) { x.title = v; }, { max: 60 }),
         select("العمر أو الصف", Z.levels, x.level, function (v) { x.level = v; }),
         select("المادة", SUBJECTS, x.subject, function (v) { x.subject = v; }),
-        field("الموضوع", x.topic, function (v) { x.topic = v.trim(); }, { max: 24 }),
-        select("صورة الدرس", Object.keys(N).map(function (c) { return [c, "صورة الدرس: " + N[c]]; }), x.cover, function (v) { x.cover = v; })
+        h("details", { "class": "lb-more" }, [h("summary", { text: "خيارات إضافية" }),
+          field("وصف قصير", x.desc, function (v) { x.desc = v; }, { max: 100 }),
+          field("الموضوع", x.topic, function (v) { x.topic = v.trim(); }, { max: 24 }),
+          select("صورة الدرس", Object.keys(N).map(function (c) { return [c, "صورة الدرس: " + N[c]]; }), x.cover, function (v) { x.cover = v; })])
       ].concat(steps).concat([
         h("div", { "class": "lb-add" }, [select("نوع الخطوة", TYPES, type, function (v) { type = v; }), btn("ls-chip", "أضف خطوة", function () {
           if (x.steps.length >= 12) return toast("الحد ١٢ خطوة"); x.steps.push(blank(type)); redraw(); })]),
-        h("div", { "class": "lb-actions" }, [btn("ls-chip", "احفظ مسودة", function () { save("draft"); }), btn("ls-chip lb-main", "احفظ وأظهره", function () { save("ready"); })])
+        h("div", { "class": "lb-actions" }, [btn("ls-chip", "معاينة", function () { try2(x); }), btn("ls-chip", "احفظ مسودة", function () { save("draft"); }), btn("ls-chip lb-main", "احفظ وأظهره", function () { save("ready"); })])
       ]))]);
+  }
+
+  /* معاينة ما لم يُحفظ بعد: إطار مستقل لا يكتب على البيانات */
+  function try2(x) {
+    var y = clone(x); y.title = y.title.trim() || "معاينة"; y.own = true;
+    var p = problem(y); if (p) return toast(p);
+    try { sessionStorage.setItem("zad_preview_draft", JSON.stringify(y)); } catch (e) { return toast("تعذّرت المعاينة"); }
+    var f = h("iframe", { src: "./?preview=1&lesson=draft", title: "معاينة" });
+    var box = h("div", { "class": "lb-try", role: "dialog", "aria-modal": "true" }, [btn("ls-chip lb-main", "إغلاق المعاينة", function () { box.remove(); }), f]);
+    D.body.appendChild(box);
+  }
+  function leave() { var f = exit; exit = null; close(f); }
+  function editFor(x, done) {
+    exit = done;
+    if (root.hidden) { var st = {}; for (var k in history.state || {}) st[k] = history.state[k]; st.lb = 1; history.pushState(st, "", location.href); root.hidden = false; D.documentElement.classList.add("lb-open"); }
+    edit(x);
   }
 
   /* ───── البدء ───── */
   root = h("section", { id: "lb", "aria-label": "مكتبة الدروس", hidden: "" });
   D.body.appendChild(root);
-  D.getElementById("library").addEventListener("click", function () { open(); });
+  D.getElementById("library").addEventListener("click", function () { exit = null; open(); });
   if (history.state && history.state.lb) history.replaceState(null, "", location.href);
   W.addEventListener("popstate", function () {
     var st = history.state || {};
-    if (!st.lb && !root.hidden) { hide(); if (after) { var f = after; after = null; f(); } return; }
+    if (!st.lb && !root.hidden) { hide(); if (!after && exit) { after = exit; exit = null; } if (after) { var f = after; after = null; f(); } return; }
     // زر الرجوع أثناء درس فردي: تبقى السبورة ويُطلب التأكيد
     if (play && !play.group && !st.wb && !st.lb) {
       var s2 = {}; for (var k in st) s2[k] = st[k]; s2.wb = 1; history.pushState(s2, "", location.href); W.dispatchEvent(new PopStateEvent("popstate", { state: s2 }));
       if (!D.querySelector(".lb-shade")) endAsk();
     }
   });
-  W.ZadLibrary = { library: function () { open(""); }, open: open, replay: function (les) { filter.tab = "all"; open(); preview(les); }, favs: favs, abort: function () { if (play) { var p = play; play = null; p.bar.remove(); p.act.remove(); B.ui().root.classList.remove("wb-lesson"); } if (!root.hidden) close(); } };
+  W.ZadLibrary = { mine: mine, put: put, fresh: fresh, blank: blank, problem: problem, edit: editFor,
+    remove: function (id) { return store(mine().filter(function (x) { return x.id !== id; })); }, library: function () { open(""); }, open: open, replay: function (les) { filter.tab = "all"; open(); preview(les); }, favs: favs, abort: function () { if (play) { var p = play; play = null; p.bar.remove(); p.act.remove(); B.ui().root.classList.remove("wb-lesson"); } if (!root.hidden) close(); } };
 })();
