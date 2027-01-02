@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
-  var HIT = -1.7, FAR = -30, LINE = -3.4;
+  var HIT = -1.7, FAR = -24, LINE = -3.4;
   var SPEED = [0.42, 0.48, 0.56, 0.62, 0.68];
   var FAST = /[?&]fast=1/.test(location.search) ? 3 : 1;
   var GROUPS = { a1: ["عمر 1–2", 0], a3: ["عمر 3–4", 1], a5: ["عمر 5–6", 2], g1: ["الصف 1–2", 3], g3: ["الصف 3–4", 4] };
@@ -152,7 +152,7 @@
   }
   function spawn() {
     wave = makeWave(); waveZ = FAR; waveDone = false;
-    tokens.forEach(function (t, i) { t.mesh.visible = !!wave[i]; if (wave[i]) paintToken(t, wave[i]); t.mesh.scale.setScalar(1); t.mesh.position.y = 1.35; });
+    tokens.forEach(function (t, i) { t.mesh.visible = !!wave[i]; if (wave[i]) paintToken(t, wave[i]); t.mesh.scale.setScalar(1); t.mesh.position.y = 1.45; });
     mark();
   }
   /* للاختبار الآلي: أي مسار صحيح في الموجة الحالية */
@@ -261,7 +261,7 @@
     }
     if (ZW.areas[a.id]) return go();
     setState("load");
-    var s = document.createElement("script"); s.src = "areas/" + a.id + ".js?v=1";
+    var s = document.createElement("script"); s.src = "areas/" + a.id + ".js?v=2";
     s.onload = go; s.onerror = function () { map(); $("mapTitle").textContent = "تعذّر فتح المنطقة. جرّب مرة أخرى."; };
     loaded[a.id] = true; document.head.appendChild(s);
   }
@@ -309,12 +309,12 @@
   window.ZDriveHooks = {
     ready: function (a) {
       api = a;
-      var T = a.T, plane = new T.PlaneGeometry(1.9, 1.9);
+      var T = a.T, plane = new T.PlaneGeometry(2.25, 2.25);
       [-1, 0, 1].forEach(function (k) {
         var cv = document.createElement("canvas"); cv.width = cv.height = 256;
         var tex = new T.CanvasTexture(cv); tex.colorSpace = T.SRGBColorSpace;
         var mesh = new T.Mesh(plane, new T.MeshBasicMaterial({ map: tex, transparent: true, fog: false }));
-        mesh.position.set(k * a.LANE, 1.35, FAR); mesh.visible = false; a.scene.add(mesh);
+        mesh.position.set(k * a.LANE, 1.45, FAR); mesh.visible = false; a.scene.add(mesh);
         tokens.push({ cv: cv, tex: tex, mesh: mesh, it: null });
       });
       /* إشارة المرور وخط الوقوف */

@@ -28,6 +28,9 @@ def layout(pg, P, tag):
       const h=box('hud');if(h)for(const b of document.querySelectorAll('.ctl button')){if(b.hidden)continue;const r=b.getBoundingClientRect();if(r.left<h.right&&r.right>h.left&&r.top<h.bottom&&r.bottom>h.top)o.push('hud over '+b.id)}
       if(h&&h.height>H*(W>H?0.62:0.36))o.push('hud tall '+Math.round(h.height));
       for(const b of document.querySelectorAll('.map button,.card button,.ctl button')){const r=b.getBoundingClientRect();if(r.width&&(r.width<44||r.height<44))o.push('small button '+(b.id||b.textContent.trim()))}
+      const c=document.getElementById('view'),r=c.getBoundingClientRect();
+      if(Math.abs(r.height-H)>1||Math.abs(r.width-W)>1||r.top<-1)o.push('canvas '+Math.round(r.top)+','+Math.round(r.width)+'x'+Math.round(r.height)+' buffer '+c.width+'x'+c.height+' win '+W+'x'+H);
+      if(Math.abs(c.height/c.width-H/W)>0.02)o.push('buffer aspect '+c.width+'x'+c.height);
       return o}""")
     for b in bad: P.append(f'{tag}: {b}')
 

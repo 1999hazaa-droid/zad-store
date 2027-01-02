@@ -7,7 +7,7 @@ ZW.areas.letters = {
       (i % 2 ? m1 : m2).push({ x: x, y: 3, z: z }); snow.push({ x: x, y: 5.3, z: z });
       rock[i % 2].push({ x: s * 6, y: 0.5, z: z + 4 });
     });
-    var peak = new T.ConeGeometry(4, 6, 7), stone = new T.DodecahedronGeometry ? new T.DodecahedronGeometry(0.6) : new T.SphereGeometry(0.6, 6, 5);
+    var peak = new T.ConeGeometry(4, 6, 7), stone = new T.SphereGeometry(0.6, 6, 4);
     return { sky: 0xFFD9B0, ground: 0x9CCB6B, shoulder: 0xF2D7B6, nature: false, hills: [0xA68BD8, 0x8E6BD1], decor: [
       { geo: peak, color: 0x8E6BD1, items: m1 }, { geo: peak.clone(), color: 0x6FAF73, items: m2 },
       { geo: new T.ConeGeometry(0.95, 1.42, 7), color: 0xffffff, items: snow },
