@@ -1,0 +1,59 @@
+/* تحدي الأسئلة فوق نموذج القيادة. نقاط التوقف: معيار زاد (600 و1200، والارتفاع 500). */
+.quiz{position:absolute;left:10px;right:10px;margin:0 auto;max-width:430px;box-sizing:border-box;bottom:calc(env(safe-area-inset-bottom) + 110px);background:#fff;border-radius:18px;padding:6px 10px;box-shadow:0 4px 14px rgba(42,17,87,.25);color:#2A1157}
+.qhead{display:flex;align-items:center;gap:8px}
+.qhead b{flex:1;min-width:0;font-size:clamp(17px,4.6vw,21px);text-align:center;line-height:1.5}
+.qhead span{font-size:12px;direction:ltr;min-width:30px}
+.mini{width:44px;height:44px;flex:none;border-radius:50%;border:2px solid #E2D5F6;background:#fff;font-size:18px;padding:0}
+.show{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px;direction:rtl}
+.show span{position:relative;width:48px;height:48px}
+.show.one span{width:72px;height:72px}
+.show.many{display:grid;grid-template-columns:repeat(5,40px)}
+.show.many span{width:40px;height:40px}
+.show canvas{width:100%;height:100%;display:block}
+.show i{position:absolute;bottom:-2px;right:-2px;min-width:18px;border-radius:9px;background:#4B1E91;color:#fff;font:700 12px/18px Cairo,system-ui,sans-serif;font-style:normal;text-align:center;visibility:hidden}
+.quiz.counted .show i{visibility:visible}
+.quiz.flash{animation:flash .6s}
+@keyframes flash{30%{transform:scale(1.04);box-shadow:0 0 0 5px #FFC700}}
+.qmsg{display:flex;align-items:center;gap:6px;border-top:1px solid #EFE9FA;margin-top:4px;padding-top:2px}
+.qmsg img{width:34px;height:34px;flex:none}
+.qmsg p{margin:0;font-size:14px;font-weight:700;line-height:1.5}
+.ctl{justify-content:space-between}
+#choose:disabled{opacity:.45}
+.start{left:10px;right:10px;flex-direction:column;align-items:center;gap:8px}
+.start p{margin:0;background:#fff;border-radius:999px;padding:4px 16px;font-weight:700;color:#2A1157}
+.groups{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:100%;max-width:420px}
+.groups .zds-btn{min-height:56px;font-size:18px}
+.groups .zds-btn:last-child:nth-child(odd){grid-column:1/-1}
+.rest{position:absolute;top:45%;left:20px;right:20px;margin:0 auto;max-width:300px;background:#fff;border-radius:16px;padding:12px;text-align:center;font-weight:700;color:#2A1157}
+.end{position:absolute;left:16px;right:16px;top:50%;transform:translateY(-50%);margin:0 auto;max-width:340px;background:#fff;border-radius:22px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:#2A1157;box-shadow:0 10px 30px rgba(42,17,87,.35)}
+.end img{width:100px;height:100px}
+.end h2{margin:0;font-size:var(--zds-fs-h2)}
+.stars{margin:0;font-size:34px;line-height:1}
+.end .zds-btn{width:100%}
+.cheer{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.cheer i{position:absolute;top:-14px;width:10px;height:14px;border-radius:3px;animation:fall 1.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(75vh) rotate(540deg);opacity:.2}}
+@media(min-width:600px){
+  .quiz{max-width:540px;bottom:calc(env(safe-area-inset-bottom) + 132px)}
+  .qhead b{font-size:23px}
+  .show span{width:62px;height:62px}.show.one span{width:96px;height:96px}
+  .show.many{grid-template-columns:repeat(5,52px)}.show.many span{width:52px;height:52px}
+  .qmsg p{font-size:16px}
+}
+/* أفقيًا: اللوحة في الجانب الأيمن، والمشهد ينزاح يسارًا فلا تغطي البوابات */
+@media(orientation:landscape){
+  .quiz{left:auto;right:10px;margin:0;width:300px;bottom:calc(env(safe-area-inset-bottom) + 132px)}
+  .show span{width:48px;height:48px}.show.one span{width:80px;height:80px}
+  .show.many{grid-template-columns:repeat(5,44px)}.show.many span{width:44px;height:44px}
+}
+@media(orientation:landscape) and (max-height:500px){
+  .quiz{width:250px;bottom:calc(env(safe-area-inset-bottom) + 100px);padding:2px 8px}
+  .qhead b{font-size:15px}
+  .show span{width:34px;height:34px}.show.one span{width:48px;height:48px}
+  .show.many{grid-template-columns:repeat(5,30px);gap:2px 5px}.show.many span{width:30px;height:30px}
+  .show i{min-width:14px;font-size:12px;line-height:14px}
+  .qmsg img{display:none}.qmsg p{font-size:12px}
+  .end{flex-direction:row;flex-wrap:wrap;justify-content:center;max-width:460px;top:58%}
+  .end img{width:64px;height:64px}.end .zds-btn{width:auto}
+  .start{bottom:8px}.groups{grid-template-columns:repeat(5,1fr);max-width:760px}.groups .zds-btn:last-child:nth-child(odd){grid-column:auto}
+}

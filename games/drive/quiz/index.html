@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="robots" content="noindex" data-prelaunch>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>مغامرات زاد – تحدي الطريق (تجربة) | منصة زاد التعليمية</title>
+<script src="../../../js/zguard.js?v=1"></script>
+<meta name="theme-color" content="#4B1E91">
+<link rel="icon" href="../../../images/icons/favicon-64.png">
+<link rel="stylesheet" href="../../../css/zad-ds.css">
+<link rel="stylesheet" href="../proto/proto.css?v=1">
+<link rel="stylesheet" href="quiz.css?v=1">
+</head>
+<body class="zds">
+<main id="drv">
+  <canvas id="view" aria-label="سيارة على طريق بثلاثة مسارات"></canvas>
+  <header class="bar">
+    <a class="rnd" href="../../" aria-label="رجوع إلى الألعاب"><span aria-hidden="true">→</span></a>
+    <div class="brand"><img src="../../../images/logo-zad-s.png" alt="زاد" width="44" height="44"><div><h1>مغامرات زاد</h1><small>الطريق إلى المعرفة</small></div></div>
+    <button type="button" class="rnd" id="sound" aria-label="كتم الصوت">🔊</button>
+    <button type="button" class="rnd" id="pause" aria-label="إيقاف مؤقت" aria-pressed="false" hidden>❚❚</button>
+  </header>
+  <div class="owl" id="owl" hidden><img src="../../../images/owl/sm/owl-welcome.webp" alt="" width="56" height="56"><p id="say"></p></div>
+  <section class="quiz" id="quiz" hidden aria-live="polite">
+    <div class="qhead"><button type="button" class="mini" id="replay" aria-label="أعد السؤال">🔁</button><b id="qtext"></b><span id="qnum"></span></div>
+    <div class="show" id="show"></div>
+    <div class="qmsg"><img id="face" src="../../../images/owl/sm/owl-explaining.webp" alt="" width="34" height="34"><p id="msg" role="status"></p></div>
+  </section>
+  <p class="rest" id="rest" hidden>استراحة قصيرة. المس ▶ للمتابعة.</p>
+  <div class="ctl" id="ctl" dir="ltr" hidden>
+    <button type="button" id="left" aria-label="إلى المسار الأيسر">◀</button>
+    <button type="button" id="choose" aria-label="ادخل البوابة" disabled>▲</button>
+    <button type="button" id="right" aria-label="إلى المسار الأيمن">▶</button>
+  </div>
+  <div class="start" id="start"><p id="pickText"></p><div class="groups" id="groups"></div></div>
+  <div class="end" id="end" hidden>
+    <img src="../../../images/owl/owl-success.webp" alt="" width="100" height="100">
+    <h2 id="endText"></h2><p class="stars" id="stars"></p>
+    <button type="button" class="zds-btn zds-btn--gold" id="again">العب مرة أخرى</button>
+    <button type="button" class="zds-btn zds-btn--light" id="other">فئة أخرى</button>
+  </div>
+  <div class="cheer" id="cheer" aria-hidden="true"></div>
+  <button type="button" id="go" hidden disabled></button>
+  <output id="fps" hidden></output>
+</main>
+<noscript><p>فعّل JavaScript لتشغيل اللعبة.</p></noscript>
+<script src="../three.min.js?v=188b"></script>
+<script src="questions.js?v=1"></script>
+<script src="quiz.js?v=1"></script>
+<script src="../proto/proto.js?v=3"></script>
+</body>
+</html>

@@ -3,6 +3,8 @@
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
+  /* تحدي الأسئلة (../quiz/) يربط نفسه من هنا؛ دونه يبقى النموذج قيادةً فقط */
+  var H = window.ZDriveHooks || null;
   var T = window.ZT3, canvas = $("view"), owlImg = $("owl").querySelector("img");
   function speak(t, pose) { $("say").textContent = t; owlImg.src = "../../../images/owl/sm/owl-" + pose + ".webp"; $("owl").hidden = false; }
   var renderer;
@@ -159,7 +161,9 @@
     camZ = portrait ? 9.6 : 8.4; camY = portrait ? 6.2 : 4.7;
     var half = portrait ? 4.6 : 4.4;
     camera.fov = Math.max(46, Math.min(82, 2 * Math.atan(half / camZ / a) * 180 / Math.PI));
+    if (H) H.view(camera, w, h);
     camera.updateProjectionMatrix(); aim(); draw();
+    if (H) H.resized();
   }
   var travel = 0, v3 = new T.Vector3();
   function draw() {
@@ -173,7 +177,7 @@
   var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches, CRUISE = calm ? 5 : 9;
   document.body.dataset.lane = lane;
   function steer(d) {
-    if (!running || paused) return;
+    if (!running || paused || (H && !H.canSteer())) return;
     lane = Math.max(0, Math.min(2, lane + d)); document.body.dataset.lane = lane;
   }
   $("left").addEventListener("click", function () { steer(-1); });
@@ -182,11 +186,13 @@
     var k = e.code;
     if (k === "ArrowLeft" || k === "KeyA") { e.preventDefault(); if (!e.repeat) steer(-1); }
     else if (k === "ArrowRight" || k === "KeyD") { e.preventDefault(); if (!e.repeat) steer(1); }
+    else if (H && running && !paused) H.key(e);
   });
   var px = null;
   canvas.addEventListener("pointerdown", function (e) { px = e.clientX; });
   canvas.addEventListener("pointerup", function (e) {
     if (px === null) return; var dx = e.clientX - px; px = null;
+    if (H && Math.abs(dx) <= 30 && !paused && H.tap(e)) return;
     steer(Math.abs(dx) > 30 ? Math.sign(dx) : (e.clientX > canvas.clientWidth / 2 ? 1 : -1));
   });
   canvas.addEventListener("pointercancel", function () { px = null; });
@@ -194,7 +200,7 @@
   var showFps = /[?&]fps=1/.test(location.search), frames = 0, since = 0, slow = 0;
   if (showFps) $("fps").hidden = false;
   function step(dt) {
-    speed += (CRUISE - speed) * Math.min(1, dt * 1.4); travel += speed * dt;
+    speed += (CRUISE * (H ? H.speed() : 1) - speed) * Math.min(1, dt * (H ? 7 : 1.4)); travel += speed * dt;
     var tx = (lane - 1) * LANE, ease = 1 - Math.exp(-dt * 7);
     var dx = tx - car.position.x;
     car.position.x += dx * ease;
@@ -202,6 +208,7 @@
     glow.position.x += (tx - glow.position.x) * ease;
     camX += (car.position.x * 0.5 - camX) * (1 - Math.exp(-dt * 3.5)); aim();
     for (var k = 0; k < 4; k++) wheels[k].rotation.x -= speed * dt / 0.4;
+    if (H) H.step(dt, speed * dt);
   }
   function loop(now) {
     raf = requestAnimationFrame(loop);
@@ -225,9 +232,10 @@
     if (!running || p === paused) return;
     paused = p; run(!p); clearTimeout(owlTimer);
     $("pause").setAttribute("aria-pressed", p); $("pause").textContent = p ? "▶" : "❚❚"; $("pause").setAttribute("aria-label", p ? "متابعة" : "إيقاف مؤقت");
-    if (p) speak("استراحة قصيرة. المس ▶ للمتابعة.", "waiting"); else $("owl").hidden = true;
+    if (H) H.pause(p);
+    else if (p) speak("استراحة قصيرة. المس ▶ للمتابعة.", "waiting"); else $("owl").hidden = true;
   }
-  $("go").addEventListener("click", function () {
+  if (!H) $("go").addEventListener("click", function () {
     running = true; $("start").hidden = true; $("ctl").hidden = false;
     speak("المس السهمين لتغيّر المسار.", "explaining");
     owlTimer = setTimeout(function () { $("owl").hidden = true; }, 5000);
@@ -239,5 +247,12 @@
   canvas.addEventListener("webglcontextrestored", resize);
   window.addEventListener("resize", resize);
   resize();
-  $("go").disabled = false;
+  if (!H) $("go").disabled = false;
+  else H.ready({
+    T: T, scene: scene, camera: camera, canvas: canvas, car: car, LANE: LANE, draw: draw, resize: resize,
+    lane: function () { return lane; }, paused: function () { return paused; },
+    setLane: function (i) { lane = i; document.body.dataset.lane = i; },
+    start: function () { running = true; paused = false; $("pause").textContent = "❚❚"; $("pause").setAttribute("aria-pressed", false); run(true); },
+    stop: function () { running = false; run(false); draw(); }
+  });
 })();
