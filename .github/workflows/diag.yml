@@ -1,0 +1,12 @@
+name: تشخيص
+on:
+  push:
+    branches: ['diag-strip']
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright pillow && playwright install --with-deps chromium
+      - run: python3 maint/world_diag.py
