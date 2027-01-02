@@ -96,7 +96,13 @@ def main():
         if where != 'a3,a4,a5,a6,g1': errs.append('الأقسام: ' + where)
         cats = pg.evaluate("['a3','a4','a5','a6','g1'].map(i => i + ':' + window.__A.ZCAT[i].cats.filter(c => c[4].includes('zdrive')).map(c => c[1]).join())")
         print('الأقسام', cats)
-        pg.goto('http://127.0.0.1:8792/zad-store/games/#g=zdrive'); pg.wait_for_url('**/games/drive/**', timeout=20000)
+        # صفحة جديدة: تغيير # وحده لا يعيد تحميل الصفحة. نفتح قسم عمر ٥ ونلمس البطاقة كالطفل
+        pg = c.new_page(); pg.on('pageerror', lambda e: errs.append('خطأ JS: ' + str(e)))
+        pg.goto('http://127.0.0.1:8792/zad-store/games/#s=a5'); card = pg.locator('.gcard[data-g="zdrive"]').first
+        card.wait_for(timeout=30000); card.scroll_into_view_if_needed(); pg.wait_for_timeout(800)
+        pg.screenshot(path=f'{a.out}/platform-section.png')
+        card.click(); pg.wait_for_url('**/games/drive/**', timeout=20000)
+        pg.wait_for_function("!document.querySelector('[data-level]').disabled", timeout=30000)
         pg.screenshot(path=f'{a.out}/platform-open.png')
         report.append({'size': 'platform', 'problems': errs, 'sections': cats}); bad += errs; c.close()
         b.close()
