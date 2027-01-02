@@ -1,5 +1,5 @@
-/* «مغامرات زاد – الطريق إلى المعرفة» — المرحلة الثانية: مهمة العد (بوابات وأسئلة ونجوم) (رابط تجربة، غير مرتبط من أي صفحة).
-   لا يحفظ شيئًا ولا يرسل شيئًا. كل المجسمات مرسومة بالكود. للتشخيص: ?fps=1 */
+/* «مغامرات زاد – الطريق إلى المعرفة» — مهمة العد (بوابات وأسئلة ونجوم).
+   يحفظ النجوم في تقدّم المنصة على الجهاز، ولا يرسل شيئًا. كل المجسمات مرسومة بالكود. للتشخيص: ?fps=1 */
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
@@ -224,7 +224,22 @@
     $("endText").textContent = "أحسنت! " + first + " من " + ROUNDS + " من أول محاولة";
     $("stars").textContent = "⭐⭐⭐".slice(0, stars) + "☆☆☆".slice(0, 3 - stars);
     $("stars").setAttribute("aria-label", stars + " من 3 نجوم");
+    save(stars);
     $("end").hidden = false; tone([523, 659, 784, 1047]); resize();
+  }
+
+  /* النجوم والتقدّم بنظام المنصة نفسه (على الجهاز، ويزامنها حساب الألعاب إن وُجد). لا أسماء جديدة ولا إرسال */
+  function save(stars) {
+    try {
+      var kid = localStorage.getItem("hg_cur") || "", l = level === 3 ? 1 : level === 5 ? 2 : 3;
+      var get = function (k, d) { try { return JSON.parse(localStorage.getItem(k + ":" + kid)) || d; } catch (e) { return d; } };
+      var put = function (k, v) { localStorage.setItem(k + ":" + kid, JSON.stringify(v)); };
+      var now = new Date(), day = now.getFullYear() + "-" + ("0" + (now.getMonth() + 1)).slice(-2) + "-" + ("0" + now.getDate()).slice(-2);
+      var lv = get("hg_lv", {}), v = lv.zdrive || [0, 0, 0];
+      v[l - 1] = Math.max(v[l - 1] || 0, stars); lv.zdrive = v; put("hg_lv", lv);
+      var log = get("hg_log", []); log.push({ i: "zdrive", l: l, s: stars, d: day }); put("hg_log", log.slice(-300));
+      var gs = get("hg_gs", {}); if (!gs.zdrive) { gs.zdrive = day; put("hg_gs", gs); }
+    } catch (e) { /* بلا تخزين */ }
   }
 
   /* ---------- التحكم ---------- */

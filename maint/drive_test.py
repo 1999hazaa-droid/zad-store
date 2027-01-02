@@ -2,7 +2,7 @@
 """اختبار لعبة «الطريق إلى المعرفة» على 8 مقاسات (هاتف وآيباد وكمبيوتر، طولًا وعرضًا):
 يفشل عند خطأ JS أو ملف مفقود أو تمرير أفقي أو زر خارج الشاشة أو مغطّى، أو إن لم يعمل التحكم. يحفظ الصور.
   python3 maint/drive_test.py [--out drive-shots]"""
-import argparse, functools, http.server, json, os, sys, threading
+import argparse, functools, http.server, json, os, sys, tempfile, threading
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -73,10 +73,32 @@ def main():
             stars = pg.inner_text('#stars')
             if stars != '⭐⭐☆': errs.append('النجوم غير متوقعة: ' + stars)
             errs += ['زر: ' + i for i in pg.evaluate(BTNS, ['again', 'levels'])]
+            saved = pg.evaluate("[localStorage.getItem('hg_lv:'), localStorage.getItem('hg_log:')]")
+            if json.loads(saved[0] or '{}').get('zdrive') != [0, 0, 2]: errs.append('النجوم لم تُحفظ: ' + str(saved[0]))
+            if not any(e.get('i') == 'zdrive' for e in json.loads(saved[1] or '[]')): errs.append('السجل لم يُحفظ')
             pg.click('#again'); asked()
             if pg.evaluate("document.documentElement.scrollWidth > innerWidth + 1"): errs.append('تمرير أفقي')
             report.append({'size': name, 'problems': errs, 'fps_software': pg.inner_text('#fps')})
             bad += errs; c.close()
+        # داخل أقسام الألعاب: البطاقة في الأعمار ٣–٦ والصف الأول فقط، وتفتح صفحة اللعبة
+        top = tempfile.mkdtemp(); os.symlink(ROOT, os.path.join(top, 'zad-store'))
+        s2 = http.server.ThreadingHTTPServer(('127.0.0.1', 8792), functools.partial(Quiet, directory=top))
+        threading.Thread(target=s2.serve_forever, daemon=True).start()
+        errs = []
+        c = b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block')
+        c.route('**/*supabase.co/**', lambda r: r.abort())
+        pg = c.new_page()
+        pg.on('pageerror', lambda e: errs.append('خطأ JS: ' + str(e)))
+        pg.add_init_script("window.ZEXT=[function(A){window.__A=A}]")
+        pg.goto('http://127.0.0.1:8792/zad-store/games/'); pg.wait_for_function("window.__A && window.__A.K.some(g => g.id === 'zdrive')", timeout=30000)
+        pg.wait_for_timeout(2000)
+        where = pg.evaluate("window.__A.st.filter(s => s.games.includes('zdrive')).map(s => s.id).sort().join()")
+        if where != 'a3,a4,a5,a6,g1': errs.append('الأقسام: ' + where)
+        cats = pg.evaluate("['a3','a4','a5','a6','g1'].map(i => i + ':' + window.__A.ZCAT[i].cats.filter(c => c[4].includes('zdrive')).map(c => c[1]).join())")
+        print('الأقسام', cats)
+        pg.goto('http://127.0.0.1:8792/zad-store/games/#g=zdrive'); pg.wait_for_url('**/games/drive/**', timeout=20000)
+        pg.screenshot(path=f'{a.out}/platform-open.png')
+        report.append({'size': 'platform', 'problems': errs, 'sections': cats}); bad += errs; c.close()
         b.close()
     json.dump(report, open(f'{a.out}/report.json', 'w'), ensure_ascii=False, indent=1)
     print(json.dumps(report, ensure_ascii=False, indent=1))

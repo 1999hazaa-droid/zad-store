@@ -75,6 +75,7 @@ window.ZCENTER = async function (api) {
   x.forEach((l) => (l || []).forEach((g) => (EXT[g.id] = g)));
   (c || []).forEach((x) => (CAT[x.id] = x));
   CAT.huroofi = { subj: "اللغة العربية", skill: "كتابة الحروف" }; // خارج catalog.json: صفحات الصفوف والبحث تشترط العمر لكل لعبة فيه REG = (r && r.games) || {};
+  CAT.zdrive = { subj: "الرياضيات", skill: "العد" };
   const st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
   const run = () => { panel(); decorate(); };
   new MutationObserver(run).observe(document.getElementById("app"), { childList: true, subtree: true });
