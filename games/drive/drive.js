@@ -1,13 +1,13 @@
-/* «مغامرات زاد – الطريق إلى المعرفة» — المرحلة الأولى: السيارة والطريق والتحكم فقط (رابط تجربة، غير مرتبط من أي صفحة).
+/* «مغامرات زاد – الطريق إلى المعرفة» — المرحلة الثانية: مهمة العد (بوابات وأسئلة ونجوم) (رابط تجربة، غير مرتبط من أي صفحة).
    لا يحفظ شيئًا ولا يرسل شيئًا. كل المجسمات مرسومة بالكود. للتشخيص: ?fps=1 */
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
   /* الإطار المشترك (?zlk=0 يطفئه) */
   if (!/[?&]zlk=0/.test(location.search)) document.body.classList.add("znl");
-  var T = window.ZT3, canvas = $("view"), go = $("go"), say = $("say"), owlImg = $("owl").querySelector("img");
+  var T = window.ZT3, canvas = $("view"), say = $("say"), owlImg = $("owl").querySelector("img");
   function speak(text, pose) { say.textContent = text; owlImg.src = "../../images/owl/sm/owl-" + pose + ".webp"; $("owl").hidden = false; }
-  function sorry() { speak("هذا الجهاز لا يستطيع تشغيل اللعبة ثلاثية الأبعاد. جرّب لعبة أخرى.", "apology"); $("start").hidden = true; $("ctl").hidden = true; }
+  function sorry() { speak("هذا الجهاز لا يستطيع تشغيل اللعبة ثلاثية الأبعاد. جرّب لعبة أخرى.", "apology"); $("start").hidden = true; $("ctl").hidden = true; $("quiz").hidden = true; }
   var renderer;
   try { renderer = new T.WebGLRenderer({ canvas: canvas, antialias: (window.devicePixelRatio || 1) < 2, powerPreference: "low-power" }); }
   catch (e) { sorry(); return; }
@@ -117,46 +117,170 @@
   }
   function draw() { place(travel); renderer.render(scene, camera); }
 
-  /* ---------- التحكم ---------- */
-  var lane = 1, running = false, paused = false, travel = 0, speed = 0, raf = 0, last = 0;
+  /* ---------- البوابات الثلاث ---------- */
+  var STOP = -6.5, FAR = -34;
+  var gates = new T.Group(); gates.visible = false; scene.add(gates);
+  var boards = [-1, 0, 1].map(function (k) {
+    var g = new T.Group(); g.position.x = k * LANE; gates.add(g);
+    var post = new T.CylinderGeometry(0.09, 0.09, 2.5, 8);
+    mesh(post, 0x4B1E91, -1.04, 1.25, 0, g); mesh(post, 0x4B1E91, 1.04, 1.25, 0, g);
+    var cv = document.createElement("canvas"); cv.width = 256; cv.height = 160;
+    var tex = new T.CanvasTexture(cv); tex.colorSpace = T.SRGBColorSpace;
+    var face = new T.Mesh(new T.PlaneGeometry(2.14, 1.34), new T.MeshBasicMaterial({ map: tex, fog: false }));
+    face.position.set(0, 2.9, 0); g.add(face);
+    return { cv: cv, tex: tex, n: 0 };
+  });
+  function paint(b, state) {
+    var c = b.cv.getContext("2d");
+    var bg = state === "ok" ? "#16A34A" : state === "no" ? "#C9C4D6" : state === "hint" ? "#FFC700" : "#FFFFFF";
+    c.fillStyle = state === "hint" ? "#4B1E91" : "#FFC700"; c.fillRect(0, 0, 256, 160);
+    c.fillStyle = bg; c.fillRect(12, 12, 232, 136);
+    c.fillStyle = state === "ok" ? "#FFFFFF" : "#4B1E91";
+    c.font = "700 112px Cairo, system-ui, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
+    c.fillText(String(b.n), 128, 86);
+    b.tex.needsUpdate = true;
+  }
+
+  /* ---------- الصوت: نغمات قصيرة مولّدة، دون صوت جهاز ولا ملفات. يحترم كتم المنصة ---------- */
+  var ac = null, muted = false;
+  try { muted = localStorage.getItem("hg_mute") === "1"; } catch (e) { /* بلا تخزين */ }
+  function tone(list) {
+    if (muted) return;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === "suspended") ac.resume();
+      list.forEach(function (f, i) {
+        var o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * 0.12;
+        o.type = "sine"; o.frequency.value = f;
+        g.gain.setValueAtTime(0.14, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+        o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 0.24);
+      });
+    } catch (e) { /* بلا صوت */ }
+  }
+
+  /* ---------- مهمة العد ---------- */
+  var THINGS = [["1f34e", "تفاحة"], ["1f34c", "موزة"], ["1f34a", "برتقالة"], ["1f353", "فراولة"], ["1f41f", "سمكة"], ["1f338", "زهرة"]];
+  var ROUNDS = 5, level = 3, round = 0, first = 0, misses = 0, answer = 0, right = 1, state = "menu", gateZ = FAR, shake = 0;
+  var lane = 1, paused = false, travel = 0, speed = 0, raf = 0, last = 0;
   var CRUISE = 9, calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (calm) CRUISE = 5;
+  function rnd(n) { return Math.floor(Math.random() * n); }
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = rnd(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function setState(x) { state = x; document.body.dataset.state = x; $("choose").disabled = x !== "ask"; }
+  var queue = [], things = [];
+  function begin(max) {
+    level = max; round = 0; first = 0; lane = 1; document.body.dataset.lane = lane;
+    var all = []; for (var n = 1; n <= max; n++) all.push(n);
+    shuffle(all); while (all.length < ROUNDS) all = all.concat(shuffle(all.slice(0, max)));
+    queue = all.slice(0, ROUNDS); things = shuffle(THINGS.slice());
+    $("start").hidden = true; $("end").hidden = true; $("ctl").hidden = false; $("pause").hidden = false; $("quiz").hidden = false;
+    paused = false; pauseLabel();
+    ask(); run(true);
+  }
+  function ask() {
+    answer = queue[round]; misses = 0;
+    var thing = things[round % things.length];
+    var pool = []; for (var n = 1; n <= level; n++) if (n !== answer) pool.push(n);
+    var opts = shuffle([answer].concat(shuffle(pool).slice(0, 2)));
+    right = opts.indexOf(answer); document.body.dataset.right = right;
+    boards.forEach(function (b, i) { b.n = opts[i]; paint(b); });
+    gateZ = FAR; gates.visible = true;
+    $("qtext").textContent = "كم " + thing[1] + "؟";
+    $("qnum").textContent = (round + 1) + " / " + ROUNDS;
+    var pics = $("pics"); pics.textContent = ""; pics.className = "pics" + (answer > 5 ? " many" : "");
+    pics.setAttribute("aria-label", "صور للعد");
+    for (var i = 0; i < answer; i++) {
+      var f = document.createElement("span"), im = document.createElement("img"), num = document.createElement("i");
+      im.src = "../../images/zad/" + thing[0] + ".webp"; im.alt = thing[1]; num.textContent = i + 1;
+      f.appendChild(im); f.appendChild(num); pics.appendChild(f);
+    }
+    speak(round ? "عُدّ، ثم المس البوابة." : "عُدّ الصور، ثم المس البوابة الصحيحة.", "explaining");
+    setState("come");
+  }
+  function choose(i) {
+    if (state !== "ask" || paused) return;
+    lane = i; document.body.dataset.lane = lane;
+    if (i === right) {
+      if (!misses) first++;
+      paint(boards[i], "ok"); tone([660, 880, 1175]);
+      speak("أحسنت! العدد " + answer + ".", "success");
+      setState("pass");
+    } else {
+      misses++; shake = 0.5; paint(boards[i], "no"); tone([300, 240]);
+      $("pics").classList.add("counted");
+      if (misses > 1 || level === 3) paint(boards[right], "hint");
+      speak("لا بأس. عُدّ مع الأرقام وحاول مرة أخرى.", "encouraging");
+    }
+  }
+  function finish() {
+    setState("end"); run(false); gates.visible = false;
+    var stars = first >= 5 ? 3 : first >= 4 ? 2 : 1;      /* قاعدة نجوم المنصة: ٩٠٪ ثلاث، ٦٥٪ نجمتان */
+    $("ctl").hidden = true; $("quiz").hidden = true; $("owl").hidden = true; $("pause").hidden = true;
+    $("endText").textContent = "أحسنت! " + first + " من " + ROUNDS + " من أول محاولة";
+    $("stars").textContent = "⭐⭐⭐".slice(0, stars) + "☆☆☆".slice(0, 3 - stars);
+    $("stars").setAttribute("aria-label", stars + " من 3 نجوم");
+    $("end").hidden = false; tone([523, 659, 784, 1047]); draw();
+  }
+
+  /* ---------- التحكم ---------- */
   function steer(d) {
-    if (!running || paused) return;
+    if (paused || (state !== "ask" && state !== "come")) return;
     lane = Math.max(0, Math.min(2, lane + d));
     document.body.dataset.lane = lane;
   }
   $("left").addEventListener("click", function () { steer(-1); });
   $("right").addEventListener("click", function () { steer(1); });
+  $("choose").addEventListener("click", function () { choose(lane); });
   window.addEventListener("keydown", function (e) {
+    if (state === "menu" || state === "end") return;
     if (e.key === "ArrowLeft") { e.preventDefault(); steer(-1); }
     else if (e.key === "ArrowRight") { e.preventDefault(); steer(1); }
+    else if (e.key === "ArrowUp" && !e.repeat) { e.preventDefault(); choose(lane); }
   });
-  /* سحب أو لمسة على الطريق: يمين الشاشة ينقل يمينًا ويسارها يسارًا */
-  var px = null;
+  /* لمس البوابة (أو مسارها) يختارها، والسحب ينقل السيارة */
+  var px = null, v3 = new T.Vector3();
+  function screenX(x, y, z) { v3.set(x, y, z).project(camera); return { x: (v3.x + 1) / 2 * canvas.clientWidth, y: (1 - v3.y) / 2 * canvas.clientHeight }; }
   canvas.addEventListener("pointerdown", function (e) { px = e.clientX; });
   canvas.addEventListener("pointerup", function (e) {
     if (px === null) return;
     var dx = e.clientX - px; px = null;
-    steer(Math.abs(dx) > 30 ? Math.sign(dx) : (e.clientX > canvas.clientWidth / 2 ? 1 : -1));
+    if (Math.abs(dx) > 30) { steer(Math.sign(dx)); return; }
+    var best = 0, dist = Infinity;
+    [0, 1, 2].forEach(function (i) { var d = Math.abs(screenX((i - 1) * LANE, 2.9, STOP).x - e.clientX); if (d < dist) { dist = d; best = i; } });
+    choose(best);
   });
   canvas.addEventListener("pointercancel", function () { px = null; });
 
   /* ---------- الحلقة، وخفض الجودة تلقائيًا عند البطء ---------- */
-  var showFps = /[?&]fps=1/.test(location.search), frames = 0, since = 0, slow = 0, owlTimer = 0;
+  var showFps = /[?&]fps=1/.test(location.search), frames = 0, since = 0, slow = 0;
   if (showFps) $("fps").hidden = false;
-  function loop(now) {
-    raf = requestAnimationFrame(loop);
-    var dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
-    speed += (CRUISE - speed) * Math.min(1, dt * 1.5);
-    travel += speed * dt;
+  function step(dt) {
+    /* الطريق يتحرك مع اقتراب البوابات وعبورها، ويقف وقت التفكير */
+    var moving = state === "come" || state === "pass";
+    speed += ((moving ? CRUISE : 0) - speed) * Math.min(1, dt * (moving ? 2.5 : 6));
+    var move = speed * dt;
+    if (state === "come") {
+      move = Math.min(move < 0.01 ? 0.01 : move, STOP - gateZ); gateZ += move;
+      if (gateZ >= STOP - 0.001) { gateZ = STOP; setState("ask"); document.body.dataset.gates = [0, 1, 2].map(function (i) { var p = screenX((i - 1) * LANE, 2.9, STOP); return Math.round(p.x) + "," + Math.round(p.y); }).join(";"); }
+    } else if (state === "pass") {
+      move = Math.max(move, 3 * dt); gateZ += move;
+      if (gateZ > 8) { round++; if (round < ROUNDS) ask(); else { finish(); return; } }
+    }
+    travel += move; gates.position.z = gateZ;
     var tx = (lane - 1) * LANE, dx = tx - car.position.x;
     car.position.x += dx * Math.min(1, dt * 9);
-    car.rotation.y = -dx * 0.09; car.rotation.z = dx * 0.03;
+    shake = Math.max(0, shake - dt);
+    car.rotation.y = -dx * 0.09; car.rotation.z = dx * 0.03 + (calm ? 0 : Math.sin(shake * 38) * shake * 0.14);
     body.position.y = calm ? 0 : Math.sin(travel * 2.4) * 0.018;
-    for (var k = 0; k < 4; k++) wheels[k].rotation.x -= speed * dt / 0.38;
+    for (var k = 0; k < 4; k++) wheels[k].rotation.x -= move / 0.38;
+  }
+  function loop(now) {
+    raf = requestAnimationFrame(loop);
+    var real = (now - last) / 1000 || 0, dt = Math.min(0.1, real); last = now;
+    step(dt);
+    if (state === "end") return;
     draw();
-    frames++; since += dt;
+    frames++; since += real;
     if (since >= 1) {
       var fps = Math.round(frames / since);
       if (showFps) $("fps").textContent = fps + " fps · x" + maxDpr;
@@ -170,27 +294,30 @@
     cancelAnimationFrame(raf); raf = 0; since = 0; frames = 0;
     if (on) { last = performance.now(); raf = requestAnimationFrame(loop); }
   }
-  function setPause(p) {
-    if (!running) return;
-    paused = p; run(!p);
-    $("pause").setAttribute("aria-pressed", p); $("pause").textContent = p ? "▶" : "❚❚";
-    $("pause").setAttribute("aria-label", p ? "متابعة" : "إيقاف مؤقت");
-    clearTimeout(owlTimer);
-    if (p) speak("استراحة قصيرة. المس ▶ للمتابعة.", "waiting"); else $("owl").hidden = true;
+  function pauseLabel() {
+    $("pause").setAttribute("aria-pressed", paused); $("pause").textContent = paused ? "▶" : "❚❚";
+    $("pause").setAttribute("aria-label", paused ? "متابعة" : "إيقاف مؤقت");
   }
-  go.addEventListener("click", function () {
-    running = true; document.body.dataset.lane = lane;
-    $("start").hidden = true; $("ctl").hidden = false; $("pause").hidden = false;
-    speak("انطلقنا! المس السهمين أو اسحب.", "encouraging");
-    owlTimer = setTimeout(function () { $("owl").hidden = true; }, 4000);
-    run(true);
+  var before = null;
+  function setPause(p) {
+    if (state === "menu" || state === "end" || p === paused) return;
+    paused = p; run(!p); pauseLabel();
+    $("quiz").hidden = p;
+    if (p) { before = [say.textContent, owlImg.getAttribute("src")]; speak("استراحة قصيرة. المس ▶ للمتابعة.", "waiting"); }
+    else if (before) { say.textContent = before[0]; owlImg.setAttribute("src", before[1]); }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-level]"), function (b) {
+    b.addEventListener("click", function () { tone([523]); begin(+b.dataset.level); });
   });
+  $("again").addEventListener("click", function () { begin(level); });
+  $("levels").addEventListener("click", function () { setState("menu"); $("end").hidden = true; $("start").hidden = false; speak("اختر المستوى.", "welcome"); });
   $("pause").addEventListener("click", function () { setPause(!paused); });
   document.addEventListener("visibilitychange", function () { if (document.hidden) setPause(true); });
   canvas.addEventListener("webglcontextlost", function (e) { e.preventDefault(); setPause(true); });
   canvas.addEventListener("webglcontextrestored", function () { resize(); });
   window.addEventListener("resize", resize);
 
+  setState("menu");
   resize();
-  go.disabled = false;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-level]"), function (b) { b.disabled = false; });
 })();

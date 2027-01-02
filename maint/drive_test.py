@@ -12,6 +12,12 @@ BTNS = """(ids) => ids.filter(id => { const e = document.getElementById(id) || d
   const t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !(t === e || e.contains(t)); })"""
 
 
+# البوابات ورقمها يجب أن تبقى ظاهرة: لا يغطيها شيء من الواجهة
+COVER = """() => (document.body.dataset.gates || '').split(';').filter(Boolean).map((p, i) => { const [x, y] = p.split(',').map(Number);
+  const pts = [[x, y], [x, y - 12], [x, y + 12]];
+  return pts.every(([a, b]) => document.elementFromPoint(a, b) && document.elementFromPoint(a, b).id === 'view') ? null : 'البوابة ' + (i + 1); }).filter(Boolean)"""
+
+
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 
@@ -32,22 +38,41 @@ def main():
             pg.on('console', lambda m: errs.append('console: ' + m.text) if m.type == 'error' else None)
             pg.on('response', lambda r: errs.append(f'{r.status} {r.url}') if r.status >= 400 else None)
             pg.goto('http://127.0.0.1:8791/games/drive/?fps=1', wait_until='load')
-            pg.wait_for_function("!document.getElementById('go').disabled", timeout=30000)
-            pg.screenshot(path=f'{a.out}/{name}-1-start.png')
-            errs += ['زر: ' + i for i in pg.evaluate(BTNS, ['go', '.rnd'])]
-            pg.click('#go'); pg.wait_for_timeout(1500)
-            errs += ['زر: ' + i for i in pg.evaluate(BTNS, ['left', 'right', 'pause', '.rnd'])]
-            lane = lambda: pg.evaluate("document.body.dataset.lane")
-            pg.click('#left'); pg.wait_for_timeout(900)
-            if lane() != '0': errs.append('السهم الأيسر لا يعمل')
-            pg.screenshot(path=f'{a.out}/{name}-2-left.png')
-            pg.click('#right'); pg.keyboard.press('ArrowRight'); pg.wait_for_timeout(900)
-            if lane() != '2': errs.append('السهم الأيمن أو لوحة المفاتيح لا يعمل')
-            pg.screenshot(path=f'{a.out}/{name}-3-right.png')
-            pg.mouse.move(w * .6, h * .6); pg.mouse.down(); pg.mouse.move(w * .2, h * .6); pg.mouse.up()
-            if lane() != '1': errs.append('السحب لا يعمل')
-            pg.click('#pause')
-            if pg.get_attribute('#pause', 'aria-pressed') != 'true': errs.append('الإيقاف المؤقت لا يعمل')
+            pg.wait_for_function("!document.querySelector('[data-level]').disabled", timeout=30000)
+            shot = lambda n: pg.screenshot(path=f'{a.out}/{name}-{n}.png')
+            attr = lambda k: pg.evaluate(f"document.body.dataset.{k}")
+            asked = lambda: pg.wait_for_function("document.body.dataset.state === 'ask'", timeout=60000)
+            shot('1-start')
+            errs += ['زر: ' + i for i in pg.evaluate(BTNS, ['[data-level="3"]', '[data-level="5"]', '[data-level="10"]', '.rnd'])]
+            pg.click('[data-level="10"]'); asked(); pg.wait_for_timeout(400); shot('2-ask')
+            errs += ['زر: ' + i for i in pg.evaluate(BTNS, ['left', 'choose', 'right', 'pause', '.rnd'])]
+            errs += ['مغطّى: ' + c for c in pg.evaluate(COVER)]
+            right = int(attr('right')); wrong = (right + 1) % 3
+            def go_to(i):
+                while int(attr('lane')) > i: pg.click('#left')
+                while int(attr('lane')) < i: pg.keyboard.press('ArrowRight')
+            go_to(wrong); pg.click('#choose'); pg.wait_for_timeout(700); shot('3-wrong')
+            if attr('state') != 'ask': errs.append('الإجابة الخاطئة لم تُبقِ السؤال')
+            if not pg.locator('#pics.counted').count(): errs.append('لم تظهر أرقام العد بعد الخطأ')
+            errs += ['مغطّى: ' + c for c in pg.evaluate(COVER)]
+            pg.click('#pause'); before = pg.evaluate("document.body.dataset.state"); pg.click('#pause')
+            if before != 'ask': errs.append('الإيقاف المؤقت غيّر الحالة')
+            for q in range(5):
+                asked(); right = int(attr('right'))
+                if q == 1:
+                    x, y = map(int, attr('gates').split(';')[right].split(',')); pg.mouse.click(x, y)
+                elif q == 2:
+                    go_to(right); pg.keyboard.press('ArrowUp')
+                else:
+                    go_to(right); pg.click('#choose')
+                if attr('state') not in ('pass',): errs.append(f'السؤال {q + 1}: الاختيار الصحيح لم يعبر'); break
+                if q == 0: pg.wait_for_timeout(150); shot('4-pass')
+                pg.wait_for_function("document.body.dataset.state !== 'pass'", timeout=60000)
+            pg.wait_for_function("document.body.dataset.state === 'end'", timeout=60000); shot('5-end')
+            stars = pg.inner_text('#stars')
+            if stars != '⭐⭐☆': errs.append('النجوم غير متوقعة: ' + stars)
+            errs += ['زر: ' + i for i in pg.evaluate(BTNS, ['again', 'levels'])]
+            pg.click('#again'); asked()
             if pg.evaluate("document.documentElement.scrollWidth > innerWidth + 1"): errs.append('تمرير أفقي')
             report.append({'size': name, 'problems': errs, 'fps_software': pg.inner_text('#fps')})
             bad += errs; c.close()

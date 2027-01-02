@@ -1,4 +1,4 @@
-/* «الطريق إلى المعرفة» — المرحلة الأولى. نقاط التوقف: معيار زاد (600 و1200، والارتفاع 500). */
+/* «الطريق إلى المعرفة» — المرحلة الثانية. نقاط التوقف: معيار زاد (600 و1200، والارتفاع 500). */
 @font-face{font-family:Cairo;font-weight:400;font-display:swap;src:url(../../fonts/cairo-regular.woff) format('woff')}
 @font-face{font-family:Cairo;font-weight:700;font-display:swap;src:url(../../fonts/cairo-bold.woff) format('woff')}
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#8FD3FF}
@@ -15,14 +15,50 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
 .ctl button{pointer-events:auto;width:76px;height:76px;border-radius:50%;border:3px solid #fff;background:#FFC700;color:#4B1E91;font-size:28px;box-shadow:0 5px 0 #E5A800;padding:0}
 .ctl button:active{transform:translateY(3px);box-shadow:0 2px 0 #E5A800}
 .ctl[hidden],.start[hidden]{display:none}
-.start{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 24px);display:flex;justify-content:center}
-.start .zds-btn{min-width:200px;min-height:60px;font-size:22px}
+.start{position:absolute;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 20px);display:flex;flex-direction:column;align-items:center;gap:8px}
+.start p{margin:0;background:#fff;border-radius:999px;padding:4px 16px;font-weight:700;color:#2A1157}
+.lv{display:flex;gap:8px;width:100%;max-width:420px}
+.lv .zds-btn{flex:1;min-width:0;min-height:64px;flex-direction:column;gap:0;font-size:19px;padding:4px}
+.lv small{font-size:12px}
+.quiz{position:absolute;left:10px;right:10px;margin:0 auto;max-width:420px;bottom:calc(env(safe-area-inset-bottom) + 100px);background:#fff;border-radius:18px;padding:6px 10px 8px;box-shadow:0 4px 14px rgba(42,17,87,.22);color:#2A1157;pointer-events:none}
+.qhead{display:flex;justify-content:space-between;align-items:center}
+.qhead b{font-size:var(--zds-fs-h2)}
+.qhead span{font-size:var(--zds-fs-sm);direction:ltr}
+.pics{display:grid;grid-template-columns:repeat(5,44px);justify-content:center;gap:4px 8px;direction:rtl}
+.pics:not(.many){display:flex}
+.pics span{position:relative;width:44px;height:44px}
+.pics img{width:100%;height:100%;object-fit:contain}
+.pics i{position:absolute;bottom:-2px;right:-2px;min-width:18px;border-radius:9px;background:#4B1E91;color:#fff;font:700 12px/18px Cairo,system-ui,sans-serif;font-style:normal;text-align:center;visibility:hidden}
+.pics.counted i{visibility:visible}
+.end{position:absolute;left:16px;right:16px;top:50%;transform:translateY(-50%);margin:0 auto;max-width:340px;background:#fff;border-radius:22px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:#2A1157;box-shadow:0 10px 30px rgba(42,17,87,.35)}
+.end img{width:110px;height:110px}
+.end h2{margin:0;font-size:var(--zds-fs-h2)}
+.stars{margin:0;font-size:34px;line-height:1}
+.end .zds-btn{width:100%}
+#choose:disabled{opacity:.45}
 #fps{position:absolute;left:8px;top:calc(env(safe-area-inset-top) + 62px);background:rgba(0,0,0,.6);color:#fff;font:700 12px/1 monospace;padding:4px 6px;border-radius:6px;direction:ltr}
-@media(min-width:600px){.ctl button{width:92px;height:92px;font-size:34px}}
+@media(min-width:600px){
+  .ctl button{width:92px;height:92px;font-size:34px}
+  .quiz{max-width:520px;bottom:calc(env(safe-area-inset-bottom) + 118px)}
+  .pics{grid-template-columns:repeat(5,60px)}
+  .pics span{width:60px;height:60px}
+}
+/* أفقيًا: السؤال في الجانب الأيمن كي لا يغطي البوابات والسيارة */
+@media(orientation:landscape){
+  .quiz{left:auto;right:10px;margin:0;width:290px;bottom:calc(env(safe-area-inset-bottom) + 118px)}
+}
 @media(orientation:landscape) and (max-height:500px){
   .bar{padding-block:calc(env(safe-area-inset-top) + 4px) 4px}
   .owl{top:calc(env(safe-area-inset-top) + 58px);max-width:300px;margin:0 0 0 auto;left:auto}
   .owl img{width:44px;height:44px}
   .ctl button{width:64px;height:64px;font-size:24px}
+  .quiz{width:236px;bottom:calc(env(safe-area-inset-bottom) + 84px);padding:4px 8px 6px}
+  .pics{grid-template-columns:repeat(5,36px);gap:2px 6px}
+  .pics span{width:36px;height:36px}
+  .end{flex-direction:row;flex-wrap:wrap;justify-content:center;max-width:460px;top:58%}
+  .end img{width:64px;height:64px}
+  .end .zds-btn{width:auto}
+  .start{bottom:calc(env(safe-area-inset-bottom) + 10px)}
+  .lv .zds-btn{min-height:52px}
 }
 [hidden]{display:none!important}
