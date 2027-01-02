@@ -14,6 +14,8 @@ jobs:
       - run: pip install playwright && playwright install --with-deps chromium
       - run: python3 maint/drive_test.py --out drive-shots
       - if: always()
+        run: python3 maint/proto_test.py --out drive-shots/proto
+      - if: always()
         run: |
           cd drive-shots
           git init -q -b drive-shots
