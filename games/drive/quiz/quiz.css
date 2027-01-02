@@ -10,6 +10,7 @@
 .show.many{display:grid;grid-template-columns:repeat(5,40px)}
 .show.many span{width:40px;height:40px}
 .show canvas{width:100%;height:100%;display:block}
+.show.seq{flex-wrap:nowrap;gap:3px}.show.seq span{width:38px;height:38px}
 .show i{position:absolute;bottom:-2px;right:-2px;min-width:18px;border-radius:9px;background:#4B1E91;color:#fff;font:700 12px/18px Cairo,system-ui,sans-serif;font-style:normal;text-align:center;visibility:hidden}
 .quiz.counted .show i{visibility:visible}
 .quiz.flash{animation:flash .6s}
@@ -56,4 +57,11 @@
   .end{flex-direction:row;flex-wrap:wrap;justify-content:center;max-width:460px;top:58%}
   .end img{width:64px;height:64px}.end .zds-btn{width:auto}
   .start{bottom:8px}.start .groups .zds-btn{min-height:46px;font-size:15px;padding:4px}.groups{grid-template-columns:repeat(5,1fr);max-width:760px}.groups .zds-btn:last-child:nth-child(odd){grid-column:auto}
+}
+@media(min-width:1200px) and (orientation:landscape){
+  .quiz{width:370px}
+  .qhead b{font-size:28px}
+  .qmsg p{font-size:19px}
+  .show span{width:68px;height:68px}.show.seq span{width:50px;height:50px}
+  .show.many{grid-template-columns:repeat(5,58px)}.show.many span{width:58px;height:58px}
 }

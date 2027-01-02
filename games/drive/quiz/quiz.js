@@ -92,7 +92,7 @@
   function message(t, pose) { $("msg").textContent = t; $("face").src = "../../../images/owl/sm/owl-" + pose + ".webp"; }
   function showItems() {
     var box = $("show"); box.textContent = ""; box.hidden = !q.show.length;
-    box.className = "show" + (q.show.length > 5 ? " many" : q.show.length === 1 ? " one" : "");
+    box.className = "show" + (q.count ? (q.show.length > 5 ? " many" : q.show.length === 1 ? " one" : "") : q.show.length > 3 ? " seq" : q.show.length === 1 ? " one" : "");
     q.show.forEach(function (it, i) {
       var s = document.createElement("span"), cv = document.createElement("canvas"), n = document.createElement("i");
       cv.width = cv.height = 128; cv.setAttribute("role", "img"); cv.setAttribute("aria-label", it.n || it.v);
@@ -103,7 +103,7 @@
   function ask() {
     q = list[at]; misses = 0;
     document.body.dataset.right = q.a; document.body.dataset.type = q.type;
-    $("qtext").textContent = q.q; $("qnum").textContent = (at + 1) + " / " + ROUNDS; $("quiz").classList.remove("counted");
+    $("qtext").textContent = q.q; $("qtext").dir = q.type === "math" ? "ltr" : "rtl"; $("qnum").textContent = (at + 1) + " / " + ROUNDS; $("quiz").classList.remove("counted");
     showItems();
     boards.forEach(function (b, i) { b.it = q.opts[i]; paint(b); });
     gateZ = FAR; gates.visible = true;
@@ -236,6 +236,8 @@
     view: function (camera, w, h) {
       var box = $("quiz");
       if (w > h && !box.hidden) camera.setViewOffset(w, h, Math.round((box.offsetWidth + 10) / 2), 0, w, h);
+      /* طوليًا: نرفع المشهد قليلًا لتظهر السيارة فوق اللوحة */
+      else if (!box.hidden) camera.setViewOffset(w, h, 0, Math.round(h * 0.08), w, h);
       else camera.clearViewOffset();
     },
     resized: function () { if (state === "ask") mark(); },
