@@ -47,3 +47,5 @@ body{font-family:Cairo,system-ui,sans-serif}
 @media(orientation:landscape) and (max-height:500px){.cl-top{height:52px}.cl-stage{top:52px}}
 /* إعدادات صاحب المنصة (settings.js) */
 .cfg-no-posters .frame:not(.map),.cfg-no-clock .clock,.cfg-no-owl .cl-stage .owl,.cfg-no-lesson #lesson,.cfg-no-group #group,.cfg-no-library #library,.cfg-no-records #records,.cfg-preview #group,.cfg-preview #records{display:none!important}
+.frame.map{background:#fff;overflow:hidden}
+.frame.map img{display:block;width:100%;height:100%;object-fit:contain;padding:4%;box-sizing:border-box}

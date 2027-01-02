@@ -5,6 +5,7 @@
   "use strict";
   var D = document, stage = D.getElementById("stage"), world = D.getElementById("world");
   var cfg = window.ZadCfg ? window.ZadCfg.get() : null;
+  var MAP_IMG = '<img src="../images/class/oman-map.webp" alt="خريطة سلطنة عُمان">';
   var side = /[?&]view=side\b/.test(location.search) || !!(cfg && cfg.side);
   function welcome(b) { if (cfg && cfg.welcome.trim()) b.firstChild.textContent = cfg.welcome; }
 
@@ -35,7 +36,7 @@
     }
     /* نافذتان على جانبي الجدار (الصورة المعتمدة بلا نوافذ) */
     [46, 592].forEach(function (l) { box("win", l, 128, 82, 118).style.borderWidth = Math.max(3, 6 * s) + "px"; });
-    frame("map", 136, "خريطة<br>سلطنة عُمان");
+    frame("map", 136, MAP_IMG);
     box("flag", 274, 143, 172, 87).id = "flag";
     frame("", 456, "<b>حروفي</b>أ ب ت");
     var b = box("board over", 34, 271, 654, 304, "<span>أهلًا بكم في فصلي</span>");
@@ -94,7 +95,7 @@
     }
     function flag(x, y, w) { at(back, "flag", wx(x), wy(y), px(w), px(w * 0.504)).id = "flag"; }
     function clock(x, y, r) { at(back, "clock", wx(x - r), wy(y - r), px(r * 2), px(r * 2)).style.borderWidth = px(r * 0.16) + "px"; }
-    var MAP = "خريطة<br>سلطنة عُمان", LET = "<b>حروفي</b>أ ب ت";
+    var MAP = MAP_IMG, LET = "<b>حروفي</b>أ ب ت";
     if (port) {
       var zh = by - T - 16, fw = W * 0.25, mw = W * 0.27, mh = Math.min(zh * 0.7, mw);
       flag(W / 2 - fw / 2, T + 10, fw);
