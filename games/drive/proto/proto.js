@@ -30,7 +30,7 @@
   flat(LANE * 3 + 1.9, LEN + 40, 0xEFE3C2, 0, -0.01);          /* كتف الطريق */
   flat(LANE * 3 + 0.6, LEN + 40, 0x565A78, 0, 0);
   /* تمييز مسار السيارة الحالي بلون هادئ ليفهم الطفل المسارات */
-  var glow = new T.Mesh(new T.PlaneGeometry(LANE - 0.3, 26), new T.MeshBasicMaterial({ color: 0xFFC700, transparent: true, opacity: 0.16, depthWrite: false }));
+  var glow = new T.Mesh(new T.PlaneGeometry(LANE - 0.3, 26), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.12, depthWrite: false }));
   glow.rotation.x = -Math.PI / 2; glow.position.set(0, 0.008, -8); scene.add(glow);
 
   /* ---------- عناصر متكررة تتحرك نحو الكاميرا ---------- */
@@ -116,19 +116,19 @@
   prism(hull, 1.7, 0.16, 0x6A35C2).scale.z = -1;
   prism(cab, 1.36, 0.14, 0x7E4BD6).scale.z = -1;
   var glass = 0xCDEFFF;
-  var rear = add(new T.BoxGeometry(1.0, 0.44, 0.05), glass, 0, 1.38, 0.89, car); rear.rotation.x = -0.33;
-  var front = add(new T.BoxGeometry(1.0, 0.44, 0.05), glass, 0, 1.38, -0.58, car); front.rotation.x = 0.5;
+  var rear = add(new T.BoxGeometry(1.0, 0.44, 0.05), glass, 0, 1.38, 0.97, car); rear.rotation.x = -0.36;
+  var front = add(new T.BoxGeometry(1.0, 0.44, 0.05), glass, 0, 1.38, -0.68, car); front.rotation.x = 0.5;
   [-1, 1].forEach(function (s) {
     add(new T.BoxGeometry(0.04, 0.32, 0.34), glass, s * 0.69, 1.4, -0.14, car);
     add(new T.BoxGeometry(0.04, 0.32, 0.34), glass, s * 0.69, 1.4, 0.3, car);
     add(ball(0.11, 10), 0xFFC700, s * 0.86, 1.16, -0.52, car);                      /* المرآة */
     add(new T.BoxGeometry(0.05, 0.09, 1.9), 0xFFC700, s * 0.87, 0.74, 0, car);      /* الشريط */
-    add(ball(0.17, 12), 0xFF5A5F, s * 0.52, 0.82, 1.28, car).scale.z = 0.55;        /* مصباح خلفي */
-    add(ball(0.19, 12), 0xFFF3B0, s * 0.52, 0.8, -1.3, car).scale.z = 0.55;         /* مصباح أمامي */
+    add(ball(0.17, 12), 0xFF5A5F, s * 0.55, 0.86, 1.48, car).scale.z = 0.55;        /* مصباح خلفي */
+    add(ball(0.19, 12), 0xFFF3B0, s * 0.55, 0.8, -1.5, car).scale.z = 0.55;         /* مصباح أمامي */
   });
   var bump = new T.CylinderGeometry(0.11, 0.11, 1.62, 12); bump.rotateZ(Math.PI / 2);
-  add(bump, 0xffffff, 0, 0.5, 1.34, car); add(bump, 0xffffff, 0, 0.5, -1.36, car);
-  add(new T.BoxGeometry(0.5, 0.16, 0.04), 0xFFC700, 0, 0.72, 1.35, car);
+  add(bump, 0xffffff, 0, 0.5, 1.48, car); add(bump, 0xffffff, 0, 0.5, -1.5, car);
+  add(new T.BoxGeometry(0.5, 0.2, 0.06), 0xFFC700, 0, 0.76, 1.49, car);
   var star = new T.Shape();
   for (i = 0; i < 10; i++) { var a = Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 0.12 : 0.27; if (i) star.lineTo(Math.cos(a) * r, Math.sin(a) * r); else star.moveTo(Math.cos(a) * r, Math.sin(a) * r); }
   add(new T.ExtrudeGeometry(star, { depth: 0.08, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 2 }), 0xFFC700, 0, 2.08, 0.1, car);
