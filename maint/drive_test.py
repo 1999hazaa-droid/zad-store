@@ -47,6 +47,7 @@ def main():
             pg.click('[data-level="10"]'); asked(); pg.wait_for_timeout(400); shot('2-ask')
             errs += ['زر: ' + i for i in pg.evaluate(BTNS, ['left', 'choose', 'right', 'pause', '.rnd'])]
             errs += ['مغطّى: ' + c for c in pg.evaluate(COVER)]
+            if pg.evaluate("(() => { const q = document.getElementById('quiz').getBoundingClientRect(); return [...document.querySelectorAll('#pics img')].some(i => { const r = i.getBoundingClientRect(); return r.left < q.left - 1 || r.right > q.right + 1 || r.bottom > q.bottom + 1; }); })()"): errs.append('صور العد خارج لوحة السؤال')
             right = int(attr('right')); wrong = (right + 1) % 3
             def go_to(i):
                 while int(attr('lane')) > i: pg.click('#left')

@@ -45,15 +45,18 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
 }
 /* أفقيًا: السؤال في الجانب الأيمن كي لا يغطي البوابات والسيارة */
 @media(orientation:landscape){
-  .quiz{left:auto;right:10px;margin:0;width:290px;bottom:calc(env(safe-area-inset-bottom) + 118px)}
+  .quiz{left:auto;right:10px;margin:0;width:280px;box-sizing:border-box;bottom:calc(env(safe-area-inset-bottom) + 118px)}
+  .pics{grid-template-columns:repeat(5,44px)}
+  .pics span{width:44px;height:44px}
 }
 @media(orientation:landscape) and (max-height:500px){
   .bar{padding-block:calc(env(safe-area-inset-top) + 4px) 4px}
   .owl{top:calc(env(safe-area-inset-top) + 58px);max-width:300px;margin:0 0 0 auto;left:auto}
   .owl img{width:44px;height:44px}
   .ctl button{width:64px;height:64px;font-size:24px}
-  .quiz{width:236px;bottom:calc(env(safe-area-inset-bottom) + 84px);padding:4px 8px 6px}
+  .quiz{width:236px;box-sizing:border-box;bottom:calc(env(safe-area-inset-bottom) + 84px);padding:4px 8px 6px}
   .pics{grid-template-columns:repeat(5,36px);gap:2px 6px}
+  .pics:not(.many){display:flex}
   .pics span{width:36px;height:36px}
   .end{flex-direction:row;flex-wrap:wrap;justify-content:center;max-width:460px;top:58%}
   .end img{width:64px;height:64px}

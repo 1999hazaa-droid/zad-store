@@ -112,13 +112,18 @@
     camera.position.set(0, a < 1 ? 6.2 : 4.6, dist);
     /* في الطولي ننظر أبعد قليلًا لتبقى السيارة فوق أزرار التحكم */
     camera.lookAt(0, a < 1 ? 0.2 : 0.6, a < 1 ? -3.5 : -4);
+    /* أفقيًا والسؤال ظاهر: نزيح المشهد يسارًا حتى لا تغطي لوحة السؤال السيارة ولا البوابات */
+    var q = $("quiz");
+    if (a > 1 && !q.hidden) camera.setViewOffset(w, h, Math.round((q.offsetWidth + 10) / 2), 0, w, h);
+    else camera.clearViewOffset();
     camera.updateProjectionMatrix();
+    if (state === "ask") markGates();
     draw();
   }
   function draw() { place(travel); renderer.render(scene, camera); }
 
   /* ---------- البوابات الثلاث ---------- */
-  var STOP = -6.5, FAR = -34;
+  var STOP = -6.5, FAR = -34, state = "menu";
   var gates = new T.Group(); gates.visible = false; scene.add(gates);
   var boards = [-1, 0, 1].map(function (k) {
     var g = new T.Group(); g.position.x = k * LANE; gates.add(g);
@@ -160,7 +165,7 @@
 
   /* ---------- مهمة العد ---------- */
   var THINGS = [["1f34e", "تفاحة"], ["1f34c", "موزة"], ["1f34a", "برتقالة"], ["1f353", "فراولة"], ["1f41f", "سمكة"], ["1f338", "زهرة"]];
-  var ROUNDS = 5, level = 3, round = 0, first = 0, misses = 0, answer = 0, right = 1, state = "menu", gateZ = FAR, shake = 0;
+  var ROUNDS = 5, level = 3, round = 0, first = 0, misses = 0, answer = 0, right = 1, gateZ = FAR, shake = 0;
   var lane = 1, paused = false, travel = 0, speed = 0, raf = 0, last = 0;
   var CRUISE = 9, calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (calm) CRUISE = 5;
@@ -175,7 +180,7 @@
     queue = all.slice(0, ROUNDS); things = shuffle(THINGS.slice());
     $("start").hidden = true; $("end").hidden = true; $("ctl").hidden = false; $("pause").hidden = false; $("quiz").hidden = false;
     paused = false; pauseLabel();
-    ask(); run(true);
+    resize(); ask(); run(true);
   }
   function ask() {
     answer = queue[round]; misses = 0;
@@ -219,7 +224,7 @@
     $("endText").textContent = "أحسنت! " + first + " من " + ROUNDS + " من أول محاولة";
     $("stars").textContent = "⭐⭐⭐".slice(0, stars) + "☆☆☆".slice(0, 3 - stars);
     $("stars").setAttribute("aria-label", stars + " من 3 نجوم");
-    $("end").hidden = false; tone([523, 659, 784, 1047]); draw();
+    $("end").hidden = false; tone([523, 659, 784, 1047]); resize();
   }
 
   /* ---------- التحكم ---------- */
@@ -240,6 +245,10 @@
   /* لمس البوابة (أو مسارها) يختارها، والسحب ينقل السيارة */
   var px = null, v3 = new T.Vector3();
   function screenX(x, y, z) { v3.set(x, y, z).project(camera); return { x: (v3.x + 1) / 2 * canvas.clientWidth, y: (1 - v3.y) / 2 * canvas.clientHeight }; }
+  function markGates() {
+    camera.updateMatrixWorld();
+    document.body.dataset.gates = [0, 1, 2].map(function (i) { var p = screenX((i - 1) * LANE, 2.9, STOP); return Math.round(p.x) + "," + Math.round(p.y); }).join(";");
+  }
   canvas.addEventListener("pointerdown", function (e) { px = e.clientX; });
   canvas.addEventListener("pointerup", function (e) {
     if (px === null) return;
@@ -261,7 +270,7 @@
     var move = speed * dt;
     if (state === "come") {
       move = Math.min(move < 0.01 ? 0.01 : move, STOP - gateZ); gateZ += move;
-      if (gateZ >= STOP - 0.001) { gateZ = STOP; setState("ask"); document.body.dataset.gates = [0, 1, 2].map(function (i) { var p = screenX((i - 1) * LANE, 2.9, STOP); return Math.round(p.x) + "," + Math.round(p.y); }).join(";"); }
+      if (gateZ >= STOP - 0.001) { gateZ = STOP; setState("ask"); markGates(); }
     } else if (state === "pass") {
       move = Math.max(move, 3 * dt); gateZ += move;
       if (gateZ > 8) { round++; if (round < ROUNDS) ask(); else { finish(); return; } }
