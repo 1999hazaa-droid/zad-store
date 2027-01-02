@@ -7,7 +7,8 @@
   /* تسجيلات الموقع الموجودة فقط (games/hala/) */
   var CLIPS = {
     "عُدّ كم من تفاحات تراها؟": "e4fef4d62d5367f9fba89e26", "عُدّ كم من موزات تراها؟": "6039f396a8f0430264df5fe3",
-    "عُدّ كم من حبات فراولة تراها؟": "6912d0bd75e6b6e0479e9e3f", "أحسنت": "efcac63a98bf1e032cbd7148"
+    "عُدّ كم من حبات فراولة تراها؟": "6912d0bd75e6b6e0479e9e3f",
+    "صحيح، اثنان": "7ec56022db7298b896383c31", "صحيح، ثلاثة": "1748c707720e668b48790903", "صحيح، أربعة": "eb94a60f1a1f7830bcb27387"
   };
   var api, state = "menu", list = [], at = 0, q = null, first = 0, misses = 0, chosen = 1, gateZ = FAR, group = "a3", grade = 1, locked = false;
   var gates, boards = [], images = {}, muted = false, voice = null, ac = null;
@@ -118,7 +119,8 @@
   function arrive() {
     if (chosen === q.a) {
       if (!misses) first++;
-      paint(boards[chosen], "ok"); message("أحسنت!", "success"); tone([660, 880, 1175]); say("أحسنت"); cheer();
+      paint(boards[chosen], "ok"); message("أحسنت!", "success"); tone([660, 880, 1175]); cheer();
+      if (q.count) say(["", "", "صحيح، اثنان", "صحيح، ثلاثة", "صحيح، أربعة"][q.show.length] || "");
       document.body.dataset.score = first; setState("pass");
     } else {
       misses++; paint(boards[chosen], "no"); if (misses > 1) paint(boards[q.a], "hint");
