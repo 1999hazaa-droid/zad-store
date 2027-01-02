@@ -15,8 +15,10 @@
       var Z = A.ZCAT[sid], x = A.st.find(function (s) { return s.id === sid; });
       if (!Z || !x) return;
       if (x.games.indexOf(ID) < 0) x.games.push(ID);
-      var c = Z.cats.find(function (y) { return y[4].some(function (i) { return /nfish|count|num/.test(i); }); }) ||
-        Z.cats.find(function (y) { return /math|num|calc/.test(y[0]); }) || Z.cats[0];
+      /* قسم الأعداد إن وُجد، وإلا القسم الذي فيه ألعاب العد، وإلا الأول */
+      var c = Z.cats.find(function (y) { return /^(nums?|math|calc|numbers)$/.test(y[0]); }) ||
+        Z.cats.find(function (y) { return /أعداد|أرقام|العد|حساب|رياضيات/.test(y[1]); }) ||
+        Z.cats.find(function (y) { return y[4].some(function (i) { return /nfish|count|num/.test(i); }); }) || Z.cats[0];
       if (c[4].indexOf(ID) < 0) c[4].unshift(ID);
     });
   });
