@@ -28,8 +28,8 @@
   function ball(r, s) { return new T.SphereGeometry(r, s || 12, Math.max(6, (s || 12) - 3)); }
 
   /* ---------- الأرض والطريق ---------- */
-  flat(160, LEN + 40, 0x86D35F, 0, -0.02);
-  flat(LANE * 3 + 1.9, LEN + 40, 0xEFE3C2, 0, -0.01);          /* كتف الطريق */
+  var ground = flat(160, LEN + 40, 0x86D35F, 0, -0.02);
+  var shoulder = flat(LANE * 3 + 1.9, LEN + 40, 0xEFE3C2, 0, -0.01);          /* كتف الطريق */
   flat(LANE * 3 + 0.6, LEN + 40, 0x565A78, 0, 0);
   /* تمييز مسار السيارة الحالي بلون هادئ ليفهم الطفل المسارات */
   var glow = new T.Mesh(new T.PlaneGeometry(LANE - 0.3, 26), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.12, depthWrite: false }));
@@ -68,7 +68,7 @@
   repeat(new T.BoxGeometry(0.06, 0.1, 3), 0xffffff, rails);
 
   /* ---------- الطبيعة: أشجار وشجيرات وزهور وصخور ---------- */
-  var trunk = [], leafA = [], leafB = [], pineT = [], pine1 = [], pine2 = [], bush = [], rock = [], fl = [[], [], []];
+  var natureFrom = movers.length, trunk = [], leafA = [], leafB = [], pineT = [], pine1 = [], pine2 = [], bush = [], rock = [], fl = [[], [], []];
   var N = Math.round(16 * Q);
   for (i = 0; i < N; i++) [-1, 1].forEach(function (side) {
     var z = i * (LEN / N) + (side > 0 ? 3 : 0), x = side * (7 + ((i * 7) % 5) * 0.9), s = 0.85 + ((i * 3) % 4) * 0.14;
@@ -89,17 +89,33 @@
   var bg = ball(0.42, 9); bg.scale(1.2, 0.75, 1); repeat(bg, 0x4CB648, bush);
   var rg = ball(0.4, 6); rg.scale(1.3, 0.7, 1); repeat(rg, 0xB9B6C9, rock);
   var fg = ball(0.13, 7); [0xFFC700, 0xff6f91, 0xffffff].forEach(function (c, k) { repeat(fg, c, fl[k]); });
+  var natureTo = movers.length, hills = [], decor = [];
 
   /* تلال بعيدة وغيوم وشمس (ثابتة) */
   var hill = ball(1, 18);
   [[-38, -74, 22, 9, 0x67C05A], [-16, -82, 20, 7, 0x7FCE6A], [10, -84, 24, 8, 0x5DB562], [34, -76, 22, 10, 0x74C861], [-56, -60, 20, 11, 0x5DB562], [55, -62, 20, 12, 0x67C05A]].forEach(function (h) {
-    var m = add(hill, h[4], h[0], -1.2, h[1]); m.scale.set(h[2], h[3], 8); m.material = new T.MeshLambertMaterial({ color: h[4], fog: false });
+    var m = add(hill, h[4], h[0], -1.2, h[1]); m.scale.set(h[2], h[3], 8); m.material = new T.MeshLambertMaterial({ color: h[4], fog: false }); hills.push(m);
   });
   var puff = ball(1, 10), white = new T.MeshBasicMaterial({ color: 0xffffff, fog: false });
   [[-17, 15, -70], [8, 18, -76], [27, 14, -68], [-34, 19, -80]].forEach(function (p) {
     [[0, 0, 2.2], [1.9, -0.3, 1.5], [-2, -0.4, 1.4]].forEach(function (q) { var m = new T.Mesh(puff, white); m.position.set(p[0] + q[0], p[1] + q[1], p[2]); m.scale.setScalar(q[2]); scene.add(m); });
   });
   var sun = new T.Mesh(ball(3, 20), new T.MeshBasicMaterial({ color: 0xFFDD55, fog: false })); sun.position.set(-26, 22, -85); scene.add(sun);
+
+  /* ---------- تبديل بيئة المنطقة (عالم المغامرات ../world/) دون إعادة بناء المشهد ---------- */
+  function theme(o) {
+    decor.forEach(function (m) { scene.remove(m.inst); m.inst.geometry.dispose(); movers.splice(movers.indexOf(m), 1); });
+    decor = [];
+    scene.background.set(o.sky || 0x9FDCFF); scene.fog.color.set(o.sky || 0x9FDCFF);
+    ground.material = mat(o.ground || 0x86D35F); shoulder.material = mat(o.shoulder || 0xEFE3C2);
+    for (var i = natureFrom; i < natureTo; i++) movers[i].inst.visible = o.nature !== false;
+    hills.forEach(function (h, k) { h.visible = o.hills !== false; if (h.userData.c === undefined) h.userData.c = h.material.color.getHex(); h.material.color.set(o.hills && o.hills[k % o.hills.length] || h.userData.c); });
+    (o.decor || []).forEach(function (d) {
+      var items = weak ? d.items.filter(function (x, k) { return k % 2 === 0; }) : d.items;
+      repeat(d.geo, d.color, items); decor.push(movers[movers.length - 1]);
+    });
+    draw();
+  }
 
   /* ---------- السيارة: كرتونية مستديرة بألوان زاد (تصميم أصلي) ---------- */
   var car = new T.Group(); scene.add(car);
@@ -250,6 +266,7 @@
   if (!H) $("go").disabled = false;
   else H.ready({
     T: T, scene: scene, camera: camera, canvas: canvas, car: car, LANE: LANE, draw: draw, resize: resize,
+    theme: theme, renderer: renderer, weak: weak,
     lane: function () { return lane; }, paused: function () { return paused; },
     setLane: function (i) { lane = i; document.body.dataset.lane = i; },
     start: function () { running = true; paused = false; $("pause").textContent = "❚❚"; $("pause").setAttribute("aria-pressed", false); run(true); },

@@ -7,7 +7,7 @@ permissions:
 jobs:
   drive:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 80
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji fonts-noto-core
@@ -17,6 +17,8 @@ jobs:
         run: python3 maint/proto_test.py --out drive-shots/proto
       - if: always()
         run: python3 maint/quiz_test.py --out drive-shots/quiz
+      - if: always()
+        run: python3 maint/world_test.py --out drive-shots/world
       - if: always()
         run: |
           cd drive-shots

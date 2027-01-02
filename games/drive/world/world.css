@@ -1,0 +1,76 @@
+/* عالم المغامرات. نقاط التوقف: معيار زاد (600 و1200، والارتفاع 500). */
+.hud{position:absolute;top:calc(env(safe-area-inset-top) + 66px);left:8px;right:8px;margin:0 auto;max-width:430px;box-sizing:border-box;background:#fff;border-radius:18px;padding:4px 10px;box-shadow:0 4px 14px rgba(42,17,87,.25);color:#2A1157}
+.qhead{display:flex;align-items:center;gap:8px}
+.qhead b{flex:1;min-width:0;font-size:clamp(16px,4.4vw,20px);text-align:center;line-height:1.5}
+.qhead span{font-size:12px;direction:ltr;min-width:30px}
+.mini{width:44px;height:44px;flex:none;border-radius:50%;border:2px solid #E2D5F6;background:#fff;font-size:18px;padding:0}
+.slots{display:flex;justify-content:center;gap:4px;direction:rtl;flex-wrap:wrap}
+.slots.ltr{direction:ltr}
+.slots canvas{width:38px;height:38px;border-radius:10px;border:2px dashed #C9B8EA;box-sizing:border-box}
+.slots canvas.full{border-style:solid;border-color:#2E9E47;background:#E9FBEF}
+.slots canvas.big{width:60px;height:60px;border:2px solid #FFC700;background:#FFF8DC}
+.slots b{align-self:center;font-size:24px;direction:ltr}
+.qmsg{display:flex;align-items:center;gap:6px;border-top:1px solid #EFE9FA;margin-top:4px;padding-top:2px}
+.qmsg img{width:32px;height:32px;flex:none}
+.qmsg p{margin:0;font-size:14px;font-weight:700;line-height:1.5}
+.hud.flash{animation:flash .6s}
+@keyframes flash{30%{transform:scale(1.04);box-shadow:0 0 0 5px #FFC700}}
+#brake{font-size:30px}
+#brake.stop{background:#E53935;color:#fff;box-shadow:0 6px 0 #A8201E}
+#brake.gogo{background:#2E9E47;color:#fff;box-shadow:0 6px 0 #1D6B2F}
+.ctl #brake[hidden]{display:none}
+.map{position:absolute;top:calc(env(safe-area-inset-top) + 66px);bottom:0;left:0;right:0;overflow:auto;padding:10px 10px calc(env(safe-area-inset-bottom) + 14px);box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:10px;touch-action:pan-y;background:rgba(75,30,145,.18)}
+.map h2{margin:0;background:#fff;color:#2A1157;border-radius:999px;padding:4px 18px;font-size:var(--zds-fs-h2)}
+.areas,.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;max-width:440px}
+.areas button{display:flex;flex-direction:column;align-items:center;gap:4px;border:3px solid #fff;border-radius:18px;padding:8px 4px;color:#2A1157;font:700 16px/1.4 Cairo,system-ui,sans-serif;box-shadow:0 5px 14px rgba(42,17,87,.25)}
+.areas button img{width:62px;height:62px}
+.areas button small{font-size:12px;font-weight:700}
+.areas button:disabled{filter:grayscale(1);opacity:.7}
+.areas button:last-child:nth-child(odd),.groups .zds-btn:last-child:nth-child(odd){grid-column:1/-1}
+.groups .zds-btn{min-width:0;min-height:56px;font-size:18px}
+.card{position:absolute;left:14px;right:14px;top:50%;transform:translateY(-50%);margin:0 auto;max-width:360px;max-height:calc(100% - 90px);overflow:auto;box-sizing:border-box;background:#fff;border-radius:22px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:#2A1157;box-shadow:0 10px 30px rgba(42,17,87,.35)}
+.card img{width:110px;height:110px;flex:none}
+.card h2{margin:0;font-size:var(--zds-fs-h2)}
+.card p{margin:0;font-weight:700}
+.card .zds-btn{width:100%}
+.stars{font-size:32px;line-height:1}
+.stars:empty,#cardText:empty{display:none}
+.picks{display:flex;gap:8px;justify-content:center}
+.picks:empty{display:none}
+.picks button{width:86px;height:86px;border-radius:16px;border:3px solid #E2D5F6;background:#fff;padding:4px}
+.picks button.no{opacity:.4}
+.picks button.ok{border-color:#2E9E47;background:#E9FBEF}
+.picks canvas{width:100%;height:100%}
+.rest{position:absolute;top:45%;left:20px;right:20px;margin:0 auto;max-width:300px;background:#fff;border-radius:16px;padding:12px;text-align:center;font-weight:700;color:#2A1157}
+.cheer{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.cheer i{position:absolute;top:-14px;width:10px;height:14px;border-radius:3px;animation:fall 1.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(75vh) rotate(540deg);opacity:.2}}
+@media(min-width:600px){
+  .hud{max-width:560px;padding:6px 14px}
+  .qhead b{font-size:24px}
+  .slots canvas{width:52px;height:52px}.slots canvas.big{width:84px;height:84px}
+  .qmsg p{font-size:17px}
+  .areas{max-width:620px}.areas button{font-size:19px}.areas button img{width:90px;height:90px}
+}
+@media(orientation:landscape) and (min-width:600px){
+  .areas{grid-template-columns:repeat(5,minmax(0,1fr));max-width:1000px}.areas button:last-child:nth-child(odd){grid-column:auto}
+  .hud{left:auto;right:12px;margin:0;width:340px}
+}
+@media(min-width:1200px){
+  .hud{width:440px;max-width:440px}
+  .qhead b{font-size:28px}.qmsg p{font-size:20px}
+  .slots canvas{width:62px;height:62px}.slots canvas.big{width:104px;height:104px}
+}
+@media(orientation:landscape) and (max-height:500px){
+  .hud{top:calc(env(safe-area-inset-top) + 54px);left:auto;right:8px;margin:0;width:250px;padding:2px 8px}
+  .qhead b{font-size:14px}
+  .slots canvas{width:28px;height:28px}.slots canvas.big{width:46px;height:46px}.slots b{font-size:18px}
+  .qmsg img{display:none}.qmsg p{font-size:12px}
+  .map{top:calc(env(safe-area-inset-top) + 54px);gap:6px}.map h2{font-size:16px}
+  .areas,.groups{grid-template-columns:repeat(5,minmax(0,1fr));max-width:760px}
+  .areas button:last-child:nth-child(odd),.groups .zds-btn:last-child:nth-child(odd){grid-column:auto}
+  .areas button{font-size:14px}.areas button img{width:52px;height:52px}
+  .card{flex-direction:row;flex-wrap:wrap;justify-content:center;max-width:520px;top:58%;max-height:calc(100% - 64px);padding:8px;gap:6px}
+  .card img{width:64px;height:64px}.card .zds-btn{width:auto}.card p{width:100%}
+  .picks button{width:68px;height:68px}
+}
