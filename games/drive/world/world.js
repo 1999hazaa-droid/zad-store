@@ -117,7 +117,7 @@
       (m.lead || []).forEach(function (it) { box.appendChild(canvasOf(it, 100, "full")); });
       m.seq.forEach(function (it, k) { box.appendChild(canvasOf(k < idx || (m.copy || (m.peek && mistakes > 1)) ? it : null, k < idx ? 100 : 60, k < idx ? "full" : "")); });
     } else if (m.type === "sum") {
-      var b = document.createElement("b"); b.textContent = (got.length ? got.map(function (x) { return x.v; }).join(" + ") + " = " + sum : "0") + "  →  " + m.total; box.appendChild(b);
+      var b = document.createElement("b"); b.dir = "rtl"; b.textContent = "المجموع " + sum + " من " + m.total; box.appendChild(b);
     } else if (m.type === "lights") for (n = 0; n < m.need; n++) box.appendChild(canvasOf(n < idx ? ZW.img("i_ok") : null, 100, n < idx ? "full" : ""));
     else if (m.type === "explore") for (n = 0; n < m.things.length; n++) box.appendChild(canvasOf(got[n], 100, got[n] ? "full" : ""));
   }
@@ -261,7 +261,7 @@
     }
     if (ZW.areas[a.id]) return go();
     setState("load");
-    var s = document.createElement("script"); s.src = "areas/" + a.id + ".js?v=2";
+    var s = document.createElement("script"); s.src = "areas/" + a.id + ".js?v=3";
     s.onload = go; s.onerror = function () { map(); $("mapTitle").textContent = "تعذّر فتح المنطقة. جرّب مرة أخرى."; };
     loaded[a.id] = true; document.head.appendChild(s);
   }
@@ -374,6 +374,8 @@
       waveZ += move;
       tokens.forEach(function (t) { t.mesh.position.z = waveZ; });
       if (!waveDone && waveZ >= HIT) collide();
+      /* ما تجاوز السيارة يختفي حتى لا يكبر أمام الشاشة */
+      if (waveZ > 1) tokens.forEach(function (t) { t.mesh.visible = false; });
       if (state === "play" && waveZ > 7) spawn();
     },
     key: function (e) {

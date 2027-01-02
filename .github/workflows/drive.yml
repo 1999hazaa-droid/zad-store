@@ -3,18 +3,26 @@ on:
   push:
     branches: ['layout/drive']
 permissions:
-  contents: write
+  contents: write   # لحفظ صور الاختبار في فرع drive-shots فقط
 jobs:
   drive:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 80
     steps:
       - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji fonts-noto-core
       - run: pip install playwright && playwright install --with-deps chromium
-      - run: python3 maint/world_diag.py
-      - run: |
+      - run: python3 maint/drive_test.py --out drive-shots
+      - if: always()
+        run: python3 maint/proto_test.py --out drive-shots/proto
+      - if: always()
+        run: python3 maint/quiz_test.py --out drive-shots/quiz
+      - if: always()
+        run: python3 maint/world_test.py --out drive-shots/world
+      - if: always()
+        run: |
           cd drive-shots
-          git init -q -b drive-diag
+          git init -q -b drive-shots
           git config user.name "drive-test" && git config user.email "drive-test@users.noreply.github.com"
-          git add . && git commit -qm "diag ${GITHUB_SHA}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" drive-diag
+          git add . && git commit -qm "صور ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" drive-shots

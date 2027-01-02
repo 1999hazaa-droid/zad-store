@@ -57,9 +57,11 @@
   .hud{left:auto;right:12px;margin:0;width:340px}
 }
 @media(min-width:1200px){
-  .hud{width:440px;max-width:440px}
-  .qhead b{font-size:28px}.qmsg p{font-size:20px}
-  .slots canvas{width:62px;height:62px}.slots canvas.big{width:104px;height:104px}
+  .hud{width:520px;max-width:520px;padding:10px 18px}
+  .qhead b{font-size:34px}.qmsg p{font-size:24px}.qhead span{font-size:18px}.slots b{font-size:36px}
+  .qmsg img{width:52px;height:52px}
+  .slots canvas{width:72px;height:72px}.slots canvas.big{width:128px;height:128px}
+  .card{max-width:480px}.card img{width:160px;height:160px}.card p{font-size:20px}.picks button{width:120px;height:120px}
 }
 @media(orientation:landscape) and (max-height:500px){
   .hud{top:calc(env(safe-area-inset-top) + 54px);left:auto;right:8px;margin:0;width:250px;padding:2px 8px}
