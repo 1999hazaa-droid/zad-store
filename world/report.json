@@ -1,0 +1,192 @@
+[
+ {
+  "size": "375x667",
+  "group": "a1",
+  "areas": {
+   "city": {
+    "calls": "89",
+    "tris": "18296",
+    "fps_emulated": 30,
+    "stars": "⭐⭐⭐"
+   },
+   "garden": {
+    "calls": "89",
+    "tris": "17082",
+    "fps_emulated": 34,
+    "stars": "⭐⭐⭐"
+   },
+   "numbers": {
+    "calls": "81",
+    "tris": "15008",
+    "fps_emulated": 35,
+    "stars": "⭐⭐⭐"
+   },
+   "science": {
+    "calls": "81",
+    "tris": "23590",
+    "fps_emulated": 31,
+    "stars": "⭐⭐⭐"
+   }
+  },
+  "problems": [],
+  "clips": 8
+ },
+ {
+  "size": "390x844",
+  "group": "a3",
+  "areas": {
+   "city": {
+    "calls": "86",
+    "tris": "17936",
+    "fps_emulated": 26,
+    "stars": "⭐⭐⭐"
+   },
+   "garden": {
+    "calls": "87",
+    "tris": "20108",
+    "fps_emulated": 27,
+    "stars": "⭐⭐☆"
+   },
+   "numbers": {
+    "calls": "79",
+    "tris": "13550",
+    "fps_emulated": 29,
+    "stars": "⭐⭐☆"
+   }
+  },
+  "problems": [],
+  "clips": 13
+ },
+ {
+  "size": "844x390",
+  "group": "a5",
+  "areas": {
+   "letters": {
+    "calls": "70",
+    "tris": "13106",
+    "fps_emulated": 27,
+    "stars": "⭐⭐⭐"
+   },
+   "numbers": {
+    "calls": "71",
+    "tris": "13938",
+    "fps_emulated": 29,
+    "stars": "⭐⭐⭐"
+   }
+  },
+  "problems": [],
+  "clips": 7
+ },
+ {
+  "size": "744x1133",
+  "group": "g1",
+  "areas": {
+   "letters": {
+    "calls": "81",
+    "tris": "14178",
+    "fps_emulated": 14,
+    "stars": "⭐⭐⭐"
+   },
+   "science": {
+    "calls": "81",
+    "tris": "23614",
+    "fps_emulated": 14,
+    "stars": "⭐⭐☆"
+   },
+   "city": {
+    "calls": "89",
+    "tris": "17888",
+    "fps_emulated": 14,
+    "stars": "⭐⭐☆"
+   }
+  },
+  "problems": [],
+  "clips": 5
+ },
+ {
+  "size": "820x1180",
+  "group": "g3",
+  "areas": {
+   "numbers": {
+    "calls": "82",
+    "tris": "15418",
+    "fps_emulated": 12,
+    "stars": "⭐⭐☆"
+   },
+   "letters": {
+    "calls": "81",
+    "tris": "13770",
+    "fps_emulated": 13,
+    "stars": "⭐⭐☆"
+   }
+  },
+  "problems": [],
+  "clips": 1
+ },
+ {
+  "size": "1180x820",
+  "group": "a5",
+  "areas": {
+   "science": {
+    "calls": "69",
+    "tris": "22422",
+    "fps_emulated": 12,
+    "stars": "⭐⭐☆"
+   },
+   "garden": {
+    "calls": "78",
+    "tris": "18738",
+    "fps_emulated": 12,
+    "stars": "⭐⭐☆"
+   }
+  },
+  "problems": [],
+  "clips": 0
+ },
+ {
+  "size": "1366x768",
+  "group": "g3",
+  "areas": {
+   "science": {
+    "calls": "69",
+    "tris": "22422",
+    "fps_emulated": 11,
+    "stars": "⭐⭐☆"
+   },
+   "garden": {
+    "calls": "78",
+    "tris": "15354",
+    "fps_emulated": 12,
+    "stars": "⭐⭐☆"
+   },
+   "city": {
+    "calls": "77",
+    "tris": "16312",
+    "fps_emulated": 11,
+    "stars": "⭐⭐☆"
+   }
+  },
+  "problems": [],
+  "clips": 6
+ },
+ {
+  "size": "1920x1080",
+  "group": "g1",
+  "areas": {
+   "numbers": {
+    "calls": "71",
+    "tris": "14346",
+    "fps_emulated": 7,
+    "stars": "⭐⭐☆"
+   },
+   "garden": {
+    "calls": "79",
+    "tris": "19242",
+    "fps_emulated": 7,
+    "stars": "⭐⭐☆"
+   }
+  },
+  "problems": [],
+  "clips": 1
+ }
+]

@@ -1,0 +1,42 @@
+[
+ {
+  "size": "375x667",
+  "problems": [],
+  "fps_software": "37 fps · x1"
+ },
+ {
+  "size": "390x844",
+  "problems": [],
+  "fps_software": "34 fps · x1"
+ },
+ {
+  "size": "844x390",
+  "problems": [],
+  "fps_software": "35 fps · x1"
+ },
+ {
+  "size": "744x1133",
+  "problems": [],
+  "fps_software": "15 fps · x1"
+ },
+ {
+  "size": "820x1180",
+  "problems": [],
+  "fps_software": "16 fps · x1"
+ },
+ {
+  "size": "1180x820",
+  "problems": [],
+  "fps_software": "10 fps · x1"
+ },
+ {
+  "size": "1366x768",
+  "problems": [],
+  "fps_software": "12 fps · x1"
+ },
+ {
+  "size": "1920x1080",
+  "problems": [],
+  "fps_software": "6 fps · x1"
+ }
+]

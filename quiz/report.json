@@ -1,0 +1,89 @@
+[
+ {
+  "content": {
+   "a1": [
+    "color",
+    "shape",
+    "match",
+    "count"
+   ],
+   "a3": [
+    "shape",
+    "color",
+    "sort",
+    "count"
+   ],
+   "a5": [
+    "letter",
+    "number",
+    "count",
+    "pattern"
+   ],
+   "g1": [
+    "math",
+    "reading",
+    "shape",
+    "number"
+   ],
+   "g3": [
+    "number",
+    "logic",
+    "science",
+    "math"
+   ]
+  },
+  "problems": []
+ },
+ {
+  "profile_lock": "a1 a3 a5 g1 g3",
+  "problems": []
+ },
+ {
+  "size": "375x667",
+  "group": "a1",
+  "clips": 2,
+  "problems": []
+ },
+ {
+  "size": "390x844",
+  "group": "a3",
+  "clips": 1,
+  "problems": []
+ },
+ {
+  "size": "844x390",
+  "group": "a5",
+  "clips": 1,
+  "problems": []
+ },
+ {
+  "size": "744x1133",
+  "group": "g1",
+  "clips": 0,
+  "problems": []
+ },
+ {
+  "size": "820x1180",
+  "group": "g3",
+  "clips": 0,
+  "problems": []
+ },
+ {
+  "size": "1180x820",
+  "group": "a5",
+  "clips": 1,
+  "problems": []
+ },
+ {
+  "size": "1366x768",
+  "group": "a3",
+  "clips": 2,
+  "problems": []
+ },
+ {
+  "size": "1920x1080",
+  "group": "g3",
+  "clips": 0,
+  "problems": []
+ }
+]

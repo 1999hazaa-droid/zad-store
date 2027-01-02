@@ -1,0 +1,53 @@
+[
+ {
+  "size": "375x667",
+  "problems": [],
+  "fps_software": "60 fps · x1"
+ },
+ {
+  "size": "390x844",
+  "problems": [],
+  "fps_software": "53 fps · x1"
+ },
+ {
+  "size": "844x390",
+  "problems": [],
+  "fps_software": "55 fps · x1"
+ },
+ {
+  "size": "744x1133",
+  "problems": [],
+  "fps_software": "25 fps · x1"
+ },
+ {
+  "size": "820x1180",
+  "problems": [],
+  "fps_software": "22 fps · x1"
+ },
+ {
+  "size": "1180x820",
+  "problems": [],
+  "fps_software": "22 fps · x1"
+ },
+ {
+  "size": "1366x768",
+  "problems": [],
+  "fps_software": "16 fps · x1"
+ },
+ {
+  "size": "1920x1080",
+  "problems": [],
+  "fps_software": "9 fps · x1"
+ },
+ {
+  "size": "platform",
+  "problems": [],
+  "sections": [
+   "a3:الأعداد",
+   "a4:الأعداد",
+   "a5:الأعداد والرياضيات",
+   "a6:الأعداد والجمع والمقارنة",
+   "g1:الرياضيات"
+  ]
+ }
+]
